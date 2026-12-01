@@ -1,7 +1,7 @@
-import type {ApplicationTemplate,ApplicationTemplateContext} from '@super-app/default-super-app-template/application-contract';
-import type {NavigationContext} from '@super-app/default-super-app-template/navigation';
+import type {ApplicationTemplate,ApplicationTemplateContext} from '@broccoli/default-template/application-contract';
+import type {NavigationContext} from '@broccoli/default-template/navigation';
 import {createUserChannels,parsePersonalProfileSnapshot,type PersonalTemplateOptions} from './channels.js';
-import {createApplicationTemplate as createDefaultTemplate} from '@super-app/default-super-app-template/application/source';
+import {createApplicationTemplate as createDefaultTemplate} from '@broccoli/default-template/application/source';
 
 export function createApplicationTemplate(context:ApplicationTemplateContext):ApplicationTemplate {
  let revision:string|undefined;

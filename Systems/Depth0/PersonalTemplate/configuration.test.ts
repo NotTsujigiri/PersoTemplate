@@ -1,11 +1,11 @@
-import { createConfiguredEngine } from "@super-app/relational-engine/Depth18/EngineConfiguration/createConfiguredEngine";
+import { createConfiguredEngine } from "@broccoli/relational-engine/Depth18/EngineConfiguration/createConfiguredEngine";
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {mkdtemp,rm} from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 
-import {createDefaultApplicationConfiguration,composeApplicationConfiguration} from '@super-app/default-super-app-template/application-configuration';
+import {createDefaultApplicationConfiguration,composeApplicationConfiguration} from '@broccoli/default-template/application-configuration';
 import {composePersonalConfiguration} from './configuration.ts';
 import {parsePersonalProfileSnapshot} from './vault.ts';
 

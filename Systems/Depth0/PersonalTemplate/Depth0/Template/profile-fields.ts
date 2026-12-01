@@ -1,4 +1,4 @@
-import type { FormField } from '@super-app/relational-ui-contributor/schema-form';
+import type { FormField } from '@broccoli/relational-ui-contributor/schema-form';
 import type { PersonalProfile } from './profile-values.js';
 export const profileFields = [
  {key:'experience',comment:"Experience and skills you want the app to consider when helping you.",label:'Experience',dataType:'string-list'},

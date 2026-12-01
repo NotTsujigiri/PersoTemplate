@@ -1,5 +1,5 @@
 import { defineConfig } from "@playwright/test";
-import { evidenceFolder, workingCopyRoot } from "@super-app/project-tools/broccoli-folder";
+import { evidenceFolder, workingCopyRoot } from "@broccoli/project-tools/broccoli-folder";
 
 export default defineConfig({
   testDir: ".",

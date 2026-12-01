@@ -3,8 +3,8 @@ import { execFileSync } from "node:child_process";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { start, type ApplicationRuntime } from "@super-app/application/runtime/source";
-import { authorizeContext } from "@super-app/relational-engine-web-bridge-contributor/session-automation/source";
+import { start, type ApplicationRuntime } from "@broccoli/application/runtime/source";
+import { authorizeContext } from "@broccoli/relational-engine-web-bridge-contributor/session-automation/source";
 import { composePersonalConfiguration } from "./configuration.ts";
 
 export * from "@playwright/test";

@@ -1,8 +1,8 @@
-import { SchemaFormElement } from '@super-app/relational-ui-contributor/schema-form';
+import { SchemaFormElement } from '@broccoli/relational-ui-contributor/schema-form';
 import { profileFields } from './profile-fields.js';
 import { parsePersonalProfile, type PersonalProfile } from './profile-values.js';
-import type { ChannelDefinition } from '@super-app/default-super-app-template';
-import type {NavigationContext} from '@super-app/default-super-app-template/navigation';
+import type { ChannelDefinition } from '@broccoli/default-template';
+import type {NavigationContext} from '@broccoli/default-template/navigation';
 
 export interface PersonalInformationAdapter {
   read(): Promise<PersonalProfile>;

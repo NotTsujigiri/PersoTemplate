@@ -1,9 +1,9 @@
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {composePersonalConfiguration} from './configuration.ts';
-import type {ApplicationRuntime} from '@super-app/application/runtime/source';
-import {runApplicationCommand} from '@super-app/application/node-entry/source';
-import {startPrivateApplication,type PrivateApplicationOptions} from '@super-app/application/private-application/source';
+import type {ApplicationRuntime} from '@broccoli/application/runtime/source';
+import {runApplicationCommand} from '@broccoli/application/node-entry/source';
+import {startPrivateApplication,type PrivateApplicationOptions} from '@broccoli/application/private-application/source';
 
 /** The repository this application starts from: `npm start` runs in PersoTemplate's root. */
 const root=fileURLToPath(new URL('../../../',import.meta.url)),application='personal';

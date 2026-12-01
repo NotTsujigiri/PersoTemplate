@@ -1,5 +1,5 @@
-import { parseEngineResponse } from "@super-app/relational-engine/Depth15/EngineExchange/parseEngineResponse";
-import type { EngineRequest } from "@super-app/relational-engine/Depth8/Contracts/EngineRequest";
+import { parseEngineResponse } from "@broccoli/relational-engine/Depth15/EngineExchange/parseEngineResponse";
+import type { EngineRequest } from "@broccoli/relational-engine/Depth8/Contracts/EngineRequest";
 import { parsePersonalProfileSnapshot } from './vault.ts';
 import { expect,test } from "./file-application.test-support.ts";
 

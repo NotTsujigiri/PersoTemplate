@@ -29,15 +29,15 @@
   ],
   "dependencies": {
     "@btr/template": "file:../../../../../Btr/BtrTemplate",
-    "@super-app/application": "file:../../../../../Btr/TheBroccoli/Systems/Depth6/Application",
-    "@super-app/default-super-app-template": "file:../../../../../Btr/TheBroccoli/Systems/Depth4/DefaultSuperAppTemplate",
-    "@super-app/relational-ui-contributor": "file:../../../../../Btr/TheBroccoli/Systems/Depth3/RelationalUi",
-    "@super-app/relational-engine": "file:../../../../../Btr/TheBroccoli/Systems/Depth0/RelationalEngine"
+    "@broccoli/application": "file:../../../../../Btr/TheBroccoli/Systems/Depth6/Application",
+    "@broccoli/default-template": "file:../../../../../Btr/TheBroccoli/Systems/Depth4/DefaultTemplate",
+    "@broccoli/relational-ui-contributor": "file:../../../../../Btr/TheBroccoli/Systems/Depth3/RelationalUi",
+    "@broccoli/relational-engine": "file:../../../../../Btr/TheBroccoli/Systems/Depth0/RelationalEngine"
   },
   "devDependencies": {
     "@playwright/test": "1.62.1",
-    "@super-app/relational-engine-web-bridge-contributor": "file:../../../../../Btr/TheBroccoli/Systems/Depth1/WebBridge",
-    "@super-app/project-tools": "file:../../../../../Btr/TheBroccoli/Systems/Depth0/ProjectTools",
+    "@broccoli/relational-engine-web-bridge-contributor": "file:../../../../../Btr/TheBroccoli/Systems/Depth1/WebBridge",
+    "@broccoli/project-tools": "file:../../../../../Btr/TheBroccoli/Systems/Depth0/ProjectTools",
     "typescript": "^5.9.2",
     "@types/node": "24.19.1",
     "bun-types": "1.4.2"
