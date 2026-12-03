@@ -1,5 +1,5 @@
-import type { OperationDefinition } from "@broccoli/relational-engine/Depth12/Contracts/OperationDefinition";
-import type { RelationalContributor } from "@broccoli/relational-engine/Depth13/Contracts/RelationalContributor";
+import type { OperationDefinition } from "@broccoli/relational-engine/Depth11/Contracts/OperationDefinition";
+import type { RelationalContributor } from "@broccoli/relational-engine/Depth12/Contracts/RelationalContributor";
 import type { OperationInvocation } from "@broccoli/relational-engine/Depth1/Contracts/OperationInvocation";
 export {parsePersonalProfile, parsePersonalProfileSnapshot} from './Depth0/Template/profile-values.ts';
 import { readFile, writeFile, mkdir, rename, rm, open, type FileHandle } from 'node:fs/promises';
