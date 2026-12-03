@@ -38,7 +38,6 @@ async function startFileApplication(): Promise<FileApplication> {
       configure: (configuration, context) => ({
         ...composePersonalConfiguration(configuration, { profilePath: path.join(context.storageDirectory, "personal-information.json") }),
         startupTemplateId: "personal",
-        frontend: { ...configuration.frontend, sharing: "tab" },
         initialBuildspaces: configuration.initialBuildspaces.map((space) => ({ ...space, name: "Personal buildspace", templateId: "personal" })),
       }),
     });
