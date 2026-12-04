@@ -30,8 +30,8 @@
   "dependencies": {
     "@btr/template": "file:../../../../../Btr/BtrTemplate",
     "@broccoli/application": "file:../../../../../Btr/TheBroccoli/Systems/Depth6/Application",
-    "@broccoli/default-template": "file:../../../../../Btr/TheBroccoli/Systems/Depth4/DefaultTemplate",
-    "@broccoli/relational-ui-contributor": "file:../../../../../Btr/TheBroccoli/Systems/Depth3/RelationalUi",
+    "@broccoli/default-template": "file:../../../../../Btr/TheBroccoli/Systems/Depth3/DefaultTemplate",
+    "@broccoli/relational-ui-contributor": "file:../../../../../Btr/TheBroccoli/Systems/Depth2/RelationalUi",
     "@broccoli/relational-engine": "file:../../../../../Btr/TheBroccoli/Systems/Depth0/RelationalEngine"
   },
   "devDependencies": {
