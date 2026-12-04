@@ -53,8 +53,8 @@ export function createPersonalVault({ storagePath }: Readonly<{storagePath: stri
     id: 'personal-vault', label: 'Personal information',
     contribute({ rootGraphId }) { return { componentTypes: [], relationTypes: [], rootEntities: [], rootRelations: [], graphs: [{ id: rootGraphId, title: 'Personal information', caption: 'Personal information stored by this composition.', levelLabel: 'Profile', worldWidth: 800, worldHeight: 600, entities: [], relations: [] }] }; },
     operationDefinitions() { return [
-      { descriptor: { id: 'personal-vault:read', label: 'Read personal information', inputs: [], outputs: [{ id: 'result', label: 'Profile snapshot', channel: 'data', valueType: json }] }, execute: async () => output(await read()) },
-      { descriptor: { id: 'personal-vault:save', label: 'Save personal information', inputs: [
+      { descriptor: { id: 'read', label: 'Read personal information', inputs: [], outputs: [{ id: 'result', label: 'Profile snapshot', channel: 'data', valueType: json }] }, execute: async () => output(await read()) },
+      { descriptor: { id: 'save', label: 'Save personal information', inputs: [
         { id: 'profile', label: 'Profile', channel: 'data', valueType: json, literal: { kind: 'json', defaultValue: {} } },
         { id: 'expectedRevision', label: 'Revision read before editing', channel: 'data', valueType: json, literal: { kind: 'json', defaultValue: null } },
       ], outputs: [{ id: 'result', label: 'Saved profile snapshot', channel: 'data', valueType: json }] }, execute(request: OperationInvocation) {

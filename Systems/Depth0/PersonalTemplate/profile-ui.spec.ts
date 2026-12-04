@@ -47,7 +47,7 @@ test("native personal information saves through its owner and rejects a stale op
   await expect(form.getByLabel("Experience 1", { exact: true })).toHaveValue(
     "Keep this unsaved correction when stale save is rejected",
   );
-  const request:EngineRequest={kind:'invoke',invocation:{operationId:'personal-vault:read',inputs:{}}};
+  const request:EngineRequest={kind:'invoke',invocation:{operationId:'personal-vault.read',inputs:{}}};
   const response=parseEngineResponse(await (await page.request.post('/engine',{headers:{Authorization:requiredFixture(process.env['BROCCOLI_FIXTURE_AUTHORIZATION'])},data:request})).json(),request);
   if(response.kind!=='invoke')throw Error('Expected profile operation result.');
   const output=response.result.outputs['result'];if(!output||!('data' in output))throw Error('Expected profile data.');

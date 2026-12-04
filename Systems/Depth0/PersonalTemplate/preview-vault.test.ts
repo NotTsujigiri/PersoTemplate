@@ -33,10 +33,10 @@ test("personal information saved in a preview stays out of production", async ()
   try {
     const previews = app.previews;if(!previews)throw Error('The application has no preview manager.');
     const preview = await previews.create();
-    const initial=parsePersonalProfileSnapshot(await invoke(preview.origin,preview.app.token,{operationId:'personal-vault:read',inputs:{}}));
-    const saved=parsePersonalProfileSnapshot(await invoke(preview.origin,preview.app.token,{operationId:'personal-vault:save',inputs:{profile:{type:'application/json',data:{...initial.values,experience:['Preview only']}},expectedRevision:{type:'application/json',data:initial.revision}}}));
+    const initial=parsePersonalProfileSnapshot(await invoke(preview.origin,preview.app.token,{operationId:'personal-vault.read',inputs:{}}));
+    const saved=parsePersonalProfileSnapshot(await invoke(preview.origin,preview.app.token,{operationId:'personal-vault.save',inputs:{profile:{type:'application/json',data:{...initial.values,experience:['Preview only']}},expectedRevision:{type:'application/json',data:initial.revision}}}));
     assert.deepEqual(saved.values.experience,['Preview only']);
-    const original=parsePersonalProfileSnapshot(await invoke(new URL(app.url).origin,app.token,{operationId:'personal-vault:read',inputs:{}}));
+    const original=parsePersonalProfileSnapshot(await invoke(new URL(app.url).origin,app.token,{operationId:'personal-vault.read',inputs:{}}));
     assert.notDeepEqual(original.values.experience,['Preview only']);
   } finally {
     await app.close();

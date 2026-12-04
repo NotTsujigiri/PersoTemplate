@@ -19,7 +19,7 @@ test('the personal configuration stacks Default, Btr and personal templates and 
  assert.throws(()=>composeApplicationConfiguration(configured,{templates:[{id:'personal',label:'Conflict',browser:{specifier:'fixture/module',url:'file:///fixture.ts'}}]}),/Conflicting template/);
  assert.throws(()=>composeApplicationConfiguration(configured,{contributors:[{id:'personal-vault',label:'Conflict',enabled:true,startup:'lazy',load:()=>{throw Error('Composition must not load.');}}]}),/Conflicting contributor/);
  const engine=createConfiguredEngine(configured.service);t.after(()=>engine.stop());await engine.start();
- const result=await engine.invokeOperation({operationId:'personal-vault:read',inputs:{}});
+ const result=await engine.invokeOperation({operationId:'personal-vault.read',inputs:{}});
  const output=result.outputs['result'];if(!output||!('data' in output))throw Error('Expected profile data.');
  assert.equal(parsePersonalProfileSnapshot(output.data).revision,'missing');
 });

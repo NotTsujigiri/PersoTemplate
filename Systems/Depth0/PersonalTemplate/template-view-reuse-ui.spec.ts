@@ -7,7 +7,7 @@ test('a contributed personal view mounts in another layout without its template 
   const {frontendGraph,serviceEngine}=await import('/components/frontend-graph.js');
   const {readApplicationCatalog,configuredApplicationTemplate}=await import('/components/application-contract.js');
   const service=await serviceEngine();
-  const response=await service.invokeOperation({operationId:'application:catalog',inputs:{}});
+  const response=await service.invokeOperation({operationId:'application-catalog.catalog',inputs:{}});
   const catalog=readApplicationCatalog(response.outputs['catalog']?.data);
   const owner=catalog.templates.find(template=>template.id==='personal');if(!owner)throw Error('Personal template is unavailable.');
   const supplied=configuredApplicationTemplate(owner.moduleUrl).createApplicationTemplate({

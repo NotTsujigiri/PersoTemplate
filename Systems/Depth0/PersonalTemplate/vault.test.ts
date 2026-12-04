@@ -71,15 +71,15 @@ test('relational operations require and return the same revision contract', asyn
   const f = await fixture();
   try {
     const definitions = f.vault.operationDefinitions();
-    const read = definitions.find(operation => operation.descriptor.id === 'personal-vault:read');
-    const save = definitions.find(operation => operation.descriptor.id === 'personal-vault:save');
+    const read = definitions.find(operation => operation.descriptor.id === 'read');
+    const save = definitions.find(operation => operation.descriptor.id === 'save');
     assert.ok(read && save);
-    const initial = parsePersonalProfileSnapshot((await read.execute({operationId: 'personal-vault:read', inputs: {}})).outputs['result']?.data);
+    const initial = parsePersonalProfileSnapshot((await read.execute({operationId: 'personal-vault.read', inputs: {}})).outputs['result']?.data);
     const profile = {type: 'application/json', data: {...initial.values, goals: ['Useful software']}};
-    assert.throws(() => save.execute({operationId: 'personal-vault:save', inputs: {profile}}), /Expected profile revision/);
-    const result = await save.execute({operationId: 'personal-vault:save', inputs: {profile, expectedRevision: {type: 'application/json', data: initial.revision}}});
+    assert.throws(() => save.execute({operationId: 'personal-vault.save', inputs: {profile}}), /Expected profile revision/);
+    const result = await save.execute({operationId: 'personal-vault.save', inputs: {profile, expectedRevision: {type: 'application/json', data: initial.revision}}});
     assert.deepEqual(result.outputs['result']?.data, await f.vault.read());
-    await assert.rejects(save.execute({operationId: 'personal-vault:save', inputs: {profile, expectedRevision: {type: 'application/json', data: initial.revision}}}), /changed since/);
+    await assert.rejects(save.execute({operationId: 'personal-vault.save', inputs: {profile, expectedRevision: {type: 'application/json', data: initial.revision}}}), /changed since/);
   } finally { await f.close(); }
 });
 
