@@ -1,8 +1,8 @@
+import { type OperationInvocation } from "@broccoli/relational-engine-application/contracts";
 import {
   parseApplicationResponse,
   type ApplicationRequest,
-  type OperationInvocation,
-} from "@broccoli/relational-engine-application/contracts";
+} from "@broccoli/relational-engine-bridge";
 import { start } from "@broccoli/application/runtime/source";
 import { test } from "node:test";
 import assert from "node:assert/strict";

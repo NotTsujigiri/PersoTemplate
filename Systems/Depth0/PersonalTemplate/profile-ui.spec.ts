@@ -1,7 +1,7 @@
 import {
   parseApplicationResponse,
   type ApplicationRequest,
-} from "@broccoli/relational-engine-application/contracts";
+} from "@broccoli/relational-engine-bridge";
 import { parsePersonalProfileSnapshot } from './vault.ts';
 import { expect,test } from "./file-application.test-support.ts";
 
