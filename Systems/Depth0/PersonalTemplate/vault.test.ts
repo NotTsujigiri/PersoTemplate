@@ -74,12 +74,12 @@ test('relational operations require and return the same revision contract', asyn
     const read = definitions.find(operation => operation.descriptor.id === 'read');
     const save = definitions.find(operation => operation.descriptor.id === 'save');
     assert.ok(read && save);
-    const initial = parsePersonalProfileSnapshot((await read.execute({operationId: 'personal-vault.read', inputs: {}})).outputs['result']?.data);
-    const profile = {type: 'application/json', data: {...initial.values, goals: ['Useful software']}};
+    const initial = parsePersonalProfileSnapshot((await read.execute({operationId: 'personal-vault.read', inputs: {}})).outputs['result']);
+    const profile = {...initial.values, goals: ['Useful software']};
     assert.throws(() => save.execute({operationId: 'personal-vault.save', inputs: {profile}}), /Expected profile revision/);
-    const result = await save.execute({operationId: 'personal-vault.save', inputs: {profile, expectedRevision: {type: 'application/json', data: initial.revision}}});
-    assert.deepEqual(result.outputs['result']?.data, await f.vault.read());
-    await assert.rejects(save.execute({operationId: 'personal-vault.save', inputs: {profile, expectedRevision: {type: 'application/json', data: initial.revision}}}), /changed since/);
+    const result = await save.execute({operationId: 'personal-vault.save', inputs: {profile, expectedRevision: initial.revision}});
+    assert.deepEqual(result.outputs['result'], await f.vault.read());
+    await assert.rejects(save.execute({operationId: 'personal-vault.save', inputs: {profile, expectedRevision: initial.revision}}), /changed since/);
   } finally { await f.close(); }
 });
 

@@ -1,6 +1,8 @@
-import { parseEngineResponse } from "@broccoli/relational-engine/Depth15/EngineExchange/parseEngineResponse";
-import type { EngineRequest } from "@broccoli/relational-engine/Depth8/Contracts/EngineRequest";
-import type { OperationInvocation } from "@broccoli/relational-engine/Depth1/Contracts/OperationInvocation";
+import {
+  parseApplicationResponse,
+  type ApplicationRequest,
+  type OperationInvocation,
+} from "@broccoli/relational-engine-application/contracts";
 import { start } from "@broccoli/application/runtime/source";
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -11,13 +13,13 @@ import { composePersonalConfiguration } from "./configuration.ts";
 import { parsePersonalProfileSnapshot } from "./vault.ts";
 
 async function invoke(origin:string,token:string,invocation:OperationInvocation):Promise<unknown> {
- const request:EngineRequest={kind:'invoke',invocation};
+ const request:ApplicationRequest={kind:'invoke',invocation};
  const response=await fetch(origin+'/engine',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(request)});
  const value:unknown=await response.json();
  if(!response.ok)throw Error('Engine request failed: '+JSON.stringify(value));
- const parsed=parseEngineResponse(value,request);
+ const parsed=parseApplicationResponse(value,request);
  if(parsed.kind!=='invoke')throw Error('Expected an operation result.');
- const output=parsed.result.outputs['result'];if(!output||!('data' in output))throw Error('Expected data result.');return output.data;
+ if(!('result' in parsed.result.outputs))throw Error('Expected data result.');return parsed.result.outputs['result'];
 }
 
 test("personal information saved in a preview stays out of production", async () => {
@@ -34,7 +36,7 @@ test("personal information saved in a preview stays out of production", async ()
     const previews = app.previews;if(!previews)throw Error('The application has no preview manager.');
     const preview = await previews.create();
     const initial=parsePersonalProfileSnapshot(await invoke(preview.origin,preview.app.token,{operationId:'personal-vault.read',inputs:{}}));
-    const saved=parsePersonalProfileSnapshot(await invoke(preview.origin,preview.app.token,{operationId:'personal-vault.save',inputs:{profile:{type:'application/json',data:{...initial.values,experience:['Preview only']}},expectedRevision:{type:'application/json',data:initial.revision}}}));
+    const saved=parsePersonalProfileSnapshot(await invoke(preview.origin,preview.app.token,{operationId:'personal-vault.save',inputs:{profile:{...initial.values,experience:['Preview only']},expectedRevision:initial.revision}}));
     assert.deepEqual(saved.values.experience,['Preview only']);
     const original=parsePersonalProfileSnapshot(await invoke(new URL(app.url).origin,app.token,{operationId:'personal-vault.read',inputs:{}}));
     assert.notDeepEqual(original.values.experience,['Preview only']);

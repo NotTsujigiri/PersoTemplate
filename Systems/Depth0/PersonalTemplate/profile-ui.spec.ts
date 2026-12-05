@@ -1,5 +1,7 @@
-import { parseEngineResponse } from "@broccoli/relational-engine/Depth15/EngineExchange/parseEngineResponse";
-import type { EngineRequest } from "@broccoli/relational-engine/Depth8/Contracts/EngineRequest";
+import {
+  parseApplicationResponse,
+  type ApplicationRequest,
+} from "@broccoli/relational-engine-application/contracts";
 import { parsePersonalProfileSnapshot } from './vault.ts';
 import { expect,test } from "./file-application.test-support.ts";
 
@@ -47,11 +49,11 @@ test("native personal information saves through its owner and rejects a stale op
   await expect(form.getByLabel("Experience 1", { exact: true })).toHaveValue(
     "Keep this unsaved correction when stale save is rejected",
   );
-  const request:EngineRequest={kind:'invoke',invocation:{operationId:'personal-vault.read',inputs:{}}};
-  const response=parseEngineResponse(await (await page.request.post('/engine',{headers:{Authorization:requiredFixture(process.env['BROCCOLI_FIXTURE_AUTHORIZATION'])},data:request})).json(),request);
+  const request:ApplicationRequest={kind:'invoke',invocation:{operationId:'personal-vault.read',inputs:{}}};
+  const response=parseApplicationResponse(await (await page.request.post('/engine',{headers:{Authorization:requiredFixture(process.env['BROCCOLI_FIXTURE_AUTHORIZATION'])},data:request})).json(),request);
   if(response.kind!=='invoke')throw Error('Expected profile operation result.');
-  const output=response.result.outputs['result'];if(!output||!('data' in output))throw Error('Expected profile data.');
-  const snapshot=parsePersonalProfileSnapshot(output.data);
+  if(!('result' in response.result.outputs))throw Error('Expected profile data.');
+  const snapshot=parsePersonalProfileSnapshot(response.result.outputs['result']);
   expect(snapshot.values.experience[0]).toBe(
     "Newer value saved from another open page",
   );

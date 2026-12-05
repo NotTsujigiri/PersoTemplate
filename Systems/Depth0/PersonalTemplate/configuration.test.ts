@@ -1,4 +1,4 @@
-import { createConfiguredEngine } from "@broccoli/relational-engine/Depth18/EngineConfiguration/createConfiguredEngine";
+import { createConfiguredApplicationEngine } from "@broccoli/relational-engine-application";
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {mkdtemp,rm} from 'node:fs/promises';
@@ -18,8 +18,8 @@ test('the personal configuration stacks Default, Btr and personal templates and 
  assert.equal(configured.startupTemplateId,'default');
  assert.throws(()=>composeApplicationConfiguration(configured,{templates:[{id:'personal',label:'Conflict',browser:{specifier:'fixture/module',url:'file:///fixture.ts'}}]}),/Conflicting template/);
  assert.throws(()=>composeApplicationConfiguration(configured,{contributors:[{id:'personal-vault',label:'Conflict',enabled:true,startup:'lazy',load:()=>{throw Error('Composition must not load.');}}]}),/Conflicting contributor/);
- const engine=createConfiguredEngine(configured.service);t.after(()=>engine.stop());await engine.start();
+ const engine=createConfiguredApplicationEngine(configured.service);t.after(()=>engine.stop());await engine.start();
  const result=await engine.invokeOperation({operationId:'personal-vault.read',inputs:{}});
- const output=result.outputs['result'];if(!output||!('data' in output))throw Error('Expected profile data.');
- assert.equal(parsePersonalProfileSnapshot(output.data).revision,'missing');
+ const output=result.outputs['result'];if(output===undefined)throw Error('Expected profile data.');
+ assert.equal(parsePersonalProfileSnapshot(output).revision,'missing');
 });

@@ -1,13 +1,14 @@
-import type { OperationDefinition } from "@broccoli/relational-engine/Depth11/Contracts/OperationDefinition";
-import type { RelationalContributor } from "@broccoli/relational-engine/Depth12/Contracts/RelationalContributor";
-import type { OperationInvocation } from "@broccoli/relational-engine/Depth1/Contracts/OperationInvocation";
+import type {
+  ApplicationContributor,
+  OperationDefinition,
+  OperationInvocation,
+} from "@broccoli/relational-engine-application/contracts";
 export {parsePersonalProfile, parsePersonalProfileSnapshot} from './Depth0/Template/profile-values.ts';
 import { readFile, writeFile, mkdir, rename, rm, open, type FileHandle } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import { randomUUID, createHash } from 'node:crypto';
 
 import { emptyPersonalProfile, parsePersonalProfile, type PersonalProfile, type PersonalProfileSnapshot } from './Depth0/Template/profile-values.ts';
-const json = 'application/json';
 const revisionOf = (text: string) => createHash('sha256').update(text).digest('hex');
 
 export function createPersonalVault({ storagePath }: Readonly<{storagePath: string}>) {
@@ -48,22 +49,22 @@ export function createPersonalVault({ storagePath }: Readonly<{storagePath: stri
       finally { await lock.close(); await rm(lockPath); }
     }
   }
-  const output = (data: PersonalProfileSnapshot) => ({ outputs: { result: { type: json, data } } });
+  const output = (data: PersonalProfileSnapshot) => ({ outputs: { result: data } });
   const contributor = {
     id: 'personal-vault', label: 'Personal information',
     contribute() { return { componentTypes: [], relationTypes: [], entities: [], relations: [] }; },
     operationDefinitions() { return [
-      { descriptor: { id: 'read', label: 'Read personal information', inputs: [], outputs: [{ id: 'result', label: 'Profile snapshot', channel: 'data', valueType: json }] }, execute: async () => output(await read()) },
+      { descriptor: { id: 'read', label: 'Read personal information', inputs: [], outputs: [{ id: 'result', label: 'Profile snapshot', channel: 'data', dataType: 'json' }] }, execute: async () => output(await read()) },
       { descriptor: { id: 'save', label: 'Save personal information', inputs: [
-        { id: 'profile', label: 'Profile', channel: 'data', valueType: json, literal: { kind: 'json', defaultValue: {} } },
-        { id: 'expectedRevision', label: 'Revision read before editing', channel: 'data', valueType: json, literal: { kind: 'json', defaultValue: null } },
-      ], outputs: [{ id: 'result', label: 'Saved profile snapshot', channel: 'data', valueType: json }] }, execute(request: OperationInvocation) {
+        { id: 'profile', label: 'Profile', channel: 'data', dataType: 'json', literal: { kind: 'json', defaultValue: {} } },
+        { id: 'expectedRevision', label: 'Revision read before editing', channel: 'data', dataType: 'string', literal: { kind: 'string', defaultValue: '' } },
+      ], outputs: [{ id: 'result', label: 'Saved profile snapshot', channel: 'data', dataType: 'json' }] }, execute(request: OperationInvocation) {
         const input = request.inputs['profile'], revision = request.inputs['expectedRevision'];
-        if (!input || !('type' in input) || input.type !== json) throw Error('Profile requires JSON.');
-        if (!revision || !('type' in revision) || revision.type !== json || typeof revision.data !== 'string') throw Error('Expected profile revision is required.');
-        return save(parsePersonalProfile(input.data), revision.data).then(output);
+        if (input === undefined) throw Error('Profile requires JSON.');
+        if (typeof revision !== 'string') throw Error('Expected profile revision is required.');
+        return save(parsePersonalProfile(input), revision).then(output);
       } },
     ] satisfies readonly OperationDefinition[]; },
-  } satisfies RelationalContributor;
+  } satisfies ApplicationContributor;
   return {...contributor, read, save};
 }
