@@ -29,17 +29,17 @@
   ],
   "dependencies": {
     "@btr/template": "file:../../../../../Btr/BtrTemplate",
-    "@broccoli/application": "file:../../../../../Btr/TheBroccoli/Systems/Depth7/Application",
-    "@broccoli/default-template": "file:../../../../../Btr/TheBroccoli/Systems/Depth4/DefaultTemplate",
-    "@broccoli/relational-ui-contributor": "file:../../../../../Btr/TheBroccoli/Systems/Depth3/RelationalUi",
-    "@broccoli/relational-engine": "file:../../../../../Btr/TheBroccoli/Systems/Depth0/RelationalEngine",
-    "@broccoli/relational-engine-application": "file:../../../../../Btr/TheBroccoli/Systems/Depth1/RelationalEngineApplication"
+    "@broccoli/application": "file:../../../../../Btr/TheBroccoli/Systems/Application",
+    "@broccoli/default-template": "file:../../../../../Btr/TheBroccoli/Systems/DefaultTemplate",
+    "@broccoli/relational-ui-contributor": "file:../../../../../Btr/TheBroccoli/Systems/RelationalUi",
+    "@broccoli/relational-engine": "file:../../../../../Btr/TheBroccoli/Systems/RelationalEngine",
+    "@broccoli/relational-engine-application": "file:../../../../../Btr/TheBroccoli/Systems/RelationalEngineApplication"
   },
   "devDependencies": {
     "@playwright/test": "1.62.1",
-    "@broccoli/relational-engine-bridge": "file:../../../../../Btr/TheBroccoli/Systems/Depth2/RelationalEngineBridge",
-    "@broccoli/http-relational-engine-bridge": "file:../../../../../Btr/TheBroccoli/Systems/Depth3/HttpRelationalEngineBridge",
-    "@broccoli/project-tools": "file:../../../../../Btr/TheBroccoli/Systems/Depth0/ProjectTools",
+    "@broccoli/relational-engine-bridge": "file:../../../../../Btr/TheBroccoli/Systems/RelationalEngineBridge",
+    "@broccoli/http-relational-engine-bridge": "file:../../../../../Btr/TheBroccoli/Systems/HttpRelationalEngineBridge",
+    "@broccoli/project-tools": "file:../../../../../Btr/TheBroccoli/Systems/ProjectTools",
     "typescript": "^5.9.2",
     "@types/node": "24.19.1",
     "bun-types": "1.4.2"
