@@ -1,0 +1,53 @@
+{
+  "name": "@perso/template",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./configuration": {
+      "types": "./dist/configuration.d.ts",
+      "import": "./dist/configuration.js"
+    },
+    ".": {
+      "types": "./dist/Template/application.d.ts",
+      "import": "./dist/Template/application.js"
+    },
+    "./vault": {
+      "types": "./dist/vault.d.ts",
+      "import": "./dist/vault.js"
+    },
+    "./runtime": {
+      "types": "./dist/runtime.d.ts",
+      "import": "./dist/runtime.js"
+    }
+  },
+  "files": [
+    "dist",
+    "Template",
+    "configuration.ts",
+    "runtime.ts",
+    "vault.ts",
+    "tsconfig.json"
+  ],
+  "dependencies": {
+    "@btr/template": "0.1.0",
+    "@broccoli/application": "0.1.0",
+    "@broccoli/default-template": "0.1.0",
+    "@broccoli/relational-ui-contributor": "0.1.0",
+    "@broccoli/relational-engine": "0.1.0",
+    "@broccoli/relational-engine-application": "0.1.0"
+  },
+  "devDependencies": {
+    "@broccoli/browser-test-support": "0.1.0",
+    "@broccoli/esbuild-contributor": "0.1.0",
+    "@broccoli/http-relational-engine-bridge": "0.1.0",
+    "@broccoli/project-tools": "0.1.0",
+    "@broccoli/relational-engine-bridge": "0.1.0",
+    "@types/node": "24.19.1",
+    "bun-types": "1.4.2",
+    "typescript": "5.9.3"
+  },
+  "broccoli": {
+    "compositionRoot": "../.."
+  }
+}

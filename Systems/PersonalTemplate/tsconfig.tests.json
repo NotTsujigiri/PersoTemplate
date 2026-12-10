@@ -1,0 +1,36 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "rootDir": ".",
+    "outDir": "dist",
+    "tsBuildInfoFile": "dist/tsconfig.tests.tsbuildinfo",
+    "types": [
+      "node",
+      "bun-types/sqlite"
+    ],
+    "paths": {
+      "/components/frontend-graph.js": [
+        "../../node_modules/@broccoli/relational-ui-contributor/dist/FrontendGraph/index.d.ts"
+      ],
+      "/components/application-contract.js": [
+        "../../node_modules/@broccoli/default-template/dist/application-contract.d.ts"
+      ]
+    }
+  },
+  "include": [
+    "*.test.ts",
+    "*.spec.ts",
+    "*.test-support.ts",
+    "playwright.config.ts"
+  ],
+  "exclude": [
+    "dist",
+    "node_modules",
+    "**/*.check.ts"
+  ],
+  "references": [
+    {
+      "path": "./tsconfig.json"
+    }
+  ]
+}
