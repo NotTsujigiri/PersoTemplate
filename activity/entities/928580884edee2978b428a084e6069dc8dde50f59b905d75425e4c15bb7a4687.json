@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a2902489-c1c5-4bf2-b71c-66ed5203929d.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a2902489-c1c5-4bf2-b71c-66ed5203929d.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 2463,
+        "description": "## Goal\n1. Evolve `Systems/Depth3/RelationalUi/Depth2/ScrollArea/` with a reusable, domain-blind custom scrollbar component (`ScrollbarElement` / `<relational-ui-scrollbar>`, composed by `ScrollAreaElement` and usable on standalone scrollers) whose **track background itself** hosts `0..n` inner range columns behind a translucent thumb.\n2. Replace `TextEditor`'s external `.text-editor-overview` side strip so range colors render **inside the scrollbar background** (never outside a native scrollbar).\n3. Ensure disabling `Coverage` in `TextEditor` (via gutter menu or toolbar toggle) hides the coverage text/expression background color as well.\n\n## Requirements & Boundaries\n1. **Domain-blind `ScrollbarElement` (`<relational-ui-scrollbar>`) & `ScrollAreaElement` (`Systems/Depth3/RelationalUi/Depth2/ScrollArea/`):**\n   - Zero `TextEditor`, coverage, diff, folding, or line-number concepts in `ScrollArea` / `ScrollbarElement`.\n   - Binds to any scrollable viewport `HTMLElement` (`ScrollAreaElement`, `<textarea>`, expression container `<div>`, etc.) on `axis: \"vertical\" | \"horizontal\"` (default `\"vertical\"`), hiding native browser scrollbar chrome on that axis (`scrollbar-width: none` / `::-webkit-scrollbar { display: none }`).\n   - Renders `columns: readonly ScrollbarColumn[]` (`0..n` inner columns side-by-side **inside the scrollbar track background**, each with `{ id, widthPx?, weight?, ranges: readonly ScrollbarRange[] }` where `ScrollbarRange` carries `{ start, end, color, secondaryColor?, label?, onActivate? }` over `totalExtent` or normalized `[0, 1]`).\n   - Renders a draggable **semi-translucent thumb** directly *above* the inner range columns inside the scrollbar track so range colors remain legible through the thumb, while thumb drag (pointer capture), track click, and clickable range marks (`onActivate`) work deterministically with zero frame lag (`scroll` + `ResizeObserver`).\n   - Expose column configuration cleanly on `ScrollAreaElement` while keeping existing `ScrollAreaElement` consumers (`CircleGraph`, `ChatView`, `EntityEditor`, etc.) flicker-free (`graph-controls-ui.spec.ts`).\n   - Must satisfy all `@broccoli/relational-ui-contributor` web-component checks (Lit decorators, `HTMLElementTagNameMap`, empty-default construction, composition depth, JSDoc, CSP styles).\n2. **`TextEditor` migration (`Systems/Depth3/RelationalUi/Depth5/TextEditor/`):**\n   - Remove the external `.text-editor-overview` strip (`#renderTextOverview`, `#renderExpressionOverview`, and `.text-editor-overview*` CSS) completely.\n   - Bind `<relational-ui-scrollbar>` to the active vertical scroller (`textarea.file-editor` in Text mode; `.text-editor-expressions` in Expression mode) and project visible gutter columns' overview ranges into the scrollbar's inner columns (preserving side-by-side diff sync `text-side-by-side-scroll-ui.spec.ts` and diff mark navigation `repository-git-ui.spec.ts`).\n3. **Hide coverage text background when `Coverage` is disabled (`TextEditor` + `Systems/Depth5/SystemEngineering/Depth1/Browser/`):**\n   - Disabling `Coverage` — whether via `TextEditor`'s gutter columns menu (`setGutterColumnVisible(\"coverage\", false)`) or the toolbar `Coverage overlay` button — must hide **both** the `Coverage` gutter + inner scrollbar column **and** its `persistentBackground` (`activeBackgroundId === \"coverage\"` switches off so no coverage background tint remains on text lines, ranges, or expression tokens).\n   - Re-enabling `Coverage` in `source` mode restores the gutter column, inner scrollbar column, and coverage background together (while still allowing the Background dropdown to switch between `Coverage`, `Diff`, and `None` while `Coverage` is enabled).\n4. **Verification:**\n   - Pass `npm run check:types`, all `check:components:*` checks, `RelationalUi` & `SystemEngineering` unit tests, and Playwright browser specs (`repository-git-ui.spec.ts`, `text-side-by-side-scroll-ui.spec.ts`, `graph-controls-ui.spec.ts`, plus browser coverage verifying inner scrollbar columns behind the translucent thumb and `Coverage` disable clearing text background color, with visual screenshot inspection).",
+        "title": "Add inner range columns to RelationalUi Scrollbar/ScrollArea and hide coverage text background when Coverage is disabled"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a2902489-c1c5-4bf2-b71c-66ed5203929d.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a2902489-c1c5-4bf2-b71c-66ed5203929d.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-05T18:38:20.270Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-05T21:05:18.211Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a2902489-c1c5-4bf2-b71c-66ed5203929d.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a2902489-c1c5-4bf2-b71c-66ed5203929d.json#planning%3Atask",
+      "properties": {
+        "placement": "completed",
+        "priority": 2,
+        "purpose": "development",
+        "stage": "verification"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a2902489-c1c5-4bf2-b71c-66ed5203929d.json"
+}

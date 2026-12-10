@@ -1,0 +1,36 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f53cedfa-2245-480e-9deb-cd2b382190fd.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f53cedfa-2245-480e-9deb-cd2b382190fd.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1303,
+        "description": "Further feedback on collapse/expand in expression mode: the current layout and styling do not fit the expression-mode presentation well. Keep the desired redesign unresolved. Related to the feedback about ambiguity between scope folding and subexpression/token-mode expansion.\n\nFeedback (verbatim):\n\"Last feedback i have is again with the expand collapse in expression mode. I feel like current layout / styling doesn't mesh too well with expression mode. Write it down again in input i don't know yet how i want it to be solved.\"",
+        "title": "Expression-mode folding layout and styling feel out of place"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f53cedfa-2245-480e-9deb-cd2b382190fd.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f53cedfa-2245-480e-9deb-cd2b382190fd.json#provenance",
+      "properties": {
+        "createdAt": "2026-11-01T02:41:22.488Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-agent-codex.json",
+        "updatedAt": "2026-11-28T19:48:42.003Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f53cedfa-2245-480e-9deb-cd2b382190fd.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f53cedfa-2245-480e-9deb-cd2b382190fd.json#planning%3Ainput",
+      "properties": {
+        "meaning": "feedback",
+        "processing": "unprocessed"
+      },
+      "typeId": "planning:input"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f53cedfa-2245-480e-9deb-cd2b382190fd.json"
+}

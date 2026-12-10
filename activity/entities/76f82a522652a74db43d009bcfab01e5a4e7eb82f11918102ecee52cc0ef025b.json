@@ -1,0 +1,36 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/142323bb-a046-4ca1-bf76-c368f692b1bc.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/142323bb-a046-4ca1-bf76-c368f692b1bc.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 699,
+        "description": "- Filter offers Kind while the node editor exposes component instances and their properties.\n- A UI component file has File and UI component, but kind:file excludes it.\n- Filtering must discover component presence and properties from the same entity model as inspection.",
+        "title": "Repository filtering still uses kind instead of inspected components"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/142323bb-a046-4ca1-bf76-c368f692b1bc.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/142323bb-a046-4ca1-bf76-c368f692b1bc.json#provenance",
+      "properties": {
+        "createdAt": "2026-10-18T19:23:45.805Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-agent-codex.json",
+        "updatedAt": "2026-11-28T19:48:42.003Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/142323bb-a046-4ca1-bf76-c368f692b1bc.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/142323bb-a046-4ca1-bf76-c368f692b1bc.json#planning%3Ainput",
+      "properties": {
+        "meaning": "issue",
+        "processing": "unprocessed"
+      },
+      "typeId": "planning:input"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/142323bb-a046-4ca1-bf76-c368f692b1bc.json"
+}

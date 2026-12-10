@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c2a40772-f3d9-4d22-91bd-c674615d87ae.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c2a40772-f3d9-4d22-91bd-c674615d87ae.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 2557,
+        "description": "Structural baseline barrier in `Broccoli` so all subsequent waves author files directly in the permanent folder layout without rename conflicts or broken live-server junctions.\n\n## Deliverables\n1. **Flatten `DepthN` folder hierarchy across `Broccoli`:**\n   - Move `Systems/DepthN/<System>` to `Systems/<System>` and remove internal `DepthN/` / `Api/DepthN/` / `Impl/DepthN/` directory nesting (consolidating cohesive subsystem folders inside each package, including `RelationalEngine`, `RelationalEngineApplication`, `BlackboxTesting`, `Filesystem`, `RelationalEngineBridge`, `Git`, `RelationalUi`, `DecentralizedPersistence`, `DefaultTemplate`, `Harness`, `SystemEngineering`, `EngineeringHarness`, `Application`, `ApplicationTests`).\n   - Update root `package.json` workspaces, package `\"exports\"` / `\"bin\"`, `tsconfig*.json` paths/references, and intra/inter-package imports cleanly with zero backward-compatibility aliases.\n2. **Narrow `ProjectTools/organisation.ts` transition update (no duplicate contributor logic):**\n   - Drop `\"sourceOrganisation\": \"symbols\"` (`symbol-hierarchy.ts`) and all `Systems/DepthN`, `Api/DepthN`, and `Impl/DepthN` filesystem path checks from `ProjectTools/organisation.ts` while retaining lightweight package-boundary checks during Waves 1–4 (full `Package export boundaries` and `Acyclic system dependencies` are implemented once each in `T7` `@broccoli/typescript-contributor` and `T8a` `@broccoli/system-engineering-contributor`).\n3. **Keep `BtrTemplate` & `PersoTemplate` cross-repo links valid across Waves 1–4:**\n   - Update `BtrTemplate` and `PersoTemplate` `file:.../TheBroccoli/Systems/...` paths and `node_modules/@broccoli/*` directory junctions to target the flattened `TheBroccoli/Systems/<System>` folders so the live `:43130` / `:43120` server remains healthy until `T11` cuts over to `.buildspace/config.json`.\n   - Ensure full build, `npm run check:types`, and existing test suite pass on the flattened layout.",
+        "title": "Flatten DepthN folder hierarchy to native package exports and dynamic System Depth in Broccoli"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c2a40772-f3d9-4d22-91bd-c674615d87ae.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c2a40772-f3d9-4d22-91bd-c674615d87ae.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-09T05:58:23.005Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-09T08:34:54.759Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c2a40772-f3d9-4d22-91bd-c674615d87ae.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c2a40772-f3d9-4d22-91bd-c674615d87ae.json#planning%3Atask",
+      "properties": {
+        "placement": "completed",
+        "priority": "inherit",
+        "purpose": "development",
+        "stage": "implementation"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c2a40772-f3d9-4d22-91bd-c674615d87ae.json"
+}

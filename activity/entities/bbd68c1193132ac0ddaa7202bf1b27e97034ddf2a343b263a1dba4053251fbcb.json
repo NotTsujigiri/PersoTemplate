@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b2f18c1d-ad2c-4da2-9556-3c3d768df589.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b2f18c1d-ad2c-4da2-9556-3c3d768df589.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 2085,
+        "description": "User (2026-11-28), on `button[aria-label=\"Fold line 4\"]` in `TextEditorElement`:\n> \"the expand context menu we have in repositories would be usefull there and overall usefull everywhere we need expand collapse honestly. Add a task in backlog to discuss a way how we could consolidate that in our codebase ?\"\n\n## Current state in the codebase\n\n- `Systems/Depth4/SystemEngineering/Depth1/Browser/repositories-view.ts:468-474, 689-692` hand-builds the `Expand` context-menu row (`Expand all`, `Collapse all`, plus the `Expanded levels` `SpinboxElement` introduced in `cba01e47`) specifically for `Repositories`.\n- Meanwhile, `TextEditorElement` (fold gutter + `ExpansionButtonGroupElement`), `BushElement`, `NodeEditorElement`, `GroupedListElement`, and `DataTableElement` hierarchical rows each implement expand/collapse separately without the level-spinbox context menu or a shared hierarchical-depth expansion contract in `RelationalUi`.\n\n## Points to align on in discussion\n\n1. **Shared `RelationalUi` contract:** Define one reusable hierarchical expansion model/helper (supporting `Expand all`, `Collapse all`, and live `Expanded levels` spinbox scoped to the target subtree/region or whole view) owned by `RelationalUi`.\n2. **Surface coverage & interaction:** Where right-clicking offers scoped vs. whole-document level control (e.g. right-clicking a fold chevron or scope in `Text editor`, a branch row in `BushElement` / `DataTableElement`, or the toolbar `ExpansionButtonGroupElement`).",
+        "title": "Discuss consolidating the Expand/Collapse and level-spinbox context menu across trees and editors"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b2f18c1d-ad2c-4da2-9556-3c3d768df589.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b2f18c1d-ad2c-4da2-9556-3c3d768df589.json#provenance",
+      "properties": {
+        "createdAt": "2026-11-28T15:13:28.139Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-11-28T19:48:42.003Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b2f18c1d-ad2c-4da2-9556-3c3d768df589.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b2f18c1d-ad2c-4da2-9556-3c3d768df589.json#planning%3Atask",
+      "properties": {
+        "placement": "backlog",
+        "priority": "inherit",
+        "purpose": "discussion",
+        "stage": "need-analysis"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b2f18c1d-ad2c-4da2-9556-3c3d768df589.json"
+}

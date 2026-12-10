@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7dc68a85-f443-4c75-b7ba-b663b5a12692.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7dc68a85-f443-4c75-b7ba-b663b5a12692.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 575,
+        "description": "- Commit 448dc40cd48da90ef5f73a2e49f555a083bd2748: Implement typed component entities and lazy predicate views.\n- Independent agent review passed at revision 607; both recorded correction rounds are resolved.\n- Full types/build passed; obsolete recursive-inspection expectation corrected and its targeted test passes. Full final application verification remains in the final checkpoint.",
+        "title": "Commit checkpoint 1: component engine and lazy views"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7dc68a85-f443-4c75-b7ba-b663b5a12692.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7dc68a85-f443-4c75-b7ba-b663b5a12692.json#provenance",
+      "properties": {
+        "createdAt": "2026-10-17T20:49:53.539Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-agent-codex.json",
+        "updatedAt": "2026-11-24T19:07:08.796Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7dc68a85-f443-4c75-b7ba-b663b5a12692.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7dc68a85-f443-4c75-b7ba-b663b5a12692.json#planning%3Atask",
+      "properties": {
+        "placement": "completed",
+        "priority": "inherit",
+        "purpose": "integration",
+        "stage": "implementation"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7dc68a85-f443-4c75-b7ba-b663b5a12692.json"
+}

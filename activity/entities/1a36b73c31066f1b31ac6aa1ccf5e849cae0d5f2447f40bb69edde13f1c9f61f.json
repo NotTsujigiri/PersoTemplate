@@ -1,0 +1,36 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/88a64d7d-cfc8-4fe3-b335-ed9db7437feb.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/88a64d7d-cfc8-4fe3-b335-ed9db7437feb.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1876,
+        "description": "User (2026-11-25), on the Activity board card's Priority select (—, 5 … 0):\n\n\"Priority while easy to work with to clean up the queue feel like an underdevelopped system and something we would have to update regularly post task creation.\n\nI am thinking it would be more interesting that each actor could have a relation with activity board entry where they can inform how valuable they estimate the activity board entry to be for them.\n\nWe could potentially have other factor that determine then the computed priority like prerequisite, the number of valuability relation, how old the thing, an estimated complexity and the list could go on if we have more idea.\"\n\nToday: priority is one optional number per task (\"higher values sort first; empty inherits the nearest ancestor priority\"), set by hand. The user's scale reads 0 as highest, the opposite of the schema's comment.",
+        "title": "Compute priority from each actor's estimated value and other factors"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/88a64d7d-cfc8-4fe3-b335-ed9db7437feb.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/88a64d7d-cfc8-4fe3-b335-ed9db7437feb.json#provenance",
+      "properties": {
+        "createdAt": "2026-11-25T13:18:03.143Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-11-25T13:18:03.490Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/88a64d7d-cfc8-4fe3-b335-ed9db7437feb.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/88a64d7d-cfc8-4fe3-b335-ed9db7437feb.json#planning%3Ainput",
+      "properties": {
+        "meaning": "idea",
+        "processing": "unprocessed"
+      },
+      "typeId": "planning:input"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/88a64d7d-cfc8-4fe3-b335-ed9db7437feb.json"
+}

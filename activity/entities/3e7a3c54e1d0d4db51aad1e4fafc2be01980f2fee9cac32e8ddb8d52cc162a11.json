@@ -1,0 +1,36 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bdaa62ea-030f-4724-958e-1238cc1720e9.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bdaa62ea-030f-4724-958e-1238cc1720e9.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1883,
+        "description": "User (2026-11-25):\n\n\"I think need activity entry right now is underthough. Needs is why we do the software in the first place and keeping track and leveraging them to not regress in the needs / user story we cover as long as they stay valid feel like a really eassential part of development.\n\nHowever current form of need have a few shortcoming.\n\nAmong the one that come up in my mind right now :\nwe have no way as an actor to put a relation that express sharing the need with other actor. Right now we have created / updated in activity entry component that make it an implicit 1<->1 but that all.\n\nOther story are known to have a convention to write them but we use description for that purpose and as such we don't enforce the format through the ui. (this is true for other item \"type\" like need analysis and such, it would be better to have dedicated component for those to have property that match the format we follow for those, i would put a need analysis task in backlog for this specific point.)\n\nI think it all slightly related to the priority discussion.\"\n\nRelated: the idea \"Compute priority from each actor's estimated value and other factors\" (88a64d7d), and the backlog task \"Analyze dedicated components for each activity entry type\", created alongside this input.",
+        "title": "Needs are underthought: share them between actors and keep them from regressing"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bdaa62ea-030f-4724-958e-1238cc1720e9.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bdaa62ea-030f-4724-958e-1238cc1720e9.json#provenance",
+      "properties": {
+        "createdAt": "2026-11-25T13:49:06.626Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-11-25T13:49:06.758Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bdaa62ea-030f-4724-958e-1238cc1720e9.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bdaa62ea-030f-4724-958e-1238cc1720e9.json#planning%3Ainput",
+      "properties": {
+        "meaning": "idea",
+        "processing": "unprocessed"
+      },
+      "typeId": "planning:input"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bdaa62ea-030f-4724-958e-1238cc1720e9.json"
+}

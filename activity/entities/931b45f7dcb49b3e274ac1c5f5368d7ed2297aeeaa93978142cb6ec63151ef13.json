@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/76afd479-6c4f-4c46-9f7c-994bba944aa6.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/76afd479-6c4f-4c46-9f7c-994bba944aa6.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1735,
+        "description": "User (2026-11-24, annotation on Check runs, a run of \"Components use Lit\" opened to \"Components use Lit > Components use Lit > Systems/Depth1/Actor/Depth0/Avatar/avatar.ts:5 — ActorAvatarElement …\"): \"you are mixing the result of one check with the list of checks / run / aggregate check. I don't like that. Leaft of the bush should be the check not its result.\"\n\n(The user did not say to queue this one; queued so it is not lost.)\n\nToday the Runs table nests a run's checks and then the results each check reported (findings, test files, tests) in the same tree (Systems/Depth4/SystemEngineering/Depth2/Browser/check-runs-table.ts, checkRows). What a check found belongs in its Check result view.\n\nDone when the Runs tree's leaves are checks; a check's own results show only in its Check result.\n\n## Done (2026-11-25 overnight, commit 8674ed32, merged as 12b6d5c7)\n\nThe Runs tree now ends at checks. A run nests the checks it triggered, through the groups that gather them. Each check is a leaf. A check's steps and what it reported (findings, test files, tests) appear only in its Check result. Double-clicking a check opens its Check result, even for a check like `build` that triggered others. Selecting a test file opens the way down to the check that holds it.\n\nReading to confirm: test files and tests are treated as the `test` check's results, so they are not leaves of the tree. The alternative is to keep them as leaves and hide only findings and steps. That would let you open an older run's test result straight from the tree.\n\nThe 4,000-row spec moved to check-result-large-ui.spec.ts, on the Tests table of a Check result. Specs: check-runs, check-run, check-result and check-recommendation.",
+        "title": "End the Check runs tree at checks, not at results inside a check"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/76afd479-6c4f-4c46-9f7c-994bba944aa6.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/76afd479-6c4f-4c46-9f7c-994bba944aa6.json#provenance",
+      "properties": {
+        "createdAt": "2026-11-24T17:04:10.451Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-11-28T13:18:36.452Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/76afd479-6c4f-4c46-9f7c-994bba944aa6.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/76afd479-6c4f-4c46-9f7c-994bba944aa6.json#planning%3Atask",
+      "properties": {
+        "placement": "completed",
+        "priority": 4,
+        "purpose": "development",
+        "stage": "implementation"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/76afd479-6c4f-4c46-9f7c-994bba944aa6.json"
+}

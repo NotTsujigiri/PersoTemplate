@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/87536076-a96a-4dbb-800d-bd3f55a7a0dc.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/87536076-a96a-4dbb-800d-bd3f55a7a0dc.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1892,
+        "description": "User (2026-11-25), after the Inputs collapse fix (6726441b): \"In certain configuration moving one splitter move other. This should never happen you move only the splitter you drag.\"\n\nRule: a drag changes the position of the dragged rail only. Every other rail, in the same splitter or in a nested or enclosing one, stays where it is on screen, unless the drag collapses a pane between them. Then that pane goes, and the rails beyond it stay in place.\n\nThe configurations are unknown. Reproduce first: drag every rail of the Activity board (column rails, group rails, attention rails within a group, with groups and sections in different states), and record every other rail's position before and after. Any movement of an undragged rail is a failure. The drag limit changed in 6f466473, which may be involved.\n\nRelated: \"Bug: selecting another splitter edge still drags the previous edge\" (f6357f33, backlog).\n\n## Done (2026-11-25, commit b192b544, merged as 71c446da)\n\n**Reproduced first** in a new activity-rail-drag-ui.spec.ts. The spec drags every board rail 30 and 400 px both ways, with every picker choice, in four board states, and records every other rail that moves. On the unchanged code, 17 drags moved another rail. All of them involved a group whose first section is collapsed (Processing, Rejected): its rail sits right under the group header and moved together with the rail above that header.\n\n**Cause:** the splitter system decided which nested edges share an enclosing rail by comparing their positions, and the 30 px group header kept the two apart.\n\n**Fix:** the splitter system itself now decides this, so every splitter host follows the same rule. A nested edge shares the boundary at its pane's edge when no other splitter lies between them, so headers no longer separate them. The collapsed section's rail joins the rail above the header as one stack, offered in its picker. Now 396 drags move no other rail.\n\nVisible change: in that state, no rail shows under the group header, and the rail above it takes the stacked colour.",
+        "title": "Dragging a splitter moves only that splitter"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/87536076-a96a-4dbb-800d-bd3f55a7a0dc.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/87536076-a96a-4dbb-800d-bd3f55a7a0dc.json#provenance",
+      "properties": {
+        "createdAt": "2026-11-25T14:17:48.029Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-11-25T15:20:44.182Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/87536076-a96a-4dbb-800d-bd3f55a7a0dc.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/87536076-a96a-4dbb-800d-bd3f55a7a0dc.json#planning%3Atask",
+      "properties": {
+        "placement": "completed",
+        "priority": 2,
+        "purpose": "development",
+        "stage": "implementation"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/87536076-a96a-4dbb-800d-bd3f55a7a0dc.json"
+}

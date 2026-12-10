@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/32b8cb33-0881-4880-8610-5a4fd2e776c3.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/32b8cb33-0881-4880-8610-5a4fd2e776c3.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1966,
+        "description": "Found 2026-11-25 while investigating the engine request flood (23edbd4e): every engine operation also sends a `diagnostics:record` request (DefaultSuperAppTemplate diagnostics.ts:37), which roughly doubles traffic while working.\n\nDone when diagnostics are batched, for example flushed every few seconds and when the page hides, with the same records reaching the diagnostics log (browser.jsonl). Engine traffic while working then drops by the diagnostics share, measured in engine-idle-requests-ui.spec.ts.\n\n## Done (2026-11-28, commit 008c9543, merged as 54cec179)\n\nBatched browser diagnostics in `DefaultSuperAppTemplate` (`browser-diagnostics-contract.ts`, `diagnostics.ts`, `browser-diagnostics.ts`), flushing on a bounded timer, batch capacity threshold, and `visibilitychange` / `pagehide` while writing the identical diagnostic entries to `browser.jsonl`. During rapid file saves in `engine-idle-requests-ui.spec.ts`, `diagnostics:record` requests dropped from `33` to `6`. Verified across `diagnostics.test.ts`, `browser-diagnostics.test.ts`, `browser-diagnostics-ui.spec.ts`, and `engine-idle-requests-ui.spec.ts`.",
+        "title": "Send browser diagnostics without one request per engine operation"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/32b8cb33-0881-4880-8610-5a4fd2e776c3.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/32b8cb33-0881-4880-8610-5a4fd2e776c3.json#provenance",
+      "properties": {
+        "createdAt": "2026-11-25T20:36:23.552Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-11-28T13:08:43.020Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/32b8cb33-0881-4880-8610-5a4fd2e776c3.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/32b8cb33-0881-4880-8610-5a4fd2e776c3.json#planning%3Atask",
+      "properties": {
+        "placement": "completed",
+        "priority": 3,
+        "purpose": "development",
+        "stage": "implementation"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/32b8cb33-0881-4880-8610-5a4fd2e776c3.json"
+}

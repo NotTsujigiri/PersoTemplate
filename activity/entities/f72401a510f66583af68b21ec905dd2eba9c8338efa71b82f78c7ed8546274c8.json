@@ -1,0 +1,36 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/44778a2d-8437-4be9-84b6-8339f6681be8.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/44778a2d-8437-4be9-84b6-8339f6681be8.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 2145,
+        "description": "As someone building a system, I want to keep ownership of the system I build — maintaining a deep understanding of it and being able to guarantee to myself and others what it will do and what it will not do, even when building with AI without knowing every line of implementation code or being able to test all possibilities, and without sacrificing AI speed.\n\nKey aspects from discussion (2026-12-01):\n- Ownership as guarantees: being able to know and guarantee both what the system will do and what it cannot do, rather than relying on hope or finite sample tests.\n- Explicit I/O & capability isolation (\"what it cannot do\"): mechanically stripping ambient I/O (filesystem, network, processes, DOM, clock/timers, randomness, globals, external module state) so real-world side effects pass only through explicit, inspectable boundaries.\n- Laws, invariants & deterministic/static verification (\"what it will do\"): owning concise, human-legible specifications and invariants backed by deterministic and/or static guarantees rather than reading every implementation file.\n- Dependency & blast-radius focus: weighting human attention and involvement toward foundational layers (near Depth 0) and systems with high direct/indirect dependent counts.\n- Product-level solution: solving this structurally in Broccoli for everyone building systems with AI, not merely as a personal study workaround.\n\nVerbatim user notes:\n- \"i want to keep ownership of the system i build\" (as a user story)\n- \"how do i keep a deep understanding of the system i build without loosing the AI pace.\"\n- \"being able to have ownership on it. In the sense that right now i can't give any guarantee to myself or other on what it will do and what it won't do because i don't know the code and i can't test all the possibilities.\"\n- \"what i would call I/O is a major part of ownship.\"\n- \"being more involved with the code and the code base in particular with the top level (near depth 0) or the high the number of system depend on them directly or indirectly ... reading all the files of relationalEngine and starting a journey of learning the full tech stack before moving forward on broccoli is not the call. This would solve the issue for me but not for everyone.\"",
+        "title": "Keep ownership of the system I build"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/44778a2d-8437-4be9-84b6-8339f6681be8.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/44778a2d-8437-4be9-84b6-8339f6681be8.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-01T00:41:06.027Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-01T02:47:04.972Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/44778a2d-8437-4be9-84b6-8339f6681be8.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/44778a2d-8437-4be9-84b6-8339f6681be8.json#planning%3Ainput",
+      "properties": {
+        "meaning": "user story",
+        "processing": "unprocessed"
+      },
+      "typeId": "planning:input"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/44778a2d-8437-4be9-84b6-8339f6681be8.json"
+}

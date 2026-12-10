@@ -1,0 +1,36 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/808e4158-d68e-47af-9528-cd8810fc1fb6.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/808e4158-d68e-47af-9528-cd8810fc1fb6.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "description": "Build a reusable modal for adding a relation. Let the user choose the relation type and target node, constrained by declared relation contracts. Include attaching evidence and creating/linking nested tasks, replacing the removed Attach and + node toolbar shortcuts. Wire the disabled Relations add button to this modal when ready.",
+        "title": "add relation modal component"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/808e4158-d68e-47af-9528-cd8810fc1fb6.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/808e4158-d68e-47af-9528-cd8810fc1fb6.json#provenance",
+      "properties": {
+        "createdAt": "2026-09-28T03:52:38.762Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-agent-codex.json",
+        "updatedAt": "2026-11-28T19:48:42.003Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/808e4158-d68e-47af-9528-cd8810fc1fb6.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/808e4158-d68e-47af-9528-cd8810fc1fb6.json#planning%3Atask",
+      "properties": {
+        "placement": "backlog",
+        "priority": 3,
+        "purpose": "development"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/808e4158-d68e-47af-9528-cd8810fc1fb6.json"
+}

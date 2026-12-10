@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5c396bee-dd0c-4ed9-b53b-404cf6834754.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5c396bee-dd0c-4ed9-b53b-404cf6834754.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1635,
+        "description": "## Need\n\nBrowser specs must get `test` from the testing system, never directly from `@playwright/test`, so every spec runs with the testing system's deterministic setup (fixed time, completion monitor, reduced motion) and its fixtures. `TESTING.md` stated this as a rule that nothing enforced.\n\n## Agreed design (user, 2026-11-22)\n\n- BrowserTestSupport (`Systems/Depth0/BrowserTestSupport`) is the testing system and the only package that declares `@playwright/test`.\n- ApplicationTests drops `@playwright/test`. Its fixture (`file-application.test-support.ts`) extends BrowserTestSupport's `test` instead of Playwright's.\n- BrowserTestSupport also supplies what ApplicationTests still takes from Playwright: `defineConfig`, `request`, `expect` and the `playwright test` command.\n- No new check is needed: a direct import becomes an undeclared package, which `check:organisation` already reports.\n- Scope is `@playwright/test`. Packages that use the `playwright` library itself are outside this rule.\n\n## Done when\n\nOnly BrowserTestSupport declares `@playwright/test`, the ApplicationTests browser suite runs through it, and `check:organisation` reports a test file that imports `@playwright/test` directly.\n\n## Done (2026-11-23, overnight, commit 30b68303 on improved-agent)\n\n- BrowserTestSupport exports `defineConfig`, `request`, Playwright's page and reporter types, and a `browser-test` command (`cli.ts`, running Playwright's CLI in the same process). It is the only package declaring `@playwright/test`.\n- ApplicationTests' 30 importers now use `@super-app/browser-test-support`; `test:browser` is `browser-test test -c playwright.config.ts`; every spec now gets the deterministic page setup.\n- A probe import of `@playwright/test` in a spec is reported by `check:organisation` as an undeclared package (probe not committed).\n- `check:organisation` still fails on pre-existing, unrelated findings (RelationalUi source-depth, three Harness ancestor-dependency findings and a Harness source cycle), identical before and after.\n- Follow-ups noticed: `npm rebuild @super-app/browser-test-support` was needed once to link the new bin; RelationalUi's `*.browser.spec.ts` and DefaultSuperAppTemplate's `channel-navigation.browser.spec.ts` match no Playwright config, so they never run; `composition-controls.ts` and `feed-fixture.ts` still take Page/Locator types from the `playwright` library.",
+        "title": "Make BrowserTestSupport the only package that depends on @playwright/test"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5c396bee-dd0c-4ed9-b53b-404cf6834754.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5c396bee-dd0c-4ed9-b53b-404cf6834754.json#provenance",
+      "properties": {
+        "createdAt": "2026-11-22T14:29:34.657Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-11-25T18:50:46.289Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5c396bee-dd0c-4ed9-b53b-404cf6834754.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5c396bee-dd0c-4ed9-b53b-404cf6834754.json#planning%3Atask",
+      "properties": {
+        "placement": "completed",
+        "priority": "inherit",
+        "purpose": "development",
+        "stage": "implementation"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5c396bee-dd0c-4ed9-b53b-404cf6834754.json"
+}

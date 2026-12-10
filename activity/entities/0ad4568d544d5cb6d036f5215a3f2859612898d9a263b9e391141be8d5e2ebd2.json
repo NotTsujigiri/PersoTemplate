@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8c87c310-cf42-4074-8f46-599139689b8f.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8c87c310-cf42-4074-8f46-599139689b8f.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 185,
+        "description": "Immutable attached evidence",
+        "title": "reference-evidence.md"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8c87c310-cf42-4074-8f46-599139689b8f.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8c87c310-cf42-4074-8f46-599139689b8f.json#provenance",
+      "properties": {
+        "createdAt": "2026-09-29T23:45:01.641Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-agent-codex.json",
+        "updatedAt": "2026-11-22T17:20:37.411Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8c87c310-cf42-4074-8f46-599139689b8f.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8c87c310-cf42-4074-8f46-599139689b8f.json#planning%3Aevidence",
+      "properties": {
+        "artifact": {
+          "hash": "e59629cc5767c34d66194c8d712fcbc467dcb8f68be4eb97c14824b57bb152da",
+          "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/e59629cc5767c34d66194c8d712fcbc467dcb8f68be4eb97c14824b57bb152da",
+          "mime": "text/markdown",
+          "size": 5808
+        }
+      },
+      "typeId": "planning:evidence"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8c87c310-cf42-4074-8f46-599139689b8f.json"
+}

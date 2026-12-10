@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d958e2ec-004c-4e32-aeeb-69d378b38aad.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d958e2ec-004c-4e32-aeeb-69d378b38aad.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 2336,
+        "description": "Support URL deep-linking directly to any repository file in the buildspace `Repositories` view and opening it in `TextEditor`:\n\n1. **URL query parameters (`area=repositories&file=<Repository>::<path>&viewer=code`):**\n   - In `Systems/Depth5/EngineeringHarness/Depth1/Browser/hub.ts` (and `Systems/Depth4/SystemEngineering/Depth1/Browser/repository-composition.ts` / `repositories-view.ts` as needed), read `file` (format `<Repository>::<path>`, e.g. `TheBroccoli::Systems/Depth0/RelationalEngine/Impl/Depth4/RelationalEngineContribution/ENGINE_COMPONENT.ts`) and optional `viewer` (defaulting to `'code'` when `file` is supplied in the URL so source files, components, and models all open directly in `TextEditor` unless another `viewer` was requested).\n   - Ensure `fileMode` uses `'all'` (unless `revisionMode` was explicitly requested), expand `<Repository>` and every ancestor folder (`folder:<Repository>::<dir>`) in `state.expanded`, and include all ancestor directories of `<path>` in the initial `spaces:files` `directories` request so the file row is loaded immediately on first render without requiring manual folder expansion.\n   - Select `file` (`state.selected = new Set([fileId])`, `state.active = fileId`), scroll/reveal the selected row in `BushElement`, and render `TextEditorElement` on that file.\n\n2. **Address bar sync & history navigation (`replaceState` + `popstate`):**\n   - Keep `url.searchParams` (`file` and `viewer`) synchronized when selecting/clearing files or changing detail viewer in `Repositories`, clear `file` / `viewer` cleanly when navigating away from `area=repositories` or switching buildspaces (`shell.ts` / `hub.ts`), and register `'file'` and `'viewer'` in `diagnosticLocationKeys` (`Systems/Depth4/DefaultTemplate/Depth0/Template/browser-diagnostics-contract.ts`).\n   - Handle `popstate` / URL changes while `Repositories` is mounted so browser Back/Forward or navigating to another `&file=...` URL updates the tree selection and `TextEditor` cleanly.\n\n3. **Verification:**\n   - Add unit + Playwright browser verification navigating directly to `/?template=default&community=private&channel=<space>&space=<space>&area=repositories&file=...` and verifying the folder chain expands, the file row is selected, and `TextEditor` displays the file's source text (inspecting dark & light screenshots).\n\n## Done (0447d291)\n- Integrated onto `TheBroccoli` `master` at `0447d291` (from worker commit `d861412b`).\n- Supports `area=repositories&file=<Repository>::<path>&viewer=<code>` plus `#L<line>` / `line=<n>`, preloads ancestor folders on initial `spaces:files`, expands & reveals the target file row, opens `TextEditor` in source mode (`viewer='code'` default), syncs `replaceState`, clears URL params when leaving/clearing/switching buildspace, and handles `popstate` Back/Forward.\n- Verified in main checkout: `npm run build` (`OK 6`, 2044 authored files, 0 type-safety/organisation/folder/engine-boundary/context-operation violations), `@broccoli/default-template test` (`12/12`), `repository-url.test.ts` (`7/7`), `@perso/template-workspace` `steps:check:types` (18 files, 0 violations) + `tsc` runtime/browser builds; worker verified `repository-file-deeplink-ui.spec.ts` (`3/3`) with 4 dark/light screenshots visually inspected.",
+        "title": "Deep-link repository files via URL (file=<Repo>::<path>) into Repositories TextEditor"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d958e2ec-004c-4e32-aeeb-69d378b38aad.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d958e2ec-004c-4e32-aeeb-69d378b38aad.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-03T08:49:31.633Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-03T10:31:52.181Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d958e2ec-004c-4e32-aeeb-69d378b38aad.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d958e2ec-004c-4e32-aeeb-69d378b38aad.json#planning%3Atask",
+      "properties": {
+        "placement": "completed",
+        "priority": 0,
+        "purpose": "development",
+        "stage": "implementation"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d958e2ec-004c-4e32-aeeb-69d378b38aad.json"
+}

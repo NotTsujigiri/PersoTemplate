@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4903bff1-fe7c-47e7-9809-42deb8d230ea.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4903bff1-fe7c-47e7-9809-42deb8d230ea.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1880,
+        "description": "Found on 2026-11-25 on branch improved-agent: \"visual authoring shares the repository bush, offers HTML and marks hovered and selected renderings\" (line 305): a click timed out under load in the 2026-11-25 second full run. ce701764 made revealTreeRow wait until the tree is no longer busy and retry until the row is drawn; that removed this failure, but by waiting for state, not by making the test independent of timing.\n\nDone when the spec's result does not depend on machine load or timing: what it waits for and records is driven by the application's own state, so a run under full-suite load records the same as a run alone.",
+        "title": "Make ui-editor-ui.spec.ts deterministic"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4903bff1-fe7c-47e7-9809-42deb8d230ea.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4903bff1-fe7c-47e7-9809-42deb8d230ea.json#provenance",
+      "properties": {
+        "createdAt": "2026-11-25T13:30:49.960Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-02T05:05:21.931Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-human-user.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4903bff1-fe7c-47e7-9809-42deb8d230ea.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4903bff1-fe7c-47e7-9809-42deb8d230ea.json#planning%3Atask",
+      "properties": {
+        "placement": "backlog",
+        "priority": "inherit",
+        "purpose": "development",
+        "stage": "need-analysis"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4903bff1-fe7c-47e7-9809-42deb8d230ea.json"
+}

@@ -1,0 +1,36 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4d0bf7bb-87a7-4f9e-92e0-428268de6104.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4d0bf7bb-87a7-4f9e-92e0-428268de6104.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "description": "Independent review found an existing selection race in planning Changes: when two file detail reads finish out of order, the older read can reach inspectFile after the newer selection. Reproduce with delayed responses before fixing; preserve selected file, pending drafts and immutable anchors. This was not introduced by the 14 annotation corrections.",
+        "title": "Protect review-file selection against out-of-order responses"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4d0bf7bb-87a7-4f9e-92e0-428268de6104.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4d0bf7bb-87a7-4f9e-92e0-428268de6104.json#provenance",
+      "properties": {
+        "createdAt": "2026-09-27T23:39:00.058Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-agent-codex.json",
+        "updatedAt": "2026-11-22T16:10:33.806Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4d0bf7bb-87a7-4f9e-92e0-428268de6104.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4d0bf7bb-87a7-4f9e-92e0-428268de6104.json#planning%3Atask",
+      "properties": {
+        "placement": "completed",
+        "priority": "inherit",
+        "purpose": "development"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4d0bf7bb-87a7-4f9e-92e0-428268de6104.json"
+}

@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8ba2c9fd-c178-478b-b4ae-de156ba7706a.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8ba2c9fd-c178-478b-b4ae-de156ba7706a.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1997,
+        "description": "Found 2026-11-26 while fixing ad60016b (merged as 26aceaee). `git status` also reads a working file through a memory map, and Windows refuses to let anyone save a mapped file in place meanwhile, the person's editor included. It does so for a changed file over 32 KiB whose size did not change, and for a file whose index entry Git marked racy. Measured: a 200 KB file saved at the same size was refused 39-46 times in about 46 status runs; under 32 KiB, 0; the same saves without Git running, 0.\n\nExposed operations:\n- `Workspace.uncommitted()`: the snapshot's file list, and the content fingerprint polled on every disk change (`git --no-optional-locks status --porcelain -z`).\n- `Workspace.listed()`: every Repositories folder listing, now one status per change through RepositoryStatuses (1d75d339).\n\nThis repository tracks 35 files over 32 KiB. Git cannot be configured around it here because `core.autocrlf=true` makes it compare content.\n\nProposed: the same approach as GitRepository.workingTree() (ad60016b). `git diff-files` lists files whose timestamps or size changed without reading them, and the app reads the candidates itself, hashing them with `hash-object` (git add's filters) to tell modified from touched. Untracked and ignored entries come from `ls-files --others`, which reads no file content.\n\nDone when no status the app runs while a person edits maps a working file. Reproduce first (bug-fixing skill): a test saves a file over 32 KiB at the same size repeatedly while each status-based operation runs, and records the refused saves (expected 0).\n\nSmaller residuals from ad60016b, to judge in the same task: Git still reads a file whose index entry is as recent as the index itself (a short window), and `Workspace.stage()` runs a live `diff HEAD --name-only` (only on a user action that runs git add, which reads the files anyway).\n\n## Done (2026-11-27, commit c0495954, merged as 4c338cd6)\n\n`GitRepository.status()` and `shortStatus()` now produce status entries without Git memory-mapping live working files: `diff --cached`, `diff-files`, `ls-files --stage --debug`, and `ls-files --others` identify staged, stat-changed, untracked, and ignored entries, and any same-size content or rename comparisons run against Node-copied files in a temporary worktree/index (`#copiedStatus`). `Workspace.listed()`, `uncommitted()`, `changes()`, and `changedPaths()` all use it.\n\nVerified: 0 refused saves across 1,500 same-size 44 KB writes during concurrent `snapshot`, `fingerprint`, `uncommitted`, `listed`, `changes`, and `changedPaths` runs; porcelain and short output match Git across `autocrlf` settings, conflicts, renames, intent-to-add, untracked/ignored folders, and nested repositories (`@super-app/git-contributor` 13/13, `@super-app/system-engineering-contributor` 84/84, `repository-listing` 3/3, `repository-watch` 4/4).\n\nResiduals left as is: racy-index entries share `.git/index`'s exact timestamp only briefly right after staging, and `Workspace.stage()` runs only on explicit commit publication right before `git add -A`.",
+        "title": "Bug: git status on a large changed file can make Windows refuse your save"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8ba2c9fd-c178-478b-b4ae-de156ba7706a.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8ba2c9fd-c178-478b-b4ae-de156ba7706a.json#provenance",
+      "properties": {
+        "createdAt": "2026-11-26T09:14:39.264Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-11-28T13:46:49.463Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8ba2c9fd-c178-478b-b4ae-de156ba7706a.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8ba2c9fd-c178-478b-b4ae-de156ba7706a.json#planning%3Atask",
+      "properties": {
+        "placement": "completed",
+        "priority": 1,
+        "purpose": "development",
+        "stage": "implementation"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8ba2c9fd-c178-478b-b4ae-de156ba7706a.json"
+}

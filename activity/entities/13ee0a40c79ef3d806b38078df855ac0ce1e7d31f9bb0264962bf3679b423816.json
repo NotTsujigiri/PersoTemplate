@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a87d5060-c463-4293-a407-cb4846e45e4b.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a87d5060-c463-4293-a407-cb4846e45e4b.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 2064,
+        "description": "User (2026-11-28), inspecting the open view dropdown menu (`button > span.menu-mark` showing `✓`):\n\"i don't like the check mark to show which view is currently shown. it take width for the whole column and since we already have an icon for the view its confusing and its goes against how we show selection across other views. Add a task in backlog for that. (this apply to all dropdowns).\"\n\n## Done (2026-12-02, commit `00cb3b61`)\n\n- Removed `.menu-mark` width reservation (`[data-marks]`) and `'✓'` checkmarks from radio / single-choice dropdown items (`item.radio === true`) in `MenuElement` (`Systems/Depth3/RelationalUi/Depth2/Menu/menu.ts`) and `SourceDocumentElement` `Presentation` radio submenu (`TabWorkspace/Depth0/Presentation/styles.ts`), while preserving checkbox marks on multi-toggle menus (`DataTableElement` `Columns`, `NodeActions` visibility toggles).\n- Styled selected radio dropdown options with `RelationalUi` theme tokens (`inset 3px 0 var(--relational-ui-accent)`, accent-mixed surface background, accented icon) across `MenuElement`, `ViewToolbarElement`, `BroccoliTemplateSelector` (including `focusSelected()` on click/`ArrowDown`), `ChatAgentPickerElement`, and `ChatModelPickerElement`, keeping hover and `:focus-visible` distinct when moving focus across other options.\n- Verified with `menu.test.ts`, `menu.browser.spec.ts` (light & dark themes), `dropdown-and-toolbar-ui.spec.ts`, and `chat-participants-ui.spec.ts` (`31/31` affected `ApplicationTests` + `333/333` `RelationalUi` unit tests + `npm run check` passed; before/after screenshots inspected).",
+        "title": "Show the selected option in dropdowns with selection styling instead of a checkmark column"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a87d5060-c463-4293-a407-cb4846e45e4b.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a87d5060-c463-4293-a407-cb4846e45e4b.json#provenance",
+      "properties": {
+        "createdAt": "2026-11-28T13:46:49.306Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-02T07:51:59.283Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a87d5060-c463-4293-a407-cb4846e45e4b.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a87d5060-c463-4293-a407-cb4846e45e4b.json#planning%3Atask",
+      "properties": {
+        "placement": "completed",
+        "priority": 2,
+        "purpose": "development",
+        "stage": "implementation"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a87d5060-c463-4293-a407-cb4846e45e4b.json"
+}

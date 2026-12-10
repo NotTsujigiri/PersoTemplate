@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c3f2b546-fdbd-4df3-84c4-69eb291f1477.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c3f2b546-fdbd-4df3-84c4-69eb291f1477.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1737,
+        "description": "User (2026-11-24, annotation on the text editor's context menu in the Check result view, showing Annotate, Go to declaration, See in dependency graph, See call graph): \"see call graph trigger something but in the end view never reach the call graph view. Add a task in queue for that.\"\n\nThe text editor declares these navigation actions itself (Systems/Depth3/RelationalUi/Depth5/TextEditor/index.ts) and, for another file or a graph, emits an event a host must answer; where no host answers, the action does nothing visible. The Check result view's source editor seems to be such a place. Related: \"Define actions as graph data shared by GUIs and agents\" (queued), which describes this event-and-hope pattern.\n\nReproduce first (bug-fixing skill): record what happens after See call graph in the Check result's editor (and in the other editors that offer it), then fix.\n\nDone when See call graph (and See in dependency graph, Go to declaration) reach their view from every editor that offers them, or are not offered where they cannot.\n\n## Done (2026-11-25 overnight, commits 9744b2e8 and a6abf42f, merged as 91d2423b)\n\n**Reproduced first.** A check-result-ui test recorded the defect on unchanged code. After See call graph, the view stayed on Check result with no graph. The read-only library file that Go to declaration opens offered all three actions, and See call graph there ended with \"This view cannot display a call graph.\" Cause: the call graph was attached to the selected check, which always shows its result.\n\n**Now:**\n- See call graph in the Check result opens the call graph: the tree selects the file it was read in, with the Call graph view open.\n- An editor offers only the navigation actions a view around it can complete. When its menu opens, the editor asks, and the Repositories view and the composition answer.\n- The library file offers only Go to declaration.\n\nStill being fixed: an editor with no view around it, such as the agent code panel, also lost Go to declaration for declarations in the same file.\n\nFor 968ce7eb, \"Define actions as graph data shared by GUIs and agents\": this query event and the three request events are an interim, GUI-only form of actions as data. The design should replace both.\n\nSpecs: check-result-ui (reproduction), call-graph-ui, declaration-navigation-ui, typescript-hover-ui.\n\n## Follow-up done (2026-11-25, commit 92ef9ff5, merged as 2a465cb0)\n\nAn editor with no surrounding view that can open sources, such as the agent code panel, offers Go to declaration again when the declaration is in its own document. When its menu opens, the editor asks its language support where the declaration is, and adds the item only once that resolves inside its own document. A declaration in another file is not offered. Spec: declaration-navigation-ui, which also records the other-file case offering only Annotate.\n\nNot recorded: the agent code panel itself. Its language support reports an error in the test fixture, for a reason not yet found.",
+        "title": "Make \"See call graph\" open the call graph from every text editor"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c3f2b546-fdbd-4df3-84c4-69eb291f1477.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c3f2b546-fdbd-4df3-84c4-69eb291f1477.json#provenance",
+      "properties": {
+        "createdAt": "2026-11-24T17:14:20.126Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-11-25T11:19:05.587Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c3f2b546-fdbd-4df3-84c4-69eb291f1477.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c3f2b546-fdbd-4df3-84c4-69eb291f1477.json#planning%3Atask",
+      "properties": {
+        "placement": "completed",
+        "priority": 5,
+        "purpose": "development",
+        "stage": "implementation"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c3f2b546-fdbd-4df3-84c4-69eb291f1477.json"
+}

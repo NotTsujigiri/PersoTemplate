@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f1d42367-8b60-4fb7-abea-c07113f44a56.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f1d42367-8b60-4fb7-abea-c07113f44a56.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1875,
+        "description": "User (2026-11-25), reading the \"noticed\" list at the end of \"Decompose the chat view into components\" (82c43e11): \"Clearly i love that you look around and see shortcoming but right now its hard to know if we gave a followup to what you noticed and hard to know their are potential followup. Add a need analysis task in backlog on the subject.\"\n\nThe list in question:\n- Depth5's style.css styles Harness internals (`.model-control`, `.usage-popover`), and the model picker host relies on it.\n- The discovery's isElement does not recognise generic Lit elements (for example QueryComposerElement<T>), so such factories go undetected.\n- The documentation check does not follow a component definition passed to a call (cause of the Harness/index.ts:23 failure).\n- Annotation captures do not clone shadow roots, so icon buttons come out blank in captures.\n- The Depth4 chat view and the Depth5 page still find each other's elements by id.\n\nToday such findings end as prose: an \"Unrelated follow-ups\" or \"Noticed\" section in a task's Done note, a commit body, or a chat report. Nothing shows which of them have a task, which were judged not worth one, and which are still waiting for a decision. Many tasks closed on 2026-11-25 carry such lists.\n\nNeed analysis with the user: where a noticed shortcoming should be recorded (an Input linked to the task where it was found, a backlog task, something else), what makes it \"followed up\" (a task exists, rejected with a reason, merged into another), how the board shows open ones, and how agents are told to record them instead of writing prose. Related: \"Analyze how to see which tasks have open questions\" (a1708cfe).",
+        "title": "Analyze how to track the shortcomings agents notice while working"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f1d42367-8b60-4fb7-abea-c07113f44a56.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f1d42367-8b60-4fb7-abea-c07113f44a56.json#provenance",
+      "properties": {
+        "createdAt": "2026-11-25T13:13:28.531Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-11-28T13:08:43.020Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f1d42367-8b60-4fb7-abea-c07113f44a56.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f1d42367-8b60-4fb7-abea-c07113f44a56.json#planning%3Atask",
+      "properties": {
+        "placement": "backlog",
+        "priority": 1,
+        "purpose": "development",
+        "stage": "need-analysis"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f1d42367-8b60-4fb7-abea-c07113f44a56.json"
+}

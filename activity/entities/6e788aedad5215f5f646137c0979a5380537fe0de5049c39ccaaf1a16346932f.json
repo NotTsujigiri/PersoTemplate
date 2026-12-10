@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8cbe0ee0-375f-473d-852c-42d362f4a588.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8cbe0ee0-375f-473d-852c-42d362f4a588.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 2394,
+        "description": "## Context\nFrom Wave 1 review of `Coverage goals` (`Systems/Depth4/SystemEngineering/coverage-goals.ts`, currently computing `% line` and `% block` targets from `(d = systemDepth, f = transitiveDependentSystems)`):\n> \"I think we can refine further algorithmics coverage goals based on code cyclomatique complexity or things like that. I suggest we add a backlog task priority 4 to discuss that.\"\n\n## Topics to resolve with user\n- Incorporating AST/CFG complexity signals — such as cyclomatic complexity, cognitive/branching complexity, statefulness, or pure declarative/contract ratios — alongside architectural `(depth, dependents)` blast radius when computing file, folder, and system coverage goals.\n- Avoiding perverse incentives (e.g. rewarding verbose linear boilerplate or penalizing small exhaustive switches) while keeping the formula transparent, deterministic, and inspectable in the UI (`ui-antipatterns`).",
+        "title": "Refine algorithmic coverage goals with code complexity metrics (cyclomatic complexity and branching)"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8cbe0ee0-375f-473d-852c-42d362f4a588.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8cbe0ee0-375f-473d-852c-42d362f4a588.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-04T10:09:32.911Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-04T10:09:32.949Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8cbe0ee0-375f-473d-852c-42d362f4a588.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8cbe0ee0-375f-473d-852c-42d362f4a588.json#planning%3Atask",
+      "properties": {
+        "placement": "backlog",
+        "priority": 4,
+        "purpose": "discussion",
+        "stage": "design"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8cbe0ee0-375f-473d-852c-42d362f4a588.json"
+}

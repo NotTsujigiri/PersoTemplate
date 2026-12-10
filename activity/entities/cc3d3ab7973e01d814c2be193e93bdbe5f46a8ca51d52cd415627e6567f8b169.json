@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ae45818f-af3e-4a7f-a750-c40d337a17aa.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ae45818f-af3e-4a7f-a750-c40d337a17aa.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 2328,
+        "description": "## User report (2026-12-03, on `Parent` `Optional entity reference` field in `EntityEditor` / `SchemaForm`)\nWhen an entity-reference field displays a long entity title (e.g. `@broccoli/* namespace, exemplar RelationalEngine API check, sub-expression coverage, and test debugger UI`), the text wraps onto a second line and visually overlaps `100 of 559 matches. Search to narrow.` directly underneath the field box (`Systems/Depth3/RelationalUi/Depth2/SchemaForm/`).\n\n## Scope\n- Fix `SchemaForm` entity-reference control layout/truncation (e.g. single-line `white-space: nowrap; overflow: hidden; text-overflow: ellipsis` with full title accessible via tooltip, or proper non-overlapping box sizing) so long entity titles never bleed outside the field box or collide with helper/match-count text below.\n- Verify with a deterministic Playwright screenshot on a long-titled entity reference.\n\n## Done (`a8cd603f`)\n- Enforced single-line ellipsis truncation (`white-space: nowrap; overflow: hidden; text-overflow: ellipsis`) on `<select>` controls in `Depth0/DropdownStyles/index.ts`, `SchemaForm/field-control-styles.ts`, and `SchemaForm/reference-renderer.ts` so long entity titles never wrap vertically out of the 28px control box onto helper/match-count text or `Set null` below.\n- Added explicit flex-column stacking and width containment (`min-width: 0; max-width: 100%`) across `.schema-reference-panel`, `.schema-reference-tools`, `.schema-reference-add`, `.schema-reference-status`, and `SchemaFormElement`.\n- Added `syncReferenceSelectTitle` in `reference-renderer.ts` (and preserved renderer-assigned `control.element.title` in `SchemaFieldElement`) so `<select>` hover tooltips expose the full selected entity title across initial render, async `provider.search` loads, and selection changes, falling back to `field.comment` when empty.\n- Verified with unit tests (`renderers.test.ts`) and light/dark 280px narrow-pane Playwright geometry & screenshot checks (`reference-renderer.browser.spec.ts`).",
+        "title": "Fix SchemaForm entity-reference long title overlapping match-count text below"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ae45818f-af3e-4a7f-a750-c40d337a17aa.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ae45818f-af3e-4a7f-a750-c40d337a17aa.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-03T02:16:35.766Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-03T03:02:53.221Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ae45818f-af3e-4a7f-a750-c40d337a17aa.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ae45818f-af3e-4a7f-a750-c40d337a17aa.json#planning%3Atask",
+      "properties": {
+        "placement": "completed",
+        "priority": 3,
+        "purpose": "development",
+        "stage": "implementation"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ae45818f-af3e-4a7f-a750-c40d337a17aa.json"
+}

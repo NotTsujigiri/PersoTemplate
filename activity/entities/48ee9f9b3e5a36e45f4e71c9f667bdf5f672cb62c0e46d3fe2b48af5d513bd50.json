@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cf795442-0102-4ac8-95fb-2d7ace640e18.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cf795442-0102-4ac8-95fb-2d7ace640e18.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 2303,
+        "description": "User (2026-12-02, during `Feed` persistence discussion):\n> \"there is multiple question behind persistance, should it be persisted, where and how its persisted, retention strategy.\"\n> \"there is a potential opportunity for sure, its not the first time we had to answer those questions and it will not be the last time. I would however maybe not try to generalize the system in one shot and would probably start by doing one for our current need and have something in the activity board that remind use of this existing potential oppurtinity to consolide that into a generalized reusable system.\"\n\n## Opportunity to consolidate\nAcross Broccoli (planning `.buildspace/` records, operation execution logs in `Feed`, query libraries, browser diagnostics, check run histories, `~/.TheBroccoli` configuration), we repeatedly solve the same three-axis persistence problem on entities:\n1. **Should it be persisted?** (not recorded / in-memory ephemeral only / durable on disk)\n2. **Where & how is it persisted?** (scope: buildspace-owned Git `.buildspace/` vs. buildspace-local non-Git runtime vs. app-local `~/.TheBroccoli`; storage format: 1-file-per-entity for Git mergeability vs. append-only compacted log for immutable high-frequency streams)\n3. **Retention strategy:** (keep forever vs. count cap vs. age/TTL vs. payload pruning, in both RAM and disk)\n\n## Intended progression\n- First, implement a clean predicate-driven `(durability, location/format, retention)` policy specifically for **operation execution entities** (`Feed`).\n- Then revisit this task to evaluate extracting/consolidating those axes with `DecentralizedPersistence` (`PersistentGraph` `predicate`) into one generalized predicate-composed persistence contributor across the relational engine.",
+        "title": "Opportunity: consolidate entity persistence (durability, location/format, retention) into a predicate-driven system"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cf795442-0102-4ac8-95fb-2d7ace640e18.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cf795442-0102-4ac8-95fb-2d7ace640e18.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-02T21:44:11.055Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-02T21:44:11.086Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cf795442-0102-4ac8-95fb-2d7ace640e18.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cf795442-0102-4ac8-95fb-2d7ace640e18.json#planning%3Atask",
+      "properties": {
+        "placement": "backlog",
+        "priority": 3,
+        "purpose": "discussion",
+        "stage": "need-analysis"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cf795442-0102-4ac8-95fb-2d7ace640e18.json"
+}

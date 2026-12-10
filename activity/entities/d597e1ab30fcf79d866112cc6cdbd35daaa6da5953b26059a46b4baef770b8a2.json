@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5c6201b3-cd2b-4987-9493-663f82faee30.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5c6201b3-cd2b-4987-9493-663f82faee30.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1217,
+        "description": "Discuss and implement the PredicateComposer UI additions and corrections identified by the user after reviewing the first implementation. Some desired behavior is deliberately absent from the mock, so define this iteration from the new feedback rather than treating the mock as exhaustive. Update the shared behavior document where accepted behavior changes and verify the affected usage sites before returning the result for review.",
+        "title": "10. Refine PredicateComposer after the first usage review"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5c6201b3-cd2b-4987-9493-663f82faee30.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5c6201b3-cd2b-4987-9493-663f82faee30.json#provenance",
+      "properties": {
+        "createdAt": "2026-10-29T01:04:43.727Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-agent-codex.json",
+        "updatedAt": "2026-11-24T19:07:08.796Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5c6201b3-cd2b-4987-9493-663f82faee30.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5c6201b3-cd2b-4987-9493-663f82faee30.json#planning%3Atask",
+      "properties": {
+        "placement": "blocked",
+        "priority": "inherit",
+        "purpose": "development",
+        "stage": "implementation"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5c6201b3-cd2b-4987-9493-663f82faee30.json"
+}

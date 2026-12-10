@@ -1,0 +1,36 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f6dd25ee-5d72-42cb-8c4b-15e8c6a29753.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f6dd25ee-5d72-42cb-8c4b-15e8c6a29753.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 256,
+        "description": "Saved Ergonomics playground appears in the directory but not in the left navigation. Channel children must derive from saved buildspace IDs and names and remain synchronized with creation and rename.",
+        "title": "Perso buildspace channels are hardcoded instead of owner-derived"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f6dd25ee-5d72-42cb-8c4b-15e8c6a29753.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f6dd25ee-5d72-42cb-8c4b-15e8c6a29753.json#provenance",
+      "properties": {
+        "createdAt": "2026-09-30T10:14:02.538Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-agent-codex.json",
+        "updatedAt": "2026-11-28T19:48:42.003Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f6dd25ee-5d72-42cb-8c4b-15e8c6a29753.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f6dd25ee-5d72-42cb-8c4b-15e8c6a29753.json#planning%3Ainput",
+      "properties": {
+        "meaning": "issue",
+        "processing": "unprocessed"
+      },
+      "typeId": "planning:input"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f6dd25ee-5d72-42cb-8c4b-15e8c6a29753.json"
+}

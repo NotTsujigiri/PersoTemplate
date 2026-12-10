@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b5227592-7f3f-413d-8c68-9401e30f39c4.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b5227592-7f3f-413d-8c68-9401e30f39c4.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 728,
+        "description": "- Verified already fixed: explicit Preview open bypasses restoration of the expired address.\n- browser.test.ts passes replacement, invalid URL rejection and recovery after failed restoration.\n- No additional production change was needed.",
+        "title": "Open replacement Preview even when the previous address has expired"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b5227592-7f3f-413d-8c68-9401e30f39c4.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b5227592-7f3f-413d-8c68-9401e30f39c4.json#provenance",
+      "properties": {
+        "createdAt": "2026-10-19T03:49:46.643Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-agent-codex.json",
+        "updatedAt": "2026-11-07T00:55:28.034Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-human-user.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b5227592-7f3f-413d-8c68-9401e30f39c4.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b5227592-7f3f-413d-8c68-9401e30f39c4.json#planning%3Atask",
+      "properties": {
+        "placement": "completed",
+        "priority": 2,
+        "purpose": "investigation",
+        "stage": "verification"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b5227592-7f3f-413d-8c68-9401e30f39c4.json"
+}

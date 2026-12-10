@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/66923c31-a384-476b-a476-2c64ac845105.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/66923c31-a384-476b-a476-2c64ac845105.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 2471,
+        "description": "Completed collaborative architectural and UI specification recorded in `C:/Users/vince/.gemini/antigravity/brain/3801ba85-6c55-45a2-af43-8007e65fe7ae/cluster-views-step2.html` (`http://127.0.0.1:43139/cluster-views-step2.html`), covering:\n- Atomic contributor check categories, single disjoint `Target / home` attachments, native tool `Recommended` provenance, and deletion of aggregate `package.json` check scripts.\n- Buildspace vs. Template separation, `~/.Broccoli/<Template>/{deployed,buildspaces}` layout, per-buildspace clones, orphan `state` branch composable Activity Board + `Commit <-> Task` relations, `.buildspace/config.json` + `.buildspace/tsconfig.json` + co-located `*.check.ts`, hybrid `(contributorId, checkId, implementationHash)` resolution, Git-pinned headless buildspace contributors, and strict `requireCommitted` traceability.\n- `Repositories` `DataTableElement` (`tree: true`) migration (with column reordering, header visibility toggle, `Checks` `passed / applied` + `Available / Disabled` `a / d`, `Depth`, `Coverage` entrypoints, and worktree switching), flat `Checks` view, and unified `Coverage` view.",
+        "title": "Design check target/home, buildspace/state layout, and Repositories/Checks/Coverage views"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/66923c31-a384-476b-a476-2c64ac845105.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/66923c31-a384-476b-a476-2c64ac845105.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-05T21:24:00.271Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-09T05:58:23.170Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/66923c31-a384-476b-a476-2c64ac845105.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/66923c31-a384-476b-a476-2c64ac845105.json#planning%3Atask",
+      "properties": {
+        "placement": "completed",
+        "priority": "inherit",
+        "purpose": "design",
+        "stage": "design"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/66923c31-a384-476b-a476-2c64ac845105.json"
+}

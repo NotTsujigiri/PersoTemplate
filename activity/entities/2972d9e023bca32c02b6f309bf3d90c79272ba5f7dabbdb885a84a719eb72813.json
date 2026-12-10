@@ -1,0 +1,36 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/74e5e303-d466-4e1e-aba3-9a1c5598d462.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/74e5e303-d466-4e1e-aba3-9a1c5598d462.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "description": "Require a non-empty comment in field declarations through the Relational Engine API and expose authoritative comments in the shared Node editor help. Reassess the persisted MVP goals, current implementation and user feedback; return a two-column table of remaining gaps with rationale. Keep the MVP Blocked and its acceptance review unfinished.",
+        "title": "Require field comments and assess remaining MVP acceptance gaps"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/74e5e303-d466-4e1e-aba3-9a1c5598d462.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/74e5e303-d466-4e1e-aba3-9a1c5598d462.json#provenance",
+      "properties": {
+        "createdAt": "2026-09-28T08:37:04.146Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-agent-codex.json",
+        "updatedAt": "2026-09-30T09:21:53.006Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-agent-codex.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/74e5e303-d466-4e1e-aba3-9a1c5598d462.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/74e5e303-d466-4e1e-aba3-9a1c5598d462.json#planning%3Atask",
+      "properties": {
+        "placement": "completed",
+        "priority": "inherit",
+        "purpose": "development"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/74e5e303-d466-4e1e-aba3-9a1c5598d462.json"
+}

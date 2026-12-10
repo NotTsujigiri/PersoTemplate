@@ -1,0 +1,39 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/db6fd457-fce7-45ab-8487-dd234f957dbe.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/db6fd457-fce7-45ab-8487-dd234f957dbe.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "description": "Immutable attached evidence",
+        "title": "Activity board — accepted reference with reservations (see UI reference notes)"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/db6fd457-fce7-45ab-8487-dd234f957dbe.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/db6fd457-fce7-45ab-8487-dd234f957dbe.json#provenance",
+      "properties": {
+        "createdAt": "2026-09-29T11:32:19.980Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-agent-codex.json",
+        "updatedAt": "2026-09-29T22:37:05.018Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-agent-codex.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/db6fd457-fce7-45ab-8487-dd234f957dbe.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/db6fd457-fce7-45ab-8487-dd234f957dbe.json#planning%3Aevidence",
+      "properties": {
+        "artifact": {
+          "hash": "9479956dd4a6323a3f074f422582b12fcffdf099bcf2abbd7fce59e5a3d2ac43",
+          "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/9479956dd4a6323a3f074f422582b12fcffdf099bcf2abbd7fce59e5a3d2ac43",
+          "mime": "image/png",
+          "size": 1465929
+        }
+      },
+      "typeId": "planning:evidence"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/db6fd457-fce7-45ab-8487-dd234f957dbe.json"
+}

@@ -1,0 +1,36 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1db9a72c-08e4-4501-bf34-eeeddb251345.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1db9a72c-08e4-4501-bf34-eeeddb251345.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 243,
+        "description": "User reproduction: send a chat question from the Broccoli buildspace while the MVP review is submitted. Observed: This checkout is frozen for review. Expected: conversation and source inspection remain available while source-changing tools remain protected. Reproduced with exact output comparison in planning-integration.test.mjs, including a second chat sharing the same repositories.",
+        "title": "Chat messages are blocked while the checkout awaits review"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1db9a72c-08e4-4501-bf34-eeeddb251345.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1db9a72c-08e4-4501-bf34-eeeddb251345.json#provenance",
+      "properties": {
+        "createdAt": "2026-09-30T09:35:37.832Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-agent-codex.json",
+        "updatedAt": "2026-09-30T09:42:21.787Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-agent-codex.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1db9a72c-08e4-4501-bf34-eeeddb251345.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1db9a72c-08e4-4501-bf34-eeeddb251345.json#planning%3Ainput",
+      "properties": {
+        "meaning": "issue",
+        "processing": "unprocessed"
+      },
+      "typeId": "planning:input"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1db9a72c-08e4-4501-bf34-eeeddb251345.json"
+}

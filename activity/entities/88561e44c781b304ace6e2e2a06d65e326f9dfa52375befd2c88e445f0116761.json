@@ -1,0 +1,93 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/82fe2059-019d-4f3f-b488-4ec1bef57288.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/82fe2059-019d-4f3f-b488-4ec1bef57288.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 2529,
+        "description": "Step 2 of 3: Human review of the strengthened `Api/` -> `Impl/` boundary detection mechanism from Step 1 and the complete list of caught occurrences across the repositories, prior to fixing those occurrences in Step 3.",
+        "title": "Review Api/ -> Impl/ boundary detection and caught occurrences"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/82fe2059-019d-4f3f-b488-4ec1bef57288.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/82fe2059-019d-4f3f-b488-4ec1bef57288.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-07T14:37:20.826Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-07T15:03:16.485Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/82fe2059-019d-4f3f-b488-4ec1bef57288.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/82fe2059-019d-4f3f-b488-4ec1bef57288.json#planning%3Atask",
+      "properties": {
+        "placement": "blocked",
+        "purpose": "review",
+        "review": {
+          "outcomes": {},
+          "reviewers": [
+            {
+              "actorId": "human:user",
+              "required": true
+            }
+          ],
+          "runnables": [],
+          "status": "submitted",
+          "target": {
+            "entities": {
+              "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7a3009d5-22cd-4cfd-bcce-a7bb637ff2a9.json": {
+                "components": [
+                  {
+                    "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7a3009d5-22cd-4cfd-bcce-a7bb637ff2a9.json",
+                    "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7a3009d5-22cd-4cfd-bcce-a7bb637ff2a9.json#planning%3Aidentity",
+                    "properties": {
+                      "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+                      "createdRevision": 2529,
+                      "description": "Step 1 of 3 for enforcing strict `Api/` vs `Impl/` direction (motivated by `Systems/Depth0/RelationalEngine/Api/Depth12/EngineConfiguration/composeEngineContributors.ts` importing `../../../Impl/Depth11/EngineConfiguration/composeEngineContributors.ts`, which `checkApiBoundaries` in `Systems/Depth0/ProjectTools/api-boundaries.ts` currently misses because line 67 only flags `!inside(root, target)` when the authored `Api/` wrapper delegates inside a function body).\n\nScope of Step 1 (do NOT fix the caught repository occurrences yet — those belong to Step 3 after human review in Step 2!):\n1. Strengthen the `Api/` vs `Impl/` detection mechanism (`Systems/Depth0/ProjectTools/api-boundaries.ts` / `organisation.ts` and/or split-package `tsconfig.json` / `package.json` boundary configuration) so **any** `Api/` module importing from `Impl/` (including same-package `Impl/`, whether value or type import) is deterministically caught and reported.\n2. Run the updated check across `TheBroccoli`, `BtrTemplate`, and `PersoTemplate` to produce the complete inventory of every caught `Api/ -> Impl/` occurrence.\n3. Keep this change in its dedicated review session/branch (do NOT merge a red `check:organisation` onto `master` before Step 3!) and configure + submit the downstream Review task (**Step 2**) via `planning_review` (`reviewers: [{ actorId: \"human:user\", required: true }]`, attaching the session snapshot + posting the complete inventory of all caught occurrences in the review description/discussion) so the user can review both the detection mechanism and every caught occurrence before approving Step 2 to unblock Step 3.\n\n## Done (Review branch `review/7a3009d5-api-impl-detection`, commit `e544b065d`, held off `master` pending `82fe2059`)\n- Strengthened `checkApiBoundaries` (`Systems/Depth0/ProjectTools/api-boundaries.ts`) and shared AST `forEachModuleSpecifier` (`organisation.ts`) to flag same-package `Api/ -> Impl/` references via new rule `api-impl-import` alongside cross-package `private-impl-import` and `.d.ts` `api-exposes-impl`, covering static value/type/inline-type/namespace/side-effect imports, re-exports, `import = require(...)`, `import('...')` types, dynamic `import(...)`, template `import(\\`...\\`)`, `require(...)`, `require.resolve(...)`, `import.meta.resolve(...)`, `/// <reference path=\"...\" />`, `tsconfig` `paths`, `package.json` `imports`, `file:` URLs, and unbuilt `dist/Impl/` targets.\n- Verified clean `tsc -b Systems/Depth0/ProjectTools/tsconfig.json`, `Violations: 0` in `type-safety.ts`, `8/8` in `api-boundaries.test.ts`, and `28/28` across `organisation.test.ts` + sibling ProjectTools tests.\n- Executed `checkSystemOrganisation` against all three repositories: `TheBroccoli` (`21` projects, `79` `api-impl-import` findings across `78` files in `Systems/Depth0/RelationalEngine/Api/`), `BtrTemplate` (`1` project, `0` findings), `PersoTemplate` (`1` project, `0` findings). Complete inventory submitted in `82fe2059`.",
+                      "title": "Enforce Api/ never importing from Impl/ and capture all occurrences for review"
+                    },
+                    "typeId": "planning:identity"
+                  },
+                  {
+                    "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7a3009d5-22cd-4cfd-bcce-a7bb637ff2a9.json",
+                    "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7a3009d5-22cd-4cfd-bcce-a7bb637ff2a9.json#provenance",
+                    "properties": {
+                      "createdAt": "2026-12-07T14:37:20.825Z",
+                      "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+                      "updatedAt": "2026-12-07T15:02:23.333Z",
+                      "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+                    },
+                    "typeId": "provenance"
+                  },
+                  {
+                    "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7a3009d5-22cd-4cfd-bcce-a7bb637ff2a9.json",
+                    "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7a3009d5-22cd-4cfd-bcce-a7bb637ff2a9.json#planning%3Atask",
+                    "properties": {
+                      "placement": "completed",
+                      "priority": 1,
+                      "purpose": "development",
+                      "stage": "implementation"
+                    },
+                    "typeId": "planning:task"
+                  }
+                ],
+                "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7a3009d5-22cd-4cfd-bcce-a7bb637ff2a9.json"
+              }
+            },
+            "revision": 2532,
+            "sessions": [],
+            "submittedAt": "2026-12-07T15:03:16.422Z"
+          }
+        },
+        "sessionIds": []
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/82fe2059-019d-4f3f-b488-4ec1bef57288.json"
+}

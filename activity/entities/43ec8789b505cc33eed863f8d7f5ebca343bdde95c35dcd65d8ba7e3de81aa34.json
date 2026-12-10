@@ -1,0 +1,51 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8b2e24e1-69ec-4cc0-9da1-97218a35e17a.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8b2e24e1-69ec-4cc0-9da1-97218a35e17a.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 441,
+        "description": "",
+        "title": "Sample discussion — annotation styling\nThis placeholder lets us review the boundary of a posted annotation and the spacing between its feedback entries."
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8b2e24e1-69ec-4cc0-9da1-97218a35e17a.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8b2e24e1-69ec-4cc0-9da1-97218a35e17a.json#provenance",
+      "properties": {
+        "createdAt": "2026-10-10T00:20:13.291Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-agent-codex.json",
+        "updatedAt": "2026-11-22T17:20:37.411Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8b2e24e1-69ec-4cc0-9da1-97218a35e17a.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8b2e24e1-69ec-4cc0-9da1-97218a35e17a.json#planning%3Ainput",
+      "properties": {
+        "anchor": null,
+        "discussion": {
+          "closed": false,
+          "rootId": null
+        },
+        "meaning": "feedback",
+        "processing": "unprocessed",
+        "rows": [
+          {
+            "kind": "suggestion",
+            "text": "Sample discussion — annotation styling\nThis placeholder lets us review the boundary of a posted annotation and the spacing between its feedback entries."
+          },
+          {
+            "kind": "explain",
+            "text": "Sample content only. It records no approval or decision about the proposal."
+          }
+        ]
+      },
+      "typeId": "planning:input"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8b2e24e1-69ec-4cc0-9da1-97218a35e17a.json"
+}

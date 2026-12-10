@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a124388e-09ff-4471-8587-76672f4e35be.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a124388e-09ff-4471-8587-76672f4e35be.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1478,
+        "description": "BtrTemplate's `Systems/Depth0/Application` (`runtime.ts`, `node-entry.ts`, `browser-readiness.ts`, `browser-sources.ts`) is the Broccoli's own application runner. Move it into the TheBroccoli package that owns that knowledge and remove it, its exports and its now-unused dependencies from BtrTemplate. BtrTemplate keeps only the Btr Organisation template (`Systems/Depth0/Template`). Every import of `@btr/template/runtime`, `node-entry`, `browser-readiness` and `browser-sources` moves to the new owner.\n\nDone when both repositories pass their type checks and focused tests, and the full TheBroccoli checkpoint shows no new failure.",
+        "title": "Move the application runner from BtrTemplate into TheBroccoli"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a124388e-09ff-4471-8587-76672f4e35be.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a124388e-09ff-4471-8587-76672f4e35be.json#provenance",
+      "properties": {
+        "createdAt": "2026-11-11T09:38:08.300Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-11-11T11:13:03.073Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a124388e-09ff-4471-8587-76672f4e35be.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a124388e-09ff-4471-8587-76672f4e35be.json#planning%3Atask",
+      "properties": {
+        "placement": "completed",
+        "priority": "inherit",
+        "purpose": "development",
+        "stage": "verification"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a124388e-09ff-4471-8587-76672f4e35be.json"
+}

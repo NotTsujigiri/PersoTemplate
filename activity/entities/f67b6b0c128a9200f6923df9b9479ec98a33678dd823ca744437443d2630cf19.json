@@ -1,0 +1,34 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/68a4a6c6-3569-45b3-8cd6-781cdf2a80cd.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/68a4a6c6-3569-45b3-8cd6-781cdf2a80cd.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "description": "Observed during direct Broccoli Local plugin verification on 2026-09-28: planning_read requests narrowed to one node still return substantial schema and revision/history information; reading a review also includes large nested target/check-result data. This increases response volume and agent context cost for simple inspection. It conflicts with the existing Efficient tool use input. No measured token-cost or latency benchmark has been established. Investigate an API contract that returns the requested information and lets consumers explicitly request schema, history and expanded evidence, with bounded retrieval where needed. Record this as an observed issue; scope and priority remain to be decided during the MVP regroup discussion.",
+        "title": "Narrow planning reads return excessive schema and history"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/68a4a6c6-3569-45b3-8cd6-781cdf2a80cd.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/68a4a6c6-3569-45b3-8cd6-781cdf2a80cd.json#provenance",
+      "properties": {
+        "createdAt": "2026-09-28T10:13:27.869Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-agent-codex.json",
+        "updatedAt": "2026-11-10T15:08:29.634Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/68a4a6c6-3569-45b3-8cd6-781cdf2a80cd.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/68a4a6c6-3569-45b3-8cd6-781cdf2a80cd.json#planning%3Ainput",
+      "properties": {
+        "meaning": "issue"
+      },
+      "typeId": "planning:input"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/68a4a6c6-3569-45b3-8cd6-781cdf2a80cd.json"
+}

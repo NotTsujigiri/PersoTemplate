@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/fc1254c8-6e65-4716-b0b5-d8a872191349.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/fc1254c8-6e65-4716-b0b5-d8a872191349.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1492,
+        "description": "`Systems/Depth7/ApplicationTests/activity-paging-ui.spec.ts` (\"attention panes page independently without duplicate cards\") failed in the full checkpoint run-Mr3Jhi on 2026-11-12 under load: its fixture setup sends one planning mutation that acknowledges 110 inputs, and that POST to /engine exceeded Playwright's 30-second request timeout (line 49). Run alone it passed 3/3, and it had passed in the 11 earlier recorded checkpoints. Apply the proof-of-concept approach so it gives the same result under any machine load, without timeouts or retries.",
+        "title": "Make activity-paging-ui.spec.ts deterministic"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/fc1254c8-6e65-4716-b0b5-d8a872191349.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/fc1254c8-6e65-4716-b0b5-d8a872191349.json#provenance",
+      "properties": {
+        "createdAt": "2026-11-12T09:57:34.879Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-02T05:05:21.931Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-human-user.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/fc1254c8-6e65-4716-b0b5-d8a872191349.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/fc1254c8-6e65-4716-b0b5-d8a872191349.json#planning%3Atask",
+      "properties": {
+        "placement": "backlog",
+        "priority": "inherit",
+        "purpose": "development",
+        "stage": "need-analysis"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/fc1254c8-6e65-4716-b0b5-d8a872191349.json"
+}

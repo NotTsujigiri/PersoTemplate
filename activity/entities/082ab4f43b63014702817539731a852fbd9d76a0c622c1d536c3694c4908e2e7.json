@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5cff2f69-06fc-412e-b356-af338531ad3b.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5cff2f69-06fc-412e-b356-af338531ad3b.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1735,
+        "description": "User (2026-11-24, annotation on the Check result's findings table): \"i picked fit for the name column and yet column still isn't the width of the largest cell of its column. Add a task for that in queue.\"\n\nThe DataTable's fit mode measures drawn cells and caps the width (`#fit` in Systems/Depth3/RelationalUi/Depth3/DataTable/index.ts: between 75 and 600 px); since the virtual list (commit fa808740) only rows near the view are drawn and measured, so the width also changes while scrolling (accepted by the user as a PoC trade-off). Here the Name column stays narrower than its widest cell.\n\nDone when a fitted column is as wide as its widest cell over all its rows, drawn or not (or a stated cap the user agrees to), and stays stable while scrolling.\n\n## Done (2026-11-25 overnight, commit 54bd1fa0, merged as 12b6d5c7)\n\nA column set to fit is as wide as its widest cell over all its rows, drawn or not, and keeps that width while scrolling. Rows are measured without drawing them:\n- By default a cell is as wide as its text, measured in the cells' font.\n- A table that draws more than text (icons, avatars, buttons) gives a `contentWidth` for those cells. Check runs, the Check result tables and the model providers dialog do.\n\nThere is no cap any more: the 600 px cap and the 75 px floor are gone. A running time reserves room for what it can count to within its current hour.\n\nCost on 3,996 rows (blocked ms, before → after): showing the result 0→53, filter 159→116, clear 139→91, End 179→101. Widths are kept until the rows change, so filtering, sorting and opening rows measure only new rows.\n\nSpec: the DataTable fit test is rewritten (61 rows, widest last and undrawn at first), and the large spec checks that no name is cut at the end.",
+        "title": "Make a column set to fit take the width of its widest cell"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5cff2f69-06fc-412e-b356-af338531ad3b.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5cff2f69-06fc-412e-b356-af338531ad3b.json#provenance",
+      "properties": {
+        "createdAt": "2026-11-24T17:04:10.453Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-11-25T11:19:05.587Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5cff2f69-06fc-412e-b356-af338531ad3b.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5cff2f69-06fc-412e-b356-af338531ad3b.json#planning%3Atask",
+      "properties": {
+        "placement": "completed",
+        "priority": 4,
+        "purpose": "development",
+        "stage": "implementation"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5cff2f69-06fc-412e-b356-af338531ad3b.json"
+}

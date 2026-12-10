@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a83765d2-9b00-4374-a51e-4af7ef1f3cc3.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a83765d2-9b00-4374-a51e-4af7ef1f3cc3.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1599,
+        "description": "Immutable attached evidence",
+        "title": "Figure 1 - Repositories, kind icons and OK-total summaries.jpg"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a83765d2-9b00-4374-a51e-4af7ef1f3cc3.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a83765d2-9b00-4374-a51e-4af7ef1f3cc3.json#provenance",
+      "properties": {
+        "createdAt": "2026-11-19T19:04:49.417Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-11-19T19:04:49.730Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a83765d2-9b00-4374-a51e-4af7ef1f3cc3.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a83765d2-9b00-4374-a51e-4af7ef1f3cc3.json#planning%3Aevidence",
+      "properties": {
+        "artifact": {
+          "hash": "a4bde8df9231f924f736d96c9f61bb84c66289021dc95882d2040ebfcda6d9f2",
+          "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/a4bde8df9231f924f736d96c9f61bb84c66289021dc95882d2040ebfcda6d9f2",
+          "mime": "image/jpeg",
+          "size": 35878
+        }
+      },
+      "typeId": "planning:evidence"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a83765d2-9b00-4374-a51e-4af7ef1f3cc3.json"
+}

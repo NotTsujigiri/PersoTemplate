@@ -1,0 +1,34 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/462f5c97-b615-48a5-b005-7ea96599470c.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/462f5c97-b615-48a5-b005-7ea96599470c.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "description": "Fixed and independently code-reviewed. Background graph notifications preserve the mounted drafted Node editor while refreshing relations separately. Save commits its captured values and retains newer edits, rebased only to the exact committed fields; later foreign edits still cause a conflict. Exact authored before/after recordings demonstrate the click-loss and in-flight-save fixes. The separate cold-test input problem was reproduced on an inert shell and corrected with the existing application-ready contract, without weakening persistence assertions. The complete browser workload passed 67/67, including foreign-after-commit conflict protection. Independent backend and UI reviews passed. The final native full checkpoint run remains the delivery gate.",
+        "title": "Node Save loses the entered description during full browser verification"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/462f5c97-b615-48a5-b005-7ea96599470c.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/462f5c97-b615-48a5-b005-7ea96599470c.json#provenance",
+      "properties": {
+        "createdAt": "2026-09-27T09:25:30.194Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-agent-codex.json",
+        "updatedAt": "2026-10-20T01:53:47.642Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-agent-codex.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/462f5c97-b615-48a5-b005-7ea96599470c.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/462f5c97-b615-48a5-b005-7ea96599470c.json#planning%3Ainput",
+      "properties": {
+        "meaning": "issue"
+      },
+      "typeId": "planning:input"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/462f5c97-b615-48a5-b005-7ea96599470c.json"
+}

@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/81f86775-dfba-4d7b-8237-0113eb5fe7c8.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/81f86775-dfba-4d7b-8237-0113eb5fe7c8.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 2368,
+        "description": "Evolve `Systems/Depth1/Actor` into `Depth 1: RelationalEngineApplication`, moving all operation definitions/execution out of `Systems/Depth0/RelationalEngine` and pruning the 91 `Operation*` files down to ~10–12 clean files:\n\n1. Rename `Systems/Depth1/Actor` -> `Systems/Depth1/RelationalEngineApplication` (`@broccoli/relational-engine-application`), keeping `Depth 0: RelationalEngine` purely for single-engine relational state, schema, invalidation, and queries.\n2. Prune the moved `Operation*` implementation down to ~10–12 files:\n   - Delete the ~45 one-line `Api/Impl/public*` forwarding shims.\n   - Retire the ~12 obsolete `RelationalOperation` progress-event files.\n   - Replace the ~18 bespoke `OPERATION_VALUE_TYPES` / `{ type, data }` normalizers by typing operation input/output ports directly with `RelationalEngine`'s `DataTypeDefinition`.\n   - Collapse the 3 redundant `OperationGraph` representations into one canonical model.\n3. Consolidate `Actor`, unified `OperationExecution` (`Triggered`/`Executed` engines, UI `Via`, conjunctive policy gates), and generic `Attention` (`Actor -> Entity`, retiring `planning:attention` from `SystemEngineering` and `feed:entry` wrappers) inside `RelationalEngineApplication`, and move `ActorAvatarElement` (`lit`) to `RelationalUi`.\n4. Update `TheBroccoli`, `PersoTemplate`, and `BtrTemplate` cleanly with zero backward-compatibility aliases. Verify with `npm run check:types`, `npm run test:all`, and `npm run check:performance`.",
+        "title": "Move and prune Operation files from RelationalEngine into Depth 1 RelationalEngineApplication"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/81f86775-dfba-4d7b-8237-0113eb5fe7c8.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/81f86775-dfba-4d7b-8237-0113eb5fe7c8.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-04T08:33:31.387Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-05T12:20:37.095Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/81f86775-dfba-4d7b-8237-0113eb5fe7c8.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/81f86775-dfba-4d7b-8237-0113eb5fe7c8.json#planning%3Atask",
+      "properties": {
+        "placement": "completed",
+        "priority": 2,
+        "purpose": "development",
+        "stage": "verification"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/81f86775-dfba-4d7b-8237-0113eb5fe7c8.json"
+}

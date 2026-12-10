@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/50e371ae-e4a2-41f5-8672-8f9ee8cb4793.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/50e371ae-e4a2-41f5-8672-8f9ee8cb4793.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 2324,
+        "description": "## Agreed architecture from review of `4a00af3c` (2026-12-03)\nExpand check coverage from one-way single-run `test -> production` into a bidirectional workspace coverage system with multi-level stats and smart `(depth, dependents)` `% line` + `% block` goal checks (no overrides for V1):\n\n1. **Bidirectional coverage (`Test sub-expression <-> Production source range`):**\n   - Index V8 precise block coverage across check runs (keyed by source hash so stale coverage is explicit).\n   - In `TextEditor` on any **production** source file, support toggling a coverage overlay (covered vs. uncovered lines/blocks) and inspecting **which check(s) / test sub-expressions cover a clicked production line/range** with 1-click navigation back to the test code.\n2. **Multi-level `% line` and `% block` roll-up stats:**\n   - Compute and surface both **`% line`** and **`% executable block/branch`** coverage at **File -> System (`DepthN`) -> Repository** granularity in `Repositories`.\n3. **Smart `(depth, dependents)` Coverage Goal Check (no overrides in V1):**\n   - Deterministic workspace check evaluating each system's `% line` and `% block` coverage against thresholds computed from `d = systemDepth` and `f = transitiveDependentSystems`:\n     - `lineGoal = clamp(round(75 - 4 * d + 5 * log2(1 + f)), 60, 95)`\n     - `blockGoal = clamp(round(68 - 4 * d + 5 * log2(1 + f)), 50, 90)`\n4. **Full UI visibility of formula, intermediate values, and per-system results (`ui-antipatterns`):**\n   - Expose the **formula** (sourced from its authoritative definition/ contextual help), **intermediate inputs per system** (`d = depth`, `f = transitiveDependentSystems` + which systems depend on it, unclamped vs. clamped terms), **computed targets** (`lineGoal %`, `blockGoal %`), and **actual coverage** (`covered / total` + `% line` and `% block`, pass/gap) directly in the UI — both in the Coverage Goal check's structured `DataTable` / `EntityEditor` breakdown for every system and when inspecting a system in `Repositories`.\n\n## Done (`4f205bf9`)\n- Indexed V8 precise block coverage (`coverage-index.ts`, `ts-executable-coverage.ts`, `v8-coverage-shared.ts`) with source-hash staleness tracking and bidirectional `production <-> checks` navigation (`production-coverage-view.ts`, `TextEditor` coverage overlay in `Systems/Depth3/RelationalUi/Depth5/TextEditor/`).\n- Surfaced File -> System (`DepthN`) -> Repository `% line` and `% block` rollups in `Repositories`, plus deterministic `(depth, transitiveDependents)` coverage goal check `check:coverage` (`coverage-goals.ts`, `check-coverage-goals.ts`, `coverage-goals-view.ts`) exposing formula, inputs, unclamped/clamped terms, targets, and gaps.\n- Verified on `4f205bf9` (plus `npm run build`, `@broccoli/relational-engine` `test:unit`/`test:api`, `@broccoli/relational-ui-contributor` / `@broccoli/default-template` / `SystemEngineering` focused unit tests, `PersoTemplate` type/tsc builds, and `bidirectional-coverage-and-goals-ui.spec.ts` + `repository-file-deeplink-ui.spec.ts` in Playwright).",
+        "title": "Add bidirectional coverage (production <-> checks), file/system/repo stats, and smart (depth, dependents) % line & % block check"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/50e371ae-e4a2-41f5-8672-8f9ee8cb4793.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/50e371ae-e4a2-41f5-8672-8f9ee8cb4793.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-03T01:17:06.089Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-03T11:16:55.320Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/50e371ae-e4a2-41f5-8672-8f9ee8cb4793.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/50e371ae-e4a2-41f5-8672-8f9ee8cb4793.json#planning%3Atask",
+      "properties": {
+        "placement": "completed",
+        "priority": "inherit",
+        "purpose": "development",
+        "stage": "implementation"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/50e371ae-e4a2-41f5-8672-8f9ee8cb4793.json"
+}

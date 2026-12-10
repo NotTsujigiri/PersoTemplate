@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bd45dd1f-c44c-49db-bdc6-edc219cba991.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bd45dd1f-c44c-49db-bdc6-edc219cba991.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1814,
+        "description": "Found overnight on 2026-11-25 while the Bush moved onto the virtual list.\n\nTen `*.browser.spec.ts` files are run by no declared check. ApplicationTests' playwright.config.ts only matches `*ui.spec.ts`, and RelationalUi and DefaultSuperAppTemplate declare no browser runner. The files:\n- RelationalUi: Bush, DataTable (table), anchored-surface, icon-button, icon, tooltip, disclosure-button, TextEditor reveal, Browser migration\n- DefaultSuperAppTemplate: channel-navigation\n\nAn agent ran some of them by hand tonight, and saw these problems:\n- The specs look for `-win32.json` recordings, while the tracked files are named `-chromium-win32.json`.\n- Several recordings were already stale before tonight: anchored-surface lacks the max-height variable, tooltip fails on a theme colour, and TextEditor reveal differs in fold spacers and viewport height. The reveal recordings still hold the old nested Bush markup.\n- The DataTable specs need the `chromium` project and an 800 px viewport, or they write stray snapshot files.\n\nDone when every component browser spec runs in a declared check owned by its package, with an explicit project and viewport. Their recordings must match what the components draw today, and specs or recordings nothing needs are removed. Checks run only on committed content: this makes the full run cover them.\n\n## Done (2026-11-26, commits 1d48877f and a752c181, merged as 4441e2e3)\n\nRelationalUi and DefaultSuperAppTemplate each have a checked-in playwright.config.ts (one `chromium` project, 1280x800) and a `test:browser` declared check. The root runs them before ApplicationTests. Every component test host now uses its own bundling cache: they used to share one, and a host re-bundling while another served from it broke module loading.\n\nRecordings were updated after looking at each difference: the 800 px viewport, the anchored surface's max-height variable, the tooltip's raised-surface background, and the reveal spec's fold spacers and Bush-based suggestions. Nothing was unused, so nothing was removed.\n\n**Still open:** the DataTable wrapping spec fails 4 of 6 times run alone, because `#keep` waits a fixed two frames. That is being fixed now, together with chat-agent-row's early measurement.",
+        "title": "Run the component browser specs through a declared check"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bd45dd1f-c44c-49db-bdc6-edc219cba991.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bd45dd1f-c44c-49db-bdc6-edc219cba991.json#provenance",
+      "properties": {
+        "createdAt": "2026-11-25T06:47:23.387Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-11-25T23:40:45.873Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bd45dd1f-c44c-49db-bdc6-edc219cba991.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bd45dd1f-c44c-49db-bdc6-edc219cba991.json#planning%3Atask",
+      "properties": {
+        "placement": "completed",
+        "priority": 1,
+        "purpose": "development",
+        "stage": "implementation"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bd45dd1f-c44c-49db-bdc6-edc219cba991.json"
+}

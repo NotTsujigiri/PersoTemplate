@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6ff87efb-0ce0-4e0c-a0b1-1fa545df60d9.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6ff87efb-0ce0-4e0c-a0b1-1fa545df60d9.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1473,
+        "description": "`TESTING.md` is about 9,300 words and was changed by 133 commits. Most of it is a hand-maintained list of what individual tests record (\"`x.spec.ts` records …\"), which repeats what the tests already say. A few paragraphs are real procedures: the full checkpoint, test discovery, the component check commands and screenshot inspection. `AGENTS.md` names it as the owner of verification procedures.\n\nThe user would consider deleting it. Find out what, if anything, still needs a home; move that into code or scripts (code is the source of truth), then delete the file and update `AGENTS.md`.\n\n## Outcome (2026-11-22)\n\nBy then the file had grown to about 10,100 words. The user reviewed it after its test descriptions were removed and found nothing of value: the test descriptions repeated the tests; the procedures repeated package scripts or `AGENTS.md`, or were obsolete (a Node 24.15 warning while `engines` pins 24.22.3, a resolved crash investigation, stale `npm test` descriptions).\n\n`TESTING.md` is deleted, and `AGENTS.md`, `README.md` and the bug-fixing skill no longer point to it.\n\nTwo rules it stated that nothing enforced become deterministic checks, in the child tasks:\n\n- Browser specs get `test` from the testing system, never directly from `@playwright/test`.\n- No test reaches a real model provider.\n\n## Done (2026-11-24, overnight)\n\nBoth child tasks are complete: BrowserTestSupport is the only package depending on @playwright/test (30b68303) and no test reaches a real model provider (9d90587d).",
+        "title": "Find out whether TESTING.md has a purpose, then delete or replace it"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6ff87efb-0ce0-4e0c-a0b1-1fa545df60d9.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6ff87efb-0ce0-4e0c-a0b1-1fa545df60d9.json#provenance",
+      "properties": {
+        "createdAt": "2026-11-10T15:08:29.273Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-11-25T18:50:46.289Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6ff87efb-0ce0-4e0c-a0b1-1fa545df60d9.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6ff87efb-0ce0-4e0c-a0b1-1fa545df60d9.json#planning%3Atask",
+      "properties": {
+        "placement": "completed",
+        "priority": "inherit",
+        "purpose": "investigation",
+        "stage": "need-analysis"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6ff87efb-0ce0-4e0c-a0b1-1fa545df60d9.json"
+}

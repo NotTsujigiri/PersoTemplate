@@ -1,0 +1,36 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6dc4c421-534a-476b-8715-a43654ecd2cd.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6dc4c421-534a-476b-8715-a43654ecd2cd.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 2154,
+        "description": "Observed while running full `npm test` during `8d6c0568`:\n`Systems/Depth7/ApplicationTests/markdown-component.test.ts` uses Lit decorator syntax (`@customElement` / `@property`) that requires `--import @broccoli/project-tools/register-typescript`, whereas `Systems/Depth7/ApplicationTests/package.json` invokes `node --test` without `--import @broccoli/project-tools/register-typescript` (causing `SyntaxError: Invalid or unexpected token` at line 68 under `npm test`, while passing 2/2 when invoked with `--import @broccoli/project-tools/register-typescript`).",
+        "title": "ApplicationTests markdown-component.test.ts fails under npm test due to missing register-typescript loader"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6dc4c421-534a-476b-8715-a43654ecd2cd.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6dc4c421-534a-476b-8715-a43654ecd2cd.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-01T03:53:48.128Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-01T03:53:48.372Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6dc4c421-534a-476b-8715-a43654ecd2cd.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6dc4c421-534a-476b-8715-a43654ecd2cd.json#planning%3Ainput",
+      "properties": {
+        "meaning": "issue",
+        "processing": "unprocessed"
+      },
+      "typeId": "planning:input"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6dc4c421-534a-476b-8715-a43654ecd2cd.json"
+}

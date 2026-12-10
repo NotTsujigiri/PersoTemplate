@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9660a736-205e-4cbb-9b1f-4975b045889b.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9660a736-205e-4cbb-9b1f-4975b045889b.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 2324,
+        "description": "## User prompt (2026-12-03, on `harness-chat-agent-row` in Chat participants)\n> \"add a task in backlog to discuss how we show subagent under the agent that started them.\"\n\n## Discussion topics\n- How to represent parent agent -> spawned subagent hierarchy in `RelationalEngine` / `Actor` (connecting with `0cb51e48` *Record who an actor acts on behalf of* and `e4b7a26d` *Add an agent component for agent actors*).\n- How `ChatView` (`harness-chat-agent-row` / participant bush) and `Activity board` / `Feed` surface active and idle subagents nested under their spawning parent agent without cluttering top-level conversation controls.\n- Inspecting or switching into a subagent's activity/session vs. keeping subagent noise collapsed by default.",
+        "title": "Discuss showing subagents nested under the agent that started them"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9660a736-205e-4cbb-9b1f-4975b045889b.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9660a736-205e-4cbb-9b1f-4975b045889b.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-03T01:17:06.085Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-03T01:17:06.139Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9660a736-205e-4cbb-9b1f-4975b045889b.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9660a736-205e-4cbb-9b1f-4975b045889b.json#planning%3Atask",
+      "properties": {
+        "placement": "backlog",
+        "priority": 4,
+        "purpose": "discussion",
+        "stage": "design"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9660a736-205e-4cbb-9b1f-4975b045889b.json"
+}

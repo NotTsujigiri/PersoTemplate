@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/caa0ca90-3ef0-4758-8e77-e5e9e9940e3c.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/caa0ca90-3ef0-4758-8e77-e5e9e9940e3c.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 2161,
+        "description": "In `Systems/Depth5/SystemEngineering/Depth1/Browser/repository-entity.ts`, repository entities currently attach a dedicated `repository:membership` (`Repository membership`) component alongside `repository:git` (`Git state`) and `filesystem:location`.\n\n## Agreed Direction (2026-12-06)\n- **Zero Git/VCS leakage into `filesystem:location`:** `repository` is a Git/VCS concept, not a filesystem concept. Keep `filesystem:location` strictly VCS-blind (`name`, `path` only).\n- **Fold `repository` into `repository:git` and remove `repository:membership`:**\n  - Remove the `repository:membership` component definition and all attachments/references to it (clean break — zero aliases or backward compatibility).\n  - Add `repository` (`Repository`) onto `repository:git` (`Git state`), attached to entries belonging to a Git repository (with `changed` reflecting changes in the selected Git scope).\n  - Update all affected repository entity builders, queries, UI readers, and unit/browser tests accordingly.",
+        "title": "Fold redundant Repository membership component into Git state component"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/caa0ca90-3ef0-4758-8e77-e5e9e9940e3c.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/caa0ca90-3ef0-4758-8e77-e5e9e9940e3c.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-01T17:18:11.324Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-06T11:45:21.496Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/caa0ca90-3ef0-4758-8e77-e5e9e9940e3c.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/caa0ca90-3ef0-4758-8e77-e5e9e9940e3c.json#planning%3Atask",
+      "properties": {
+        "placement": "completed",
+        "priority": 2,
+        "purpose": "development",
+        "stage": "implementation"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/caa0ca90-3ef0-4758-8e77-e5e9e9940e3c.json"
+}

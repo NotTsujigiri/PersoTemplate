@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/00603fca-8c6c-4da6-9ea1-3067ed5c0d2e.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/00603fca-8c6c-4da6-9ea1-3067ed5c0d2e.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1734,
+        "description": "User (2026-11-24), verbatim: \"I also don't like that run take the name of the agregate instead of the commit message(s).\"\n\nToday a run's title is the names of its checks: `title ?? (named.length <= 3 ? named.join(', ') : named.length + ' checks')` in Systems/Depth4/SystemEngineering/check-runner.ts:81, so the Runs table lists \"Full verification\" or \"Unit and integration tests, Browser tests\". Each run already records, per repository, its commit and that commit's subject (shown in the Commit column's details).\n\nWanted: a run is named by the commit message(s) it ran on.\n\nOpen points: a run spanning several repositories (several commits); how the checks it ran stay visible (its rows, a column); the relation to \"Require a clean worktree before running any check\" (with a clean worktree every run has exactly one commit per repository, so the name is always a real commit message).\n\n## Done (2026-11-25, overnight, commit 40f5a03b on improved-agent)\n\nA run is named after the commit it ran on: the commit subject. When a run spans several repositories, the names read \"<repo>: <subject>\", joined with \" · \". The name is computed from the run's commits (`runName`), and the stored title is removed everywhere, including the aggregate naming. The run's tooltip lists each commit. Spec: check-runs-ui.spec.ts.",
+        "title": "Name check runs after their commits instead of the checks they ran"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/00603fca-8c6c-4da6-9ea1-3067ed5c0d2e.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/00603fca-8c6c-4da6-9ea1-3067ed5c0d2e.json#provenance",
+      "properties": {
+        "createdAt": "2026-11-24T16:09:58.776Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-11-25T11:19:05.587Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/00603fca-8c6c-4da6-9ea1-3067ed5c0d2e.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/00603fca-8c6c-4da6-9ea1-3067ed5c0d2e.json#planning%3Atask",
+      "properties": {
+        "placement": "completed",
+        "priority": 2,
+        "purpose": "development",
+        "stage": "implementation"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/00603fca-8c6c-4da6-9ea1-3067ed5c0d2e.json"
+}

@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1c32628c-67ba-4e8f-9204-c2e4cfaa0c5a.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1c32628c-67ba-4e8f-9204-c2e4cfaa0c5a.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 2151,
+        "description": "After the user reviews the 1 exemplar `@broccoli/relational-engine` blackbox API check (`77ff9da2`), its input/output recording, sub-expression coverage (`4a00af3c`), and the integrated check Debugger UI (`df5fccfc`):\n1. Apply any adjustments to the test/recording/coverage/debugger design decided during review.\n2. Author the remaining blackbox API-level recording checks to cover the rest of `RelationalEngine`'s public API surface.",
+        "title": "Adjust after review of exemplar check and author remaining RelationalEngine blackbox API checks"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1c32628c-67ba-4e8f-9204-c2e4cfaa0c5a.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1c32628c-67ba-4e8f-9204-c2e4cfaa0c5a.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-01T02:47:04.823Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-02T18:08:43.635Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1c32628c-67ba-4e8f-9204-c2e4cfaa0c5a.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1c32628c-67ba-4e8f-9204-c2e4cfaa0c5a.json#planning%3Atask",
+      "properties": {
+        "placement": "blocked",
+        "priority": "inherit",
+        "purpose": "development",
+        "stage": "verification"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1c32628c-67ba-4e8f-9204-c2e4cfaa0c5a.json"
+}

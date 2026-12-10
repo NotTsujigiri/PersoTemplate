@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f5673d85-bee6-4693-8e2d-e42edadc9f6e.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f5673d85-bee6-4693-8e2d-e42edadc9f6e.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1917,
+        "description": "User (2026-12-02) — exact definition of a check vs an aggregate vs internal findings:\n- \"whats counted are the checks, aggregate don't count in the total check count.\"\n- \"a check is one 'algorithm' applied to a contiguous range of 1..* things... Basicaly if the loop over what checked is part of the check 'algorithm / body itself' then its up to the check to expose the result detail of said loop on its own like its already done for example for some lit check. If the iterating over the check is not part of the check algorithm then each check iterated on is a check.\"\n\n## Done (2026-12-02, commit `7022486c`)\n\n- Separated check leaf counting (`resultLeaves` / `countCategories`) from reported-item detail counting (`reportedLeaves` / `countReportedCategories`) in `Systems/Depth4/SystemEngineering/Depth0/Contracts/check-run.ts`:\n  - Single-algorithm checks whose internal loop emits `kind: \"finding\"` items (such as `Lit file extension`, `Type safety`, `No empty folder`) count as **1 check** (`0/1` or `1/1`, never `0/130`) and keep their `N/M` finding counts inside `Check result` (`check-result-view.ts`) and CLI diagnostics (`run-checks.ts`).\n  - Test-runner aggregates iterating over `kind: \"test\"` items (`node --test`, `browser-test`) count each leaf test as **1 check**, and `check-runs-table.ts` (`holdsChecks`, `checkRows`, `holding`) now expands aggregates (`Browser tests` → `test:browser (ApplicationTests)` → `.spec.ts` / `.test.ts` file stages → leaf tests) so every aggregate row's `N/M` count matches the exact checks listed beneath it without counting aggregates themselves.\n- Verified with `check-run.test.ts` (`34/34` unit/integration tests), `check-runs-ui.spec.ts` & `check-result-ui.spec.ts` (`27/27` browser specs), and `npm run build` (`OK 5`); screenshots inspected.",
+        "title": "Match run and aggregate result counts to the checks listed under them"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f5673d85-bee6-4693-8e2d-e42edadc9f6e.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f5673d85-bee6-4693-8e2d-e42edadc9f6e.json#provenance",
+      "properties": {
+        "createdAt": "2026-11-25T16:27:57.289Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-02T08:11:00.993Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f5673d85-bee6-4693-8e2d-e42edadc9f6e.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f5673d85-bee6-4693-8e2d-e42edadc9f6e.json#planning%3Atask",
+      "properties": {
+        "placement": "completed",
+        "priority": 1,
+        "purpose": "development",
+        "stage": "implementation"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f5673d85-bee6-4693-8e2d-e42edadc9f6e.json"
+}

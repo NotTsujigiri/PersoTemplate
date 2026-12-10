@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d0aeb96e-3413-4fbc-858c-633c61c0564b.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d0aeb96e-3413-4fbc-858c-633c61c0564b.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1155,
+        "description": "Let users collapse and expand regions of a document using folding ranges supplied by its available LSP servers. RelationalUi consumes the shared LspContributor capabilities; language-specific rules remain in the language contributors.\n\nRefresh ranges as the document changes, preserve useful fold state where possible, and discard stale responses. Folding changes only the presentation, never the file contents. Files without folding support remain editable normally.\n\nDeliver this after the initial TypeScript/JSON language-support and coloring work.\r\n\r\nCompleted 2026-10-31: Implemented on master in 7bec3b3. The shared LSP contract supplies folding ranges; text and expression modes share fold state while preserving canonical file contents, source positions and nested folds. Document edits rebase useful folds and reject stale results. TypeScript folding, editing around folded content, undo, completion and mode continuity passed browser verification. An outdated token-control test selector was corrected and its unchanged expected recording passed on rerun.\r\nCheckpoint: build, type/dependency checks and all 751 model/unit tests passed. The full browser sweep recorded 381 passes and two failures: the selector issue above (fixed and rerun successfully) and the pre-existing Windows newline recovery issue tracked separately in 5bb32ab9-aa94-4b84-bde6-6d059cfec2d4. Service rebuilt and restarted.",
+        "title": "Add folding and unfolding to the text editor using LSP folding ranges"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d0aeb96e-3413-4fbc-858c-633c61c0564b.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d0aeb96e-3413-4fbc-858c-633c61c0564b.json#provenance",
+      "properties": {
+        "createdAt": "2026-10-26T01:30:40.827Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-agent-codex.json",
+        "updatedAt": "2026-11-28T15:13:28.313Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d0aeb96e-3413-4fbc-858c-633c61c0564b.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d0aeb96e-3413-4fbc-858c-633c61c0564b.json#planning%3Atask",
+      "properties": {
+        "placement": "completed",
+        "priority": 2,
+        "purpose": "development",
+        "stage": "verification"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d0aeb96e-3413-4fbc-858c-633c61c0564b.json"
+}

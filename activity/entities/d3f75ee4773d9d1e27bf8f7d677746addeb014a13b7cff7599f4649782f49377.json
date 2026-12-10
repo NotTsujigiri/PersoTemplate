@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0bc6113b-21a5-4ed0-a606-3f2f8bfc4a60.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0bc6113b-21a5-4ed0-a606-3f2f8bfc4a60.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1792,
+        "description": "User (2026-11-24): \"when i double mouse left click i don't want the space after what i clicked if i click on a \"word\". I also want all the other occurence to have an altered background so its easy to see other occurences of whats selected. this is true independent of the LSP used.\"\n\nSeen in Systems/Depth4/Harness/Depth1/ChatView/participants-overlay.ts: double-clicking `ChatParticipantsOverlayOptions` selects the name and the space after it. The editor types into a plain textarea (Systems/Depth3/RelationalUi/Depth5/TextEditor/index.ts), so it gets the browser's Windows word selection, which takes the trailing space.\n\nWhat the user wants:\n1. Double-click on a word selects exactly the word, without the space after it.\n2. Every other occurrence of the selected text gets a distinct background, so they are easy to spot.\n\nBoth belong to the text editor itself and work for every file, whatever language support (LSP) is active or none.\n\nDone when both hold in the text editor for any file type, and the occurrence background is a theme color distinct from the selection.\n\n## Done (2026-11-26, commit 653c5c2f, merged as 83c737aa)\n\nDouble-clicking a word selects it without its trailing space, in the text area and on a side-by-side diff's old side. Other occurrences of any one-line, non-blank selection, up to 200 characters, get a grey background distinct from the blue selection. This works with or without a language server. Spec: text-editor-ui (TypeScript, plain text, both diff sides), which fails with the trim disabled. Unit test: markOccurrences.",
+        "title": "Select a word without its trailing space on double-click, and highlight its other occurrences in the text editor"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0bc6113b-21a5-4ed0-a606-3f2f8bfc4a60.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0bc6113b-21a5-4ed0-a606-3f2f8bfc4a60.json#provenance",
+      "properties": {
+        "createdAt": "2026-11-24T21:22:17.406Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-11-26T08:24:08.763Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0bc6113b-21a5-4ed0-a606-3f2f8bfc4a60.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0bc6113b-21a5-4ed0-a606-3f2f8bfc4a60.json#planning%3Atask",
+      "properties": {
+        "placement": "completed",
+        "priority": 2,
+        "purpose": "development",
+        "stage": "implementation"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0bc6113b-21a5-4ed0-a606-3f2f8bfc4a60.json"
+}

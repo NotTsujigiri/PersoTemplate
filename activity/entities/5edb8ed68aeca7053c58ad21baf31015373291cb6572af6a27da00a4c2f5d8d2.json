@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/de5f6a1a-8f69-4311-97d7-6049ca2ad19b.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/de5f6a1a-8f69-4311-97d7-6049ca2ad19b.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "description": "Immutable planning source and design evidence",
+        "title": "images/V4-overview-accepted.png"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/de5f6a1a-8f69-4311-97d7-6049ca2ad19b.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/de5f6a1a-8f69-4311-97d7-6049ca2ad19b.json#provenance",
+      "properties": {
+        "createdAt": "2026-09-27T07:49:03.293Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-system-authorized-bootstrap.json",
+        "updatedAt": "2026-09-29T22:37:05.018Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-system-authorized-bootstrap.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/de5f6a1a-8f69-4311-97d7-6049ca2ad19b.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/de5f6a1a-8f69-4311-97d7-6049ca2ad19b.json#planning%3Aevidence",
+      "properties": {
+        "artifact": {
+          "hash": "6fcbd4a319587f998fb206ebead4c4dfbe8dfa0309bb149cd543eb4bc33349a5",
+          "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/6fcbd4a319587f998fb206ebead4c4dfbe8dfa0309bb149cd543eb4bc33349a5",
+          "mime": "image/png",
+          "name": "images/V4-overview-accepted.png",
+          "size": 1399530
+        }
+      },
+      "typeId": "planning:evidence"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/de5f6a1a-8f69-4311-97d7-6049ca2ad19b.json"
+}

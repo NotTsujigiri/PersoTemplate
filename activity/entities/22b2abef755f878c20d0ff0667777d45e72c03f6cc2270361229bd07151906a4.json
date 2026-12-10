@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a95ed44c-cdb5-4dbe-9285-d1050cbb4a0f.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a95ed44c-cdb5-4dbe-9285-d1050cbb4a0f.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1605,
+        "description": "Immutable attached evidence",
+        "title": "Figure 7 - Check result, opened from Repositories with its Check results button.jpg"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a95ed44c-cdb5-4dbe-9285-d1050cbb4a0f.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a95ed44c-cdb5-4dbe-9285-d1050cbb4a0f.json#provenance",
+      "properties": {
+        "createdAt": "2026-11-19T19:05:40.199Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-11-19T19:05:40.494Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a95ed44c-cdb5-4dbe-9285-d1050cbb4a0f.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a95ed44c-cdb5-4dbe-9285-d1050cbb4a0f.json#planning%3Aevidence",
+      "properties": {
+        "artifact": {
+          "hash": "2a85bb67dcf9891faec31c7486a81d4a2c45ecc41a02916c779757e3498822cc",
+          "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/2a85bb67dcf9891faec31c7486a81d4a2c45ecc41a02916c779757e3498822cc",
+          "mime": "image/jpeg",
+          "size": 31645
+        }
+      },
+      "typeId": "planning:evidence"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a95ed44c-cdb5-4dbe-9285-d1050cbb4a0f.json"
+}

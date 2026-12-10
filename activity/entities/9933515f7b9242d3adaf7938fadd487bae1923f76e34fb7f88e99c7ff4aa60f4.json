@@ -1,0 +1,36 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4764cc13-d70f-4e04-885b-96f34471cebf.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4764cc13-d70f-4e04-885b-96f34471cebf.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 294,
+        "description": "Seven review annotations: create Inputs/tasks through the normal Node editor; let fields use unused invariant-edge width; make Fields and Additional relations clear compact groups; place padding inside sections so scrollbars reach the pane edge; fix chat collapse-to-full-width; reproduce complex splitter combinations that overlap content; remove unused space on the right.",
+        "title": "Node editor creation, section layout and nested splitter failures"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4764cc13-d70f-4e04-885b-96f34471cebf.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4764cc13-d70f-4e04-885b-96f34471cebf.json#provenance",
+      "properties": {
+        "createdAt": "2026-09-30T22:21:28.904Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-agent-codex.json",
+        "updatedAt": "2026-11-28T19:48:42.003Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4764cc13-d70f-4e04-885b-96f34471cebf.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4764cc13-d70f-4e04-885b-96f34471cebf.json#planning%3Ainput",
+      "properties": {
+        "meaning": "issue",
+        "processing": "unprocessed"
+      },
+      "typeId": "planning:input"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4764cc13-d70f-4e04-885b-96f34471cebf.json"
+}

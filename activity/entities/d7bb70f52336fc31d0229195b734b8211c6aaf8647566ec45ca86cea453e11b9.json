@@ -1,0 +1,36 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/88194045-83f6-455e-922d-8987b4202321.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/88194045-83f6-455e-922d-8987b4202321.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 2477,
+        "description": "Foundational design principles list for Broccoli:\\n\\n1. **Passive traceability:** Never ask the user to perform administrative ceremony for traceability's sake; instead, derive traceability automatically from the actions users and agents naturally take to accomplish what they want.\\n2. **No vendor or ecosystem lock-in (bidirectional partial or full entry & exit):** Users must be able to join or leave Broccoli — partially or completely — as easily as possible.\\n   - Implies architectural considerations (left aside for dedicated design work later).\\n   - Establishes an ongoing maintainer responsibility: actively support users who want to leave or decouple partially/fully when they ask for changes needed to do so cleanly.\n\nOpt out granular privacy\n\nNo mandatory network / not local unless physicly impossibility is proven.",
+        "title": "Broccoli design principles: passive traceability and zero vendor/ecosystem lock-in"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/88194045-83f6-455e-922d-8987b4202321.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/88194045-83f6-455e-922d-8987b4202321.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-06T03:53:34.181Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-06T06:39:24.518Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-human-user.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/88194045-83f6-455e-922d-8987b4202321.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/88194045-83f6-455e-922d-8987b4202321.json#planning%3Ainput",
+      "properties": {
+        "meaning": "idea",
+        "processing": "unprocessed"
+      },
+      "typeId": "planning:input"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/88194045-83f6-455e-922d-8987b4202321.json"
+}

@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/07692055-1ef1-4abf-a825-c652c8163a5a.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/07692055-1ef1-4abf-a825-c652c8163a5a.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 332,
+        "description": "Support multiple agents in a chat session, provide an agent editor view, and integrate agent configuration with the buildspace. The MVP keeps one agent with direct model and reasoning-effort selectors.",
+        "title": "Do multi agent session + agent editor view + integration with buildspace"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/07692055-1ef1-4abf-a825-c652c8163a5a.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/07692055-1ef1-4abf-a825-c652c8163a5a.json#provenance",
+      "properties": {
+        "createdAt": "2026-10-04T19:09:07.181Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-human-user.json",
+        "updatedAt": "2026-11-25T18:50:46.288Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/07692055-1ef1-4abf-a825-c652c8163a5a.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/07692055-1ef1-4abf-a825-c652c8163a5a.json#planning%3Atask",
+      "properties": {
+        "placement": "backlog",
+        "priority": 4,
+        "purpose": "task",
+        "stage": "need-analysis"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/07692055-1ef1-4abf-a825-c652c8163a5a.json"
+}

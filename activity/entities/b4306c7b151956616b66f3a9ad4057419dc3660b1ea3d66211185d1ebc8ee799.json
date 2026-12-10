@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/877b0476-8314-4d67-a19b-768dad448c46.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/877b0476-8314-4d67-a19b-768dad448c46.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1874,
+        "description": "User (2026-11-25), after Claude Code's single request failed: \"that an interesting tool call fail.\" Then, about the feedback input first recorded for it: \"i would even remove the input and make it a task in backlog it pretty clear there is improvement opportunity there.\"\n\nWhat was tried: one `planning_mutate` request creating a parent task and three children, where the second child needs the first as a prerequisite and the third needs the second. Each create had a `key` (\"parent\", \"check\", \"review\"), and the children referred to those keys in `fields.parent` and `fields.prerequisites`. The tool accepts a `key` on an action and returns `aliases` in its result, which suggested that keys could stand for nodes created in the same request.\n\nWhat happened: the whole request was refused with \"Parent: Expected Node reference.\" A reference field accepts only an existing node id, not the key of a node created earlier in the same request. It took four calls in sequence, each reading the current revision and the previous call's created id. The tree was briefly half-built, and a failure between calls would have left a parent with only some of its children.\n\nDone when:\n- reference fields (`parent`, `prerequisites`, `sources`, and relation `source`/`target` in link actions) accept the `key` of a node created earlier in the same request, resolved before validation;\n- invariants such as \"Prerequisites must be satisfied\" and the dependency-cycle rules are checked against the request's final state;\n- the tool description says what `key` and `aliases` are for;\n- a planning test records a parent with ordered children created in one atomic request.\n\n## Done (2026-11-28, commit df0514b9)\n\n`planning.ts` (`mutate`) and `planning-requests.ts` now resolve temporary `key` aliases declared on earlier `create` actions within the same `planning_mutate` request across `fields.parent`, `fields.prerequisites`, `fields.sources`, and `link`/`unlink` `source`/`target` endpoints before node validation, while evaluating prerequisite and cycle invariants against the request's final state and documenting `key` / `aliases` in the MCP tool description. Verified with atomic parent + ordered-children creation tests in `SystemEngineering`.",
+        "title": "Let one planning mutation create a parent task and its ordered children"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/877b0476-8314-4d67-a19b-768dad448c46.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/877b0476-8314-4d67-a19b-768dad448c46.json#provenance",
+      "properties": {
+        "createdAt": "2026-11-25T13:08:55.942Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-11-28T13:08:43.020Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/877b0476-8314-4d67-a19b-768dad448c46.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/877b0476-8314-4d67-a19b-768dad448c46.json#planning%3Atask",
+      "properties": {
+        "placement": "completed",
+        "priority": 2,
+        "purpose": "development",
+        "stage": "implementation"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/877b0476-8314-4d67-a19b-768dad448c46.json"
+}

@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ae577dc9-a721-4dfa-8320-8853adeefbc1.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ae577dc9-a721-4dfa-8320-8853adeefbc1.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1872,
+        "description": "After the review, fix every violation of the \"Lit file extension\" check: rename each Lit component file to `.lit.ts`, along with every import, package export, declared check source and spec that names it. Done when the check passes on TheBroccoli and nothing still refers to an old file name.",
+        "title": "Rename every Lit component file to .lit.ts"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ae577dc9-a721-4dfa-8320-8853adeefbc1.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ae577dc9-a721-4dfa-8320-8853adeefbc1.json#provenance",
+      "properties": {
+        "createdAt": "2026-11-25T13:06:11.572Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-11-28T15:45:38.806Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ae577dc9-a721-4dfa-8320-8853adeefbc1.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ae577dc9-a721-4dfa-8320-8853adeefbc1.json#planning%3Atask",
+      "properties": {
+        "placement": "backlog",
+        "priority": "inherit",
+        "purpose": "development",
+        "stage": "implementation"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ae577dc9-a721-4dfa-8320-8853adeefbc1.json"
+}

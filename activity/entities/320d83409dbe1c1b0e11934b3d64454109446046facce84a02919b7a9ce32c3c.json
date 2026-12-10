@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/55a0e832-bc59-40fb-8557-787a151b8545.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/55a0e832-bc59-40fb-8557-787a151b8545.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 236,
+        "description": "Immutable attached evidence",
+        "title": "final-review-ui-proof.json"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/55a0e832-bc59-40fb-8557-787a151b8545.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/55a0e832-bc59-40fb-8557-787a151b8545.json#provenance",
+      "properties": {
+        "createdAt": "2026-09-30T02:56:09.956Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-agent-codex.json",
+        "updatedAt": "2026-09-30T02:56:10.030Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-agent-codex.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/55a0e832-bc59-40fb-8557-787a151b8545.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/55a0e832-bc59-40fb-8557-787a151b8545.json#planning%3Aevidence",
+      "properties": {
+        "artifact": {
+          "hash": "27981d55a59cd7f4f421febdcc051d008b5a557e4114f1eb8c40858720cf7d45",
+          "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/27981d55a59cd7f4f421febdcc051d008b5a557e4114f1eb8c40858720cf7d45",
+          "mime": "application/json",
+          "size": 971
+        }
+      },
+      "typeId": "planning:evidence"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/55a0e832-bc59-40fb-8557-787a151b8545.json"
+}

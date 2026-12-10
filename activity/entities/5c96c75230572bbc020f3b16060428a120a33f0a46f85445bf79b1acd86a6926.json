@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6d8785c8-e6d7-46d2-9e68-d2f1c863a7df.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6d8785c8-e6d7-46d2-9e68-d2f1c863a7df.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 2307,
+        "description": "Step 2 of `e25991bf`:\n1. Implement composable, conjunctive Operation Policy Rules (`deny | require-decision | inform | allow`) evaluated across incoming operations (including MCP tool calls and internal agent invocations), where **every** matching rule applies (`deny` > `require-decision` > `inform` > `allow`) and matching rule IDs/labels are recorded on the execution entity.\n2. Decouple server-held `awaiting-decision` executions from transport socket lifetimes:\n   - Callers specify wait behavior (`wait` indefinitely, `waitMs`, or immediate `{ status: \"awaiting-decision\", executionId }` with idempotent `requestId`/`executionId` re-attachment).\n   - Rules specify **mandatory user answer** (surviving MCP/HTTP client disconnects indefinitely until the user invokes `Allow` or `Decline` in `Feed`) vs. **explicit timeout** (`timeoutMs` + rule-declared timeout outcome).\n3. Expose `Allow` and `Decline` (with optional reason) as standard engine **Operations** applicable to `awaiting-decision` execution entities, and migrate agent `Approval` / `Question` flows onto this unified mechanism (retiring legacy `FeedEntry` / `ContributionReviewElement` dead weight).\n\n## Done (`f409610b`, from `3a561c9d`)\n- Implemented composable conjunctive operation policy gates (`deny > require-decision > inform > allow`) persisted in `.harness/feed/policy.json` (`operation-policy.ts`, `operation-policy-engine.ts`) with matched rule & rationale projection onto `Operation execution` entities.\n- Decoupled server-held `awaiting-decision` lifecycles (`OperationExecutionControl`, `OperationInvocationExecutionState`, `OperationInvocationOptions`, `mcp-host.ts`, `mcp.ts`, `operation-transition-log.ts`) from HTTP/MCP socket disconnects and restarts (`#restoreHeldExecutionsFromStore`), exposing unified `feed:allow` and `feed:decline` operations (`feed-contributor.ts`, `Feed/index.ts`, `feed.ts`, `hub.ts`) with agent command approval and `spaces:ask-user` migrated onto policy gates (`sessions.ts`, `contributions.ts`).\n- Retired legacy `contribution-requests.ts`, `review.ts` (`ContributionReviewElement` moved into `feed.ts`), `session:approve`, `session:answer`, `#approval` bar, and legacy `question`/`approval` Feed item kinds.\n- Verified on `f409610b`: `TheBroccoli` `npm run build` (`OK 6`, 2064 authored files, 0 violations), `PersoTemplate` `steps:check:types` (`18` files, 0 violations) + `tsc`, `@broccoli/harness-contributor` (`17/17`), `@broccoli/relational-engine` `test:api` (`3/3`) & `operation-graph.test.ts` (`5/5`), focused `ApplicationTests` unit suites (`47/47`), and merged Playwright specs (`5/5`: `policy-gate-ui`, `operation-feed-ui`, `feed-ui`), plus `32/32` pre-cherry-pick Playwright suite & inspected dark/light screenshots.",
+        "title": "Implement composable conjunctive operation policy gates with server-held Allow/Decline decisions"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6d8785c8-e6d7-46d2-9e68-d2f1c863a7df.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6d8785c8-e6d7-46d2-9e68-d2f1c863a7df.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-02T23:13:40.844Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-03T11:40:32.196Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6d8785c8-e6d7-46d2-9e68-d2f1c863a7df.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6d8785c8-e6d7-46d2-9e68-d2f1c863a7df.json#planning%3Atask",
+      "properties": {
+        "placement": "completed",
+        "priority": "inherit",
+        "purpose": "development",
+        "stage": "implementation"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6d8785c8-e6d7-46d2-9e68-d2f1c863a7df.json"
+}

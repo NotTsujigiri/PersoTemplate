@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b789d403-a320-4894-b7f3-6acffbc1a242.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b789d403-a320-4894-b7f3-6acffbc1a242.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1473,
+        "description": "Direction topic to discuss, not to build yet: one runner that executes both tests and quality checks, instead of separate mechanisms.",
+        "title": "Discuss one runner for tests and quality checks"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b789d403-a320-4894-b7f3-6acffbc1a242.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b789d403-a320-4894-b7f3-6acffbc1a242.json#provenance",
+      "properties": {
+        "createdAt": "2026-11-10T15:08:29.278Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-11-25T18:50:46.288Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b789d403-a320-4894-b7f3-6acffbc1a242.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b789d403-a320-4894-b7f3-6acffbc1a242.json#planning%3Atask",
+      "properties": {
+        "placement": "backlog",
+        "priority": 2,
+        "purpose": "discussion",
+        "stage": "need-analysis"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b789d403-a320-4894-b7f3-6acffbc1a242.json"
+}

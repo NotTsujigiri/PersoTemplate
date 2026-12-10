@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ad60016b-8239-476b-805a-a4238bbfde40.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ad60016b-8239-476b-805a-a4238bbfde40.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1982,
+        "description": "Found 2026-11-26 while making the application specs deterministic (f5edb563, merged as 229ec8fe). `git diff HEAD` against the working copy maps each changed file into memory while it runs, and Windows refuses to let anyone save a mapped file in place meanwhile (Node reports `UNKNOWN`). Measured with two loops of each command against 8 s of saves: `git diff HEAD` refused 769 saves, `git diff HEAD --name-only` 106, `git status`, `ls-files`, `ls-tree` and `show` none.\n\nAlready fixed: the content fingerprint (8c233cd8) lists changes with `git --no-optional-locks status --porcelain -z`, which maps nothing. Its callers use `Workspace.fingerprint()`: the fingerprints read, check discovery, recommendations, run commits and review checks.\n\nStill exposed: a full workspace snapshot still runs `git diff HEAD` to produce the patch the changes views show (the Git view's working tree, review Changes, Check result Changes). Saving a changed file at the moment one of those views computes it can still be refused.\n\nDone when no operation the app runs while a person edits maps working files: for example, the patch is computed from file contents the app reads itself, or from `git diff` on blobs, never against the live working copy. A spec saves a file repeatedly while every changes view refreshes and records no refused save. Reproduce first (bug-fixing skill).\n\n## Done (2026-11-26, commit 72782fb0, merged as 26aceaee)\n\nReproduced first: two tests save a file 1,500 times while the comparisons run twice at once. The Git view's working-tree listing, file diff and line counts (Systems/Depth2/Git/repository.test.ts, 44 KB file) were refused 2, 80 and 20 saves on the old code; the Review changes snapshot (workspace-review-records.test.ts) 2. Now 0 for both. Check result Changes compare two commits and never read the working tree.\n\nCause: git diff HEAD reads each changed working file through a memory map, and Windows refuses an in-place save of a mapped file. Fix: GitRepository.workingTree() writes a tree of the working copy: git diff-files lists files changed by timestamp or size without reading them, the app reads each one itself and stores it with hash-object (git add's filters and line-ending conversion) in a temporary copy of the index, then write-tree; the views diff HEAD against that tree, which reads only blobs. Patches are byte-identical to before (both autocrlf settings; CRLF, no final newline, binary, rename, deletion, staged and unstaged, untracked, intent-to-add, nested repository, conflict). One difference: a submodule with uncommitted changes loses Git's -dirty mark (this repository tracks none).\n\nNew finding, queued separately: git status also maps a changed file over 32 KiB whose size did not change (39-46 refusals in about 46 status runs on a 200 KB file), which affects the snapshot's fingerprint polling and the Repositories listing.",
+        "title": "Bug: computing a changes view's patch can make Windows refuse your save"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ad60016b-8239-476b-805a-a4238bbfde40.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ad60016b-8239-476b-805a-a4238bbfde40.json#provenance",
+      "properties": {
+        "createdAt": "2026-11-26T08:32:57.253Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-11-26T09:13:58.787Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ad60016b-8239-476b-805a-a4238bbfde40.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ad60016b-8239-476b-805a-a4238bbfde40.json#planning%3Atask",
+      "properties": {
+        "placement": "completed",
+        "priority": 1,
+        "purpose": "development",
+        "stage": "implementation"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ad60016b-8239-476b-805a-a4238bbfde40.json"
+}

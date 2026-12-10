@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5ae58412-7064-4698-8627-fd685e31b618.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5ae58412-7064-4698-8627-fd685e31b618.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 2281,
+        "description": "1. Build a reusable AST check (usable for `<select>` and other raw HTML elements across Lit `html` templates, `createElement`, `el(...)`, etc.) with configurable exceptions and failure message templates.\n2. Declare the replacement rule on the owning `RelationalUi` component (`DropdownElement` in `Systems/Depth3/RelationalUi/Depth2/Dropdown/dropdown.ts`) as pure declarative metadata (keeping `RelationalUi` free of `SystemEngineering` imports) so the check derives the live component filepath/export, verifies the replacement component exists, and auto-exempts the declaring component file itself.\n3. Register the check in `package.json` (`broccoli.checks`) so it can be run and inspected in Checks before gating `build` or fixing occurrences.\n\n## Done\n- Landed in `TheBroccoli` commit `50e31af9`.\n- Added pure declarative `HtmlElementReplacementDeclaration` (`Systems/Depth3/RelationalUi/Depth0/HtmlElementReplacement/index.ts`) and declared `static readonly replacesHtmlElements` for `'select'` on `DropdownElement` (`Systems/Depth3/RelationalUi/Depth2/Dropdown/dropdown.ts`).\n- Built reusable AST + TypeChecker `html-element-check.ts` (`Systems/Depth4/SystemEngineering/Depth0/WebComponents/html-element-check.ts`) discovering component-declared rules across workspace & dependency packages, auto-deriving live component class/tag/filepath/package exports, auto-exempting declaring component files, enforcing `reason` on explicit exceptions, and supporting standalone rules + custom message templates.\n- Registered `\"check:components:html-elements\"` (`HTML element replacements`) in `package.json` (`broccoli.checks`), currently detecting 35 raw `<select>` occurrences across 25 files in `TheBroccoli` for review in `28547c3b`.",
+        "title": "Add reusable component-declared HTML element check (<select> → DropdownElement)"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5ae58412-7064-4698-8627-fd685e31b618.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5ae58412-7064-4698-8627-fd685e31b618.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-02T17:33:44.394Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-02T18:59:26.494Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5ae58412-7064-4698-8627-fd685e31b618.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5ae58412-7064-4698-8627-fd685e31b618.json#planning%3Atask",
+      "properties": {
+        "placement": "completed",
+        "priority": "inherit",
+        "purpose": "development",
+        "stage": "implementation"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5ae58412-7064-4698-8627-fd685e31b618.json"
+}

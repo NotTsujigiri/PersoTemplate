@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/00c1540b-e4ff-4c3c-958b-20f706fded01.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/00c1540b-e4ff-4c3c-958b-20f706fded01.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1966,
+        "description": "Found 2026-11-25 while investigating the engine request flood (23edbd4e). Every engine revision makes the page send `changes`, `application:changes`, 2x `definitions` and `application:spaces`, because `RelationalEngineConnection` (Systems/Depth0/RelationalEngine, Impl/Depth15) clears all operation definitions and peer evaluations on any revision. Every revision therefore costs a full re-read of definitions, even when none changed.\n\nDone when a revision invalidates only what it changed, so unchanged definitions and evaluations are kept. Record the requests per revision before and after in engine-idle-requests-ui.spec.ts, as timings.\n\n## Done (2026-11-28, commits 08ce6c1e and d30000b3, merged as 983bbdc7)\n\n`RelationalEngine` and `WebBridge` now propagate contributor/scope invalidation metadata with revision notifications so `RelationalEngineConnection` retains cached `definitions` and unaffected contributor evaluations across revisions instead of clearing all caches globally; `graph-editor-ui.spec.ts` was also updated (`d30000b3`) to drain its held revision route cleanly before unrouting. Recorded before/after per-revision request counts in `engine-idle-requests-ui.spec.ts`.\n\n**Deserves attention:** While running `RelationalEngine` unit tests under load, an unrelated timing-sensitive assertion in `relational-engine.test.ts:265` (`brokenLoads` `3 !== 2`) was observed and recorded separately in backlog task `5f7d9c48`.",
+        "title": "Stop re-reading every operation definition on each engine revision"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/00c1540b-e4ff-4c3c-958b-20f706fded01.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/00c1540b-e4ff-4c3c-958b-20f706fded01.json#provenance",
+      "properties": {
+        "createdAt": "2026-11-25T20:36:23.552Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-11-28T13:08:43.020Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/00c1540b-e4ff-4c3c-958b-20f706fded01.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/00c1540b-e4ff-4c3c-958b-20f706fded01.json#planning%3Atask",
+      "properties": {
+        "placement": "completed",
+        "priority": 2,
+        "purpose": "development",
+        "stage": "implementation"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/00c1540b-e4ff-4c3c-958b-20f706fded01.json"
+}

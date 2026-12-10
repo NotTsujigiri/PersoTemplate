@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f47b532b-75e3-4af2-9575-d6cef9876639.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f47b532b-75e3-4af2-9575-d6cef9876639.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 2557,
+        "description": "Implement DAG-ordered Buildspace Git operations, multi-worktree runtime isolation, pure-Git Template bootstrap, review snapshot materialization, and in-place supervisor updates (`cluster-views-step2.html` Section 2 & `F0`–`F9`).\n\n## Deliverables\n1. **First-Start bootstrap & Pure-Git Template installation:**\n   - On First Start of `DefaultTemplate` from a normal `git clone` (`branch master`), create `~/.Broccoli/DefaultTemplate/deployed/Broccoli` (detached `HEAD`), `buildspaces/DefaultTemplate/state/Broccoli`, and support forwarding `buildspaces/DefaultTemplate/worktree/master/Broccoli` via OS junction to the initial clone (or recloning inside `~/.Broccoli/`).\n   - Implement installing a Template from a Git URL (e.g. `PersoTemplate.git`): resolve `.buildspace/config.json` DAG over Git, populate `~/.Broccoli/<Template>/deployed/*` (detached) + `~/.Broccoli/<Template>/data/` + `buildspaces/<Template>/{state,worktree/master}/*`, build `deployed/`, and switch via `restart-supervisor`. Retire or replace `DefaultTemplate/.../template-creation-dialog.ts` (eliminating its raw `<select>` and unimplemented `createTemplate` stub).\n2. **Multi-worktree isolation, on-demand load/unload & review snapshot materialization:**\n   - Allow multiple `worktree/<branch>/` checkouts per buildspace on disk; support loading one or multiple worktrees concurrently in memory with full `(buildspaceId, worktreeBranch)` entity/check isolation and unloading inactive worktrees on demand, while `Review` binds to the integration target `worktree/<branch>/`.\n   - Update `SystemEngineering/planning-checks.ts` `materializeCheckTarget()` to resolve cross-repository dependencies from `.buildspace/config.json` + buildspace junctions instead of `package.json` `file:` specifiers.\n3. **DAG-ordered Buildspace Git operations & in-place `Update deployed`:**\n   - Implement `Create branch / worktree`, `Commit buildspace`, `Merge buildspace` (walking dependency order e.g. `Broccoli -> BtrTemplate -> PersoTemplate`, committing dedicated `.buildspace/config.json` `{ branch, commit }` updates before `--ff-only` merge & push of code + `state` branches), and `Tag buildspace`.\n   - Implement `Update deployed` under `restart-supervisor`: stop child server, run `git checkout --detach` + warm incremental build in-place inside `~/.Broccoli/<Template>/deployed/` (rolling back to previous deployed commits if build fails), and restart child server.",
+        "title": "Implement DAG-ordered Buildspace Git operations, multi-worktree isolation, pure-Git bootstrap, and in-place deployed updates"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f47b532b-75e3-4af2-9575-d6cef9876639.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f47b532b-75e3-4af2-9575-d6cef9876639.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-09T05:58:23.034Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-09T13:10:20.507Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f47b532b-75e3-4af2-9575-d6cef9876639.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f47b532b-75e3-4af2-9575-d6cef9876639.json#planning%3Atask",
+      "properties": {
+        "placement": "completed",
+        "priority": "inherit",
+        "purpose": "development",
+        "stage": "implementation"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f47b532b-75e3-4af2-9575-d6cef9876639.json"
+}

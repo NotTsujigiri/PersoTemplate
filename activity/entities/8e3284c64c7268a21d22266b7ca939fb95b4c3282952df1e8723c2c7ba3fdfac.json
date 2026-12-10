@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8f570e77-db1f-48dc-bac4-3b5ac9e652c4.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8f570e77-db1f-48dc-bac4-3b5ac9e652c4.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 420,
+        "description": "Implement only the reviewed proposal. Verify the recorded reproduction and relevant consumers, persistence across reload, correct rejection feedback, and independent view updates. Preserve completion/acceptance invariants and user data. Prepare the UI for the user to exercise valid completion themselves; do not mark their real tasks completed for them.",
+        "title": "Implement the approved completion and refresh fix"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8f570e77-db1f-48dc-bac4-3b5ac9e652c4.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8f570e77-db1f-48dc-bac4-3b5ac9e652c4.json#provenance",
+      "properties": {
+        "createdAt": "2026-10-09T12:54:46.381Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-agent-codex.json",
+        "updatedAt": "2026-11-22T17:20:37.411Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8f570e77-db1f-48dc-bac4-3b5ac9e652c4.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8f570e77-db1f-48dc-bac4-3b5ac9e652c4.json#planning%3Atask",
+      "properties": {
+        "placement": "abandoned",
+        "priority": "inherit",
+        "purpose": "development",
+        "stage": "need-analysis"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8f570e77-db1f-48dc-bac4-3b5ac9e652c4.json"
+}

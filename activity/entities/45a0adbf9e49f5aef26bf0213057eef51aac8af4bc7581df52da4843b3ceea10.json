@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3cf3c423-1a23-4397-9617-8a55b6ee29ef.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3cf3c423-1a23-4397-9617-8a55b6ee29ef.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 726,
+        "description": "- Fixed in c8ac7f9: apply coalesced property changes while preserving the focused inspector.\n- Enum and Boolean edits update Visual before blur; exact recording and UI editor suite pass.\n- Repository build is running as the batch checkpoint.",
+        "title": "Update the Visual preview immediately when a property changes"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3cf3c423-1a23-4397-9617-8a55b6ee29ef.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3cf3c423-1a23-4397-9617-8a55b6ee29ef.json#provenance",
+      "properties": {
+        "createdAt": "2026-10-19T03:27:25.877Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-agent-codex.json",
+        "updatedAt": "2026-10-19T17:59:17.576Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-agent-codex.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3cf3c423-1a23-4397-9617-8a55b6ee29ef.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3cf3c423-1a23-4397-9617-8a55b6ee29ef.json#planning%3Atask",
+      "properties": {
+        "placement": "completed",
+        "priority": 4,
+        "purpose": "development",
+        "stage": "verification"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3cf3c423-1a23-4397-9617-8a55b6ee29ef.json"
+}

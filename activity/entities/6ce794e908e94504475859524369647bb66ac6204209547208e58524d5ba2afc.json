@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/893b7059-dcec-43cc-9e2c-40b7e6d4f322.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/893b7059-dcec-43cc-9e2c-40b7e6d4f322.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1712,
+        "description": "User, verbatim: \"I plan to get ride of the \\\"ergonomic playground\\\" buildspace honestly. It was not the right approach and i did not even use it once in the end.\"\n\nThe build space is 917e4c4f-a958-4b1c-914f-9887b972d58e:\n- repository: C:\\Users\\vince\\Documents\\GitHub\\Btr\\PiGui\\demo-buildspace\\sandbox-app;\n- composition folder: TheBroccoli/.harness/compositions/917e4c4f-a958-4b1c-914f-9887b972d58e;\n- entry in the personal private space's buildspaces.json.\n\nIts 18 seeded chats (Archived exploration 4-17, Continuous exploration — 5,000 messages, and its General, Feedback and Bug reports channels) were already deleted on 2026-11-23, with every other stored chat. Planning items also belong to its context, such as the \"Chat transcript — experiment N\" entries.\n\nDone when the build space, its data and everything that exists only for it are gone.\n\n## Done (2026-11-25, commits 53364ef7 and 3fd6b0fe on improved-agent)\n\nRemoving a buildspace is now complete and reachable: a \"Remove buildspace\" trash icon in the buildspace's node editor toolbar (Buildspaces channel) asks the server what removal deletes (`buildspace:removal`), confirms it with RelationalUi's confirmation naming exactly that, then removes with that answer's fingerprint (`buildspace:remove`). Removal deletes the catalog entry, the workspace scope and its stored state, the planning context's actor records, the definition graph owner, and folders the application created inside its own compositions folder; a definition in someone's own repository is only unregistered. It refuses the last buildspace, active work, a buildspace frozen for review, conversations, planning work records, and folders another buildspace uses. Spaces listing the removed buildspace forget it (the template reacts through a removal hook wired by the application).\n\nThe ergonomic playground is gone (2026-11-25): its 1,649 seeded planning records (1,200 tasks, 300 inputs, 150 transitions) were deleted through planning with the user's approval, then the buildspace was removed from the UI (its actor records and workspace state went with it). Its composition folder sat in TheBroccoli's old `.harness/compositions` store, outside the application's own folder, so removal only unregistered it; it was deleted by hand afterwards (only this buildspace used it). The empty `.harness/compositions` folder is held open by the running Broccoli and goes with `.harness` (task d981b321). The PiGui demo-buildspace sandbox folders were left as they are.\n",
+        "title": "Remove the ergonomic playground build space"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/893b7059-dcec-43cc-9e2c-40b7e6d4f322.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/893b7059-dcec-43cc-9e2c-40b7e6d4f322.json#provenance",
+      "properties": {
+        "createdAt": "2026-11-23T12:41:00.604Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-11-25T11:19:05.587Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/893b7059-dcec-43cc-9e2c-40b7e6d4f322.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/893b7059-dcec-43cc-9e2c-40b7e6d4f322.json#planning%3Atask",
+      "properties": {
+        "placement": "completed",
+        "priority": 1,
+        "purpose": "development",
+        "stage": "implementation"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/893b7059-dcec-43cc-9e2c-40b7e6d4f322.json"
+}

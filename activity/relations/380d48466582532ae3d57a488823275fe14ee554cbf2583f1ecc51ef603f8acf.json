@@ -1,0 +1,16 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9afa66d3-e2e5-4384-a7c3-a0ec7b8de961.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9afa66d3-e2e5-4384-a7c3-a0ec7b8de961.json#policy",
+      "properties": {
+        "gate": true
+      },
+      "typeId": "planning:relation-policy"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9afa66d3-e2e5-4384-a7c3-a0ec7b8de961.json",
+  "source": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9d9debae-45cd-4a02-9b98-057329850a72.json",
+  "target": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/82fe2059-019d-4f3f-b488-4ec1bef57288.json",
+  "typeId": "prerequisite"
+}

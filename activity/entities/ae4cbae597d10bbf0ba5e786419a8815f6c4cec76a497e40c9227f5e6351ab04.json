@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1b0edb91-8862-4da8-ab89-875cfa8e0cea.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1b0edb91-8862-4da8-ab89-875cfa8e0cea.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1473,
+        "description": "## Need\n\nRemove what only served Codex. The user moved from Codex to Claude Code on 2026-11-08. Investigated on 2026-11-22.\n\n## In TheBroccoli\n\n1. `.agents/skills/bug-fixing/agents/openai.yaml`: Codex-only display metadata for the skill. Delete it.\n2. `.codex-backups/` is ignored in `.gitignore:3` and excluded in `Systems/Depth0/ProjectTools/type-safety.ts:27`, but the folder no longer exists. Remove both entries.\n3. Git's composition test writes hand-written run metadata, including the branch `codex/repo-composition-trial` (`Systems/Depth2/Git/run-custom.ts:29`). Remove it.\n\n## Branches and worktrees\n\n4. TheBroccoli's default branch on GitHub is `codex/browser-typescript-lambda-poc`, not `master`. Change it to `master` on GitHub.\n5. **`codex/repo-composition-trial` (open question).** It is merged into `master` in all three repositories, but each copy is checked out in a GitCompositionPoc trial worktree (`GitCompositionPoc/poc-runs/real-trial/edit/TheBroccoli`, `BtrTemplate`, `PersoTemplate`). Are those trial worktrees still needed? If not, remove them and the branch.\n\n## Kept (user, 2026-11-22)\n\n- `codex/browser-typescript-lambda-poc` (the browser TypeScript lambda POC and the query composer mock) and `codex/query-composer-mock`, with its worktree in `~/.codex/worktrees/predicate-composer-reference`.\n- `codex/relational-concept-sketch` (006c79c4): an empty \"Relational concepts\" work view in the retired HarnessApp.\n- Subscription limits: \"unless its dead code else we can leave it.\" They are live: both panels load on hover or focus (`Systems/Depth4/Harness/Depth1/ChatView/chat-view.ts:456-457`, `Systems/Depth5/EngineeringHarness/Depth1/Browser/app.ts:890-891`).\n\n## Out of scope (user, 2026-11-22)\n\n- The paused Codex app automation \"Broccoli overnight reliability\": Codex is not running.\n\n## Not leftovers\n\n- Planning records attributed to `agent:codex` in PersoTemplate's `.buildspace`: they record who did the work.\n- `AGENTS.md` and `.agents/skills`: `AGENTS.md` points to the skills by path, so neither depends on Codex.\n- Test data that uses Codex names as samples: `agent:codex` in `Systems/Depth1/Actor/Depth0/Avatar/avatar.test.ts:23`, `.codex` folders in `Systems/Depth7/ApplicationTests/repository-git-colors-ui.spec.ts:11` and `workspace-deletion.test.ts:32`.\n\n## Done (2026-11-23, overnight, commit f85fb2df on improved-agent)\n\nItems 1-3 are removed. Items 4 (change the default branch on GitHub: an outward-facing change) and 5 (the trial worktrees: an open question) are left for the user.",
+        "title": "Remove Codex leftovers"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1b0edb91-8862-4da8-ab89-875cfa8e0cea.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1b0edb91-8862-4da8-ab89-875cfa8e0cea.json#provenance",
+      "properties": {
+        "createdAt": "2026-11-10T15:08:29.274Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-11-25T18:50:46.289Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1b0edb91-8862-4da8-ab89-875cfa8e0cea.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1b0edb91-8862-4da8-ab89-875cfa8e0cea.json#planning%3Atask",
+      "properties": {
+        "placement": "backlog",
+        "priority": "inherit",
+        "purpose": "development",
+        "stage": "need-analysis"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1b0edb91-8862-4da8-ab89-875cfa8e0cea.json"
+}

@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e40e15dd-63c6-43e4-9e9f-0c2584d37a7f.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e40e15dd-63c6-43e4-9e9f-0c2584d37a7f.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1473,
+        "description": "First concrete target of the deterministic test suite. `Systems/Depth6/ApplicationTests/historical-source-ui.spec.ts` is one of the two browser specs whose load-sensitive results started the determinism work. Apply the proof-of-concept approach so it gives the same result under any machine load, without timeouts or retries.\n\n## Seen again (2026-11-25)\n\n\"historical source stays at the selected revision and review-only chrome is absent\" (failing at review-fixture.test-support.ts:9): toBeEnabled failed in a full run (run 20261125T124728366Z-b8f549e3, 4 browser workers) and passed when the file ran alone.\n",
+        "title": "Make historical-source-ui.spec.ts deterministic"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e40e15dd-63c6-43e4-9e9f-0c2584d37a7f.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e40e15dd-63c6-43e4-9e9f-0c2584d37a7f.json#provenance",
+      "properties": {
+        "createdAt": "2026-11-10T15:08:29.262Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-02T05:05:21.931Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-human-user.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e40e15dd-63c6-43e4-9e9f-0c2584d37a7f.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e40e15dd-63c6-43e4-9e9f-0c2584d37a7f.json#planning%3Atask",
+      "properties": {
+        "placement": "backlog",
+        "priority": "inherit",
+        "purpose": "development",
+        "stage": "need-analysis"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e40e15dd-63c6-43e4-9e9f-0c2584d37a7f.json"
+}

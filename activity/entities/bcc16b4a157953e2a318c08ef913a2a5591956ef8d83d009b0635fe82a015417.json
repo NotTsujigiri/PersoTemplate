@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1d75d339-f6b1-4340-ba03-d34e0b79aaf1.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1d75d339-f6b1-4340-ba03-d34e0b79aaf1.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1964,
+        "description": "Measured while fixing Expand all (92b25cd2, 2026-11-25): every folder-listing request runs one whole-repository `git status --ignored=matching` per repository it names. In a 343k-entry checkout that was about 10 s of the 32 s total listing time. Listings come in batches of up to 1,000 folders, so the full status runs again for every batch.\n\nDone when a listing gets Git states without a full status per request: for example, status scoped to the listed folders, or one status shared by the batches of one expansion and refreshed only on change. Measure before and after on a large fixture, and keep every Git state shown in the tree and the Git view correct.\n\n## Done (2026-11-26, commits ecebb225 and cf9f9d3b, merged as c29b6755)\n\nBefore, every request of 1,000 folders ran its own whole-repository git status, about 340 of them in a million-entry expansion. Now RepositoryStatuses (SystemEngineering) keeps one status per watched checkout until the repository watcher sees a change Git reports on there; a watcher failure drops every kept status, and a checkout the watcher does not watch is read every time. Requests went from 141-156 ms to 132-139 ms; the main saving is one status per change instead of one per request. repository-watch.test.ts covers one status until a change, a status every time for an unwatched checkout, and an ignored file appearing (the next listing reads Git again and shows it ignored): 4 of 4 pass.",
+        "title": "Stop running a whole-repository git status for every folder listing"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1d75d339-f6b1-4340-ba03-d34e0b79aaf1.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1d75d339-f6b1-4340-ba03-d34e0b79aaf1.json#provenance",
+      "properties": {
+        "createdAt": "2026-11-25T20:19:04.792Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-11-26T09:13:58.787Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1d75d339-f6b1-4340-ba03-d34e0b79aaf1.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1d75d339-f6b1-4340-ba03-d34e0b79aaf1.json#planning%3Atask",
+      "properties": {
+        "placement": "completed",
+        "priority": 2,
+        "purpose": "development",
+        "stage": "implementation"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1d75d339-f6b1-4340-ba03-d34e0b79aaf1.json"
+}

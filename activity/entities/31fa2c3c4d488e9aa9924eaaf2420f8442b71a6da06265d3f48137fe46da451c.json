@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6a079206-d77b-4698-8841-fa285e790338.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6a079206-d77b-4698-8841-fa285e790338.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1737,
+        "description": "User (2026-11-24, annotation on \"Folders Git keeps or ignores\" in Repositories): \"name could be better i feel like and i would like a findings view like we have for component use lit for example. Add a task in queue for that.\"\n\nThe check (commit cb8839f2; rule in Systems/Depth2/Git/Depth2/UnkeptFolders, command check-unkept-folders, declared as `check:folders` with the name \"Folders Git keeps or ignores\" in TheBroccoli's package.json) prints one line per folder and sets its verdict by exit code, so its Check result shows no findings table. The component checks report each finding as a result with its location, which the Check result shows as a findings table.\n\nRelated: per-folder findings need SystemEngineering's result encoding, which the Git contributor can only use once SystemEngineering no longer depends on Git (backlog: \"Run contributed checks such as the folder check under every repository by default\").\n\nDone when the check has a clearer name (agreed with the user) and its Check result lists each folder as a finding with its location, like Components use Lit.\n\n## Done, name to agree (2026-11-25 overnight, commits bf235811, dded3ad3, 2e09d066, merged as cc4ddb3c)\n\n**Proposed name: \"Every folder is known to Git\"** (was \"Folders Git keeps or ignores\"). It states the rule, like \"Components use Lit\", and \"known\" is exact: Git knows a folder when it tracks or lists a file in it, or ignores the folder. \"Every folder is tracked or ignored\" would be wrong, because a folder holding only a file not yet added passes the check but is neither. The code identifiers (`unkeptFolders`, `check-unkept-folders`) and the per-folder messages are left as they are until you agree on the name.\n\nThe Check result now lists each failing folder as a finding: the folder's name, its path as location, and why it fails. Opening one says it is a folder with no code to show.\n\nHow the dependency obstacle was solved:\n- The result contract was already generic. It moved unchanged from SystemEngineering to ProjectTools (Depth0) as `@super-app/project-tools/test-result`, and all 42 importers were updated, without an alias. Git declares project-tools as a dependency.\n- The organisation rule then required SystemEngineering's `Depth2/Browser` to become `Depth1/Browser` and `Depth1/WebComponents` to become `Depth0/WebComponents`. These are pure moves.\n\nChecks: unkept-folders.test.ts, a new check-result-ui test, and `npm run check:folders` passes.\n\n## Name agreed (user, 2026-11-25, commit 37776379)\n\nUser: \"Not happy with the check name you picked, the important part of the check is that it try to avoid leftover empty folder. I suggest naming it \"No empty folder\"\". The check is now \"No empty folder\". Its rule, command, findings and summary say \"empty for Git\" throughout: the EmptyFolders rule, the `check-empty-folders` command, \"This folder is empty for Git: …\" on each finding, and \"No empty folder.\" when it passes. The script stays `check:folders`.",
+        "title": "Rename the folder check and show its folders as findings"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6a079206-d77b-4698-8841-fa285e790338.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6a079206-d77b-4698-8841-fa285e790338.json#provenance",
+      "properties": {
+        "createdAt": "2026-11-24T17:14:20.126Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-11-25T11:46:07.631Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6a079206-d77b-4698-8841-fa285e790338.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6a079206-d77b-4698-8841-fa285e790338.json#planning%3Atask",
+      "properties": {
+        "placement": "completed",
+        "priority": 4,
+        "purpose": "development",
+        "stage": "implementation"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6a079206-d77b-4698-8841-fa285e790338.json"
+}

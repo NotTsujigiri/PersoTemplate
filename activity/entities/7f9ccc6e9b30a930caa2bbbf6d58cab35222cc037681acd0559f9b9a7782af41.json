@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/61acb59b-3801-4e8d-92cc-719104fd0d4f.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/61acb59b-3801-4e8d-92cc-719104fd0d4f.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1488,
+        "description": "## Need (user, 2026-11-22)\n\nDo not rename `check:engine-boundaries` (the original aim of this task, 2026-11-11). Replace the bespoke check with a generic one: what a package may use is declared and checked, through `package.json` where it can express it, otherwise through an allowlist.\n\n**Standard tooling first.** Before building a check, confirm that nothing in standard TypeScript or npm tooling already does this; if something does, use it instead.\n\n## What the current check does\n\n`checkApplicationBoundaries` in ProjectTools (`Systems/Depth0/ProjectTools/application-boundaries.ts`) starts from the browser app and follows its imports up to two hard-coded engine packages. It reports:\n\n1. Browser code using the built-in network functions `fetch`, `XMLHttpRequest`, `EventSource`, `WebSocket` and `sendBeacon` (`:18`, `:48-53`).\n2. Any string containing `/api/`, in browser and server code (`:54`).\n3. Imports it cannot resolve, including dynamic ones (`:36`, `:47`).\n\nIt runs in two places, each with its own copy of the engine package list:\n\n- `scripts/check-engine-boundaries.ts:8`, as `npm run check:engine-boundaries`, part of `build`, `test`, `test:browser` and `check` in the root `package.json`.\n- The browser bundle build, which refuses to bundle on a finding and is the only place the templates' browser entries are checked (`Systems/Depth4/DefaultSuperAppTemplate/Depth0/Template/browser-bundle.ts:102-103`).\n\n## Proposal (not yet accepted)\n\n- **Imports: nothing new.** A package imports only what its `package.json` declares; `check:organisation` reports the rest (`Systems/Depth0/ProjectTools/organisation.ts:120`).\n- **Built-in capabilities: an allowlist.** Built-ins such as `fetch` are never imported, so `package.json` dependencies cannot express them. Each package declares in its own `package.json` the capabilities it may use (for example network access). One generic check reports any use of an undeclared capability, resolving each name with the TypeScript checker so a local variable named `fetch` is not a use. The engine's browser client declares network access; UI packages do not. Both hard-coded engine package lists go.\n- **Drop the `/api/` text match.** It guesses routes by name and misses any other name.\n- **Owner: the TypeScript contributor** (`Systems/Depth3/TypeScript`, user's suggestion), which already owns TypeScript analysis. It reports findings in SystemEngineering's result format. The rule leaves ProjectTools.\n- **Other repositories** run the same check in their own builds, as they do for `check:organisation`, so the browser bundle no longer checks at startup.\n- **Removed:** `scripts/check-engine-boundaries.ts`, `check:engine-boundaries` and its uses in the root scripts, `application-boundaries.ts` and its test, and the bundle-time call.\n\n## Dependency direction (user, 2026-11-22)\n\n\"SystemEngineering should not depend on typescript contributor.\"\n\nToday SystemEngineering uses it only for the TypeScript file glyph (`Systems/Depth4/SystemEngineering/Depth2/Browser/repository-glyphs.ts:5`, `:17`); Json is in the same situation. Removing both is the prerequisite task \"Stop SystemEngineering depending on the TypeScript and Json contributors\".\n\nOnce that is done, the TypeScript contributor can depend on SystemEngineering and report findings in SystemEngineering's result format directly; it moves above SystemEngineering (Depth5). Only Application, ApplicationTests and the root depend on it, so no cycle appears.",
+        "title": "Replace the engine boundary check with a generic capability allowlist"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/61acb59b-3801-4e8d-92cc-719104fd0d4f.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/61acb59b-3801-4e8d-92cc-719104fd0d4f.json#provenance",
+      "properties": {
+        "createdAt": "2026-11-11T18:10:21.256Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-11-25T18:50:46.289Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/61acb59b-3801-4e8d-92cc-719104fd0d4f.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/61acb59b-3801-4e8d-92cc-719104fd0d4f.json#planning%3Atask",
+      "properties": {
+        "placement": "backlog",
+        "priority": "inherit",
+        "purpose": "development",
+        "stage": "design"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/61acb59b-3801-4e8d-92cc-719104fd0d4f.json"
+}

@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a1708cfe-7679-4a76-a2da-dbc452c27cdb.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a1708cfe-7679-4a76-a2da-dbc452c27cdb.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1842,
+        "description": "User (2026-11-25): \"another task to backlog a need analysis task around the fact that currently its hard for me to track which task has open question.\"\n\nToday open questions live as prose inside task descriptions: a \"Needs you\" or \"Your decision\" paragraph in an agent's Done note, an \"Open questions\" section, or a note saying a task is blocked on the user. The Activity board doesn't show which tasks have them, and nothing tells an answered question from an open one. Examples from 2026-11-25:\n- the tray dependency choice (10d744b8);\n- the one-time actor record rewrite (9cc67e21);\n- language support for older diff versions (36ae8692);\n- the virtual-list dependency (af23af5b);\n- the folder check's name (6a079206);\n- the questions deferred on \"Remove task transitions\" (3779816b).\n\nNeed analysis with the user: what makes a question \"open\" and who it waits on, where the user wants to see open questions (board, task, a list across tasks), how a question gets answered and closed, and how this relates to Inputs, reviews and the Waiting placement that exist today.",
+        "title": "Analyze how to see which tasks have open questions"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a1708cfe-7679-4a76-a2da-dbc452c27cdb.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a1708cfe-7679-4a76-a2da-dbc452c27cdb.json#provenance",
+      "properties": {
+        "createdAt": "2026-11-25T11:38:19.632Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-11-25T18:50:46.288Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a1708cfe-7679-4a76-a2da-dbc452c27cdb.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a1708cfe-7679-4a76-a2da-dbc452c27cdb.json#planning%3Atask",
+      "properties": {
+        "placement": "backlog",
+        "priority": 1,
+        "purpose": "development",
+        "stage": "need-analysis"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a1708cfe-7679-4a76-a2da-dbc452c27cdb.json"
+}

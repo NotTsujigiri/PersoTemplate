@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b18a289c-1596-4be6-949c-d17db3e0b71a.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b18a289c-1596-4be6-949c-d17db3e0b71a.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1735,
+        "description": "User (2026-11-24, annotation on the Check result view): \"elapsed time is not shown except in the tooltip when the test run and the tooltip is blinking on elapsed duration. the blinking tooltip is not the only place affected if i remember correctly check run had the same issue. Create a task in queue for that.\"\n\nToday a running result's elapsed time lives only in the status icon's tooltip (`Elapsed: …`, Systems/Depth4/SystemEngineering/Depth2/Browser/result-status.ts:76), and the tooltip blinks as the elapsed time updates. The Check result view and the Check runs table are affected. Related: \"Show the running duration at every nesting level of a check run\" (queued).\n\nDone when a running check shows its elapsed time where its duration shows once finished (Check result and Check runs), kept current, and an open tooltip stays steady while it updates.\n\n## Done (2026-11-25 overnight, commits 77cf400a and 184448d4, merged as 12b6d5c7)\n\nA running check shows its elapsed time where its duration goes once finished: in Check runs, in the Check result's verdict, and in its tests/findings table. All of them use the same shared live element as Check runs. The status icon's tooltip no longer holds the elapsed time. It says when the result started and, once finished, how long it took, so an open tooltip no longer changes or blinks. The spec records that no element is redrawn and no tooltip changes while the time counts.\n\nStill being fixed: the History table, for a run still going (its entries had no start time).\n\n## Follow-up done (2026-11-25, commit 4801be24, merged as b461583a)\n\nThe Check result's History table now counts a running check's time with the same live element. History entries record when the check started.",
+        "title": "Show the elapsed time of a running check in the view, and stop its tooltip from blinking"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b18a289c-1596-4be6-949c-d17db3e0b71a.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b18a289c-1596-4be6-949c-d17db3e0b71a.json#provenance",
+      "properties": {
+        "createdAt": "2026-11-24T17:04:10.449Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-11-25T11:19:05.587Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b18a289c-1596-4be6-949c-d17db3e0b71a.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b18a289c-1596-4be6-949c-d17db3e0b71a.json#planning%3Atask",
+      "properties": {
+        "placement": "completed",
+        "priority": 4,
+        "purpose": "development",
+        "stage": "implementation"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b18a289c-1596-4be6-949c-d17db3e0b71a.json"
+}

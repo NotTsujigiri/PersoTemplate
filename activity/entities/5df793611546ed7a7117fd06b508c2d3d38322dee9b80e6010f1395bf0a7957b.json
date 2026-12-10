@@ -1,0 +1,36 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e2877ea7-af97-4bc1-98dc-48de469b8736.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e2877ea7-af97-4bc1-98dc-48de469b8736.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1713,
+        "description": "Seen while building the providers modal and the model picker (branch improved-agent, commit 5bd1cce8). Listing the access of about 40 providers (operation models:access, ProviderSignIns.access → PiRuntime.providerAccess) takes roughly 10–15 seconds; the modal and the picker's provider names wait for it.\n\nUser, verbatim: \"not a big deal for now you can make an input about it\".",
+        "title": "Provider list in the model picker takes 10–15 seconds to load"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e2877ea7-af97-4bc1-98dc-48de469b8736.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e2877ea7-af97-4bc1-98dc-48de469b8736.json#provenance",
+      "properties": {
+        "createdAt": "2026-11-23T20:32:14.330Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-11-23T20:32:14.616Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e2877ea7-af97-4bc1-98dc-48de469b8736.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e2877ea7-af97-4bc1-98dc-48de469b8736.json#planning%3Ainput",
+      "properties": {
+        "meaning": "issue",
+        "processing": "unprocessed"
+      },
+      "typeId": "planning:input"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e2877ea7-af97-4bc1-98dc-48de469b8736.json"
+}

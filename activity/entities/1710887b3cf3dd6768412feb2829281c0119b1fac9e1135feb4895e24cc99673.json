@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/831cdaa9-acef-4ae6-9af3-07fc7b3d535a.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/831cdaa9-acef-4ae6-9af3-07fc7b3d535a.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1175,
+        "description": "Immutable attached evidence",
+        "title": "review-decisions-without-start-pause.json"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/831cdaa9-acef-4ae6-9af3-07fc7b3d535a.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/831cdaa9-acef-4ae6-9af3-07fc7b3d535a.json#provenance",
+      "properties": {
+        "createdAt": "2026-10-26T07:22:14.378Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-agent-codex.json",
+        "updatedAt": "2026-10-26T07:22:14.600Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-agent-codex.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/831cdaa9-acef-4ae6-9af3-07fc7b3d535a.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/831cdaa9-acef-4ae6-9af3-07fc7b3d535a.json#planning%3Aevidence",
+      "properties": {
+        "artifact": {
+          "hash": "457f8f2ac1cf7010103f9ca1daa4b9bb23a86ff1be31f36a72a7369d85730083",
+          "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/457f8f2ac1cf7010103f9ca1daa4b9bb23a86ff1be31f36a72a7369d85730083",
+          "mime": "application/json",
+          "size": 512
+        }
+      },
+      "typeId": "planning:evidence"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/831cdaa9-acef-4ae6-9af3-07fc7b3d535a.json"
+}

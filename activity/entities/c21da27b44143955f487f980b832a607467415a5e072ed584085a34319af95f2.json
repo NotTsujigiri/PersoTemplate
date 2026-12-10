@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/14a26c2f-0ec7-4847-a094-a29667140818.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/14a26c2f-0ec7-4847-a094-a29667140818.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1895,
+        "description": "User (2026-11-25), on the Work view dropdown at the top of a view panel (showing \"Repositories\", 128 px wide, beside the filter and expansion buttons): \"add a task in backlog to make a test of switching the view dropdown from text to icon when collapsed. It take too much width right now.\"\n\nThe dropdown is a `select` in each view panel's toolbar (`relational-ui-view-toolbar`, RelationalUi). It picks what the panel shows: Buildspace, Activity board, Graph editor, Repositories, Preview, and in other panels the detail, diff and changed-files views. Closed, it shows the chosen view's name, so it takes a name's width away from the panel's tools.\n\nA trial for the user to judge, not a decided change: while closed, the dropdown shows only the chosen view's icon (with its name in the tooltip and accessible name). Opened, the list shows each view's icon and name. Done when every view panel's dropdown works this way, each view has an icon from the shared icon set, keyboard and wheel use behave as before, and screenshots show toolbars before and after for the user to decide whether to keep it.\n\n## Done (2026-11-28, commit 197ff408, merged as ba7197c2 — trial live for user review)\n\n1. **Mandatory shared view icons (`IconNames/names.ts`, `Icon/icon.ts`, `ViewDiscovery/index.ts`):** Every `ViewDescriptor` now declares a validated `icon: RelationalUiIconName` across `SystemEngineering`, `RelationalUi`, `Harness`, and `DefaultSuperAppTemplate`.\n2. **Icon-only closed `ViewToolbarElement` (`Systems/Depth3/RelationalUi/Depth3/ViewToolbar/index.ts`):** Closed trigger renders only `<relational-ui-icon>` + chevron (`46px × 28px`, vs. ~128px previously), exposes `\"<toolbar>: <view>\"` in `aria-label` and `active.help` in `aria-description`, shows bold view title + help description in `<relational-ui-tooltip>` when closed, and opens `<relational-ui-menu>` showing radio checkmark, icon, and view label with deterministic keyboard focus and wheel stepping.\n3. **Toolbar width impact:** On Activity board + Node editor and Graph editor, compact view triggers keep right-side toolbar controls (such as Node editor Delete and Graph editor mode radios) visible without clipping.\n\nVerified across `303/303` `RelationalUi` unit tests, `32/32` `RelationalUi` browser tests, `dropdown-and-toolbar-ui.spec.ts`, and migrated `ApplicationTests` specs (`view-toolbar.test-support.ts`), with before/after screenshots recorded for user judgment (`before-work-repositories-desktop.png` / `after-work-repositories-desktop.png`, `after-work-repositories-open-menu.png`, `before-work-activity-board.png` / `after-work-activity-board.png`, `before-work-graph-editor.png` / `after-work-graph-editor.png`).\n\n## User feedback on open dropdown checkmark (2026-11-28)\n\n\"i don't like the check mark to show which view is currently shown. it take width for the whole column and since we already have an icon for the view its confusing and its goes against how we show selection across other views. Add a task in backlog for that. (this apply to all dropdowns).\" — tracked as a separate Backlog task across all dropdowns.",
+        "title": "Try showing a view's dropdown as an icon while it is closed"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/14a26c2f-0ec7-4847-a094-a29667140818.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/14a26c2f-0ec7-4847-a094-a29667140818.json#provenance",
+      "properties": {
+        "createdAt": "2026-11-25T14:28:06.854Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-11-28T13:46:49.463Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/14a26c2f-0ec7-4847-a094-a29667140818.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/14a26c2f-0ec7-4847-a094-a29667140818.json#planning%3Atask",
+      "properties": {
+        "placement": "completed",
+        "priority": 3,
+        "purpose": "development",
+        "stage": "implementation"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/14a26c2f-0ec7-4847-a094-a29667140818.json"
+}

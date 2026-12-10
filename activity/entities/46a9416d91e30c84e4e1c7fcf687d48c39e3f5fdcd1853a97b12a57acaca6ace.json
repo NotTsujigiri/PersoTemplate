@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6c4df12b-0c0d-4b4a-bd01-eb543108de62.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6c4df12b-0c0d-4b4a-bd01-eb543108de62.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 2494,
+        "description": "Fix two `Repositories` & `Text editor` diff/Git issues reported by the user:\n\n1. **Switching `Text editor` from `Source` to `Side-by-side` (or `Inline`) diff fails with `\"File is not part of this selection.\"` (`Systems/Depth6/EngineeringHarness/Depth1/Browser/hub.ts:1128-1145`, `Systems/Depth3/Git/Depth1/Repository/index.ts:586`):**\n   - **Bug-fixing path:** Reproduce first with deterministic tests covering switching `Text editor`'s display mode from `Source` to `Side-by-side` (and `Inline`) diff on **both** an unchanged tracked file (e.g. `check-coverage-view.ts` when clean in the working tree) and a modified/untracked file in `Repositories`.\n   - In `GitRepository.selection` (`Systems/Depth3/Git/Depth1/Repository/index.ts:575-595`), when `mode === 'worktree'` (or `staged`) is queried for a specific `file` that exists in the repository/worktree and simply has zero diff changes in that scope, return an empty/unchanged file diff (`before === after`, zero `add`/`del` lines) instead of throwing `Error(\"File is not part of this selection.\")` (only throw when the file genuinely does not exist in either `HEAD` or the working tree, or in an explicit `commit`/`range` where it wasn't touched if appropriate — though even in `Repositories > Text editor`, switching to Side-by-side diff on a valid file must render its side-by-side comparison cleanly instead of `#pane-4` error text!). Also verify path normalization so changed files never miss `selection`.\n\n2. **Drop `\" changed\"` / `\" changed files\"` text suffix in `Repositories` `Git` column (`Systems/Depth5/SystemEngineering/Depth1/Browser/repositories-view.ts:1211-1215`):**\n   - Change repository and folder `Git` count badge labels from `` `${count} changed` `` to bare `` `${count}` `` (e.g. `962` instead of `962 changed`, which truncates to `962 chan...` and wastes horizontal width), while keeping the full `\"962 changed files\"` explanation in the `<relational-ui-tooltip>`.\n   - Update `repositories-navigation-ui.spec.ts` / unit tests accordingly (`--workers=1`).",
+        "title": "Fix Text editor side-by-side diff switching and show bare counts in Repositories Git column"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6c4df12b-0c0d-4b4a-bd01-eb543108de62.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6c4df12b-0c0d-4b4a-bd01-eb543108de62.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-06T19:11:12.818Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-06T21:16:49.303Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6c4df12b-0c0d-4b4a-bd01-eb543108de62.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6c4df12b-0c0d-4b4a-bd01-eb543108de62.json#planning%3Atask",
+      "properties": {
+        "placement": "completed",
+        "priority": 1,
+        "purpose": "development",
+        "stage": "implementation"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6c4df12b-0c0d-4b4a-bd01-eb543108de62.json"
+}

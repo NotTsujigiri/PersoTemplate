@@ -1,0 +1,36 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ec1c6eb4-7e25-48af-8bd9-07a7bac9eb1c.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ec1c6eb4-7e25-48af-8bd9-07a7bac9eb1c.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 2160,
+        "description": "Expression numbers in TextEditor Expression mode currently bind left-click to expand/collapse evaluation steps and middle-click (auxclick button 1, with mousedown preventDefault to suppress browser pan-scrolling) to inspect sub-expression coverage.\n\nWhen configurable action shortcuts and the accessibility pass are implemented, provide a configurable keyboard/pointer shortcut and non-middle-click accessible trigger for sub-expression coverage inspection so trackpad and keyboard-only workflows do not depend on a physical middle mouse button.",
+        "title": "Provide configurable shortcut and accessible trigger for middle-click sub-expression coverage inspection"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ec1c6eb4-7e25-48af-8bd9-07a7bac9eb1c.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ec1c6eb4-7e25-48af-8bd9-07a7bac9eb1c.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-01T17:08:06.618Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-01T17:08:07.024Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ec1c6eb4-7e25-48af-8bd9-07a7bac9eb1c.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ec1c6eb4-7e25-48af-8bd9-07a7bac9eb1c.json#planning%3Ainput",
+      "properties": {
+        "meaning": "feedback",
+        "processing": "unprocessed"
+      },
+      "typeId": "planning:input"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ec1c6eb4-7e25-48af-8bd9-07a7bac9eb1c.json"
+}

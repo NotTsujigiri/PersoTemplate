@@ -1,0 +1,36 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/876b5508-d833-4441-b103-07fd97ca58f9.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/876b5508-d833-4441-b103-07fd97ca58f9.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 724,
+        "description": "- Reproduced in zbuildspace-ui.spec.ts: configure and run checks for three repository roots; only one Passed icon appears.\n- Expected: all three selected roots expose their completed results; investigate execution versus result projection before changing behavior.",
+        "title": "Three-repository check run shows only one Passed result"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/876b5508-d833-4441-b103-07fd97ca58f9.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/876b5508-d833-4441-b103-07fd97ca58f9.json#provenance",
+      "properties": {
+        "createdAt": "2026-10-19T01:45:09.069Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-agent-codex.json",
+        "updatedAt": "2026-10-20T01:53:47.642Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-agent-codex.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/876b5508-d833-4441-b103-07fd97ca58f9.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/876b5508-d833-4441-b103-07fd97ca58f9.json#planning%3Ainput",
+      "properties": {
+        "meaning": "issue",
+        "processing": "unprocessed"
+      },
+      "typeId": "planning:input"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/876b5508-d833-4441-b103-07fd97ca58f9.json"
+}

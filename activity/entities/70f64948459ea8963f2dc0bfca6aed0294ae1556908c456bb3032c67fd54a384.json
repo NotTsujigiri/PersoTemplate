@@ -1,0 +1,36 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6a90004d-9814-4b53-b32f-a9effff00dbf.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6a90004d-9814-4b53-b32f-a9effff00dbf.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 2155,
+        "description": "Observed during `77ff9da2` inside a long-named git worktree (`subagent-Exemplar-API-Blackbox-Check-Worker-self-89e25468-TheBroccoli`, 69-character basename):\n`workingCopyEvidence(root)` in `Systems/Depth0/ProjectTools/broccoli-folder.ts` embeds the full checkout folder basename (`${path.basename(absolute)}-${hash}`), which pushed nested `mkdtemp` paths in `Systems/Depth0/RelationalEngine/Impl/Depth9/Verification/model-inspection.test.ts` to 261 characters and hit Windows 260-char MAX_PATH (`ENAMETOOLONG`). Capping the basename prefix in `workingCopyEvidence` (while retaining the 8-char path hash) would keep evidence paths well under MAX_PATH regardless of worktree folder length.",
+        "title": "Long checkout folder basenames in workingCopyEvidence can exceed Windows 260-char MAX_PATH in deep test mkdtemp paths"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6a90004d-9814-4b53-b32f-a9effff00dbf.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6a90004d-9814-4b53-b32f-a9effff00dbf.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-01T05:00:58.146Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-01T05:00:58.418Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6a90004d-9814-4b53-b32f-a9effff00dbf.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6a90004d-9814-4b53-b32f-a9effff00dbf.json#planning%3Ainput",
+      "properties": {
+        "meaning": "issue",
+        "processing": "unprocessed"
+      },
+      "typeId": "planning:input"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6a90004d-9814-4b53-b32f-a9effff00dbf.json"
+}

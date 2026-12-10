@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/af23af5b-2ac7-4865-9f61-97f5b10e248d.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/af23af5b-2ac7-4865-9f61-97f5b10e248d.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1734,
+        "description": "Left from the virtualization proof of concept (commit fa808740, 2026-11-24): RelationalUi's `<relational-ui-virtual-list>` (Systems/Depth3/RelationalUi/Depth0/VirtualList/virtual-list.ts) draws only the rows near the view, and the DataTable renders through it.\n\nProblem: when the focused row is scrolled far away with the wheel or scrollbar, its element is removed and focus falls to the page body; the arrow keys, Home/End and Enter then do nothing until the person clicks a row again.\n\nUser (2026-11-24): \"you can add a task in queue.\"\n\nDone when the table (and any later virtual-list user such as the Bush) keeps keyboard focus on the same row identity whether or not it is drawn: keys keep working after scrolling away, and focus lands back on the row when it is drawn again, recorded by a browser spec.\n\n## Done, being refined (2026-11-25, commit 62199887, merged as b461583a)\n\nThe virtual list now keeps track of the item holding the keyboard, for the Bush and the DataTable alike. The Bush's own version is removed.\n- While that item is scrolled away, the list holds the keyboard.\n- Arrow keys and Enter act from that row.\n- Focus returns to the row when it is drawn again.\n- A context menu asked for on an undrawn row opens once the row is in view.\n\nThe DataTable component spec records this. The Bush focus scenarios, repository-naming-ui and repository-expand-all-memory-ui pass.\n\nBeing refined now: the focused row stays drawn while scrolled away, the usual virtual-list approach. A screen reader then keeps naming the row instead of \"rowgroup\", and the code that hands focus back can go.\n\n## Keep-drawn approach: needs your dependency decision (2026-11-25)\n\nThe more accessible approach is to keep the focused row drawn while it is scrolled away. Focus then never leaves the row, a screen reader keeps naming it, and the code that hands focus back can go. `@lit-labs/virtualizer` 2.1.1 cannot do this. It only draws exactly the rows in its range, through its `virtualize` directive. It has no hook to add one more row, and its `Virtualizer` class is not exported. Every workaround either loses focus anyway or relies on its private internals.\n\nMaking it possible means replacing the virtualizer with `@tanstack/virtual-core`, whose `rangeExtractor` keeps extra rows drawn, or writing our own virtual list. Until you decide, the merged approach stays: the list holds the keyboard while the row is away, and a screen reader hears the list (\"rowgroup\") instead of the row.",
+        "title": "Keep keyboard focus when the focused row scrolls out of a virtual list"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/af23af5b-2ac7-4865-9f61-97f5b10e248d.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/af23af5b-2ac7-4865-9f61-97f5b10e248d.json#provenance",
+      "properties": {
+        "createdAt": "2026-11-24T16:09:58.771Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-11-25T11:19:05.587Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/af23af5b-2ac7-4865-9f61-97f5b10e248d.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/af23af5b-2ac7-4865-9f61-97f5b10e248d.json#planning%3Atask",
+      "properties": {
+        "placement": "completed",
+        "priority": 4,
+        "purpose": "development",
+        "stage": "implementation"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/af23af5b-2ac7-4865-9f61-97f5b10e248d.json"
+}

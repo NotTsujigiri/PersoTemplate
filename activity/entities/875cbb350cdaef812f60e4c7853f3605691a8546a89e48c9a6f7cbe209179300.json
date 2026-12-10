@@ -1,0 +1,36 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cfa83e6e-33a3-42c0-a332-7ab4d7adeecb.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cfa83e6e-33a3-42c0-a332-7ab4d7adeecb.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 671,
+        "description": "- Start work from Inputs, switch to Feed → Questions while it starts.\n- A completed refresh can update hub data while the visible feed remains empty.\n- Record owner question state and the settled UI; require the question to appear without reopening Feed.",
+        "title": "Feed can omit a question after an intake refresh"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cfa83e6e-33a3-42c0-a332-7ab4d7adeecb.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cfa83e6e-33a3-42c0-a332-7ab4d7adeecb.json#provenance",
+      "properties": {
+        "createdAt": "2026-10-18T12:29:05.495Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-agent-codex.json",
+        "updatedAt": "2026-10-19T05:28:07.949Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-agent-codex.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cfa83e6e-33a3-42c0-a332-7ab4d7adeecb.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cfa83e6e-33a3-42c0-a332-7ab4d7adeecb.json#planning%3Ainput",
+      "properties": {
+        "meaning": "issue",
+        "processing": "unprocessed"
+      },
+      "typeId": "planning:input"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cfa83e6e-33a3-42c0-a332-7ab4d7adeecb.json"
+}

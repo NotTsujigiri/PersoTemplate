@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/845234ca-da9b-4c8d-946e-ee7d49babc26.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/845234ca-da9b-4c8d-946e-ee7d49babc26.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 444,
+        "description": "After the needs session, do several image-generation rounds together with the user to settle the overall structure of the UI editor view within Review → Changes. Seed the mockups from existing views and reusable components. Start with the major working areas, their compact arrangement and how the user moves between editing and reviewing changes.\n\nPresent each round for feedback before generating the next; keep the selected images and feedback durably linked to this task. Refine the structure rather than trying to specify every detail upfront. Conclude with an agreed initial layout and scope that the agent can implement and the user can subsequently review through the editor itself.",
+        "title": "Iterate on the UI editor's overall structure with image generation"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/845234ca-da9b-4c8d-946e-ee7d49babc26.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/845234ca-da9b-4c8d-946e-ee7d49babc26.json#provenance",
+      "properties": {
+        "createdAt": "2026-10-10T09:48:39.965Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-agent-codex.json",
+        "updatedAt": "2026-11-24T19:07:08.796Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/845234ca-da9b-4c8d-946e-ee7d49babc26.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/845234ca-da9b-4c8d-946e-ee7d49babc26.json#planning%3Atask",
+      "properties": {
+        "placement": "completed",
+        "priority": "inherit",
+        "purpose": "design",
+        "stage": "mocking"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/845234ca-da9b-4c8d-946e-ee7d49babc26.json"
+}

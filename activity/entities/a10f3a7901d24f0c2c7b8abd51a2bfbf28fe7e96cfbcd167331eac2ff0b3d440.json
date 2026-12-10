@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/604dfe2d-1b86-4ee1-a8de-f2f8c8aef675.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/604dfe2d-1b86-4ee1-a8de-f2f8c8aef675.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 183,
+        "description": "Immutable attached evidence",
+        "title": "review-guide.md"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/604dfe2d-1b86-4ee1-a8de-f2f8c8aef675.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/604dfe2d-1b86-4ee1-a8de-f2f8c8aef675.json#provenance",
+      "properties": {
+        "createdAt": "2026-09-29T23:44:55.762Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-agent-codex.json",
+        "updatedAt": "2026-11-22T17:20:37.411Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/604dfe2d-1b86-4ee1-a8de-f2f8c8aef675.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/604dfe2d-1b86-4ee1-a8de-f2f8c8aef675.json#planning%3Aevidence",
+      "properties": {
+        "artifact": {
+          "hash": "47b7d848c996df0f0e484fe66430d38c3fd2146526afb82dfc19338ae22471ba",
+          "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/47b7d848c996df0f0e484fe66430d38c3fd2146526afb82dfc19338ae22471ba",
+          "mime": "text/markdown",
+          "size": 3456
+        }
+      },
+      "typeId": "planning:evidence"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/604dfe2d-1b86-4ee1-a8de-f2f8c8aef675.json"
+}

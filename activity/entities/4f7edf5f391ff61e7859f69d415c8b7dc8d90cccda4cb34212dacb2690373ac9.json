@@ -1,0 +1,37 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/46f2b39f-cfef-4c71-9e32-3d9656d50972.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/46f2b39f-cfef-4c71-9e32-3d9656d50972.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "description": "Inputs / Active / Closed. Active has independently scrollable Waiting / In progress / Queued / Backlog with splitters. New/Later/time grouping where agreed, explicit acknowledgement resets on update, recency-only time groups, inherited optional priority elsewhere. Compact two-row cards with creator avatar, input disposition/type, task stage and priority controls. Reusable typed query/autocomplete with saved flat queries, same-width popup and collapsed toolbar search.",
+        "title": "Deliver the accepted Activity board and query experience"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/46f2b39f-cfef-4c71-9e32-3d9656d50972.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/46f2b39f-cfef-4c71-9e32-3d9656d50972.json#provenance",
+      "properties": {
+        "createdAt": "2026-09-29T21:48:38.020Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-agent-codex.json",
+        "updatedAt": "2026-11-22T16:10:33.806Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/46f2b39f-cfef-4c71-9e32-3d9656d50972.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/46f2b39f-cfef-4c71-9e32-3d9656d50972.json#planning%3Atask",
+      "properties": {
+        "placement": "completed",
+        "priority": "inherit",
+        "purpose": "development",
+        "stage": "implementation"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/46f2b39f-cfef-4c71-9e32-3d9656d50972.json"
+}

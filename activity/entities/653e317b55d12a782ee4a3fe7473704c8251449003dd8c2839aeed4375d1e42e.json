@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/69fab41b-6152-43ac-9350-d165007bd768.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/69fab41b-6152-43ac-9350-d165007bd768.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 2408,
+        "description": "## User review feedback (on `TextEditor` left `Coverage` gutter indicator)\n> \"having the opaqueleft border doesn't bring much value for the coverage column over just the icon + color.\"\n\n## Scope (`Systems/Depth3/RelationalUi/Depth5/TextEditor/styles.ts:149-153`)\n- Remove `border-left: 3px solid ...` / `border-left: 3px dashed ...` (and any `inset 3px 0 0` left-border stripe on `.text-editor-coverage-indicator`) in `Systems/Depth3/RelationalUi/Depth5/TextEditor/styles.ts:149-153` so the `Coverage` gutter column cell communicates state cleanly via its icon and color without the opaque left border.\n- Verify in unit tests and light/dark Playwright screenshots. (Do not alter inline `.text-editor-color-line` coverage background rules yet — inline/sub-line range styling vs. git diff is under active design discussion with the user.)",
+        "title": "Remove opaque left border from TextEditor coverage gutter column indicators"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/69fab41b-6152-43ac-9350-d165007bd768.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/69fab41b-6152-43ac-9350-d165007bd768.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-04T13:32:08.054Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-04T15:00:07.189Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/69fab41b-6152-43ac-9350-d165007bd768.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/69fab41b-6152-43ac-9350-d165007bd768.json#planning%3Atask",
+      "properties": {
+        "placement": "completed",
+        "priority": 1,
+        "purpose": "development",
+        "stage": "verification"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/69fab41b-6152-43ac-9350-d165007bd768.json"
+}

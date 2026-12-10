@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/fd99df43-0a97-48d2-9226-766a8be3b5b2.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/fd99df43-0a97-48d2-9226-766a8be3b5b2.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 2002,
+        "description": "User (2026-11-27), pointing at `select[aria-label=\"Task activity type\"]` (`select.task-stage`) on an Activity board card in Antigravity's built-in browser:\n\"right now drop down show two drop down arrow icon. It was not the case in claude nor codex but i suspect the full one is the native browser one.\"\n\nScreenshot shows `Implementation ▼` alongside the custom chevron `⌄` on the right.\n\nStarting points to check:\n- `Systems/Depth3/RelationalUi/Depth2/Dropdown/native-dropdown.ts` sets `appearance: none` and a custom SVG chevron `background-image` via `installDropdownStyles(root)`.\n- `Systems/Depth4/SystemEngineering/Depth1/Browser/activity-board.css` sets `.activity-card-metadata .task-stage { background: #314849 }` (shorthand `background`), and newer Chromium/Electron engines may also render a native `::picker-icon` or shadow-root `<select>` indicator if `installDropdownStyles` is not applied in that root or if `appearance` / `::picker-icon` behaves differently.\n- Done when every `<select>` dropdown across the app shows a single consistent dropdown indicator in Chromium/Electron, covered by a browser spec + screenshot check.\n\n## Done (2026-11-28, commit 197ff408, merged as ba7197c2)\n\n1. **Shared CSSOM dropdown styles across document and shadow roots (`Systems/Depth3/RelationalUi/Depth0/DropdownStyles/index.ts`, re-exported by `native-dropdown.ts`):** Enforces `-webkit-appearance: none; appearance: none;` and `::picker-icon { display: none; content: none; }` so newer Chromium/Electron builds never draw a native triangle beside the custom chevron, suppresses duplicate `background-image` inside `.relational-ui-dropdown > select` (which renders `<relational-ui-icon name=\"chevron-down\">`), and installs across both light-DOM and shadow-DOM roots (`ViewToolbarElement`, `SchemaFieldElement`, `CircleGraphElement`, etc.).\n2. **Eliminated CSS `background:` shorthands that wiped or crowded chevrons:** Switched `.task-stage` and `.task-priority` (`activity-board.css`), `.schema-control` (`field-control-styles.ts`), `.super-app-modal-form select` (`navigation.css`), and `button` / `button:hover` (`EngineeringHarness/Depth1/Browser/style.css` + `dropdown.ts`) from `background:` shorthands to `background-color:` with explicit trailing chevron padding (`--activity-select-min-width: 44px` on `.task-priority`), while keeping breadcrumb overlay `<select>`s transparent (`opacity: 0; background-image: none;`).\n\nVerified in `dropdown-and-toolbar-ui.spec.ts`, `modal-dialogs-ui.spec.ts`, and `csp-inline-styles-ui.spec.ts` with inspected screenshots (`after-board-card-selects.png`, `after-node-editor-schema-selects.png`) and computed-style `<select>` audit across views.",
+        "title": "Bug: select dropdowns show two dropdown arrow icons"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/fd99df43-0a97-48d2-9226-766a8be3b5b2.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/fd99df43-0a97-48d2-9226-766a8be3b5b2.json#provenance",
+      "properties": {
+        "createdAt": "2026-11-27T17:35:21.540Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-11-28T15:13:28.313Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/fd99df43-0a97-48d2-9226-766a8be3b5b2.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/fd99df43-0a97-48d2-9226-766a8be3b5b2.json#planning%3Atask",
+      "properties": {
+        "placement": "completed",
+        "priority": 2,
+        "purpose": "development",
+        "stage": "implementation"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/fd99df43-0a97-48d2-9226-766a8be3b5b2.json"
+}

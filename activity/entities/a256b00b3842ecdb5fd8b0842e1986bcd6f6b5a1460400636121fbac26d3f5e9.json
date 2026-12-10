@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9553d9c2-9f10-412d-aab2-f77f22d32252.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9553d9c2-9f10-412d-aab2-f77f22d32252.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1859,
+        "description": "User (2026-11-25), on the splitter system's context panel shown with Alt: \"We have no state in the dropdown to show that a splitter is not following its \\\"prefered size\\\" or that the user adjusted the ratio manually. I would like to have one in the list only when the user adjusted the ratio so i can switch back to the \\\"prefered size\\\" ratio. I would put it between min / max so its easy to reach either in one wheel scroll. Add a task for that in backlog.\"\n\nToday each pane's dropdown in that panel offers Hidden, Min and Max (Systems/Depth3/RelationalUi/Depth3/SplitterSystem/index.ts, around lines 505-560, with the Alt+arrow keys and the wheel stepping through three entries). Dragging a splitter puts the pane in the `weight` mode, which none of these entries shows. Choosing an entry already ends manual sizing along that axis.\n\nDone when:\n- while a pane's ratio was adjusted by hand, its dropdown shows an extra entry between Min and Max, selected, saying the pane is adjusted manually;\n- the entry is absent otherwise;\n- choosing Min or Max (or the preferred size) from it returns the pane to that sizing;\n- one wheel step or Alt+arrow from it reaches Min or Max;\n- the keyboard, wheel and icon sets follow the variable number of entries;\n- a browser spec records the entry appearing after a drag and leaving after a choice.\n\n## Done (2026-11-28, commit 6f03a389, merged as b9a1bb33)\n\nUpdated `SplitterSystem` (`Systems/Depth3/RelationalUi/Depth3/SplitterSystem/index.ts`) so panes in manual `weight` sizing expose `Manual` selected between `Min` and `Max` (`Hidden`, `Min`, `Manual`, `Max`) in the Alt overlay dropdown, absent whenever the pane uses `Hidden`/`Min`/`Max`, with wheel scrolling and Alt+arrow keys stepping directly from `Manual` to `Min` or `Max` in one step. Verified in `splitter-manual-mode-ui.spec.ts` and all `119/119` splitter Playwright specs with inspected screenshots (`manual-dropdown-columns.png`, `manual-dropdown-rows.png`).",
+        "title": "Show a manually adjusted splitter pane in the Alt panel's size dropdown"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9553d9c2-9f10-412d-aab2-f77f22d32252.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9553d9c2-9f10-412d-aab2-f77f22d32252.json#provenance",
+      "properties": {
+        "createdAt": "2026-11-25T12:14:24.791Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-11-28T13:08:43.020Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9553d9c2-9f10-412d-aab2-f77f22d32252.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9553d9c2-9f10-412d-aab2-f77f22d32252.json#planning%3Atask",
+      "properties": {
+        "placement": "completed",
+        "priority": 3,
+        "purpose": "development",
+        "stage": "implementation"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9553d9c2-9f10-412d-aab2-f77f22d32252.json"
+}

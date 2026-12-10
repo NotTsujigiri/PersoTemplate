@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/521e4a26-de49-4b20-af18-314a53ef42cf.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/521e4a26-de49-4b20-af18-314a53ef42cf.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 2419,
+        "description": "## Context (from TextEditor background-conflict discussion, 2026-12-04)\n> \"That were customization as composable predicate come handy, if someone want to see both info he can adjust the predicate so they don't compete while we still can provide default. (referencing filter as code predicate there). diff is already quite intensive to read already however so a dropdown to switch in the mean time solve the issue and stay an extensible solution.\"\n\n## Topics to explore with user\n- Extending `TextEditor`'s toolbar background-mode `DropdownElement` presets (`Diff` | `Coverage` | `None`) into user-composable range-styling predicates (reusing Broccoli's query/predicate language over contributed range attributes, e.g. highlighting `diff = \"add\" && coverage = \"uncovered\"` without visual collision) while keeping sensible 1-click default presets.",
+        "title": "Explore composable predicate rules for combining multi-contributor TextEditor range highlights"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/521e4a26-de49-4b20-af18-314a53ef42cf.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/521e4a26-de49-4b20-af18-314a53ef42cf.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-04T17:25:34.160Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-04T17:25:34.216Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/521e4a26-de49-4b20-af18-314a53ef42cf.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/521e4a26-de49-4b20-af18-314a53ef42cf.json#planning%3Atask",
+      "properties": {
+        "placement": "backlog",
+        "priority": 4,
+        "purpose": "discussion",
+        "stage": "design"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/521e4a26-de49-4b20-af18-314a53ef42cf.json"
+}

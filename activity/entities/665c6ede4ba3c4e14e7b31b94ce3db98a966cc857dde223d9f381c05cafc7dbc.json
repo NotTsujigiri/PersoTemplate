@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e32f59e7-1718-43e1-94b2-34ec712fd191.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e32f59e7-1718-43e1-94b2-34ec712fd191.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 2463,
+        "description": "Holds the remaining open-discussion scrolling mode ideas from `07d327a3` (separate from the inner range column scrollbar component queued in `scrollbar-inner-columns-and-coverage-bg`):\\n- **Pixel mode:** progressive scrolling with mouse-wheel control over slower/faster scrolling.\\n- **Item-range stepping mode:** animated scrolling between consumer-supplied pixel ranges with adjustable speed and switching across overlapping range sets.\\n- **Continuous mode:** automatic scrolling with adjustable patterns (cycling or alternating up/down), composable with pixel and item modes.\\n- Additional consumer use cases for `ScrollAreaElement` / `ScrollbarElement` inner range columns.",
+        "title": "Explore pixel, item-range stepping, and continuous scrolling modes in ScrollArea"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e32f59e7-1718-43e1-94b2-34ec712fd191.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e32f59e7-1718-43e1-94b2-34ec712fd191.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-05T18:38:20.272Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-05T18:38:20.320Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e32f59e7-1718-43e1-94b2-34ec712fd191.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e32f59e7-1718-43e1-94b2-34ec712fd191.json#planning%3Atask",
+      "properties": {
+        "placement": "backlog",
+        "priority": 4,
+        "purpose": "discussion",
+        "stage": "design"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e32f59e7-1718-43e1-94b2-34ec712fd191.json"
+}

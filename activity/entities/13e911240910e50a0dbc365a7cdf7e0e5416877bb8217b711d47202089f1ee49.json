@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0a068fa4-3e4c-4eb5-8ca0-9f922591030f.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0a068fa4-3e4c-4eb5-8ca0-9f922591030f.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1491,
+        "description": "Need (user, 2026-11-12): a full checkpoint takes about 45 minutes, which slows every iteration. After a change, the suite should run only the tests that change can affect, chosen automatically rather than by hand-picked focused runs.\n\nApproach accepted for recording:\n1. Record which source lines each test file executes, for Node tests and browser tests. Reuse the unused browser coverage code in BrowserTestSupport (browser-coverage.ts, browser-coverage-report.ts, coverage values), which records V8 coverage and maps it back to .ts source lines.\n2. Each full run refreshes a map from test file to the source lines it executed, together with the commit it was recorded on.\n3. For a change, diff against that commit and run only the test files whose recorded lines overlap the diff, plus every new or changed test file. Changes coverage cannot see (package.json, lock files, TypeScript and tool configuration, dependency updates) run everything.\n\nDependency: selection is only trustworthy when each test executes the same lines on every run; a timing-dependent test can look unrelated to a change and be wrongly skipped. This is why it belongs to the deterministic test suite work.\n\nRemnants found: a diff-coverage gate scripts/verify-coverage.mjs (added ceefcfb8 on 2026-08-29, deleted a6dfbbe5 on 2026-09-01) overlapped git diff with coverage to enforce thresholds, not to select tests; the browser coverage runner BrowserEndToEndTests/run-browser-coverage.ts was deleted in a0060b54 on 2026-11-05. No earlier test selection from diff and coverage exists in the history.",
+        "title": "Run only the tests a change can affect, using recorded coverage"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0a068fa4-3e4c-4eb5-8ca0-9f922591030f.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0a068fa4-3e4c-4eb5-8ca0-9f922591030f.json#provenance",
+      "properties": {
+        "createdAt": "2026-11-12T09:49:48.007Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-02T04:55:14.160Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-human-user.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0a068fa4-3e4c-4eb5-8ca0-9f922591030f.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0a068fa4-3e4c-4eb5-8ca0-9f922591030f.json#planning%3Atask",
+      "properties": {
+        "placement": "backlog",
+        "priority": 0,
+        "purpose": "development",
+        "stage": "need-analysis"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0a068fa4-3e4c-4eb5-8ca0-9f922591030f.json"
+}

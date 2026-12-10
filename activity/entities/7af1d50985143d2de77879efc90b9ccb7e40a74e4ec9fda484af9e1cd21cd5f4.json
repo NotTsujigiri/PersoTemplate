@@ -1,0 +1,50 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ed4776b6-60a9-4b62-9757-5e3e94208670.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ed4776b6-60a9-4b62-9757-5e3e94208670.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 347,
+        "description": "",
+        "title": "Captured from your planning-review discussion: Allow reviews at specific points and continue only work not blocked by the checkpoint."
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ed4776b6-60a9-4b62-9757-5e3e94208670.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ed4776b6-60a9-4b62-9757-5e3e94208670.json#provenance",
+      "properties": {
+        "createdAt": "2026-10-06T14:03:46.249Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-agent-codex.json",
+        "updatedAt": "2026-11-22T17:20:37.411Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ed4776b6-60a9-4b62-9757-5e3e94208670.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ed4776b6-60a9-4b62-9757-5e3e94208670.json#planning%3Ainput",
+      "properties": {
+        "anchor": {
+          "taskId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6fa07e86-cb37-4976-a9d9-a669d3eaf8ed.json",
+          "taskTitle": "Review boundary and enforcement"
+        },
+        "discussion": {
+          "closed": true,
+          "rootId": null
+        },
+        "meaning": "feedback",
+        "processing": "unprocessed",
+        "rows": [
+          {
+            "kind": "explain",
+            "text": "Captured from your planning-review discussion: Allow reviews at specific points and continue only work not blocked by the checkpoint."
+          }
+        ]
+      },
+      "typeId": "planning:input"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ed4776b6-60a9-4b62-9757-5e3e94208670.json"
+}

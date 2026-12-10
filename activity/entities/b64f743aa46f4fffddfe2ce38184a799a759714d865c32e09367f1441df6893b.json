@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3ec30bfc-972c-4472-b4cc-9e86ba913068.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3ec30bfc-972c-4472-b4cc-9e86ba913068.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 2529,
+        "description": "Reported on `PersoTemplate/.buildspace` in `Repositories`: when expanding `../Perso/PersoTemplate/.buildspace` for the first time (and applicable to other lazy-loaded folders containing changed descendants), deeper modified/versioned descendants briefly appear directly nested as immediate children of `.buildspace` for a few frames (producing a visible color flash) before intermediate folders settle.\n\nFollow `.agents/skills/bug-fixing/SKILL.md` (timing/async state defect — reproduce first in a deterministic test controlling `loadFiles` resolution):\n- Diagnose why preloaded changed descendant files (e.g. `.buildspace/graph/entities/*.json`) are temporarily attached directly under an expanding ancestor directory before `loadFiles` resolves.\n- Ensure intermediate directory rows (`graph`, `entities`, etc.) are always synthesized consistently from frame 0 so deep descendants never appear as direct children of an ancestor folder during lazy directory expansion.\n- Verify with exact before/after tree-row assertions across the pending `loadFiles` interval and Playwright check.\n\n## Done (`16e51160b`)\n- Added `beforeExpand` and `busy` support to `BushElement` (`Systems/Depth3/RelationalUi/Depth4/Bush/bush.ts`) so expanding an `unlisted` folder keeps it collapsed with `aria-busy=\"true\"` until `loadFiles` settles in `RepositoriesViewElement` (`Systems/Depth5/SystemEngineering/Depth1/Browser/repositories-view.ts`), including across `expandSubtrees`, `showLevels`, `collapseSubtrees`, and retained startup restoration.\n- Guarded synthesized folder `deleted` status with `!unlistedAncestor(...)` in `enrich()` (while preserving genuinely deleted folders like `.removed`) and added `missingSubfolderSource` rebuild handling in `takeListing()`.\n- Added Happy-DOM gating tests in `repository-lazy-expansion.test.ts` (`3/3`) and Playwright DOM/rAF/`MutationObserver` frame-probe + screenshot tests in `repository-lazy-expansion-flash-ui.spec.ts` (`2/2`), verified across related `SystemEngineering` unit (`17/17`) and Playwright (`repository-*` + `bush*`) checks with dark screenshots inspected.",
+        "title": "Eliminate transient direct-descendant flash when expanding lazy folders in Repositories"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3ec30bfc-972c-4472-b4cc-9e86ba913068.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3ec30bfc-972c-4472-b4cc-9e86ba913068.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-07T14:37:20.825Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-07T15:48:01.531Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3ec30bfc-972c-4472-b4cc-9e86ba913068.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3ec30bfc-972c-4472-b4cc-9e86ba913068.json#planning%3Atask",
+      "properties": {
+        "placement": "completed",
+        "priority": 1,
+        "purpose": "development",
+        "stage": "implementation"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3ec30bfc-972c-4472-b4cc-9e86ba913068.json"
+}

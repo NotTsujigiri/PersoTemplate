@@ -1,0 +1,47 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cd186509-f8fb-4eaf-a434-693574ef2983.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cd186509-f8fb-4eaf-a434-693574ef2983.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 340,
+        "description": "",
+        "title": "Addressed in this iteration: the plan is reviewed against immutable revision 333. Changes offers a changed-task picker and compares description, purpose, stage,"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cd186509-f8fb-4eaf-a434-693574ef2983.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cd186509-f8fb-4eaf-a434-693574ef2983.json#provenance",
+      "properties": {
+        "createdAt": "2026-10-06T14:02:04.025Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-agent-codex.json",
+        "updatedAt": "2026-10-06T14:02:04.149Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-agent-codex.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cd186509-f8fb-4eaf-a434-693574ef2983.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cd186509-f8fb-4eaf-a434-693574ef2983.json#planning%3Ainput",
+      "properties": {
+        "anchor": null,
+        "discussion": {
+          "closed": false,
+          "rootId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/75d5e0ed-9d41-4c54-b2df-f03a412b3aa9.json"
+        },
+        "meaning": "feedback",
+        "processing": "unprocessed",
+        "rows": [
+          {
+            "kind": "explain",
+            "text": "Addressed in this iteration: the plan is reviewed against immutable revision 333. Changes offers a changed-task picker and compares description, purpose, stage, parent, prerequisites and reviewer requirements. Whole task and whole-plan selection remain available."
+          }
+        ]
+      },
+      "typeId": "planning:input"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cd186509-f8fb-4eaf-a434-693574ef2983.json"
+}

@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/90512430-bcda-4394-acd7-926b4d973120.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/90512430-bcda-4394-acd7-926b4d973120.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 2521,
+        "description": "User feedback on `PersoTemplate::.buildspace/graph/entities/62f9c7f5df29a5adebadf6c524dc213df2b0c4308f6667319d39a2d3eeb58b6d.json`: opening a file with `Inline diff` or `Side by side diff` (both via the `Modified` badge in `Repositories` and via switching diff display modes in `Text editor`) takes far too long even for small files.\n\nDiagnostic & implementation brief (follow `.agents/skills/bug-fixing/SKILL.md` — measure & reproduce timing on a repository with hundreds of modified/untracked `.buildspace/graph/entities/*.json` files before fixing):\n1. Measure end-to-end segment timings across both user paths:\n   - Path A (`Repositories` `Modified` badge -> `repositoryGit` with `initialWorkingTreeFile` in `Systems/Depth5/SystemEngineering/Depth1/Browser/repository-git.ts`): `repositoryGit` currently awaits full `git.history` (which computes commit graph + working-tree `--raw --numstat` + `#untrackedLines` reading hundreds of untracked files across the repo) before opening `initialWorkingTreeFile`'s diff. Load and render `initialWorkingTreeFile`'s single-file diff (`git.diff` + `changeEditor`) immediately without blocking on `git.history`.\n   - Path B (`Text editor` `viewer=code` switching to `Inline diff` or `Side by side diff` in `hub.ts` -> `workspace.selection` -> `changeEditor` in `Systems/Depth5/SystemEngineering/Depth1/Browser/change-editor.ts` + `GitRepository.selection` in `Systems/Depth3/Git/Depth1/Repository/index.ts` + `TextEditorElement`):\n     - Inspect server `workspace.selection` / `git.diff` and `GitRepository.#fileDiff` to eliminate redundant serial `git` subprocess spawns or whole-repo scans when inspecting a single file.\n     - Inspect `changeEditor` (`change-editor.ts:70-75`) and `hub.ts`: eliminate duplicate `filesystem.read` round-trips when current file content is already loaded, avoid blocking diff first paint on slow `serviceEngine()` / workspace-wide JSON/TS LSP initialization (attach or keep language support asynchronously / reuse document session across `No diff` <-> `Inline diff` <-> `Side by side diff`), and verify `TextEditorElement` (`inline` / `split`) renders small file diffs instantaneously even in large dirty repositories.\n2. Add deterministic regression tests (including verifying single-file diff does not scan unrelated working-tree/untracked files and opens promptly) + focused Playwright verification on both entrypoints.",
+        "title": "Make opening file diffs (Inline diff, Side by side diff, and Git badge) fast"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/90512430-bcda-4394-acd7-926b4d973120.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/90512430-bcda-4394-acd7-926b4d973120.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-06T23:30:34.445Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-07T00:48:35.166Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/90512430-bcda-4394-acd7-926b4d973120.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/90512430-bcda-4394-acd7-926b4d973120.json#planning%3Atask",
+      "properties": {
+        "placement": "completed",
+        "priority": 1,
+        "purpose": "development",
+        "stage": "implementation"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/90512430-bcda-4394-acd7-926b4d973120.json"
+}

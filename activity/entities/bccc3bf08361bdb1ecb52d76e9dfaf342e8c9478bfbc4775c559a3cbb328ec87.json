@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2a4e28f4-5dcf-483d-a26b-ecf79b206c84.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2a4e28f4-5dcf-483d-a26b-ecf79b206c84.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1919,
+        "description": "User (2026-11-25): \"i like being able to stop check while they run but i don't like where you put the button. Add a task in backlog for that.\"\nUser (2026-12-06): \"issue i have fundamentally is that it doesn't have its own column. I think the best approach is to have an action column with some usefull icon button based on the row concerned. I would also give expand / collapsed its own columns as part of the scop of this task. If its clear up all blocker and don't add new one you can queue.\"\n\n## Open Blockers Preventing Blind Queuing (align with DataTable Step 3 `b1f06bcb`)\n1. **`DataTableElement` (`Systems/Depth3/RelationalUi/Depth4/DataTable/index.ts`) couples `expander` and `depth * TREE_INDENT` inside `columns[0]` (`#treeColumn`):**\n   - Giving `Expand / collapse` its own column requires deciding where **tree nesting indentation (`depth * TREE_INDENT`)** lives: does `Run / Check` indent while `Expand / collapse` stays a narrow fixed ~24px chevron column, or does `Expand / collapse` widen with depth? (Must also stay coherent with `Repositories` when ported to `DataTableElement` in `b1f06bcb`.)\n2. **`DataTableElement` utility column chrome:**\n   - Every `TableColumn` currently renders a `<relational-ui-column-heading>` with `minWidth: 65`, sort button, `▾` filter popover button, and resize handle — `DataTableElement` needs compact non-sortable / non-filterable utility columns for narrow `Expand / collapse` and `Actions` columns.\n3. **Exact per-row action buttons in `Check runs` `Actions` column:**\n   - Confirm which icon buttons appear per row kind beyond `Stop` on stoppable running runs (e.g. `Run` / `Update` on `Recommended checks`, `Run` on check rows, `Delete` per finished row vs toolbar).",
+        "title": "Move the Stop control out of the Check runs table's Duration cell"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2a4e28f4-5dcf-483d-a26b-ecf79b206c84.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2a4e28f4-5dcf-483d-a26b-ecf79b206c84.json#provenance",
+      "properties": {
+        "createdAt": "2026-11-25T16:30:58.384Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-06T04:34:13.699Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2a4e28f4-5dcf-483d-a26b-ecf79b206c84.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2a4e28f4-5dcf-483d-a26b-ecf79b206c84.json#planning%3Atask",
+      "properties": {
+        "placement": "backlog",
+        "priority": 3,
+        "purpose": "development",
+        "stage": "design"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2a4e28f4-5dcf-483d-a26b-ecf79b206c84.json"
+}

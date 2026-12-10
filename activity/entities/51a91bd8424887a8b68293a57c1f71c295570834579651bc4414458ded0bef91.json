@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/63953d2b-20ef-4cd6-b1d4-b7bcc0fd0b71.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/63953d2b-20ef-4cd6-b1d4-b7bcc0fd0b71.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1473,
+        "description": "Record each MCP client session as a run, so the work done through one session can be grouped and reviewed together. Needs a stateful MCP endpoint first.",
+        "title": "Treat each MCP session as a run"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/63953d2b-20ef-4cd6-b1d4-b7bcc0fd0b71.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/63953d2b-20ef-4cd6-b1d4-b7bcc0fd0b71.json#provenance",
+      "properties": {
+        "createdAt": "2026-11-10T15:08:29.266Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-11-25T18:50:46.289Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/63953d2b-20ef-4cd6-b1d4-b7bcc0fd0b71.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/63953d2b-20ef-4cd6-b1d4-b7bcc0fd0b71.json#planning%3Atask",
+      "properties": {
+        "placement": "backlog",
+        "priority": "inherit",
+        "purpose": "development",
+        "stage": "need-analysis"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/63953d2b-20ef-4cd6-b1d4-b7bcc0fd0b71.json"
+}

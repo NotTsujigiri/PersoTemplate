@@ -1,0 +1,36 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/627cd278-4f48-47cb-87b4-e5189f3274b2.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/627cd278-4f48-47cb-87b4-e5189f3274b2.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1886,
+        "description": "User (2026-11-25): \"Don't know if it should be an input or a task, will let you make the call but i have the intuition we hare on the weakside on agent steering / inter agent communication considering how it feel like in codex and claude alike and i get the feeling we have work to do on the subjecct UI side at least and potentially agent loop side with PI.\"\n\nRecorded as an input rather than a task: it is an intuition about a weakness, not yet a need with a scope. A need-analysis task can come from it once the user picks it up.\n\nWhat \"steering\" and \"inter-agent communication\" covered today, as experienced in Claude Code:\n- Corrections and new requests sent while an agent works arrive mid-turn.\n- An accidental Escape stops the agent, and a command it was running may have run in part.\n- Subagents report only at the end. They can be sent a follow-up message, but nothing shows their progress or lets the user steer them directly.\n- Work handed between the lead session and its agents goes through written briefs and reports.\n\nUser's reservation: \"i basicaly never user the current chat so its based on my memories of what was prompted to reach chat rather than an actual observation from using it.\" The weakness in the Broccoli's own chat is assumed from what was asked of it, not observed in use. A need analysis should start by using it.",
+        "title": "Agent steering and inter-agent communication feel weak, in the UI and possibly the agent loop"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/627cd278-4f48-47cb-87b4-e5189f3274b2.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/627cd278-4f48-47cb-87b4-e5189f3274b2.json#provenance",
+      "properties": {
+        "createdAt": "2026-11-25T13:56:36.112Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-11-25T13:57:54.059Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/627cd278-4f48-47cb-87b4-e5189f3274b2.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/627cd278-4f48-47cb-87b4-e5189f3274b2.json#planning%3Ainput",
+      "properties": {
+        "meaning": "feedback",
+        "processing": "unprocessed"
+      },
+      "typeId": "planning:input"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/627cd278-4f48-47cb-87b4-e5189f3274b2.json"
+}

@@ -1,0 +1,37 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d0c3bec5-c184-48f4-b006-b7cc4b0cb61a.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d0c3bec5-c184-48f4-b006-b7cc4b0cb61a.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "description": "Seed multiple local repositories, representative board history and long chat through disposable code; normal buildspace/versioning only. Test restart, stale writes, invalid transitions, annotation capture/delivery, agent edit/test/review loop and narrow/fullscreen ergonomics. Deliver review and evidence covering Perso Template, Btr Template and TheBroccoli on existing task timeline. Keep explicit deferred features out of MVP and await user's acceptance.\n\n## Serial acceptance scope\nThis existing integration/demonstration task now contains the earlier implementation records in one dependency chain. Verify their recorded work and remaining feedback before completing this demonstration. The existing planning/chat/annotation review targets this containing task, captures every child, and retains its required reviewer and repository checks. Do not treat regrouping as completion or approval.",
+        "title": "Verify and present the MVP in an ordinary seeded demo buildspace"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d0c3bec5-c184-48f4-b006-b7cc4b0cb61a.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d0c3bec5-c184-48f4-b006-b7cc4b0cb61a.json#provenance",
+      "properties": {
+        "createdAt": "2026-09-29T21:48:38.024Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-agent-codex.json",
+        "updatedAt": "2026-11-22T17:20:37.411Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d0c3bec5-c184-48f4-b006-b7cc4b0cb61a.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d0c3bec5-c184-48f4-b006-b7cc4b0cb61a.json#planning%3Atask",
+      "properties": {
+        "placement": "abandoned",
+        "priority": "inherit",
+        "purpose": "development",
+        "stage": "verification"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d0c3bec5-c184-48f4-b006-b7cc4b0cb61a.json"
+}

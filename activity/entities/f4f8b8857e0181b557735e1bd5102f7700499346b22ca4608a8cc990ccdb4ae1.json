@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b56b1ba8-5bfb-4218-aefa-54e35db7ddd6.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b56b1ba8-5bfb-4218-aefa-54e35db7ddd6.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1428,
+        "description": "The Active column has too many vertically stacked sections: Waiting, In progress, Queued and Backlog, with further New, Later and Acknowledged groups. Headers and split panes consume too much space and leave cramped lists. Reconsider the layout and grouping so the board is enjoyable to browse and manage, including at narrower widths. Preserve the meaning of task states and attention groups; review the proposed presentation before implementing it.",
+        "title": "Rework the Activity board Active column layout"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b56b1ba8-5bfb-4218-aefa-54e35db7ddd6.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b56b1ba8-5bfb-4218-aefa-54e35db7ddd6.json#provenance",
+      "properties": {
+        "createdAt": "2026-11-07T01:04:49.619Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-human-user.json",
+        "updatedAt": "2026-12-01T17:38:02.570Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-human-user.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b56b1ba8-5bfb-4218-aefa-54e35db7ddd6.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b56b1ba8-5bfb-4218-aefa-54e35db7ddd6.json#planning%3Atask",
+      "properties": {
+        "placement": "completed",
+        "priority": 2,
+        "purpose": "design",
+        "stage": "design"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b56b1ba8-5bfb-4218-aefa-54e35db7ddd6.json"
+}

@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/463c3ad0-e843-47aa-a62c-3f7963fb1633.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/463c3ad0-e843-47aa-a62c-3f7963fb1633.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 2119,
+        "description": "User (2026-11-28), annotating `package.json` under `TheBroccoli/Systems/Depth0/RelationalEngine` in `Repositories`:\n\"for some reason package.json has ui editor among its available views which doesn't make much sense in my opinion. add a tsk in backlog for that.\"\n\nRoot cause:\n- `Systems/Depth4/SystemEngineering/ui-editor-workspace.ts:24-37` emits a `UiSourceEntry` for every `git ls-files` entry (`kind: 'component'` or `'source'`), including `package.json`, `.css`, `.md`, etc.\n- `Systems/Depth4/SystemEngineering/Depth1/Browser/repository-composition.ts:107, 120` offers `UI editor` whenever any `UiSourceEntry` exists for the path, without checking `source.kind === 'component'` or file applicability (note `repository-node-ui.spec.ts:11` also currently expects `UI editor` on `model.ts`).\n- Done when non-UI files such as `package.json` never offer `UI editor` and `ui-editor-workspace.ts` / `repository-composition.ts` restrict UI editor candidacy to applicable component sources.",
+        "title": "Stop offering UI editor on non-UI files such as package.json"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/463c3ad0-e843-47aa-a62c-3f7963fb1633.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/463c3ad0-e843-47aa-a62c-3f7963fb1633.json#provenance",
+      "properties": {
+        "createdAt": "2026-11-28T15:39:07.800Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-05T17:08:05.662Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/463c3ad0-e843-47aa-a62c-3f7963fb1633.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/463c3ad0-e843-47aa-a62c-3f7963fb1633.json#planning%3Atask",
+      "properties": {
+        "placement": "completed",
+        "priority": 5,
+        "purpose": "development",
+        "stage": "verification"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/463c3ad0-e843-47aa-a62c-3f7963fb1633.json"
+}

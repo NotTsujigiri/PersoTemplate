@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/de5afa95-7433-49c1-a9ed-0277e9e8431d.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/de5afa95-7433-49c1-a9ed-0277e9e8431d.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 564,
+        "description": "- Fixed in 9733e18: discover active review tasks in the current buildspace through compact paginated reads.\n- The human migration-plan review is available as a destination; existing candidate review delivery still passes.",
+        "title": "Bug: Human review is missing from annotation destinations"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/de5afa95-7433-49c1-a9ed-0277e9e8431d.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/de5afa95-7433-49c1-a9ed-0277e9e8431d.json#provenance",
+      "properties": {
+        "createdAt": "2026-10-17T15:53:51.482Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-agent-codex.json",
+        "updatedAt": "2026-10-19T17:59:41.480Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-agent-codex.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/de5afa95-7433-49c1-a9ed-0277e9e8431d.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/de5afa95-7433-49c1-a9ed-0277e9e8431d.json#planning%3Atask",
+      "properties": {
+        "placement": "completed",
+        "priority": 5,
+        "purpose": "development",
+        "stage": "implementation"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/de5afa95-7433-49c1-a9ed-0277e9e8431d.json"
+}

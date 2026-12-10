@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c68bc902-e607-4ae2-8d5c-cedcff3b7268.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c68bc902-e607-4ae2-8d5c-cedcff3b7268.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1793,
+        "description": "User (2026-11-24): \"add a task in backlog for the git view that allow to get the changed files and the \\\"composed\\\" diff when multi selecting commit (might have some limitation to that by git in the sense that you can't produce a list of changed files + diff for any selection and that ok).\"\n\nToday the Git view reads one commit at a time: `workspace:git-commit` and `workspace:git-diff` (Systems/Depth4/SystemEngineering/workspace-contributor.ts) take a single commit.\n\nWhat the user wants: selecting several commits in the Git log shows the files they changed together and, per file, the diff they make together. Git can combine a contiguous range of commits (the diff from the parent of the oldest to the newest); a selection Git cannot combine (for example commits with gaps whose changes overlap) may be refused with a clear explanation.\n\nDone when a combinable multi-selection shows its changed files and combined diffs in the Git view, and a selection that cannot be combined says why.\n\n## Done (2026-11-28, commit f87bc2f3, merged as 4f2cd1c4)\n\nAdded multi-commit selection (Shift+click range and Ctrl/Cmd+click toggle) in `Systems/Depth4/SystemEngineering/Depth1/Browser/repository-git.ts` backed by `GitRepository.commitRange` and `commitRangeDiff` (`Systems/Depth2/Git` + `workspace-contributor.ts`). Contiguous linear commit chains show their combined changed-file list (net additions/deletions across `oldest^..newest`, or `--root` when the oldest commit has no parent) and per-file combined diff; non-contiguous selections or ranges crossing merge commits explain specifically why Git cannot form a single linear range diff. Verified across `Git` (`14/14`), `git-history.test.ts` (`4/4`), and `repository-git-ui.spec.ts` (`13/13`) with inspected screenshots.",
+        "title": "Show the changed files and the combined diff of several selected commits in the Git view"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c68bc902-e607-4ae2-8d5c-cedcff3b7268.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c68bc902-e607-4ae2-8d5c-cedcff3b7268.json#provenance",
+      "properties": {
+        "createdAt": "2026-11-24T21:31:41.106Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-11-28T13:08:43.020Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c68bc902-e607-4ae2-8d5c-cedcff3b7268.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c68bc902-e607-4ae2-8d5c-cedcff3b7268.json#planning%3Atask",
+      "properties": {
+        "placement": "completed",
+        "priority": 2,
+        "purpose": "development",
+        "stage": "implementation"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c68bc902-e607-4ae2-8d5c-cedcff3b7268.json"
+}

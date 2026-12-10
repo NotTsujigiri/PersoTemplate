@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e25991bf-6dd2-40f9-b8c4-808520b94eec.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e25991bf-6dd2-40f9-b8c4-808520b94eec.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 720,
+        "description": "Rework `Feed` (`7417a291` baseline) into an entity-backed, attention-integrated operation & notification bush with composable conjunctive operation policy rules (`deny | require-decision | inform | allow`) and predicate-mapped local persistence.\n\n## Agreed architecture (user review & design session, 2026-12-02)\n1. **Component composition (`Feed entry` + `Operation execution` + `Attention` relation):**\n   - Every item in `Feed` is a real engine **Entity** carrying:\n     - **`Feed entry` component:** universal temporal properties (`timestamp`, `actor`, `title`/`summary`), participating in our existing **`Actor -> Entity` `Attention` relation** (`New` / `Later` / `Acknowledged` from `7d5b8b58`, plus `Needs decision` when `status === \"awaiting-decision\"`).\n     - **`Operation execution` component** (when the entry is an operation invocation): `operationId`, `parentExecutionId` (hierarchical call bush down to primitive operations), `invokedVia` (extensible contributor ID that bridged the call — **no** closed `channel: \"gui\" | \"mcp\" | \"agent\"` enum!), `effect` (`read | write`), `status` (`awaiting-decision | running | succeeded | failed | declined`), `durationMs`, `inputs`, `outputs`, and a **structured `error` result** (code/kind, message, structured details such as invariant violations, cause/stack).\n     - Historical entity references in `inputs`/`outputs` stay value-captured URI/locator strings (opened on click if resolvable in the current graph, never live `Relation`s onto versioned domain entities).\n2. **`Feed` UI (`DataTable` bush + `EntityEditorElement`, zero bespoke inspector or mode buttons):**\n   - Replace the bespoke `<aside aria-label=\"Transition inspector\">` with **`EntityEditorElement`**.\n   - Enable `tree: true` (bush) via `parentExecutionId` and **drop** the synthetic `Transition` column and all 3 custom toolbar mode buttons (`Operations | All (+ reads) | Needs attention`).\n   - Use `overflow: \"scroll\"` on all columns so columns never silently collapse without a horizontal scrollbar, with atomic filterable/sortable columns (`Time`, `Attention`, `Actor`, `Via`, `Contributor`, `Operation`, `Effect`, `Status`, `Duration`) and component-extensible column projection so non-operation feed entities show `—` on operation-only columns.\n3. **Predicate-mapped persistence & retention (scoped to feed/operation entities first; general consolidation tracked in `cf795442`):**\n   - Express `(should persist, where/format, retention)` via predicates: drop self-observation reads so reading `Feed` never spawns new `Feed` entities; keep routine succeeded `read`s in a bounded in-memory ring buffer; persist `write`s, `failed` calls, and `awaiting-decision` items to a per-buildspace (or app-local when unscoped) non-Git append-only compacted store without silent 600-char string mutilation.\n4. **Composable conjunctive Operation Policy Rules (`deny | require-decision | inform | allow`):**\n   - Granular, reusable predicate rules where **every** matching rule applies (`deny` > `require-decision` > `inform` > `allow`), recording which matching rules gated or flagged the execution.\n   - **Held execution lives on the Broccoli server (decoupled from HTTP socket lifetime):**\n     - **Caller** controls its wait mode (`wait` indefinitely, `waitMs`, or immediate `{ status: \"awaiting-decision\", executionId }` + idempotent `requestId`/`executionId` re-attachment).\n     - **Rule** controls whether user decision is **mandatory** (never auto-expires on MCP/HTTP disconnect — stays `awaiting-decision` in `Feed` until the user invokes `Allow` or `Decline`, even hours later) or has an **explicit timeout** (`timeoutMs` + rule-declared timeout outcome).\n   - `Allow`, `Decline` (with optional reason), `For later`, and `Acknowledge` are exposed as standard **Operations** on the entity.",
+        "title": "Rework Feed as an entity-backed bush with EntityEditor, Attention, and composable operation policy gates"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e25991bf-6dd2-40f9-b8c4-808520b94eec.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e25991bf-6dd2-40f9-b8c4-808520b94eec.json#provenance",
+      "properties": {
+        "createdAt": "2026-10-18T23:56:25.168Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-agent-codex.json",
+        "updatedAt": "2026-12-03T01:22:10.272Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e25991bf-6dd2-40f9-b8c4-808520b94eec.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e25991bf-6dd2-40f9-b8c4-808520b94eec.json#planning%3Atask",
+      "properties": {
+        "placement": "running",
+        "priority": 1,
+        "purpose": "development",
+        "stage": "implementation"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e25991bf-6dd2-40f9-b8c4-808520b94eec.json"
+}

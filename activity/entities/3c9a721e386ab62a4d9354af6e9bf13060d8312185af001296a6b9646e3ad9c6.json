@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/53f366fc-e859-49a5-b1ae-5fcb982dddc9.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/53f366fc-e859-49a5-b1ae-5fcb982dddc9.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 2161,
+        "description": "1. Add an icon button in the Node editor view toolbar (`#pane-4 > relational-ui-view-toolbar` in `Systems/Depth4/SystemEngineering/Depth1/Browser/planning.ts`) that expands/loads (if paginated) and scrolls the Activity board placement group containing the entry currently displayed in the Node editor (or its top-level ancestor task) directly to that selected Activity board entry.\n2. Also ensure deep-link navigation (`?area=timeline&node=<id>`) reveals/scrolls the containing Activity board placement group to the selected entry.",
+        "title": "Scroll Activity board placement group to Node editor entry (toolbar icon button & link navigation)"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/53f366fc-e859-49a5-b1ae-5fcb982dddc9.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/53f366fc-e859-49a5-b1ae-5fcb982dddc9.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-01T17:18:11.323Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-05T17:24:41.031Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/53f366fc-e859-49a5-b1ae-5fcb982dddc9.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/53f366fc-e859-49a5-b1ae-5fcb982dddc9.json#planning%3Atask",
+      "properties": {
+        "placement": "completed",
+        "priority": 4,
+        "purpose": "development",
+        "stage": "verification"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/53f366fc-e859-49a5-b1ae-5fcb982dddc9.json"
+}

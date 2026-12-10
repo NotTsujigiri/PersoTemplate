@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/383db87c-bfb5-4a07-8eaa-8bd8fb17a6f2.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/383db87c-bfb5-4a07-8eaa-8bd8fb17a6f2.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1868,
+        "description": "User (2026-11-25), on the Repositories tree showing chat.css with a plain file icon between TypeScript files: \"cass has no file icon. Add a task in backlog to add one.\"\n\nThe tree picks a file's icon from the file types the engine knows (`readFileTypes` in Systems/Depth4/SystemEngineering/Depth1/Browser/current-repositories.ts, used by `kindIcon` in repositories-view.ts). Each language contribution declares its own file types; nothing declares `.css`, so CSS files fall back to the generic file icon.\n\nDone when `.css` files show a CSS icon in every file tree (Repositories, review files), declared by whichever project owns CSS knowledge rather than by the tree, with a glyph in the shared icon set (Systems/Depth3/RelationalUi/Depth1/Icon/icon.ts). A spec records it.\n\n## Done (2026-11-28, commit 0f2bdf27, merged as dfe974a6)\n\n- Added `CSS_FILE_GLYPH` (`Systems/Depth3/RelationalUi/Depth0/IconNames/glyphs.ts`) and named `css-file` icon (`Systems/Depth3/RelationalUi/Depth1/Icon/icon.ts`), plus `createCssContributor` (`Systems/Depth3/RelationalUi/Depth1/CssContributor/index.ts`) claiming `.css` via `fileTypeNode` and registered in `Systems/Depth6/Application/runtime.ts`.\n- Verified in `css-contributor.test.ts` and `repository-glyphs-ui.spec.ts` across both `Repositories` and `Review Changes` file trees.",
+        "title": "Give CSS files their own icon in file trees"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/383db87c-bfb5-4a07-8eaa-8bd8fb17a6f2.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/383db87c-bfb5-4a07-8eaa-8bd8fb17a6f2.json#provenance",
+      "properties": {
+        "createdAt": "2026-11-25T13:00:16.665Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-11-28T14:12:08.429Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/383db87c-bfb5-4a07-8eaa-8bd8fb17a6f2.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/383db87c-bfb5-4a07-8eaa-8bd8fb17a6f2.json#planning%3Atask",
+      "properties": {
+        "placement": "completed",
+        "priority": 3,
+        "purpose": "development",
+        "stage": "implementation"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/383db87c-bfb5-4a07-8eaa-8bd8fb17a6f2.json"
+}

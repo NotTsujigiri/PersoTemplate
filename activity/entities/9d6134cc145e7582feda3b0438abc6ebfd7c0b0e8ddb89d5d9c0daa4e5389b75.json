@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4693ac84-86e9-4d50-b334-a04de46bb086.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4693ac84-86e9-4d50-b334-a04de46bb086.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 2085,
+        "description": "User (2026-11-28), on `planning_mutate` in the Agent tools panel:\n> \"our tools are calling planning and the view is called activity board. There is clearly multiple vocabulary to talk about the same thing which is not good. While planning is shorter i shy away from it in the past because long term the activity board is not a simple planning tool but a way to manage agents aswell. Add a task in backlog to discuss this subject.\"\n\n## Current vocabulary split\n\n- **UI surface & component labels:** `Activity board`, `Activity board entry` (`activity-board.ts`).\n- **Agent MCP tools, routes, graph IDs, and owning source modules:** `planning_read`, `planning_mutate`, `planning_discuss`, `planning_review`, `planning_checks`, `planning_transfer`, `planning:read`, `graph://planning-...`, `planning.ts`, `planning-store.ts`, `planning-agent-tools.ts`.\n- As the domain encompasses inputs, task lifecycle, reviews, checks, and agent orchestration/management, calling the underlying system `planning` misstates its boundary and forces humans and agents to translate between two names for one concept.\n\n## Points to align on in discussion\n\n1. **Single canonical domain name:** Whether `activity` (or another concise noun that fits both UI labels and tool/API/module identifiers, e.g. `activity_read` / `activity_mutate` vs. `Activity board`) is the right owning term across UI, MCP tools, engine operations, and code modules.\n2. **Clean-break scope & persistence impact:** Aligning tool names, operation routes, component/type IDs, code modules, and (in coordination with `d3efbc35` on persisted graph storage) `graph://planning-...` graph identifiers without leaving aliases behind.",
+        "title": "Discuss unifying planning tool and code naming with Activity board product vocabulary"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4693ac84-86e9-4d50-b334-a04de46bb086.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4693ac84-86e9-4d50-b334-a04de46bb086.json#provenance",
+      "properties": {
+        "createdAt": "2026-11-28T15:13:28.139Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-11-28T19:48:42.003Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4693ac84-86e9-4d50-b334-a04de46bb086.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4693ac84-86e9-4d50-b334-a04de46bb086.json#planning%3Atask",
+      "properties": {
+        "placement": "backlog",
+        "priority": "inherit",
+        "purpose": "discussion",
+        "stage": "need-analysis"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4693ac84-86e9-4d50-b334-a04de46bb086.json"
+}

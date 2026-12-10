@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5b76ec6e-9d63-4091-aff6-4a17e78f14ed.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5b76ec6e-9d63-4091-aff6-4a17e78f14ed.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1478,
+        "description": "Each repository starts its own level: TheBroccoli the default template, BtrTemplate the Btr template, PersoTemplate the personal app used daily. TheBroccoli then depends on no template.\n\nDone (2026-11-12):\n- Node.js: the custom version machinery is removed; all three repositories declare Node.js 24.22.3 in `engines` (TheBroccoli 086098df and 15d73b0f, BtrTemplate 82cf036, PersoTemplate 509cd03).\n- Start and stop: `@super-app/application` offers the `broccoli` command (`broccoli start <entry> [--no-browser]`, `broccoli stop`), used by each repository's `npm start` / `npm stop`. The restart supervisor listens on a local socket; stop asks the application to close itself, so no stale filesystem locks remain. The PowerShell start/stop/service scripts and `Start The Broccoli.cmd` are removed.\n- Private space: `startPrivateApplication` in the application package starts any application with its private space or the recovery view.\n- Data folders: `~/.TheBroccoli/<application>` and `~/.config/TheBroccoli/<application>`. Ports: personal 43130 (MCP 43120), default 43131, btr-organisation 43132. The user's data moved to `~/.TheBroccoli/personal`.\n- Preview and recovery runtimes keep planning in their own store.\n\nCommits: TheBroccoli c40316c9 (with the Backlog column in 656c6694), BtrTemplate fad2ced, PersoTemplate 61560d1.",
+        "title": "Start each template from its own repository"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5b76ec6e-9d63-4091-aff6-4a17e78f14ed.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5b76ec6e-9d63-4091-aff6-4a17e78f14ed.json#provenance",
+      "properties": {
+        "createdAt": "2026-11-11T09:38:08.302Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-11-12T16:06:23.735Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5b76ec6e-9d63-4091-aff6-4a17e78f14ed.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5b76ec6e-9d63-4091-aff6-4a17e78f14ed.json#planning%3Atask",
+      "properties": {
+        "placement": "completed",
+        "priority": "inherit",
+        "purpose": "development",
+        "stage": "verification"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5b76ec6e-9d63-4091-aff6-4a17e78f14ed.json"
+}

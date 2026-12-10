@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a95286e2-566e-4ff4-89d4-701d9e5bcc8d.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a95286e2-566e-4ff4-89d4-701d9e5bcc8d.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 2529,
+        "description": "Follow-up on `4f61ba95` tested on `TheBroccoli::application.ts` (`viewer=code`):\n\n1. **Exact width & range geometry:** When only one gutter column contributes ranges to `<relational-ui-scrollbar>`, the scrollbar is currently wider than the range (`MIN_COLUMNS_SCROLLBAR_PX = 14` vs `DEFAULT_COLUMN_PX = 6`). Make a single range's width plus a small equal horizontal margin on both sides match the scrollbar's single-lane default width (`w_lane`), and compute total scrollbar width as `(number of visible gutter columns capable of contributing ranges * w_lane) + border` (falling back to `1 * w_lane + border` when `0` range-capable gutter columns are visible and scrolling is needed). Ranges becoming wider than 6px is expected and desired; if total width feels too wide, tighten `w_lane`.\n2. **Coherent eager mount (no async layout gap):** Currently the scrollbar only shows/sizes once all columns have received their async data, leaving an awkward gap while gutter columns are already rendered. Reserve and render the scrollbar lanes immediately from the editor's visible range-capable gutter columns on mount before async data arrives.\n3. **Show when visible gutter column contributes 0 ranges even without scroll overflow:** Currently the scrollbar hides if vertical scrolling is not needed and a visible contributing gutter column has 0 ranges (e.g. `Breakpoints` column visible with no breakpoints set). Keep the scrollbar visible whenever at least one visible gutter column can contribute ranges to it, even when 0 ranges are currently active and the document fits without scrolling (only hide when scrolling is not needed AND zero visible gutter columns can contribute ranges).\n\nAdd deterministic unit tests in `Systems/Depth3/RelationalUi/Depth2/Scrollbar/scrollbar.test.ts` and `TextEditor` tests + focused Playwright verification.\n\n## Done (`454f3b26d`)\n- Updated `ScrollbarElement` (`Systems/Depth3/RelationalUi/Depth2/Scrollbar/index.ts`) to `DEFAULT_LANE_PX = 10` + `TRACK_BORDER_PX = 1` (`11px` default/1-lane, `N * 10 + 1`px multi-lane under `border-box`), `gap: 0; padding: 0` on `.columns`, and `1px` symmetric horizontal/vertical margins around `.mark` (`8px` marks inside `10px` lanes), keeping `<relational-ui-scrollbar>` visible whenever `this.columns.length > 0` even with 0 active marks and no overflow.\n- Updated `TextEditorElement` (`Systems/Depth3/RelationalUi/Depth5/TextEditor/index.ts`) to reserve equal-width lanes (`isRangeCapableGutterColumn` excluding `numbers`, plus `changes` whenever `Diff` background is active) eagerly before async `open()`/`folding()`/`expressions()` data resolves.\n- Verified with scoped `tsc` + `check-relational-ui-components`, `31/31` unit tests (`scrollbar.test.ts`, `scroll-area.test.ts`, `coverage-overlay.test.ts`, `inspect-expression.test.ts`, `breakpoints.test.ts`, `fold-persistence.test.ts`, `editor-breakpoints.test.ts`, `editor-coverage.test.ts`), `reveal.browser.spec.ts` (`2/2`), `scrollbar.browser.spec.ts` (`1/1`), and `text-editor-coverage-folds-scrollbar-ui.spec.ts` + `text-editor-contributors-ui.spec.ts` (`2/2`), inspecting dark/light Playwright screenshots.",
+        "title": "Align TextEditor scrollbar lane width, eager mount, and empty-lane visibility"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a95286e2-566e-4ff4-89d4-701d9e5bcc8d.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a95286e2-566e-4ff4-89d4-701d9e5bcc8d.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-07T14:37:20.816Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-07T15:14:57.999Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a95286e2-566e-4ff4-89d4-701d9e5bcc8d.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a95286e2-566e-4ff4-89d4-701d9e5bcc8d.json#planning%3Atask",
+      "properties": {
+        "placement": "completed",
+        "priority": 1,
+        "purpose": "development",
+        "stage": "implementation"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a95286e2-566e-4ff4-89d4-701d9e5bcc8d.json"
+}

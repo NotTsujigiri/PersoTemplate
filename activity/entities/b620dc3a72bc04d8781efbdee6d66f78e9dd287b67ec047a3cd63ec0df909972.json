@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d9f7c18c-f785-4f0d-b4d1-d8fbc2cc7fce.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d9f7c18c-f785-4f0d-b4d1-d8fbc2cc7fce.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1497,
+        "description": "Rework how checks are defined, run and shown in the Broccoli, so that rules can be tried out, kept, and made visible to the user and to agents. The needs are recorded in the need analysis sessions below; the mock shows the intended experience.\n\n## Program (user, 2026-11-19)\n\n**Request (verbatim):**\n\nok after doing the first group i think the direction it outline is that the check body code as the top row will be a constant and bottom row provide view(s) based on the grups.\n\nDon't think its worth spending too much time mocking for each group the bottom row. At this point. We will do that progressively as implementation progresse i think.\n\nI think we need enough prep work on defining what we want overall.\n\nThe way i would move from there.\n\nPrepare a markdown for the feature that summarize everything we covered in a structured manner. With a TOC and with screenshot of what we mocked.\n\nOnce we have this document i will go over it (will not read it fully but just check that it make sense so you have a big responsability / ownership there to make it good because i will not spend the time to double check your work).\n\nThen we will provide this to a subagent with a relatively clean context so it propose a high level plan on how to implement this feature in a second markdown with the main focus be the list of task and which contributor receive what ? do we need external dependencies ? do we need new contributor ? what do we clean up ? And the list of task to define the order things are done and what review checkpoint i get as an end user through the ui so we don't develop everything in one go to realize something doesn't work at the end and we need to scrap the rest because of it.\n\n**Steps:**\n\n1. **Feature summary.** Claude writes the structured summary, with a table of contents, in \"Check experience: feature summary\". The screenshots of the mock are attached to that task as evidence. Claude owns its quality: the user only checks that it makes sense.\n2. **User check.** The user skims the summary and says whether it makes sense; corrections go into the summary.\n3. **Implementation plan.** A subagent with a clean context reads the summary and proposes, in \"Check experience: implementation plan\", a high-level plan:\n   - the tasks, and which contributor receives each;\n   - the external dependencies needed, if any;\n   - the new contributors needed, if any;\n   - what to clean up;\n   - the order of the tasks;\n   - the review checkpoints the user gets through the UI, so problems show up early instead of after everything is built.\n4. **User review of the plan.**\n\nBoth documents live in their tasks (descriptions, plus evidence for the screenshots), the planning location for temporary planning records, rather than in a repository.\n",
+        "title": "Improve deterministic checking"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d9f7c18c-f785-4f0d-b4d1-d8fbc2cc7fce.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d9f7c18c-f785-4f0d-b4d1-d8fbc2cc7fce.json#provenance",
+      "properties": {
+        "createdAt": "2026-11-16T04:38:08.454Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-11-22T12:36:39.229Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-human-user.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d9f7c18c-f785-4f0d-b4d1-d8fbc2cc7fce.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d9f7c18c-f785-4f0d-b4d1-d8fbc2cc7fce.json#planning%3Atask",
+      "properties": {
+        "placement": "completed",
+        "priority": 2,
+        "purpose": "development",
+        "stage": "need-analysis"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d9f7c18c-f785-4f0d-b4d1-d8fbc2cc7fce.json"
+}

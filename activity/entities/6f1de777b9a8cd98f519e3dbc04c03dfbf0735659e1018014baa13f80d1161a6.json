@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1a2c8fa6-1a91-4cb0-aab0-36da2ad7ce35.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1a2c8fa6-1a91-4cb0-aab0-36da2ad7ce35.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 2064,
+        "description": "User (2026-11-28), on `Repositories` (`button[aria-label=\"Collapse bug-fixing\"]` and selecting `SKILL.md` into the Text editor):\n\"expanding one level feel slower and selecting the file to see its content at least for text editor feel slower than it was in the past. Add a task for that in backlog.\"\n\n## Suspects to measure across the two interactions\n\n1. **Expanding one folder level in `Repositories` (`RepositoriesViewElement` → `contributions:files` / `Workspace.listed`):**\n   - `FileAccess.files()` (`Systems/Depth1/Filesystem/Depth1/Files/index.ts:79-89`, added in `d3675005` / `8876aec9`) opens, reads one entry from, and closes *every* child subdirectory (`opendir`) on non-recursive folder listings to populate `empty: true`.\n   - `GitRepository.status()` / `RepositoryStatuses` (`Systems/Depth2/Git/Depth1/Repository/index.ts`, changed in `8ba2c9fd` / `4c338cd6`) runs `diff --cached`, `diff-files`, `ls-files --stage --debug`, `ls-files --others`, and `#copiedStatus` (temporary index/copied-worktree `hash-object`) instead of a single `git status` when dirty files exist in a repository.\n   - `RepositoriesViewElement` (`Systems/Depth4/SystemEngineering/Depth1/Browser/repositories-view.ts`) rebuilds tree metadata and redraws on listing completion.\n2. **Selecting a file in `Repositories` to view its content in `TextEditorElement` (`repository-composition.ts` / `repositories-view.ts`):**\n   - Measure the end-to-end breakdown from row click to visible text in `TextEditorElement`: `canLeave()` check, `workspace:read` round-trip, `serviceEngine()` / view-discovery evaluation, `TextEditorElement` creation, and language-service / outline / Markdown frontmatter initialization (ensuring text renders immediately without waiting on secondary async work).\n\n## Expected outcome\n\n- Measure stage-by-stage timings for both (a) expanding a single uncached folder in `Repositories` on the real multi-repo workspace (including when a repo has uncommitted changes) and (b) clicking a file to display its content in `TextEditorElement`.\n- Eliminate the regressions so both actions feel immediate, and record deterministic timing assertions in `ApplicationTests`.",
+        "title": "Restore fast single-folder expansion and file opening in Repositories and Text editor"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1a2c8fa6-1a91-4cb0-aab0-36da2ad7ce35.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1a2c8fa6-1a91-4cb0-aab0-36da2ad7ce35.json#provenance",
+      "properties": {
+        "createdAt": "2026-11-28T13:46:49.305Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-03T19:47:14.827Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1a2c8fa6-1a91-4cb0-aab0-36da2ad7ce35.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1a2c8fa6-1a91-4cb0-aab0-36da2ad7ce35.json#planning%3Atask",
+      "properties": {
+        "placement": "completed",
+        "priority": 0,
+        "purpose": "development",
+        "stage": "implementation"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1a2c8fa6-1a91-4cb0-aab0-36da2ad7ce35.json"
+}

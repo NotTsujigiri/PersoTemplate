@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ab849da6-1d5d-436b-8514-29705dd8f7ad.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ab849da6-1d5d-436b-8514-29705dd8f7ad.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 2297,
+        "description": "User (2026-12-02 & 2026-12-06):\nEnsure zero-risk graceful exit, cooperative frontend/service drain, tracked client `RelationalEngine` visibility, force-close escape hatch, and incarnation precondition checks.\n\n## Agreed Architecture & Standard Conventions (2026-12-06)\n1. **Standard HTTP/WS Incarnation Precondition (`ETag` + `If-Match` -> `412 Precondition Failed`, RFC 9110 §8.8.3 / §13.1.1, with `crypto.randomUUID()` incarnation ID):**\n   - Instead of a wall-clock startup timestamp (which can collide across fast restarts or clock adjustments), generate an opaque server incarnation ID (`crypto.randomUUID()`) when the service engine starts.\n   - Expose it via standard `ETag: \"<incarnationId>\"` (and initial WebSocket handshake metadata) and enforce `If-Match: \"<incarnationId>\"` on `/engine` HTTP POST requests (and matching WS session incarnation), rejecting stale-incarnation requests with HTTP `412 Precondition Failed`.\n   - When the WebSocket connection closes because the service closed (`1012 Service Restart`, `1001 Going Away`, or connection drop), `HttpRelationalEngineBridge` (`http-client.ts`) **must NOT resend queued requests** across reconnect: clear `queuedMessages` and reject pending requests immediately (re-queuing across engine restarts waits for future engine SemVer).\n2. **Tracked Client `RelationalEngine` Registry & Operations (`HttpEngineServer` / service runtime):**\n   - Service tracks every connected client `RelationalEngine` session it serves (client engine ID, provenance/actor, connectedAt, drain/hold state).\n   - Provide a service **operation** returning the list of currently tracked client `RelationalEngine`s.\n   - Provide a service **force-close operation** that notifies all served client `RelationalEngine`s that the service is closing and shuts down immediately without waiting for client holds.\n3. **Cooperative Two-Phase Restart / Close Handshake + Standard Node.js HTTP Drain:**\n   - On graceful restart/close (`requestRestart()` and a first-class `broccoli restart` / graceful `stop` in `restart-supervisor.ts`), the service broadcasts a `restarting` control frame over duplex WebSocket to all tracked client `RelationalEngine`s.\n   - Upon receiving `restarting`, a frontend `RelationalEngine` **stops sending new requests** and either:\n     - replies `hold` (requesting the service to wait) and later sends `ready-to-close`, OR\n     - immediately replies `ready-to-close` at its own discretion.\n   - Once all tracked client `RelationalEngine`s are `ready-to-close` (or disconnected, or `force-close` is called), the service closes WebSockets with standard IANA `1012 Service Restart` / RFC 6455 `1001 Going Away`, drains in-flight HTTP requests via Node's built-in `server.close()` + `server.closeIdleConnections()`, drains `harness.locks` / stores, and exits or swaps child in `restart-supervisor.ts`.\n4. **Commit Structure (Mandatory):**\n   - **Commit 1:** All backend, `RelationalEngineBridge` / `HttpRelationalEngineBridge`, `restart-supervisor.ts`, operations, incarnation `ETag`/`If-Match` precondition, client stop-and-hold handshake, and deterministic unit/integration tests.\n   - **Commit 2 (Dedicated revertible UI commit):** UI surfacing the tracked client `RelationalEngine`s and close/force-close controls so `git revert` can cleanly drop the UI alone if desired.",
+        "title": "Ensure zero-risk graceful exit, in-flight drain, and seamless live-app restart"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ab849da6-1d5d-436b-8514-29705dd8f7ad.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ab849da6-1d5d-436b-8514-29705dd8f7ad.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-02T19:42:31.939Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-06T09:55:59.291Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ab849da6-1d5d-436b-8514-29705dd8f7ad.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ab849da6-1d5d-436b-8514-29705dd8f7ad.json#planning%3Atask",
+      "properties": {
+        "placement": "completed",
+        "priority": 2,
+        "purpose": "development",
+        "stage": "implementation"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ab849da6-1d5d-436b-8514-29705dd8f7ad.json"
+}

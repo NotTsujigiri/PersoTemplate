@@ -1,0 +1,36 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ce73b119-08f9-40a2-a920-b9ab9b09f21d.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ce73b119-08f9-40a2-a920-b9ab9b09f21d.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 286,
+        "description": "Collapsing the node editor to the right leaves its area empty instead of moving the shared splitter to the boundary and giving the board the released space. The same failure occurs vertically between Waiting, In progress, Queued and Backlog. User additionally requests distinct column/group heading styles and removal of the Activity board buildspace label.",
+        "title": "Collapsed split panes leave unused space"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ce73b119-08f9-40a2-a920-b9ab9b09f21d.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ce73b119-08f9-40a2-a920-b9ab9b09f21d.json#provenance",
+      "properties": {
+        "createdAt": "2026-09-30T20:16:23.524Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-agent-codex.json",
+        "updatedAt": "2026-11-28T19:48:42.003Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ce73b119-08f9-40a2-a920-b9ab9b09f21d.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ce73b119-08f9-40a2-a920-b9ab9b09f21d.json#planning%3Ainput",
+      "properties": {
+        "meaning": "issue",
+        "processing": "unprocessed"
+      },
+      "typeId": "planning:input"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ce73b119-08f9-40a2-a920-b9ab9b09f21d.json"
+}

@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3e94fe23-1e90-4251-8da1-e46cbcf5b22c.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3e94fe23-1e90-4251-8da1-e46cbcf5b22c.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 2394,
+        "description": "## User review feedback (on `× L 41%/95% · B 31.5%/89%` in `Repositories`)\n1. **Drop `×` / `✓` prefix from coverage badges:**\n   - *\"\\\"x\\\" bring no value we already have the color to tell us we did not reach the goal + the target percentage.\"*\n   - Remove `${sysCov.passed ? '✓' : '×'} ` in `Systems/Depth4/SystemEngineering/Depth1/Browser/repositories-view.ts:1009` (and check any other coverage summary pill so `✓`/`×` is not prepended).\n2. **Use check staleness color instead of `' · STALE'` text:**\n   - *\"I saw some coverage label were it was written stale, we have a color to show 'staleness' for check we can do that instead of making the coverage result label even wider than it is already.\"*\n   - Remove `' · STALE'` text from coverage labels (`repositories-view.ts:1000, 1008, 1016` and `production-coverage-view.ts:327`) and style stale coverage using the exact staleness color convention used for stale checks (`ResultStatusElement` / `resultSummary`), keeping the staleness explanation in `title` tooltip.\n3. **Roll up aggregate coverage to all intermediate ancestor folders:**\n   - *\"aggregate coverage summary is missing at some intermediate folder level. If a descendant of a folder has coverage we should have an aggregate on the ancestor folders. (like we have with checks).\"*\n   - Currently `repositories-view.ts:1005-1012` and `repository-composition.ts:141` (`hasCoverage`) only attach folder coverage on exact system-root directories (`coverageBySystemDir`), leaving intermediate folders (`Systems`, `Systems/Depth1`, `Api`, `Impl`, `Depth3`, etc.) blank.\n   - Aggregate `coveredLines / executableLines`, `coveredBlocks / executableBlocks`, `% line`, `% block`, and freshness across covered descendants onto **every ancestor folder** that has covered/executable descendants (analogous to check rollups in `below` / `tally`), preserving system goal targets (`linePct%/lineGoal% · B blockPct%/blockGoal%`) on system-root folders.\n4. Verify with deterministic unit tests and light/dark Playwright screenshots. (Separating coverage into its own dedicated column in `Repositories` is tracked separately pending `BushElement` vs `DataTableElement` component alignment.)",
+        "title": "Remove ×/STALE text from coverage labels, apply check staleness color, and roll up coverage to all ancestor folders"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3e94fe23-1e90-4251-8da1-e46cbcf5b22c.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3e94fe23-1e90-4251-8da1-e46cbcf5b22c.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-04T10:09:32.907Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-04T12:06:11.754Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3e94fe23-1e90-4251-8da1-e46cbcf5b22c.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3e94fe23-1e90-4251-8da1-e46cbcf5b22c.json#planning%3Atask",
+      "properties": {
+        "placement": "completed",
+        "priority": 1,
+        "purpose": "development",
+        "stage": "verification"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3e94fe23-1e90-4251-8da1-e46cbcf5b22c.json"
+}

@@ -1,0 +1,36 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b30b4f72-6f93-465c-940a-bd40f67052e1.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b30b4f72-6f93-465c-940a-bd40f67052e1.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 211,
+        "description": "Actual submitted-candidate screenshot shows Preview compressed to approximately 160px despite about 900px available. Annotation destination and candidate identity pass, but visual usability fails. Shared browser host layout must allocate the available height in every host, including review, rather than depend on a work-content element ID. Found during acceptance verification; untouched candidate target 208 withdrawn for correction.",
+        "title": "Review Preview does not fill available height"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b30b4f72-6f93-465c-940a-bd40f67052e1.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b30b4f72-6f93-465c-940a-bd40f67052e1.json#provenance",
+      "properties": {
+        "createdAt": "2026-09-30T02:06:08.773Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-agent-codex.json",
+        "updatedAt": "2026-09-30T02:06:08.841Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-agent-codex.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b30b4f72-6f93-465c-940a-bd40f67052e1.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b30b4f72-6f93-465c-940a-bd40f67052e1.json#planning%3Ainput",
+      "properties": {
+        "meaning": "issue",
+        "processing": "unprocessed"
+      },
+      "typeId": "planning:input"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b30b4f72-6f93-465c-940a-bd40f67052e1.json"
+}

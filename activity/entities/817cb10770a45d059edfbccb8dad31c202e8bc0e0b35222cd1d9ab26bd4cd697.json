@@ -1,0 +1,36 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/620703e4-a823-49d7-a293-71afa6891dc3.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/620703e4-a823-49d7-a293-71afa6891dc3.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1949,
+        "description": "User (2026-11-25): \"That clearly an interesting example of context leakage / dependency leakage that we have no protection against right now and rely on the agent to catch.\" Then: \"don't know how to materialize that in the activity board yet. I would suggest an issue with the context we gathered there.\"\n\nThe example: on 2026-11-25 an agent made the same change in PersoTemplate and BtrTemplate and reused one commit message for both. BtrTemplate's commit 2204860 therefore describes PersoTemplate's workspace package, which BtrTemplate does not have. It is one project's knowledge written into another, with nothing to stop it. It is not being fixed, since it is pushed history.\n\nWhat exists: mechanical dependency enforcement only.\n- The organisation check enforces depth order.\n- Quality-audit tasks are in the backlog: a capability allowlist (61acb59b), unused dependencies and tsconfig coverage (297bfdc4), one dependency list for npm and TypeScript (679d07ab), their review (407e63f8) and the violations fix (fe73d60b).\n\nWhat has no protection: semantic leakage as AGENTS.md defines it, meaning consumer vocabulary, policies, assumptions, paths, schemas, workflows or duplicated knowledge appearing in a project that does not own them. That applies to code, comments, documentation, specs and commit messages alike. Today only an agent or the user notices it, when they do.",
+        "title": "Semantic and context leakage has no protection beyond agents noticing it"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/620703e4-a823-49d7-a293-71afa6891dc3.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/620703e4-a823-49d7-a293-71afa6891dc3.json#provenance",
+      "properties": {
+        "createdAt": "2026-11-25T17:37:56.643Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-11-28T20:04:17.454Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/620703e4-a823-49d7-a293-71afa6891dc3.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/620703e4-a823-49d7-a293-71afa6891dc3.json#planning%3Ainput",
+      "properties": {
+        "meaning": "issue",
+        "processing": "unprocessed"
+      },
+      "typeId": "planning:input"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/620703e4-a823-49d7-a293-71afa6891dc3.json"
+}

@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6525ee3a-fba9-470c-9aae-ff3a4d8b5909.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6525ee3a-fba9-470c-9aae-ff3a4d8b5909.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1549,
+        "description": "## Request (user, 2026-11-16, verbatim)\n\nclicked expand all in repositories and here goes my RAM can you restart broccoli and add a task in queue investigate why expand all take so much RAM in broccoli repositories view :\n\n## Context (2026-11-16)\n\n- Windows Task Manager showed memory at 99% right after Expand all in Repositories. One renderer process of the Claude desktop app, which hosts the browser pane showing the Broccoli, grew to about 8 GB and kept it even after the pane's tabs were closed; restarting the app freed it. The Broccoli's Node server kept answering quickly.\n- Second occurrence (user, verbatim): \"had to restart claude code again to free the RAM because i did a slightly similar operation.\" / \"I did expand all on \"Systems\" and that was triggered it.\"\n- It happened on the branch `mock/check-experience`, whose mocks add work per tree row (a kind icon element, a status summary computed from subtree tallies, sticky rows and indent-guide pseudo-elements). Measure on master as well to separate the existing cost from the mock's.\n- Earlier in the walkthrough the user also reported that Expand all is \"incredibly slow\" with no loading feedback (see \"Mock the check experience\", screen 1).\n\n## Findings and fix (2026-11-24, overnight, commit e18bda8c on improved-agent)\n\nCause: Expand all on Systems opened every folder under it, including the ones Git ignores, and the Bush draws every open row. In this checkout Systems holds about 2,500 kept entries but about 446,000 ignored ones (Systems/Depth2/Git/poc-runs alone 340k, test-results folders about 100k). A drawn row costs about 42 DOM nodes and 23 KB of Blink heap, so about 448k rows is roughly 10 GB: the 8 GB renderer the user saw.\n\nFix: Expand all (toolbar and context menu) and Expanded levels open only folders Git keeps; ignored folders stay listed and keep their state (an ignored folder that is itself selected still opens). Reproduced first by repository-expand-all-memory-ui.spec.ts over an authored checkout (24 packages with ignored dist, node_modules and test-results): on the unchanged code Expand all drew 14,414 rows (573k DOM nodes, 331 MB Blink heap, 4.3 s); after the fix 2,198 rows (94k nodes, 61 MB, 1.1 s). For this checkout: about 2,600 rows instead of about 448,700.\n\nLeft for a design choice (recorded as a backlog task): Expand all on a folder not yet listed still loads the whole recursive inventory (536k entries here, about 390 MB in the page, relisted on every change); the Bush has no virtualisation; every redraw rebuilds every visible row's content. Also noticed: `.git` shows as an ordinary folder; Systems/Depth2/Git/poc-runs (340k ignored entries from October PoC runs) could be cleaned up; the context menu's Expand all cannot carry a tooltip saying ignored folders stay closed; no loading feedback yet.",
+        "title": "Investigate why Expand all takes so much RAM in the Repositories view"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6525ee3a-fba9-470c-9aae-ff3a4d8b5909.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6525ee3a-fba9-470c-9aae-ff3a4d8b5909.json#provenance",
+      "properties": {
+        "createdAt": "2026-11-16T14:01:58.728Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-11-24T18:39:58.440Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6525ee3a-fba9-470c-9aae-ff3a4d8b5909.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6525ee3a-fba9-470c-9aae-ff3a4d8b5909.json#planning%3Atask",
+      "properties": {
+        "placement": "completed",
+        "priority": 2,
+        "purpose": "development",
+        "stage": "need-analysis"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6525ee3a-fba9-470c-9aae-ff3a4d8b5909.json"
+}

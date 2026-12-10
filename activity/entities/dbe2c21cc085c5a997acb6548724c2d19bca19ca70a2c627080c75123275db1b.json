@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d5b5f3bc-6f77-4475-b442-4c4a25fc0476.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d5b5f3bc-6f77-4475-b442-4c4a25fc0476.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 2316,
+        "description": "## Requested changes from review `28547c3b`\n\n1. **Remove all HTML-element-check metadata from `RelationalUi` (zero check/policy dependency leak):**\n   - Delete `Systems/Depth3/RelationalUi/Depth0/HtmlElementReplacement/index.ts` and its folder `Systems/Depth3/RelationalUi/Depth0/HtmlElementReplacement/`.\n   - Remove `\"./html-element-replacement/source\"` and `\"./html-element-replacement\"` from `Systems/Depth3/RelationalUi/package.json`.\n   - Remove `HtmlElementReplacementDeclaration` import and `static readonly replacesHtmlElements` from `Systems/Depth3/RelationalUi/Depth2/Dropdown/dropdown.ts`.\n\n2. **Configure replacement rules by custom element tag name (`relational-ui-dropdown`) in check configuration (`html-element-check.ts` + `package.json`):**\n   - Remove `extractRulesFromSource` / `replacesHtmlElements` AST scanning completely (clean break: no legacy component-static rule discovery).\n   - Configure `broccoli.htmlElementRules` in `package.json` by `element` (`\"select\"`), `customElement` (`\"relational-ui-dropdown\"`), and `message` (and remove the hardcoded `dropdown.ts` entry from `broccoli.checks[\"check:components:html-elements\"].sources`, pointing to `package.json` instead).\n   - Resolve `customElement` across workspace and declared dependency custom-element declarations (`@customElement(...)`, `customElements.define(...)`, `HTMLElementTagNameMap`) to derive live `ReplacementComponentInfo` (`className`, `tagName`, `file`, `line`, `displayPath`, `packageExports`) and auto-exempt the declaring component file — making the rule completely move-proof if `dropdown.ts` moves.\n   - **Fail-fast config validation:** If a configured `customElement` tag name is invalid, missing (component deleted or renamed), or declared ambiguously by multiple distinct component files, emit a `status: \"Error\"` configuration diagnostic failing the check.\n   - Update `Systems/Depth4/SystemEngineering/Depth0/WebComponents/html-element-check.test.ts` to cover custom-element-tag discovery (including moving the component file without touching config, external dependency custom elements, and failing when the configured custom element is deleted/missing).\n\n## Done\n\nIntegrated onto `master` at commit `332d6311` (`332d6311b6b08448ab9efba6fcaa2582194cf883`):\n- Deleted `HtmlElementReplacement/` and removed all check/replacement metadata and exports from `RelationalUi` (`DropdownElement` and `package.json`).\n- Configured `broccoli.htmlElementRules` in root `package.json` via `\"customElement\": \"relational-ui-dropdown\"`, resolving component class, file, line, and package exports from custom-element declarations across the workspace and declared dependencies, and failing fast with `status: \"Error\"` if undeclared or ambiguous.\n- Verified `steps:check:types`, `check:folders`, `check:organisation`, `check:engine-boundaries`, `html-element-check.test.ts` (`5/5`), and `check:components:html-elements` (`34` `<select>` findings, `0` `Error` diagnostics, run `20261203T002809556Z-a379fbe2`).",
+        "title": "Configure HTML element check by custom element tag name and remove RelationalUi replacement metadata"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d5b5f3bc-6f77-4475-b442-4c4a25fc0476.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d5b5f3bc-6f77-4475-b442-4c4a25fc0476.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-02T23:57:42.210Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-03T00:31:22.762Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d5b5f3bc-6f77-4475-b442-4c4a25fc0476.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d5b5f3bc-6f77-4475-b442-4c4a25fc0476.json#planning%3Atask",
+      "properties": {
+        "placement": "completed",
+        "priority": "inherit",
+        "purpose": "development",
+        "stage": "implementation"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d5b5f3bc-6f77-4475-b442-4c4a25fc0476.json"
+}

@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1d46ee64-b091-43f8-9e60-d71c402bf877.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1d46ee64-b091-43f8-9e60-d71c402bf877.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1640,
+        "description": "## Need (user, 2026-11-22)\n\n\"SystemEngineering should not depend on typescript contributor.\" Then, for TypeScript and Json: \"Yep both dependencies need to go.\"\n\nThis is a prerequisite of \"Replace the engine boundary check with a generic capability allowlist\": once it is done, the TypeScript contributor can depend on SystemEngineering.\n\n## Today\n\nSystemEngineering declares `@super-app/typescript-contributor` and `@super-app/json-contributor` (`Systems/Depth4/SystemEngineering/package.json`) only for their file glyphs. The repository tree chooses a glyph by file extension (`Systems/Depth4/SystemEngineering/Depth2/Browser/repository-glyphs.ts:5-6`, `:16-18`), so SystemEngineering knows which extensions belong to TypeScript and Json.\n\n## Proposal (not yet accepted)\n\nEach contributor supplies the glyph for the file kinds it owns, and the repository tree shows the glyph it receives. A file no contributor claims keeps Filesystem's generic file glyph. SystemEngineering drops both dependencies and both extension lists. How the glyph reaches the tree (for example through the file's components in the repository model) is still to be decided.\n\n## Done when\n\nSystemEngineering's `package.json` declares neither contributor, no SystemEngineering source names a TypeScript or Json extension, the repository tree shows the same icons as before, and `check:organisation` passes.\n\n## Done (2026-11-24, overnight, commit 4430501e on improved-agent)\n\nChosen mechanism: contributors declare their file types to the engine. Filesystem owns a `filesystem:file-type` component (extensions plus glyph; contract `@super-app/filesystem-contributor/file-types` with `fileTypeNode`, `readFileTypes(engine)` and `fileTypeGlyph(types,name)`, which reports an extension claimed twice instead of choosing). TypeScript and Json each declare one node through a new optional `nodes` option of the Lsp language contributor, reusing their language server's extension list. The Repositories tree receives the file types and names no extension; SystemEngineering's package.json no longer declares either contributor. Why: the composition already loads those contributors, a disabled contributor's claim disappears with it, and it follows the existing pattern of consumers selecting contributed nodes by component type. Spec: repository-glyphs-ui.spec.ts records the same icons as before (.jsonc files now get the JSON icon, which JSON's server handles). check:organisation adds no finding.\n\nFollow-ups noticed: if reading file types fails the tree does not open (like a failed file read); SystemEngineering's esbuild loader choice (.tsx vs .ts in component-preview.ts) is arguably TypeScript knowledge too. Next by dependency: \"Replace the engine boundary check with a generic capability allowlist\".",
+        "title": "Stop SystemEngineering depending on the TypeScript and Json contributors"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1d46ee64-b091-43f8-9e60-d71c402bf877.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1d46ee64-b091-43f8-9e60-d71c402bf877.json#provenance",
+      "properties": {
+        "createdAt": "2026-11-22T14:45:46.260Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-11-25T18:50:46.289Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1d46ee64-b091-43f8-9e60-d71c402bf877.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1d46ee64-b091-43f8-9e60-d71c402bf877.json#planning%3Atask",
+      "properties": {
+        "placement": "completed",
+        "priority": "inherit",
+        "purpose": "development",
+        "stage": "design"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1d46ee64-b091-43f8-9e60-d71c402bf877.json"
+}

@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/65fbf76e-dffc-45a4-a17d-7d2397a5bff7.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/65fbf76e-dffc-45a4-a17d-7d2397a5bff7.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1313,
+        "description": "Browser feedback 7: provide a graph view showing systems and their dependencies, laid out by dependency depth. Allow inspection starting from a selected system such as RelationalEngine in Repositories. Derive the graph from the owning system/dependency information rather than maintaining a second manually authored dependency model.",
+        "title": "Add a system dependency graph with a depth-based layout"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/65fbf76e-dffc-45a4-a17d-7d2397a5bff7.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/65fbf76e-dffc-45a4-a17d-7d2397a5bff7.json#provenance",
+      "properties": {
+        "createdAt": "2026-11-03T05:50:15.041Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-agent-codex.json",
+        "updatedAt": "2026-11-28T14:29:23.799Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/65fbf76e-dffc-45a4-a17d-7d2397a5bff7.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/65fbf76e-dffc-45a4-a17d-7d2397a5bff7.json#planning%3Atask",
+      "properties": {
+        "placement": "completed",
+        "priority": 2,
+        "purpose": "development",
+        "stage": "implementation"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/65fbf76e-dffc-45a4-a17d-7d2397a5bff7.json"
+}

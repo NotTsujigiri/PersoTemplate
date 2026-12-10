@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5a7fec49-f5c1-40e0-b09b-156dceee78a7.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5a7fec49-f5c1-40e0-b09b-156dceee78a7.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 2557,
+        "description": "Port `Repositories` onto `DataTableElement` (`tree: true`) and connect all cluster columns, worktree switching, and Buildspace Git/deploy actions (`cluster-views-step2.html` Section 4).\n\n## Deliverables\n1. **Port `Repositories` left tree onto `DataTableElement` (`tree: true`):**\n   - Replace `BushElement` in `repositories-view.ts` with `DataTableElement` (`tree: true`, `treeColumn: 'item'`), preserving `Repositories`' existing compact visual look & feel (refined spacing, bare chevrons, inline file/folder add & rename, keyboard navigation) and removing inline check child rows under files/folders (do NOT delete `BushElement` itself from `RelationalUi`, as `planning.ts`, `check-coverage-view.ts`, and `check-debugger-view.ts` still consume it).\n   - Enable `DataTableElement` column reordering — defaulting `Checks` early on the left ahead of `Git` / `Depth` / `Coverage` so narrow `Repositories` panes keep day-to-day check verdicts visible — and header visibility toggling (persisted across reloads and recoverable via middle-mouse menu / `Shift+F10`).\n2. **Wire columns & click entrypoints uniformly across `Buildspace`, `Repository`, `Folder`, `System`, and `File`:**\n   - `Item` (`treeColumn`) -> View picker / sole view.\n   - `Checks` (`passed / applied`) -> clicking `passed` opens `Check runs`; clicking `applied` opens `Checks` seeded to `State = Applied`.\n   - `Available / Disabled` (`a / d`, muted `—` when `0 / 0`) -> clicking `a` opens `Checks` seeded to `State = Available`; clicking `d` opens `Checks` seeded to `State = Disabled`.\n   - `Git` -> `Git` working-tree view.\n   - `Depth` -> computed `System` DAG depth column.\n   - `Coverage` (`API · L · B`) -> on `File` opens `TextEditor` with Coverage active + provenance drawer; on containers/systems clicking `API %` opens `Coverage` (`API`), clicking `L · B` opens `Coverage` (`Line & Block`).\n3. **Worktree switcher & Buildspace Git / mounted buildspace controls:**\n   - Expose `worktree/<branch>` switcher (load/unload worktrees on demand or keep multiple isolated), Buildspace Git actions (`Create branch / worktree`, `Commit buildspace`, `Merge buildspace`, `Update deployed`), and live mounted-buildspace add/remove (`mounted/<id>.json`).\n   - Retire legacy `SystemEngineering/.../Browser/buildspace-composition.ts`, `\"engineering-buildspace-composition\"` in `browser-components.json`, and its `EngineeringHarness` hub/test references.",
+        "title": "Port Repositories onto DataTableElement and wire check columns, Depth, Coverage entrypoints, and worktree/buildspace controls"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5a7fec49-f5c1-40e0-b09b-156dceee78a7.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5a7fec49-f5c1-40e0-b09b-156dceee78a7.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-09T05:58:23.059Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-10T02:35:06.497Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5a7fec49-f5c1-40e0-b09b-156dceee78a7.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5a7fec49-f5c1-40e0-b09b-156dceee78a7.json#planning%3Atask",
+      "properties": {
+        "placement": "completed",
+        "priority": "inherit",
+        "purpose": "development",
+        "stage": "implementation"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5a7fec49-f5c1-40e0-b09b-156dceee78a7.json"
+}

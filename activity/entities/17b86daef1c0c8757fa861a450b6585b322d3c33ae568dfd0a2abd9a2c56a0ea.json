@@ -1,0 +1,36 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cede05e7-0630-41a2-8702-64a5672bf7e8.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cede05e7-0630-41a2-8702-64a5672bf7e8.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 673,
+        "description": "- Open a component with a required complex property in the UI editor.\n- Actual: scalar observations fail full source-instance validation; the inspector is empty.\n- Expected: validate observed values, expose unavailable/unset properties, and retain the full source declaration.",
+        "title": "Scalar preview observations reject components with complex properties"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cede05e7-0630-41a2-8702-64a5672bf7e8.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cede05e7-0630-41a2-8702-64a5672bf7e8.json#provenance",
+      "properties": {
+        "createdAt": "2026-10-18T12:47:44.266Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-agent-codex.json",
+        "updatedAt": "2026-11-28T19:48:42.003Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cede05e7-0630-41a2-8702-64a5672bf7e8.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cede05e7-0630-41a2-8702-64a5672bf7e8.json#planning%3Ainput",
+      "properties": {
+        "meaning": "issue",
+        "processing": "unprocessed"
+      },
+      "typeId": "planning:input"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cede05e7-0630-41a2-8702-64a5672bf7e8.json"
+}

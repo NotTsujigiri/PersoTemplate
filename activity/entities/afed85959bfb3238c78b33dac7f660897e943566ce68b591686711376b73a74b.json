@@ -1,0 +1,36 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/577ee3c0-8f71-4ca3-a9c1-40442ce2b883.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/577ee3c0-8f71-4ca3-a9c1-40442ce2b883.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 268,
+        "description": "Creating a task returns only a canonical graph identifier. Callers construct app URLs manually, which can select the wrong channel; a new browser tab cannot reuse the existing authenticated app session. Expected: tool read/create results supply canonical identity plus an app-owned credential-free browser link that opens the exact node in an authenticated browser. Never embed app or MCP bearer credentials in tool output.",
+        "title": "Task tools omit usable app links and links fail across browser tabs"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/577ee3c0-8f71-4ca3-a9c1-40442ce2b883.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/577ee3c0-8f71-4ca3-a9c1-40442ce2b883.json#provenance",
+      "properties": {
+        "createdAt": "2026-09-30T13:08:55.753Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-agent-codex.json",
+        "updatedAt": "2026-09-30T13:08:55.865Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-agent-codex.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/577ee3c0-8f71-4ca3-a9c1-40442ce2b883.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/577ee3c0-8f71-4ca3-a9c1-40442ce2b883.json#planning%3Ainput",
+      "properties": {
+        "meaning": "issue",
+        "processing": "unprocessed"
+      },
+      "typeId": "planning:input"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/577ee3c0-8f71-4ca3-a9c1-40442ce2b883.json"
+}

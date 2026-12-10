@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/254edd7b-81fe-4b4d-a491-5992141beba8.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/254edd7b-81fe-4b4d-a491-5992141beba8.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1880,
+        "description": "Found on 2026-11-25 on branch improved-agent: it failed in a full run (npm run test:all, run 20261125T124728366Z-b8f549e3, 4 browser workers) and passed when its file ran alone with one worker. \n\n\"conversation definition stays editable without running work and queue keeps its identity\" (line 50): locator.fill timed out after 30 s; the field never became fillable under load.\n\nDone when the spec's result does not depend on machine load or timing: what it waits for and records is driven by the application's own state, so a run under full-suite load records the same as a run alone.",
+        "title": "Make conversation-settings-ui.spec.ts deterministic"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/254edd7b-81fe-4b4d-a491-5992141beba8.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/254edd7b-81fe-4b4d-a491-5992141beba8.json#provenance",
+      "properties": {
+        "createdAt": "2026-11-25T13:30:49.952Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-02T05:05:21.931Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-human-user.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/254edd7b-81fe-4b4d-a491-5992141beba8.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/254edd7b-81fe-4b4d-a491-5992141beba8.json#planning%3Atask",
+      "properties": {
+        "placement": "backlog",
+        "priority": "inherit",
+        "purpose": "development",
+        "stage": "need-analysis"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/254edd7b-81fe-4b4d-a491-5992141beba8.json"
+}

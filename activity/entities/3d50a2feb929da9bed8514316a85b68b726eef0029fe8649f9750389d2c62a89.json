@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/52600939-89f7-4e0b-938b-f6fc265a7767.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/52600939-89f7-4e0b-938b-f6fc265a7767.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 2009,
+        "description": "Evolve `Recommended checks` into one trustworthy change-based check selector shared by the Repositories UI and agent MCP (`checks_*`), and connect it cleanly with coverage-based selection (`0a068fa4`) and blast-radius coverage goals.\n\n## Current defects in `Systems/Depth4/SystemEngineering/check-runner.ts` and `checks-contributor.ts`\n1. `affected()` (`check-runner.ts:28-45`) only picks the changed file's innermost package `test` script + root `check:types`: it never propagates to downstream dependents (`ApplicationTests` browser specs are never recommended unless edited directly), hardcodes `'test'` and `'check:types'` (omitting `check:organisation`, `check:engine-boundaries`, `check:components:*`), and marks files matching explicit `sources` as `explained` (suppressing the owning package's `test` script).\n2. `#lastRan()` (`check-runner.ts:241-253`) treats `Passed`, `Failed`, `Running`, and `Queued` identically on `base === head`, so a check that failed on `HEAD` disappears from recommendations instead of staying recommended until passing.\n3. No `checks_recommend` (or recommendation query) is exposed to agents in `Systems/Depth5/EngineeringHarness/checks-contributor.ts`, and `checks:agent-definitions` hides sub-checks (`definition.parent === undefined`).\n\n## Open architectural decisions to align before queueing implementation\n- **Static import graph vs. recorded execution coverage (`0a068fa4`):** TypeScript/module import closure works immediately without a baseline run and narrows `*.test.ts` + static checks accurately, whereas black-box `ApplicationTests/*-ui.spec.ts` hit the app over HTTP (`/`, `/engine`) without statically importing view/contributor `.ts` files — narrowing those requires per-test recorded coverage across both Chromium and the Node server (and deterministic execution per `7fa8df16`) or explicit runtime dependency tracing. Decide whether to do a two-stage rollout (fix correctness + static/import closure + agent MCP first, then plug in recorded coverage from `0a068fa4`) or design the unified model upfront.\n- **Blast-radius coverage check (separate check vs. same foundation):** Reintroduce a coverage check whose threshold scales with how close a unit is to the root of the dependency bush and how many dependents rely on it (likely at module / `DepthN` granularity rather than coarse `package.json` granularity).",
+        "title": "Change-based Recommended checks for UI and agents, and blast-radius coverage goals"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/52600939-89f7-4e0b-938b-f6fc265a7767.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/52600939-89f7-4e0b-938b-f6fc265a7767.json#provenance",
+      "properties": {
+        "createdAt": "2026-11-27T23:08:58.761Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-11-27T23:08:59.035Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/52600939-89f7-4e0b-938b-f6fc265a7767.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/52600939-89f7-4e0b-938b-f6fc265a7767.json#planning%3Atask",
+      "properties": {
+        "placement": "backlog",
+        "priority": 1,
+        "purpose": "development",
+        "stage": "need-analysis"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/52600939-89f7-4e0b-938b-f6fc265a7767.json"
+}

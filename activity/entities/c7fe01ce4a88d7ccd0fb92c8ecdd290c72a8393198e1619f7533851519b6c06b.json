@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/68e75b84-d461-44dc-86b2-f9411d84e92b.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/68e75b84-d461-44dc-86b2-f9411d84e92b.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 2529,
+        "description": "Reported on `relational-ui-multi-pane-splitter[aria-label=\"Repositories and details\"]`: the splitter tooltip / context panel does not appear at the cursor location.\n\nScope & acceptance criteria:\n- Inspect `Systems/Depth3/RelationalUi/Depth4/MultiPaneSplitter/index.ts`, `SplitterSystem`, `Tooltip`, and `AnchoredSurface` to see how hover tooltips and context panels anchor on full-height / full-width 1px `.divider` splitter rails.\n- Anchor both the splitter hover tooltip and splitter context panel at the pointer cursor location (`clientX`, `clientY`) rather than the rail bounding box's midpoint or start corner (preserving keyboard fallback when triggered via keyboard without a pointer).\n- Add deterministic unit/browser tests verifying cursor-anchored positioning on vertical and horizontal splitter rails.\n\n## Done (`27f1cacb3`)\n- Added pointer-coordinate tracking (`anchorAtPointer` / `anchor-at-pointer`) across `Tooltip` (`tooltip.ts`, `tooltip-controller.ts`) and configured `.divider` tooltips in `MultiPaneSplitter/index.ts` (`placement: orientation === 'columns' ? 'right' : 'above'`), clearing pointer coordinates on leave so keyboard focus (`Tab`) falls back to the rail bounding rect.\n- Fixed full-span rail constraint sizing in `AnchoredSurface` (`anchored-surface.ts`) and updated `SplitterSystem` (`SplitterSystem/index.ts`) to clear stale pointer coordinates after keyboard navigation and fall back to the focused element's midpoint or viewport center for `Alt` pane layout positioning.\n- Verified with scoped `tsc`, `check-relational-ui-components`, `type-safety`, `33/33` unit tests (`anchored-surface.test.ts`, `tooltip.test.ts`, `SplitterSystem/index.test.ts`, `controls.test.ts`, `workspace-element.test.ts`), and `4/4` Playwright browser tests (`anchored-surface`, `tooltip`, `multi-pane-splitter` `columns` + `rows`).",
+        "title": "Position MultiPaneSplitter tooltip and context panel at cursor location"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/68e75b84-d461-44dc-86b2-f9411d84e92b.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/68e75b84-d461-44dc-86b2-f9411d84e92b.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-07T14:37:20.823Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-07T15:11:20.485Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/68e75b84-d461-44dc-86b2-f9411d84e92b.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/68e75b84-d461-44dc-86b2-f9411d84e92b.json#planning%3Atask",
+      "properties": {
+        "placement": "completed",
+        "priority": 1,
+        "purpose": "development",
+        "stage": "implementation"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/68e75b84-d461-44dc-86b2-f9411d84e92b.json"
+}

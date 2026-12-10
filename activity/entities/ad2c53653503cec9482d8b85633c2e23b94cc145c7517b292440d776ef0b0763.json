@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/dc42ce85-6af9-4c2a-8707-8818e3f91959.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/dc42ce85-6af9-4c2a-8707-8818e3f91959.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 2307,
+        "description": "Step 1 of `e25991bf`:\n1. Materialize `Feed` rows as real engine entities (`Feed entry` component + `Operation execution` component + existing `Actor -> Entity` `Attention` relation from `7d5b8b58`) with `parentExecutionId` call-tree tracking, extensible `invokedVia` contributor attribution (replacing the closed `channel` enum and removing `EngineeringHarness`'s hardcoded `KNOWN_READ_OPERATIONS` list in favor of `OperationDefinitionDescriptor.effect`), and structured `error` details on failure.\n2. Replace `Feed`'s bespoke `<aside aria-label=\"Transition inspector\">` with `EntityEditorElement`, enable `DataTable` `tree: true` bush hierarchy, switch all columns to `overflow: \"scroll\"`, split composite cells into atomic columns (`Time`, `Attention`, `Actor`, `Via`, `Contributor`, `Operation`, `Effect`, `Status`, `Duration` — dropping the synthetic `Transition` column and the `Operations | All (+ reads) | Needs attention` mode buttons), and wire `Acknowledge` / `For later` as operations.\n3. Implement predicate-mapped `(should persist, per-buildspace/app non-Git append-only store, retention)` for feed/execution entities (dropping self-observation reads, keeping succeeded reads in a bounded RAM ring buffer, and persisting writes/failures without 600-char payload truncation).\n\n## Done (`73dd87df`)\n- Materialized `Feed entry`, `Operation execution`, `Feed work item`, and `Feed actor` components plus `Invoked` / `Attention` relations (`feed-entities.ts`, `feed-component-types.ts`, `feed-contributor.ts`), wired native `OperationInvocationInterceptor` + `EvaluateOperationPlanHooks` in `RelationalEngine` with `AsyncLocalStorage` `parentExecutionId` & `invokedVia` propagation across nested invocations and bridges, and derived `effect` from `OperationDefinitionDescriptor.effect` (retiring `KNOWN_READ_OPERATIONS`).\n- Replaced `Feed`'s custom `Transition inspector` and mode buttons with `Systems/Depth3/RelationalUi/Depth6/Feed/index.ts` (`splitPanels` + `DataTableElement` `tree: true` bush with atomic `overflow: \"scroll\"` columns + `QueryComposerElement` + `EntityEditorElement`), added `ReferenceProvider.canOpen?(id)` so deleted historical targets render statically, and registered `Acknowledge`, `For later`, and `Open target` operations.\n- Reworked `OperationTransitionLog` and `FeedAttentionStore` around `ExecutionPersistencePolicy` predicates (dropping self-observation reads, keeping succeeded reads in a bounded 500-entry RAM ring buffer, and persisting untruncated `write`/`failed`/`declined`/`awaiting-decision` executions in compacted non-Git JSONL stores).",
+        "title": "Model Feed entries & Operation executions as bush entities inspected in EntityEditor with predicate persistence"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/dc42ce85-6af9-4c2a-8707-8818e3f91959.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/dc42ce85-6af9-4c2a-8707-8818e3f91959.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-02T23:13:40.843Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-03T03:26:53.479Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/dc42ce85-6af9-4c2a-8707-8818e3f91959.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/dc42ce85-6af9-4c2a-8707-8818e3f91959.json#planning%3Atask",
+      "properties": {
+        "placement": "completed",
+        "priority": "inherit",
+        "purpose": "development",
+        "stage": "implementation"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/dc42ce85-6af9-4c2a-8707-8818e3f91959.json"
+}

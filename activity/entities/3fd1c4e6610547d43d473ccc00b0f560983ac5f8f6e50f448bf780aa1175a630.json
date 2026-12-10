@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7edfda51-f12f-499b-9392-cb3c584efdca.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7edfda51-f12f-499b-9392-cb3c584efdca.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 709,
+        "description": "- Implemented XOR/Boolean continuations, caret scrolling, restored component hierarchy and shared Node editor collapse/filter tools; removed Expand one level.\n- Requested browser checks, build and 615 non-browser tests passed; live app and screenshots inspected.\n- Checkpoint: 252/256 browser tests passed; three passed isolated reruns. Remaining Save refresh failure is tracked with evidence.\n- Commits: 3f2124f (implementation), 3d9b0aa (verification).",
+        "title": "Refine query composition and shared node editor controls"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7edfda51-f12f-499b-9392-cb3c584efdca.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7edfda51-f12f-499b-9392-cb3c584efdca.json#provenance",
+      "properties": {
+        "createdAt": "2026-10-18T21:41:25.248Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-agent-codex.json",
+        "updatedAt": "2026-11-24T19:07:08.796Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7edfda51-f12f-499b-9392-cb3c584efdca.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7edfda51-f12f-499b-9392-cb3c584efdca.json#planning%3Atask",
+      "properties": {
+        "placement": "completed",
+        "priority": "inherit",
+        "purpose": "development",
+        "stage": "verification"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7edfda51-f12f-499b-9392-cb3c584efdca.json"
+}

@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ccfccdbd-e6e3-430e-a45a-9233756b1cdb.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ccfccdbd-e6e3-430e-a45a-9233756b1cdb.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 2009,
+        "description": "User confirmed (2026-11-28): `0` is the highest priority and higher numbers are less important (`0, 1, 2, 3, 4, 5`, then unset `—`).\n\nCurrently three places invert priority order:\n- `Systems/Depth4/SystemEngineering/planning-activity.ts:15` sorts `(b.effectivePriority ?? -Infinity) - (a.effectivePriority ?? -Infinity)` (placing `4` above `1` and `0` last).\n- `Systems/Depth4/SystemEngineering/planning-contract.ts:273` documents `\"Optional priority override; higher values sort first.\"`\n- `Systems/Depth4/SystemEngineering/Depth1/Browser/activity-board.ts:445` sorts dropdown choices `b - a` (`5..0`) instead of `0..5`.\n\nAlso note: `planning_mutate`'s MCP JSON schema declares `fields.priority` as `type: \"string\"` while `planning-contract.ts` expects `optional-number` (`Priority: Expected Number.`). Fix that schema mismatch too if in the same contract, or track under `12dcff99`.\n\nUpdate sorting, schema documentation, picker ordering, and affected planning/activity tests so `0` sorts first, higher numbers sort later, and unset (`null`) sorts after explicit priorities.\n\n## Done (2026-11-28, commit beba93b4, merged as 4a3a09fc)\n\nUpdated `planning-activity.ts`, `planning-contract.ts`, `activity-board.ts`, and `planning-mcp.ts` so `0` sorts first (`0, 1, 2, ...`, then unset `null`), dropdown options render `0..5`, and the MCP schema accepts numeric/null `priority`. Verified across `SystemEngineering` and `ApplicationTests` activity-board specs.\n\n**Deserves attention:** Whether non-`Queued` board groups should drop priority sorting altogether in favor of recency-only ordering remains open for discussion in `8da06a84`. External MCP clients that cache tool schemas at startup only pick up the updated `priority` parameter schema after re-fetching tool definitions.",
+        "title": "Bug: Activity board sorts higher priority numbers first instead of 0 first"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ccfccdbd-e6e3-430e-a45a-9233756b1cdb.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ccfccdbd-e6e3-430e-a45a-9233756b1cdb.json#provenance",
+      "properties": {
+        "createdAt": "2026-11-27T23:08:58.762Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-11-28T13:08:43.020Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ccfccdbd-e6e3-430e-a45a-9233756b1cdb.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ccfccdbd-e6e3-430e-a45a-9233756b1cdb.json#planning%3Atask",
+      "properties": {
+        "placement": "completed",
+        "priority": 1,
+        "purpose": "development",
+        "stage": "implementation"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ccfccdbd-e6e3-430e-a45a-9233756b1cdb.json"
+}

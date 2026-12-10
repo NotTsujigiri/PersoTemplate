@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c9f48f36-652a-43f8-91e2-2ec47974b84d.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c9f48f36-652a-43f8-91e2-2ec47974b84d.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1738,
+        "description": "User (2026-11-24): \"Add a task in queue to add to the same splitter popup an option all so you can move all the stacked splitter at once when they are not stacked at a border of the area they split (talking about the top nesting level / root border area).\"\n\nWhen several splitters share one rail, dragging it opens a picker to choose which one moves (MultiPaneSplitter's collapsed picker, Systems/Depth3/RelationalUi/Depth4/MultiPaneSplitter/index.ts, with SplitterSystem coordinating nested splitters).\n\nDone when, for a stack that is not at a border of the root area, the picker offers \"All\" and dragging with it moves every stacked splitter together; stacks at a root border do not offer it.\n\n## Done (2026-11-25 overnight, commits ab2f5b15 and 0dea7ee7)\n\n\"All\" is offered last in the stacked splitter picker when the stack lies inside the outermost splitter's area (a visible pane on both sides). Dragging with it moves every boundary of the stack together, nested ones included, and collapsed panes stay collapsed. A stack at a border of that area does not offer it. Recorded: offered choices, All both ways, border cases.\n\n## Reopened (user, 2026-11-25)\n\nUser, on the \"All\" option: \"I would prefer when it there for it to be the first option so its the one selected by default until you scroll to pick other option.\"\n\nDone when, wherever the picker offers \"All\", it is the first option and is selected when the picker appears. Scrolling (wheel or keys) moves on to the individual splitters.\n\n## Done after review (2026-11-25, commit 17abc6a4, merged as 71c446da)\n\n\"All\" is listed first and selected when the picker appears. The wheel, or the arrow keys once the picker has focus, move on to the individual boundaries. The splitter specs that test one particular boundary now scroll one step further to reach it.",
+        "title": "Offer \"All\" in the stacked splitter picker to move every stacked splitter at once"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c9f48f36-652a-43f8-91e2-2ec47974b84d.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c9f48f36-652a-43f8-91e2-2ec47974b84d.json#provenance",
+      "properties": {
+        "createdAt": "2026-11-24T17:24:42.837Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-11-25T15:20:44.182Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c9f48f36-652a-43f8-91e2-2ec47974b84d.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c9f48f36-652a-43f8-91e2-2ec47974b84d.json#planning%3Atask",
+      "properties": {
+        "placement": "completed",
+        "priority": 3,
+        "purpose": "development",
+        "stage": "implementation"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c9f48f36-652a-43f8-91e2-2ec47974b84d.json"
+}

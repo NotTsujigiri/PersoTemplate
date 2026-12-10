@@ -1,0 +1,36 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9fe703c9-a7b4-4cf3-afa9-dc452819b94b.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9fe703c9-a7b4-4cf3-afa9-dc452819b94b.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 2468,
+        "description": "Emerging pattern observed while designing `Repositories` and `TextEditor` navigation (`b1f06bcb`):\\n\\nAcross `Repositories` rows (buildspace / repository / folder / file), `TextEditor` gutters (line / range / check or symbol declaration), `Applicable checks`, `Check runs`, `Check result`, `Coverage`, and `Git`, we are presenting **the same underlying relational graph** — only changing the **entry anchor, nesting depth order, and pre-filtering** depending on where the user enters it.\\n\\nConcrete example:\\n- Entering from a **folder or file row** in `Repositories` (`Checks` column) pivots to the checks applicable to that path, then to their runs/results or covered ranges.\\n- Entering from a **check definition's first line** via a `TextEditor` gutter icon (for instance on a reusable check such as `check-empty-folders` or an authored `test(...)`) pivots from the `Check` entity to:\\n  - where that check is applicable across repositories/folders/files,\\n  - the runs in which it executed and its verdicts,\\n  - the source ranges / contracts it covers or inspects.\\n\\nKeep explicit per-cluster views and navigation while individual clusters mature, and revisit consolidating this into a generalized graph-pivot / multi-perspective view mechanism once the concrete clusters settle.",
+        "title": "Unify multi-entrypoint views (Repositories columns, TextEditor gutters, Checks, Coverage, Git) as pivoted projections of one relational graph"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9fe703c9-a7b4-4cf3-afa9-dc452819b94b.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9fe703c9-a7b4-4cf3-afa9-dc452819b94b.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-05T20:19:50.485Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-05T20:19:50.554Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9fe703c9-a7b4-4cf3-afa9-dc452819b94b.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9fe703c9-a7b4-4cf3-afa9-dc452819b94b.json#planning%3Ainput",
+      "properties": {
+        "meaning": "idea",
+        "processing": "unprocessed"
+      },
+      "typeId": "planning:input"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9fe703c9-a7b4-4cf3-afa9-dc452819b94b.json"
+}

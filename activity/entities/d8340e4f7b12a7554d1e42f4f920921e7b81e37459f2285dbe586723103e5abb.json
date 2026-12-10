@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e7f7d4f1-a4ea-468b-878b-4931f490c4d7.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e7f7d4f1-a4ea-468b-878b-4931f490c4d7.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1735,
+        "description": "User (2026-11-24, annotation on Check runs showing \"No run included any of 2 checks.\"): \"Just show the empty table, don't put a label telling me there is none. Add a task in queue for that.\"\n\nToday the Check runs view replaces the table with a status text when no run matches: `No run recorded for …` or `No run included any of N checks` (Systems/Depth4/SystemEngineering/Depth2/Browser/check-runs-table.ts:270).\n\nDone when the table with its headings shows, empty, and no such label appears.\n\n## Done (2026-11-28, commit d6b4fcc4, merged as 4102e007)\n\nRemoved the empty-state replacement message in `Systems/Depth4/SystemEngineering/Depth2/Browser/check-runs-table.ts` so the `Check runs` table always renders its column headers with zero rows when no runs match. Verified with Playwright screenshot and `check-runs-ui.spec.ts`.",
+        "title": "Show an empty Check runs table instead of a \"No run included\" label"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e7f7d4f1-a4ea-468b-878b-4931f490c4d7.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e7f7d4f1-a4ea-468b-878b-4931f490c4d7.json#provenance",
+      "properties": {
+        "createdAt": "2026-11-24T17:04:10.450Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-11-28T13:08:43.020Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e7f7d4f1-a4ea-468b-878b-4931f490c4d7.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e7f7d4f1-a4ea-468b-878b-4931f490c4d7.json#planning%3Atask",
+      "properties": {
+        "placement": "completed",
+        "priority": 2,
+        "purpose": "development",
+        "stage": "implementation"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e7f7d4f1-a4ea-468b-878b-4931f490c4d7.json"
+}

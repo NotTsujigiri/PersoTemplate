@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5bb32ab9-aa94-4b84-bde6-6d059cfec2d4.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5bb32ab9-aa94-4b84-bde6-6d059cfec2d4.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1297,
+        "description": "The overnight browser sweep reproduced a pre-existing Windows line-ending problem in the private-space recovery view. After Restore missing setup loads a CRLF private-space.ts, the untouched textarea exposes LF text, while dirty detection compares it directly with the raw CRLF service response. Retry startup incorrectly says \"Save the edited script before retrying startup.\"\n\nFix dirty-state comparison at the recovery view boundary without changing the source revision used for stale-write protection. Keep unchanged files unchanged. Verify inspect, reload, restore, save and retry for both LF and CRLF, with real edits still requiring Save. The existing private-space-recovery-ui fixture also assumes textarea repair preserves CRLF; author deterministic input and retain exact saved-content assertions.\n\nEvidence: .harness/checkpoints/run-Yimvuc/report.json; Systems/Depth4/HarnessApp/test-results/run-1793429319085-beb4688c/private-space-recovery-ui--4769b-it-through-the-local-engine/error-context.md; isolated restoration failure in test-results/run-1793429800328-5767beba. Recovery production code is unchanged from 81fede0. This is separate from task deletion, multi-selection and LSP folding.\n\n## Done (2026-11-25 evening, commit 281eca89, merged as 37424fd6)\n\nThe original symptom (an untouched CRLF script counted as changed) no longer reproduced: it was patched on 2026-11-01. The same defect remained in another form, though: saving an edited CRLF script in recovery wrote LF. That was reproduced in private-space-recovery-ui, for LF and CRLF, through inspect, reload, restore, retry, edit and save, and it failed at the CRLF save.\n\n**Fix:** the recovery view now uses the regular text editor instead of a plain text area, so line endings go through every editor surface the same way. It saves the script as written.\n\n**Visible changes:** line numbers; the editor's tools sit in the action row above it; the editor fills the remaining height; a missing script shows read-only.",
+        "title": "Fix recovery dirty detection for Windows line endings"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5bb32ab9-aa94-4b84-bde6-6d059cfec2d4.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5bb32ab9-aa94-4b84-bde6-6d059cfec2d4.json#provenance",
+      "properties": {
+        "createdAt": "2026-10-31T06:59:05.211Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-agent-codex.json",
+        "updatedAt": "2026-11-25T19:53:54.503Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5bb32ab9-aa94-4b84-bde6-6d059cfec2d4.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5bb32ab9-aa94-4b84-bde6-6d059cfec2d4.json#planning%3Atask",
+      "properties": {
+        "placement": "completed",
+        "priority": 2,
+        "purpose": "task",
+        "stage": "implementation"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5bb32ab9-aa94-4b84-bde6-6d059cfec2d4.json"
+}

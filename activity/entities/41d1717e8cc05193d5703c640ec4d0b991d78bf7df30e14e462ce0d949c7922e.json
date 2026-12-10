@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/43dee5d3-c196-458f-bf84-63d684d991ec.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/43dee5d3-c196-458f-bf84-63d684d991ec.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 2328,
+        "description": "Step 3 of `everything-as-operation-phase2`:\n1. **Materialize UI selection targets as real `frontend:...` entities:**\n   - Convert `Repositories` entries (repositories, folders, files, checks, buildspace rows) and other right-clickable UI targets into real entities with domain components in the `frontend:...` `RelationalEngine`.\n2. **Drive context menus declaratively from `OperationDefinition.applicableTo`:**\n   - Replace hardcoded imperative `relational-context-operations` `if` lists in `repositories-view.ts` and peer views with declarative `applicableTo` matching against the right-clicked / selected `frontend:...` or `service:...` entities, so adding a new operation with `applicableTo` automatically surfaces it everywhere that entity/component appears without per-view action lists.\n   - Tighten `check:context-operations` so imperative hardcoded context-menu lists cannot creep back.",
+        "title": "Materialize Repositories & UI targets as frontend entities and drive context menus via applicableTo"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/43dee5d3-c196-458f-bf84-63d684d991ec.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/43dee5d3-c196-458f-bf84-63d684d991ec.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-03T02:16:35.772Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-03T02:16:35.833Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/43dee5d3-c196-458f-bf84-63d684d991ec.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/43dee5d3-c196-458f-bf84-63d684d991ec.json#planning%3Atask",
+      "properties": {
+        "placement": "blocked",
+        "priority": "inherit",
+        "purpose": "development",
+        "stage": "implementation"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/43dee5d3-c196-458f-bf84-63d684d991ec.json"
+}

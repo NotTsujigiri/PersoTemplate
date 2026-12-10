@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f93461e4-ab59-4278-ad33-71eb41a5cd3d.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f93461e4-ab59-4278-ad33-71eb41a5cd3d.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 2419,
+        "description": "## Context (from TextEditor design discussion, 2026-12-04)\n> \"i like being able to toggle between both view. However this doesn't imply that text editor should be the markdown renderer itself BUT a non negligable number of feature available in text editor are desirable in markdown. Among them rendered git diff (obviously taking into account the constraint of markdown), comments / annotations with icon in the left gutters + probably a way to show what the comment cover (fancy way of saying what was selected), ...? I understand however we might not be able to fully share the same implementation between the rendered view and the text editor.\"\n\n## Topics to explore with user\n- Mapping rendered Markdown AST blocks/inline spans back to underlying source `[start, end)` character offsets so `Rendered Markdown` can participate in **rendered Git diffs**, **left-gutter annotation/comment icons**, **selected-range comment highlights**, and **search/occurrence highlights** alongside `Text` mode.\n- Defining what belongs in a shared document-projection shell vs. view-specific layout (`Text` monospace grid vs. variable-height `Rendered Markdown` blocks).",
+        "title": "Explore range-mapped Rendered Markdown with rendered Git diff and gutter/selection annotations"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f93461e4-ab59-4278-ad33-71eb41a5cd3d.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f93461e4-ab59-4278-ad33-71eb41a5cd3d.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-04T17:25:34.160Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-04T17:25:34.216Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f93461e4-ab59-4278-ad33-71eb41a5cd3d.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f93461e4-ab59-4278-ad33-71eb41a5cd3d.json#planning%3Atask",
+      "properties": {
+        "placement": "backlog",
+        "priority": 4,
+        "purpose": "discussion",
+        "stage": "design"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f93461e4-ab59-4278-ad33-71eb41a5cd3d.json"
+}

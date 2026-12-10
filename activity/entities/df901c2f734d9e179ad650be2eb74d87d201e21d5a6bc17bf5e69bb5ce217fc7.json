@@ -1,0 +1,36 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9f609b22-259f-478e-bb2e-77521987e5d9.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9f609b22-259f-478e-bb2e-77521987e5d9.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 2481,
+        "description": "every x days / weeks / mont have an agent ask the user question about its buildspace or whatever the user need to have ownership of and see if the user is able to find the answer by himself.\n\nImportant thing to think about : agent might be wrong aswell so don't assume agent is right and user is wrong. In case of non agreement user and agent debate until an agreement is found (whatever the agreement is).",
+        "title": "frequent ownership quizz"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9f609b22-259f-478e-bb2e-77521987e5d9.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9f609b22-259f-478e-bb2e-77521987e5d9.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-06T04:52:49.650Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-human-user.json",
+        "updatedAt": "2026-12-06T04:52:49.681Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-human-user.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9f609b22-259f-478e-bb2e-77521987e5d9.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9f609b22-259f-478e-bb2e-77521987e5d9.json#planning%3Ainput",
+      "properties": {
+        "meaning": "idea",
+        "processing": "unprocessed"
+      },
+      "typeId": "planning:input"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9f609b22-259f-478e-bb2e-77521987e5d9.json"
+}

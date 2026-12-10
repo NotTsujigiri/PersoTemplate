@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/36ae8692-0522-4f43-bbf0-498708c588e4.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/36ae8692-0522-4f43-bbf0-498708c588e4.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1744,
+        "description": "User (2026-11-24, annotation on the Git view's diff of virtual-list.ts): \"while i like the background color for the diff it does not use the regular text editor. Proof being we don't have LSP nor the regular view tools. Add a task to fix that.\" Then: \"i think we had a task about how the diff for text editor was broken somewhere in the activity board, can you close it since what you did there should fix the diff view for the text editor everywhere ?\"\n\nToday a diff is drawn by the text editor's own diff pane (`text-editor-pane diff`, \"Inline changes\", in Systems/Depth3/RelationalUi/Depth5/TextEditor), which paints added and removed lines but has no language support (LSP: colours, hover, go to declaration, folding) and none of the editor's view tools. It is used by the Git view (commit 25e1c57d), the Check result view and the review Changes (Activity board).\n\nWanted: every diff shows in the regular text editor, with its language support and view tools, keeping the added/removed line backgrounds the user likes.\n\nThis absorbs the backlog task \"Fix incorrect file diff display\" (the review Changes side-by-side diff marked content incorrectly, reported on .agents/skills/ui-antipatterns/SKILL.md), closed in favour of this one: reproduce that report as part of this work.\n\nDone when the Git view, the Check result and the review Changes all show diffs in the regular editor with LSP and its tools, and the side-by-side marking is correct, recorded by specs.\n\n## Done (2026-11-25 overnight, commit 97f2c754, merged as 91d2423b)\n\nThe Git view, the Check result's Changes and a review's Changes now show diffs in the regular text editor. Added lines keep their green background and removed lines their red one, in the gutter and across the text. Inline, removed lines stay where they were, with their old line numbers. Side by side, the old text faces the new line for line, with hatched room where only one side has lines. Zoom, indentation marks and folding stay available, and word wrap works inline. The old diff panes and their styles are removed.\n\n**Language support** (colours, hover, folding, Go to declaration) applies when the new side is the file as it is now: working-tree changes, and any commit, run or review version the file hasn't changed since. An older version that differs from today's file has none. Removed lines and the old side show without colours.\n\n**Your decision:** should older versions get language support? That needs the language contributor to handle a document per revision. Today it keeps one shared document per file.\n\n**The absorbed report**, where the review side by side marked lines wrongly, was reproduced first with the real ui-antipatterns/SKILL.md change: unchanged headings were marked as both removed and added. The review diff now finds the shortest set of edits instead of only trimming the common start and end.\n\n**A second defect, found and fixed on the way:** Git's full-file diff option overflowed inside Git, so a file changed in two places showed every line twice.\n\nSpecs: text-editor-ui, repository-git-ui (TypeScript diff), check-result-ui, review-selection-race-ui, plus the related editor and review specs. Unit tests: TextEditor, Git repository, iteration-diff.\n\nNoticed while here: the review detail pane beside the Activity board is narrow, so a side-by-side diff is cut.\n\n## Back to the queue (user review, 2026-11-25)\n\nUser, on a diff in the Git view (toolbar showing \"f26892839 Merge branch 'improved-agent' into overnight-git-changes\"): \"i don't want this label. The icon radio button to switch between : no diff, inlined, side by side is missing. I want it and i want it to be on inlined by default.\" And: \"LSP take ages to arrive. (maybe its because i have tests running and the computer is under load but maybe its something else so i want you to investigate that aswell).\"\n\nDone when:\n- A diff's editor toolbar shows no commit label.\n- The diff mode icon radio button (no diff, inline, side by side) is shown wherever a diff is shown, starting on inline.\n- How long language support takes to arrive on a diff is measured, on an idle machine and under load. The cause of any delay beyond the language service's own start is found and fixed, and the timings are recorded.\n\n## Done after review (2026-11-25, merged as c5b63eac, 4575953d and 41bdb1ca)\n\n**Toolbar:** a diff's toolbar no longer shows the commit label.\n\n**Display switch:** every diff (Git view, Check result Changes, review Changes) offers No diff, Inline and Side by side, starting on Inline, and keeps the last choice from file to file. Switching keeps the same document, language session, folds and zoom, and the first line in view. No diff shows the new text alone, read-only, with its language. Side by side, the fold controls are the editor's first column, and a fold button names the old and new line numbers when they differ.\n\n**An older version** with no language support says why: \"No language support: this version differs from the file as it is now.\"\n\n**Language delay, investigated:**\n- A diff waited on its Git processes one after another. They now start together: about 100-200 ms sooner per diff.\n- The page used `localhost`, but the server listened only on 127.0.0.1, so every connection waited 300 ms for the IPv6 attempt to fail. The app now answers on both loopback addresses: connecting takes 2-20 ms instead of about 310, and colours appear in about 150 ms instead of 450.\n- What remains is a cold TypeScript server (1.2-3.3 s) after it stopped 30 s idle. Backlog task a3cd0019 covers that.\n\nSpecs: repository-git-ui, check-result-ui, review-selection-race-ui, text-editor-ui, diff-language-timing-ui, plus node-server and the WebBridge unit tests.",
+        "title": "Show diffs in the regular text editor everywhere"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/36ae8692-0522-4f43-bbf0-498708c588e4.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/36ae8692-0522-4f43-bbf0-498708c588e4.json#provenance",
+      "properties": {
+        "createdAt": "2026-11-24T17:39:46.215Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-11-25T12:47:23.249Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/36ae8692-0522-4f43-bbf0-498708c588e4.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/36ae8692-0522-4f43-bbf0-498708c588e4.json#planning%3Atask",
+      "properties": {
+        "placement": "completed",
+        "priority": 5,
+        "purpose": "development",
+        "stage": "implementation"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/36ae8692-0522-4f43-bbf0-498708c588e4.json"
+}

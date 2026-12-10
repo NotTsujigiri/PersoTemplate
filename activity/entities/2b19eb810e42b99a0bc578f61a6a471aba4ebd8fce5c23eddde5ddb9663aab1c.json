@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b51b98a8-18c1-4a1c-a656-0af81ba90262.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b51b98a8-18c1-4a1c-a656-0af81ba90262.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 2521,
+        "description": "User feedback on `PersoTemplate::.buildspace/activity/entities/0a4b265b3e2bf8e7cd698c96d19e371d2753dc42eb89cdddc2ea7882e6ab0879.json` (`viewer=code`): `Breakpoints` appears in `TextEditor`'s available gutter columns for a `.json` file, which makes no sense on non-executable data/document files.\n\nScope & acceptance criteria:\n- Define a concrete executable-source predicate (`supportsEditorBreakpoints(uri: string): boolean` for JS/TS modules: `/\\.[cm]?[jt]sx?$/i`) at the owning boundary in `Systems/Depth5/SystemEngineering/Depth1/Browser/editor-breakpoints.ts`.\n- Gate `bindEditorBreakpoints` so non-executable files (`.json`, `.md`, `.css`, `.html`, etc.) return a no-op cleanup immediately without registering the `\"breakpoints\"` contributor on `TextEditorElement` and without firing `checks.debug-state` RPCs.\n- Verify all editor surfaces (`hub.ts`, `repository-composition.ts`, `change-editor.ts`, `ui-editor.ts`) inherit the fix cleanly: `.ts`/`.tsx`/`.js` files expose the `Breakpoints` gutter column, while `.json` and other non-executable files do not offer `Breakpoints` in the gutter or available columns menu.\n- Add deterministic unit tests in `editor-breakpoints.test.ts` and focused browser verification.",
+        "title": "Restrict Breakpoints editor column to executable JS/TS files"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b51b98a8-18c1-4a1c-a656-0af81ba90262.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b51b98a8-18c1-4a1c-a656-0af81ba90262.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-06T23:30:34.444Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-07T00:48:35.165Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b51b98a8-18c1-4a1c-a656-0af81ba90262.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b51b98a8-18c1-4a1c-a656-0af81ba90262.json#planning%3Atask",
+      "properties": {
+        "placement": "completed",
+        "priority": 1,
+        "purpose": "development",
+        "stage": "implementation"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b51b98a8-18c1-4a1c-a656-0af81ba90262.json"
+}

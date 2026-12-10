@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4ea4a581-4384-4f24-a711-81b1eb13a140.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4ea4a581-4384-4f24-a711-81b1eb13a140.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1373,
+        "description": "Once the shared view-tool predicate system is available, replace the repository view's fixed Git-state coloring with a predicate configured through the view's tools. Consume the supplied Git state rather than duplicating Git detection in the UI. Preserve the initial mapping: deleted = red, added = blue, modified = yellow, renamed = orange, unversioned = normal background, ignored = darker grey. Unchanged tracked files retain the normal background. Keep this as configurable presentation, with no implicit file filtering.",
+        "title": "Move repository Git-state coloring into a view-tool predicate"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4ea4a581-4384-4f24-a711-81b1eb13a140.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4ea4a581-4384-4f24-a711-81b1eb13a140.json#provenance",
+      "properties": {
+        "createdAt": "2026-11-04T22:33:51.321Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-agent-codex.json",
+        "updatedAt": "2026-11-25T18:50:46.288Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4ea4a581-4384-4f24-a711-81b1eb13a140.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4ea4a581-4384-4f24-a711-81b1eb13a140.json#planning%3Atask",
+      "properties": {
+        "placement": "backlog",
+        "priority": 4,
+        "purpose": "development",
+        "stage": "implementation"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4ea4a581-4384-4f24-a711-81b1eb13a140.json"
+}

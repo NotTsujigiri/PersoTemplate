@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cba01e47-dcd8-4ffe-b624-80240ac88d43.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cba01e47-dcd8-4ffe-b624-80240ac88d43.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1543,
+        "description": "## Request (user, 2026-11-16, verbatim)\n\nadd a task in queue to replace the one of \"expand one\" by a spin box you can scroll to expand more than one level at a time.\n\n## Current state (2026-11-16)\n\n- The Repositories tree's context menu offers Expand one, Expand all and Collapse all (`Systems/Depth4/SystemEngineering/Depth2/Browser/repositories-view.ts`, `expandOneLevel`).\n- RelationalUi already has a spin box component (`Systems/Depth2/RelationalUi/Depth3/Spinbox`).\n- Menus render through `relational-ui-menu` (`Systems/Depth2/RelationalUi/Depth2/Menu/menu.ts`), whose `MenuItem` is one clickable row; a row holding a spin box needs a new item kind there, which overlaps \"Compact context menu rows with icon actions and split relative path copy\".\n\n## Done (2026-11-24, overnight, commit 9c190f6a on improved-agent)\n\n\"Expand one\" is replaced by an \"Expanded levels\" menu row holding the shared Spinbox. It starts at the number of folder levels the selected rows show; every change applies at once (wheel, arrow buttons, or typing a number and Enter): raising lists and expands one level at a time, lowering collapses the deeper levels, and past the deepest folder the number settles back. The menu stays open while the value changes; Expand all and Collapse all are unchanged. Spinbox now delegates focus to its number field.",
+        "title": "Replace \"Expand one\" with a level spin box in the tree context menu"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cba01e47-dcd8-4ffe-b624-80240ac88d43.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cba01e47-dcd8-4ffe-b624-80240ac88d43.json#provenance",
+      "properties": {
+        "createdAt": "2026-11-16T09:39:08.614Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-11-28T15:13:28.313Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cba01e47-dcd8-4ffe-b624-80240ac88d43.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cba01e47-dcd8-4ffe-b624-80240ac88d43.json#planning%3Atask",
+      "properties": {
+        "placement": "completed",
+        "priority": 2,
+        "purpose": "development",
+        "stage": "need-analysis"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cba01e47-dcd8-4ffe-b624-80240ac88d43.json"
+}

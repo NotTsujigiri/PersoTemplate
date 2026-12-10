@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c89c5371-e11c-4a0d-a989-79900f2500f9.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c89c5371-e11c-4a0d-a989-79900f2500f9.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1791,
+        "description": "User (2026-11-24): \"Copy buildspace space does not include the repository folder name in the path copied.\"\n\nThe Repositories view's Copy path row built the buildspace relative path from the repository's buildspace location; an empty location copied only the path inside the repository.\n\nAbandoned in favour of \"Compact context menu rows with icon actions and split relative path copy\" (b8478b16), which reworks the same row: since commits 0edb7e26 and b77df5e3, Copy buildspace relative path starts with the repository folder (`TheBroccoli/Systems/...`).",
+        "title": "Include the repository folder in the copied buildspace relative path"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c89c5371-e11c-4a0d-a989-79900f2500f9.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c89c5371-e11c-4a0d-a989-79900f2500f9.json#provenance",
+      "properties": {
+        "createdAt": "2026-11-24T21:18:33.611Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-11-24T22:32:20.216Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c89c5371-e11c-4a0d-a989-79900f2500f9.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c89c5371-e11c-4a0d-a989-79900f2500f9.json#planning%3Atask",
+      "properties": {
+        "placement": "abandoned",
+        "priority": 2,
+        "purpose": "development",
+        "stage": "need-analysis"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c89c5371-e11c-4a0d-a989-79900f2500f9.json"
+}

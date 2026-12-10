@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5f9215c4-a351-4574-a2ef-d9ca22b4809d.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5f9215c4-a351-4574-a2ef-d9ca22b4809d.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 2052,
+        "description": "User (2026-11-28), dragging a completed task card (`19209ef9`) from `Closed > New` to `Closed > Acknowledged` on the Activity board:\n\"for some reason moving from closed to acknowledged is incredibly slow when I expect it to be really fast considering that we only need to update the attention tracking.\n\nAdd a task in backlog for that.\"\n\n## Why it is slow today\n\nEven though acknowledging an entry (`op: \"attention\"`, `disposition: \"acknowledged\"` or `\"later\"`) only updates that single node's `planning:attention` component, `Planning.mutate` runs it through the full `PlanningStore.transact` pipeline (`Systems/Depth4/SystemEngineering/planning-store.ts:233-250`):\n1. `this.persistence.transact(...)` runs a full multi-binding `PersistentGraph` inspection/reconciliation across the planning directories on disk.\n2. `this.#sync(snapshot)` rebuilds the whole `PlanningDocument` and `PlanningState` before applying the change, and again after committing.\n3. `structuredClone(planningProjection(document))` deep-clones the entire planning graph (thousands of nodes/edges, including all historical `task-transition` nodes).\n4. `validatePlanningDocument(document, ...)` instantiates a fresh `EntityRuntime` and reloads + re-validates every node and edge in the entire planning store — even though `planning.ts:442` already notes that *\"Semantic rules observe nodes and relations, not per-user attention.\"*\n5. `planningRecords(document)` + `#hash(next)` serializes and hashes the entire graph snapshot to write `state.json`, followed by contributor invalidation and full Activity board group refreshes in the browser (`activity-board.ts`).\n\n## Expected outcome\n\n- Updating attention (`New` ↔ `Later` ↔ `Acknowledged`, including dragging `Closed > New` to `Closed > Acknowledged`) updates only the affected node's `planning:attention` component without full-graph cloning, full-store entity re-instantiation/validation, or redundant whole-directory rescans, and updates the Activity board immediately.\n- Measure before/after end-to-end latency (both server `planning_mutate` `op: \"attention\"` duration and browser drag-to-settled time on a full-size planning store) and record it in a deterministic spec.",
+        "title": "Make acknowledging Activity board entries fast instead of re-validating and cloning the whole planning graph"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5f9215c4-a351-4574-a2ef-d9ca22b4809d.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5f9215c4-a351-4574-a2ef-d9ca22b4809d.json#provenance",
+      "properties": {
+        "createdAt": "2026-11-28T13:19:49.794Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-06T07:11:08.671Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5f9215c4-a351-4574-a2ef-d9ca22b4809d.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5f9215c4-a351-4574-a2ef-d9ca22b4809d.json#planning%3Atask",
+      "properties": {
+        "placement": "completed",
+        "priority": 1,
+        "purpose": "development",
+        "stage": "implementation"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5f9215c4-a351-4574-a2ef-d9ca22b4809d.json"
+}

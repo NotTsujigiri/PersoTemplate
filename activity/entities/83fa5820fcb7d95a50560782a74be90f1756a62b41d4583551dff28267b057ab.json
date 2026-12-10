@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ee2c9bbe-dd8b-484f-93dc-8e7f21dfbf42.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ee2c9bbe-dd8b-484f-93dc-8e7f21dfbf42.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1907,
+        "description": "User (2026-11-25), in the Graph editor (force-directed layout, Node px 28, Edge px 1):\n\n1. \"selection of node / entity in graph editor is kind of annoying because the cursor doesn't give visual feedback whether your click will indeed select or not and partial overlap of the current curosr which is basicaly square shaped doesn't guarantte selection. The combination of both make it feel bugged. I would start by improving the mouse cursor feedback and see if there is more work to do on the selection \\\"bounding box\\\" test once i tested the change.\"\n\n2. \"Its also currently not possible to select edges. Maybe because currently edge are not entity in their own right so node editor can't really display them as \\\"node\\\". The subject was discussed multiple time and i am still on the fence on the subject so this remark is not telling to medge edge / relation the way to solve the remark just an open question.\"\n\nNo existing task or input covered either point (checked 2026-11-25). The Graph editor's overall work is \"Develop the Graph editor view\" (97061430).\n\nOrder of work:\n- First, cursor feedback only: the pointer shows when a click would select a node (for example the pointer cursor and a hover highlight on the node under it) and when it would not. Then the user tries it.\n- Only after the user's test, decide whether the hit area itself needs work, for example where a click counts as on a node.\n- Edge selection stays an open question for the user. Whether edges become entities, or the Node editor shows a relation some other way, is not decided here.\n\nDone for the first step when hovering shows exactly what a click would select, recorded by a spec (hover over a node, its edge, and empty space).\n\n---\n\n## Step 1 Completed (2026-11-28, ready for your trial in Graph editor)\n- Merged `49479742` (`Systems/Depth3/RelationalUi/Depth5/CircleGraph/index.ts`, `index.test.ts`, `Systems/Depth7/ApplicationTests/graph-editor-hover-ui.spec.ts`):\n  - Hover and click share the exact `#hit(x, y)` circle + viewport-bounds test, switching the cursor between `pointer` (with an `--relational-ui-accent` hover ring around the node and `Node: <id>` tooltip) and `grab` (over edges and empty space, `grabbing` while panning).\n- **Parked open for your test & next decisions:**\n  1. Try node selection with the new cursor + hover ring in `Graph editor` and decide whether the circle hit area itself still needs adjustment.\n  2. Decide whether/how edges (relations) should be selectable or inspectable.",
+        "title": "Show which graph editor element a click will select, and consider selecting edges"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ee2c9bbe-dd8b-484f-93dc-8e7f21dfbf42.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ee2c9bbe-dd8b-484f-93dc-8e7f21dfbf42.json#provenance",
+      "properties": {
+        "createdAt": "2026-11-25T16:10:34.675Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-02T06:41:35.777Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ee2c9bbe-dd8b-484f-93dc-8e7f21dfbf42.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ee2c9bbe-dd8b-484f-93dc-8e7f21dfbf42.json#planning%3Atask",
+      "properties": {
+        "placement": "backlog",
+        "priority": 3,
+        "purpose": "development",
+        "stage": "verification"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ee2c9bbe-dd8b-484f-93dc-8e7f21dfbf42.json"
+}

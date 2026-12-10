@@ -1,0 +1,36 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/48d5a85b-7d9b-4234-8bc9-0afae625d297.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/48d5a85b-7d9b-4234-8bc9-0afae625d297.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 2144,
+        "description": "Idea: introduce a discussion graph stack to make it easier to visualize, navigate, and track a discussion when multiple points/threads are discussed in parallel.\n\nVerbatim user note (2026-11-30):\n\"add in inputs as an idea a discussion graph stack with the goal of making it easier to visualize, navigate and track a discussion when multiple point are discussed in parallel.\"",
+        "title": "Discussion graph stack for visualizing, navigating, and tracking parallel discussion points"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/48d5a85b-7d9b-4234-8bc9-0afae625d297.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/48d5a85b-7d9b-4234-8bc9-0afae625d297.json#provenance",
+      "properties": {
+        "createdAt": "2026-11-30T13:45:24.068Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-11-30T13:45:24.340Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/48d5a85b-7d9b-4234-8bc9-0afae625d297.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/48d5a85b-7d9b-4234-8bc9-0afae625d297.json#planning%3Ainput",
+      "properties": {
+        "meaning": "idea",
+        "processing": "unprocessed"
+      },
+      "typeId": "planning:input"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/48d5a85b-7d9b-4234-8bc9-0afae625d297.json"
+}

@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f6357f33-af4b-476d-95db-04b686f4520c.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f6357f33-af4b-476d-95db-04b686f4520c.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1349,
+        "description": "On the Activity board, select a different item in the splitter edge list, then drag: the previously selected edge still appears to move. The reported example is the New / Later divider. Nesting may be involved, but that is unconfirmed. Reproduce the sequence and make dragging affect the selected edge, including nested splitters.\n\n## Done (2026-11-26, commit 5f91ea4d, merged as c2c3d763)\n\nReproduced first, on 3fd6b0fe, the commit before the fix of cb0a4c28 (bee0079e, 2026-11-25): with \"Later / Acknowledged\" picked on the New / Later rail, a drag moved New / Later and left the picked edge in place; on a rail also holding a nested group's edge, the picked nested edge stayed and the other moved. On the current code the same sequence moves the picked edge, so no product change was needed: bee0079e had already fixed it. activity-stack-choice-ui.spec.ts now records, for every item of the list and both directions, which edges follow the pointer, and that Escape restores the layout: 2 of 2 pass now, 2 of 2 fail on 3fd6b0fe. An exploratory run of 148 picked drags on 3 board layouts found nothing else.\n\nWorth knowing: with the push rule, a single picked edge dragged toward the collapsed pane beside it carries the whole stack, which looks like \"All\" in that direction, since a collapsed pane cannot be crossed without pushing. If that is what still looks wrong, the picker could show that difference.",
+        "title": "Bug: selecting another splitter edge still drags the previous edge"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f6357f33-af4b-476d-95db-04b686f4520c.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f6357f33-af4b-476d-95db-04b686f4520c.json#provenance",
+      "properties": {
+        "createdAt": "2026-11-04T01:08:23.338Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-agent-codex.json",
+        "updatedAt": "2026-11-26T09:35:09.594Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f6357f33-af4b-476d-95db-04b686f4520c.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f6357f33-af4b-476d-95db-04b686f4520c.json#planning%3Atask",
+      "properties": {
+        "placement": "completed",
+        "priority": 2,
+        "purpose": "development",
+        "stage": "implementation"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f6357f33-af4b-476d-95db-04b686f4520c.json"
+}

@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/df6c3027-5723-4b13-8b33-eaa31e0b14d7.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/df6c3027-5723-4b13-8b33-eaa31e0b14d7.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1964,
+        "description": "Measured while fixing Expand all (92b25cd2, 2026-11-25): RelationalEngine copies every operation result with `cloneJsonValue`, which builds a path string for every value. For large results, such as a folder listing of thousands of entries, that copy is a large share of the work and memory.\n\nDone when copying a large result costs time and memory in proportion to the data, not to the number of values times their path length: for example, paths built only when an error must be reported. Keep the copy's guarantees, such as JSON-only values and no shared references, and record before and after timings on a large result in RelationalEngine's tests.\n\n## Done (2026-11-28, commit 2aa37a0e, merged as aa9be869)\n\nRewrote `cloneJsonValue` (`Systems/Depth0/RelationalEngine/Impl/Depth1/OperationGraph/cloneJsonValue.ts`) to traverse arrays and plain objects without allocating path strings or `Object.entries` tuples on the happy path, reconstructing the exact property path lazily only when reporting a non-JSON value, non-finite number, custom prototype, or cycle. Preserved all JSON-only and fresh-reference guarantees; copying a 10,000-entry result dropped from `55.68 ms` to `11.01 ms` median (~5.0× faster) in `clone-json-value.test.ts` (`164/164` `RelationalEngine` tests pass).",
+        "title": "Make the engine's result copy cheap for large operation results"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/df6c3027-5723-4b13-8b33-eaa31e0b14d7.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/df6c3027-5723-4b13-8b33-eaa31e0b14d7.json#provenance",
+      "properties": {
+        "createdAt": "2026-11-25T20:19:04.793Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-11-28T13:08:43.020Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/df6c3027-5723-4b13-8b33-eaa31e0b14d7.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/df6c3027-5723-4b13-8b33-eaa31e0b14d7.json#planning%3Atask",
+      "properties": {
+        "placement": "completed",
+        "priority": 3,
+        "purpose": "development",
+        "stage": "implementation"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/df6c3027-5723-4b13-8b33-eaa31e0b14d7.json"
+}

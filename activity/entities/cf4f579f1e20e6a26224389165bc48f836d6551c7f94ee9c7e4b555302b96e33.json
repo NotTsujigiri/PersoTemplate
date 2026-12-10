@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/08370f77-b06d-4e1e-a4d4-12fe7861c13e.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/08370f77-b06d-4e1e-a4d4-12fe7861c13e.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 2119,
+        "description": "User (2026-11-28), annotating `navigation.css` in `Repositories`:\n\"clearly we need a css Language server add a task for that in backlog to discuss the external dependency we need to take if we need a new one.\"\n\nCurrent state:\n- `Systems/Depth3/RelationalUi/Depth1/CssContributor/index.ts` (`383db87c`) only contributes the `.css` file-tree glyph; `.css` files have no `LspFactory` for tokens, folding, diagnostics, hover docs, or completions.\n- `Systems/Depth2/Lsp` uses `vscode-jsonrpc` + `vscode-languageserver-protocol`, and `Systems/Depth3/Json` already pulls `vscode-languageserver-types`, `vscode-languageserver-textdocument`, and `vscode-uri` (via `vscode-json-languageservice`). `vscode-css-languageservice` is not yet installed.\n- Discuss: taking `vscode-css-languageservice` in a dedicated `Systems/Depth3/Css` contributor (`@super-app/css-contributor`) vs. parser-only libraries (`css-tree`/`postcss`), and initial capability scope (tokens, folding, diagnostics, MDN hover, completions, workspace `var(--*)`).",
+        "title": "Discuss CSS language server support and external dependency choice"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/08370f77-b06d-4e1e-a4d4-12fe7861c13e.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/08370f77-b06d-4e1e-a4d4-12fe7861c13e.json#provenance",
+      "properties": {
+        "createdAt": "2026-11-28T15:39:07.799Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-11-28T15:39:07.941Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/08370f77-b06d-4e1e-a4d4-12fe7861c13e.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/08370f77-b06d-4e1e-a4d4-12fe7861c13e.json#planning%3Atask",
+      "properties": {
+        "placement": "backlog",
+        "priority": 3,
+        "purpose": "discussion",
+        "stage": "need-analysis"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/08370f77-b06d-4e1e-a4d4-12fe7861c13e.json"
+}

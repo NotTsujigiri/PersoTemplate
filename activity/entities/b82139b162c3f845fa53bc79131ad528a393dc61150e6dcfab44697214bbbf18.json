@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/928b549d-baa2-47fb-8a7b-aadb0ca9c2fb.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/928b549d-baa2-47fb-8a7b-aadb0ca9c2fb.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 2419,
+        "description": "## Agreed Architecture & End-User Behavior (Refined 2026-12-04)\nDecouple consumer domain leakage (`coverage`, `coverageOverlay`, `breakpoints`, `pausedLocation`, `trace`, direct `@broccoli/lsp-contributor` imports, and JS/TS `#stepBreakpointLocation` heuristics) out of `Systems/Depth3/RelationalUi/Depth5/TextEditor/` behind a clean, domain-blind `TextEditor` extension API shared across **both Text mode and Expression (Token) mode**:\n\n1. **Composable Gutter Columns (`1..n` Expand/Collapse Color Range + Customizable Numbering):**\n   - Replace hardcoded `GUTTER_COLUMN_DEFS` with open contributor-supplied gutter columns (`id`, `label`, `width`, cell renderer returning `{ content/icon, overviewColor }`).\n   - **`1..n` Expand/Collapse columns:** Stop expanding evaluation steps by clicking the row number! Instead, `Scope Folding` and `Expression-Step Expansion` (and any future `1..n` expand/collapse columns) are separate expand/collapse gutter columns sharing the same chevron icon and differentiated left-to-right by dividing a theme color range across the `k = 0..n-1` active expand/collapse columns (reusing the `color-mix` interpolation approach of `Systems/Depth3/RelationalUi/Depth1/Theme/nesting-colors.ts` with contrast-safe icon endpoints on light/dark editor canvas).\n   - **Customizable Numbering:** Make `Numbers` a customizable gutter contributor rather than a static line counter — displaying line numbers (`old`/`new` in diff) in Text mode, and expression/step numbers (`1`, `1.1`, `1.2` reacting to the `Expression-Step Expansion` column, as pure display numbers rather than expand buttons) in Token mode.\n   - **Token-mode row granularity:** Keep 1 aggregated gutter row per collapsed expression (`1`) and 1 gutter row per step (`1.1`, `1.2`) when expanded; keep `.expression-gap` non-customizable and Token-mode selection UX unchanged for now.\n   - Move `Breakpoints` (including `#stepBreakpointLocation`), `Coverage` (unifying `coverage` and `coverageOverlay` into one contributor with explicit `\"uncoverable\" | \"covered\" | \"partial\" | \"uncovered\" | \"stale\"` enum), and `Trace` out of `TextEditor` into their owning contributors.\n   - Keep the 1-click toolbar mode toggle (`Text` / `Expression` / `Rendered Markdown`) while decoupling the pluggable Markdown renderer and expression provider from `TextEditor` internals.\n\n2. **Diff in Token Mode with Local Diff Suspension on Expanded Sub-Expressions:**\n   - Enable Token mode on Diff views (`Inline` and `Split`), since `text` is already the complete valid `After` document:\n     - **Collapsed expressions:** show normal `add` / `del` line diffs (`del` lines rendered as read-only removed lines).\n     - **Expanded expression `#k` (`1.1`, `1.2`, ...):** locally suspend Diff (`add` highlight + overlapping `del` lines in `#k`'s hunk) across `#k`'s span while `#k` is expanded to sub-expression steps (padding `Before` with height-matched filler rows in `Split` mode so all unexpanded lines above and below `#k` remain aligned row-for-row). Collapsing `#k` immediately restores Diff on `#k`.\n\n3. **Unified `[start, end)` Character-Range Decoration API (Shared by Text & Expression Modes):**\n   - Expose layout-safe visual channels (`color`, `background`, `textDecoration` / underline, `insetBoxShadow` / outline) in UTF-16 document `[start, end)` offsets driving **both** Text mode and Expression mode, guaranteeing readable foreground contrast against active backgrounds.\n   - Remove the wavy underline from uncovered coverage ranges so wavy underlines stay reserved for diagnostics.\n   - **Coverage range fidelity:** Color exact covered/uncovered `[start, end)` character ranges whether they span a full expression/line or sub-expression(s) (`\"uncoverable\"` renders no mark and transparent color).\n   - **Competing `background` resolution:**\n     - Transient highlights (`selection` > `paused debugger token` > `selected-word occurrences`) override persistent backgrounds on their characters and restore them when moved/resumed.\n     - When >1 persistent background contributor is available (e.g. `Diff` and `Coverage`), render a `RelationalUi` `DropdownElement` in `TextEditor`'s toolbar switching which persistent background highlight is active (`Diff` | `Coverage` | `None` — defaulting to `Diff` in diff modes and `Coverage` in source mode).\n\n4. **Right Scrollbar as Strict Color Mirror of Visible Gutter Columns:**\n   - Render the right scrollbar overview rail as the **exact column-for-column mirror of the visible Left Gutter columns** (minus icons — painting each gutter cell's `overviewColor`, with `\"uncoverable\"` / expanded folds `transparent` and collapsed folds marked by their column's fold color), keeping column visibility in sync.\n\n5. **Shared Hover Card Sections & Verification:**\n   - Stack hover sections from multiple contributors inside one shared `.editor-hover` card.\n   - Verify with `npm run check:types`, focused `RelationalUi` + `SystemEngineering` unit tests, `npm run check:performance`, and light/dark Playwright screenshots across Text mode, Token mode (`1..n` color-interpolated expand/collapse columns, local diff suspension on expanded steps), `DropdownElement` background switching, and Gutter/Scrollbar mirror sync.",
+        "title": "Refactor TextEditor onto a domain-blind contributor API with background Dropdown switcher and synced overview-rail columns"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/928b549d-baa2-47fb-8a7b-aadb0ca9c2fb.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/928b549d-baa2-47fb-8a7b-aadb0ca9c2fb.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-04T17:25:34.159Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-05T03:24:42.860Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/928b549d-baa2-47fb-8a7b-aadb0ca9c2fb.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/928b549d-baa2-47fb-8a7b-aadb0ca9c2fb.json#planning%3Atask",
+      "properties": {
+        "placement": "completed",
+        "priority": 2,
+        "purpose": "development",
+        "stage": "verification"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/928b549d-baa2-47fb-8a7b-aadb0ca9c2fb.json"
+}

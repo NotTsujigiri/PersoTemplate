@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/77ff9da2-3abe-41e3-bb78-7ad4e1ab7d84.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/77ff9da2-3abe-41e3-bb78-7ad4e1ab7d84.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 2149,
+        "description": "Author **one** representative blackbox API-level test of today's `RelationalEngine` (`Systems/Depth0/RelationalEngine/test/`) importing exclusively `@broccoli/relational-engine` public API exports (zero `Impl/` or internal relative imports), so we validate the test style, input/output recording, sub-expression coverage, and debugging experience on 1 test before writing the rest of the suite.\n\nRequirements:\n- Stimulate inputs purely through `@broccoli/relational-engine` public APIs and compare normalized recorded outputs against a committed expected `.json` recording.\n- Expose the test as an individually runnable Broccoli check in the Buildspace UI, with its recorded input/output trace attached and viewable inside Broccoli on both passing and failing runs.",
+        "title": "Author 1 exemplar blackbox @broccoli/relational-engine API recording check viewable in Buildspace"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/77ff9da2-3abe-41e3-bb78-7ad4e1ab7d84.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/77ff9da2-3abe-41e3-bb78-7ad4e1ab7d84.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-01T02:14:51.116Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-01T05:00:58.418Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/77ff9da2-3abe-41e3-bb78-7ad4e1ab7d84.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/77ff9da2-3abe-41e3-bb78-7ad4e1ab7d84.json#planning%3Atask",
+      "properties": {
+        "placement": "completed",
+        "priority": "inherit",
+        "purpose": "development",
+        "stage": "implementation"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/77ff9da2-3abe-41e3-bb78-7ad4e1ab7d84.json"
+}
