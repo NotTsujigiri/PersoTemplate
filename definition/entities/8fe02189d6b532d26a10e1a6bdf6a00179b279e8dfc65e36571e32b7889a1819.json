@@ -1,0 +1,21 @@
+{
+  "components": [
+    {
+      "entityId": "graph://buildspaces-cc0e92ad-c172-4ca6-8f10-e47f7f6ba56a/entries/actor-human%253Auser.json",
+      "id": "graph://buildspaces-cc0e92ad-c172-4ca6-8f10-e47f7f6ba56a/entries/actor-human%253Auser.json#planning%3Aactor",
+      "properties": {
+        "actorId": "human:user",
+        "context": null,
+        "title": "You"
+      },
+      "typeId": "planning:actor"
+    },
+    {
+      "entityId": "graph://buildspaces-cc0e92ad-c172-4ca6-8f10-e47f7f6ba56a/entries/actor-human%253Auser.json",
+      "id": "graph://buildspaces-cc0e92ad-c172-4ca6-8f10-e47f7f6ba56a/entries/actor-human%253Auser.json#actor%3Ahuman",
+      "properties": {},
+      "typeId": "actor:human"
+    }
+  ],
+  "id": "graph://buildspaces-cc0e92ad-c172-4ca6-8f10-e47f7f6ba56a/entries/actor-human%253Auser.json"
+}

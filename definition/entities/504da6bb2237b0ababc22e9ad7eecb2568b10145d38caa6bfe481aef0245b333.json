@@ -1,0 +1,98 @@
+{
+  "components": [
+    {
+      "entityId": "graph://buildspaces-cc0e92ad-c172-4ca6-8f10-e47f7f6ba56a/entries/36adfb41-9e65-4006-ada5-844468f16b21.json",
+      "id": "graph://buildspaces-cc0e92ad-c172-4ca6-8f10-e47f7f6ba56a/entries/36adfb41-9e65-4006-ada5-844468f16b21.json#planning%3Abuildspace",
+      "properties": {
+        "compositionFolder": "C:\\Users\\vince\\.Broccoli\\PersoTemplate\\buildspaces\\PersoTemplate\\worktree\\master\\PersoTemplate",
+        "context": null,
+        "createdRevision": 1,
+        "lockedSelection": {
+          "manifestHash": "73d5c8d7992b47c9f9879801ab8a8fdcada9dd0480251b57ff7b800ea1ce7597",
+          "repositories": [
+            {
+              "commit": "78010b21fd1cf3ea811c84aa4f8a2407eb3a86b0",
+              "id": "github.com/nottsujigiri/broccoli",
+              "path": "Broccoli",
+              "requests": [
+                {
+                  "from": "github.com/nottsujigiri/persotemplate",
+                  "policy": {
+                    "branch": "master",
+                    "commit": "78010b21fd1cf3ea811c84aa4f8a2407eb3a86b0"
+                  }
+                },
+                {
+                  "from": "github.com/nottsujigiri/btrtemplate",
+                  "policy": {
+                    "branch": "master",
+                    "commit": "78010b21fd1cf3ea811c84aa4f8a2407eb3a86b0"
+                  }
+                }
+              ],
+              "selected": "master",
+              "url": "https://github.com/NotTsujigiri/Broccoli.git"
+            },
+            {
+              "commit": "3f0c90bc57a2d6a8b0f131e321c374ffd5a42c96",
+              "id": "github.com/nottsujigiri/btrtemplate",
+              "path": "BtrTemplate",
+              "requests": [
+                {
+                  "from": "github.com/nottsujigiri/persotemplate",
+                  "policy": {
+                    "branch": "master",
+                    "commit": "3f0c90bc57a2d6a8b0f131e321c374ffd5a42c96"
+                  }
+                }
+              ],
+              "selected": "master",
+              "url": "https://github.com/NotTsujigiri/BtrTemplate.git"
+            },
+            {
+              "commit": "d9c3121a69d8b3025a869b6fd80cd0762f346b4e",
+              "id": "github.com/nottsujigiri/persotemplate",
+              "path": "PersoTemplate",
+              "requests": [
+                {
+                  "from": "$root",
+                  "policy": {
+                    "branch": "master",
+                    "commit": "d9c3121a69d8b3025a869b6fd80cd0762f346b4e"
+                  }
+                }
+              ],
+              "selected": "master",
+              "url": "https://github.com/NotTsujigiri/PersoTemplate.git"
+            }
+          ],
+          "schema": 1
+        },
+        "repositories": [
+          {
+            "policy": {
+              "branch": "master",
+              "commit": "d9c3121a69d8b3025a869b6fd80cd0762f346b4e"
+            },
+            "url": "https://github.com/NotTsujigiri/PersoTemplate.git"
+          }
+        ],
+        "spaceId": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "title": "PersoTemplate"
+      },
+      "typeId": "planning:buildspace"
+    },
+    {
+      "entityId": "graph://buildspaces-cc0e92ad-c172-4ca6-8f10-e47f7f6ba56a/entries/36adfb41-9e65-4006-ada5-844468f16b21.json",
+      "id": "graph://buildspaces-cc0e92ad-c172-4ca6-8f10-e47f7f6ba56a/entries/36adfb41-9e65-4006-ada5-844468f16b21.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-12T01:46:10.866Z",
+        "createdBy": "graph://buildspaces-cc0e92ad-c172-4ca6-8f10-e47f7f6ba56a/entries/actor-human%253Auser.json",
+        "updatedAt": "2026-12-12T01:46:10.870Z",
+        "updatedBy": "graph://buildspaces-cc0e92ad-c172-4ca6-8f10-e47f7f6ba56a/entries/actor-human%253Auser.json"
+      },
+      "typeId": "provenance"
+    }
+  ],
+  "id": "graph://buildspaces-cc0e92ad-c172-4ca6-8f10-e47f7f6ba56a/entries/36adfb41-9e65-4006-ada5-844468f16b21.json"
+}
