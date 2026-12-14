@@ -1,5 +1,5 @@
-import { createPersonalVault } from "./vault.ts";
-import { parsePersonalProfile } from "./Template/profile-values.ts";
+import { createPersonalVault } from "../Api/vault.ts";
+import { parsePersonalProfile } from "../Api/Template/profile-values.ts";
 
 const [storagePath, revision, profileText] = process.argv.slice(2);
 if (!storagePath || !revision || !profileText) {

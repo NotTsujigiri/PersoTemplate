@@ -5,28 +5,26 @@
   "type": "module",
   "exports": {
     "./configuration": {
-      "types": "./dist/configuration.d.ts",
-      "import": "./dist/configuration.js"
+      "types": "./dist/Api/configuration.d.ts",
+      "import": "./dist/Api/configuration.js"
     },
     ".": {
-      "types": "./dist/Template/application.d.ts",
-      "import": "./dist/Template/application.js"
+      "types": "./dist/Api/Template/application.d.ts",
+      "import": "./dist/Api/Template/application.js"
     },
     "./vault": {
-      "types": "./dist/vault.d.ts",
-      "import": "./dist/vault.js"
+      "types": "./dist/Api/vault.d.ts",
+      "import": "./dist/Api/vault.js"
     },
     "./runtime": {
-      "types": "./dist/runtime.d.ts",
-      "import": "./dist/runtime.js"
+      "types": "./dist/Api/runtime.d.ts",
+      "import": "./dist/Api/runtime.js"
     }
   },
   "files": [
     "dist",
-    "Template",
-    "configuration.ts",
-    "runtime.ts",
-    "vault.ts",
+    "Api",
+    "Impl",
     "tsconfig.json"
   ],
   "dependencies": {

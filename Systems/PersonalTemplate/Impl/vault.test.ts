@@ -6,8 +6,8 @@ import { promisify } from "node:util";
 import path from "node:path";
 import os from "node:os";
 import { fileURLToPath } from "node:url";
-import { createPersonalVault } from "./vault.ts";
-import { parsePersonalProfile, parsePersonalProfileSnapshot, type PersonalProfile } from "./Template/profile-values.ts";
+import { createPersonalVault } from "../Api/vault.ts";
+import { parsePersonalProfile, parsePersonalProfileSnapshot, type PersonalProfile } from "../Api/Template/profile-values.ts";
 
 const run = promisify(execFile);
 

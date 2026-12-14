@@ -5,7 +5,7 @@ import os from "node:os";
 import path from "node:path";
 import { start, type ApplicationRuntime } from "@broccoli/application/runtime";
 import { authorizeContext } from "@broccoli/http-relational-engine-bridge/session-automation";
-import { composePersonalConfiguration } from "./configuration.ts";
+import { composePersonalConfiguration } from "../Api/configuration.ts";
 
 export * from "@broccoli/browser-test-support";
 

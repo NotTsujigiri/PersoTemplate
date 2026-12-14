@@ -1,5 +1,5 @@
 import type { FormField } from "@broccoli/relational-ui-contributor/schema-form";
-import type { PersonalProfile } from "./profile-values.ts";
+import type { PersonalProfile } from "../../Api/Template/profile-values.ts";
 
 export const profileFields = [
   {

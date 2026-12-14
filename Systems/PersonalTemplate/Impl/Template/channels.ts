@@ -1,6 +1,6 @@
 import { SchemaFormElement } from "@broccoli/relational-ui-contributor/schema-form";
 import { profileFields } from "./profile-fields.ts";
-import { parsePersonalProfile, type PersonalProfile } from "./profile-values.ts";
+import { parsePersonalProfile, type PersonalProfile } from "../../Api/Template/profile-values.ts";
 import type { ChannelDefinition } from "@broccoli/default-template";
 import type { NavigationContext } from "@broccoli/default-template/navigation";
 
@@ -50,5 +50,3 @@ export function createUserChannels<Context = NavigationContext>(
     },
   ];
 }
-
-export { parsePersonalProfileSnapshot, type PersonalProfile } from "./profile-values.ts";

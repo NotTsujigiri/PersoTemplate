@@ -6,8 +6,8 @@ import assert from "node:assert/strict";
 import { mkdir, mkdtemp, rm } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { composePersonalConfiguration } from "./configuration.ts";
-import { parsePersonalProfileSnapshot } from "./vault.ts";
+import { composePersonalConfiguration } from "../Api/configuration.ts";
+import { parsePersonalProfileSnapshot } from "../Api/vault.ts";
 
 async function invoke(origin: string, token: string, invocation: OperationInvocation): Promise<unknown> {
   const request: ApplicationRequest = { kind: "invoke", invocation };

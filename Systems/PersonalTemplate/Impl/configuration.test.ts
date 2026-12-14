@@ -9,8 +9,8 @@ import {
   composeApplicationConfiguration,
   createDefaultApplicationConfiguration,
 } from "@broccoli/default-template/application-configuration";
-import { composePersonalConfiguration } from "./configuration.ts";
-import { parsePersonalProfileSnapshot } from "./vault.ts";
+import { composePersonalConfiguration } from "../Api/configuration.ts";
+import { parsePersonalProfileSnapshot } from "../Api/vault.ts";
 
 test("the personal configuration stacks Default, Btr and personal templates and its vault", async (t) => {
   const directory = await mkdtemp(path.join(os.tmpdir(), "perso-config-"));

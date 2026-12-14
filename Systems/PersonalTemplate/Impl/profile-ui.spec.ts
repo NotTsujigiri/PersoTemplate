@@ -1,5 +1,5 @@
 import { parseApplicationResponse, type ApplicationRequest } from "@broccoli/relational-engine-bridge";
-import { parsePersonalProfileSnapshot } from "./vault.ts";
+import { parsePersonalProfileSnapshot } from "../Api/vault.ts";
 import { expect, test } from "./file-application.test-support.ts";
 
 function requiredFixture<T>(value: T | null | undefined): T {

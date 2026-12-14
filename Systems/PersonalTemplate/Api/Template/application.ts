@@ -1,7 +1,8 @@
 import type { ApplicationTemplate, ApplicationTemplateContext } from "@broccoli/default-template/application-contract";
 import type { NavigationContext } from "@broccoli/default-template/navigation";
 import { createApplicationTemplate as createDefaultTemplate } from "@broccoli/default-template/application";
-import { createUserChannels, parsePersonalProfileSnapshot, type PersonalTemplateOptions } from "./channels.ts";
+import { createUserChannels, type PersonalTemplateOptions } from "../../Impl/Template/channels.ts";
+import { parsePersonalProfileSnapshot } from "./profile-values.ts";
 
 /** Build the personal browser template: default buildspace navigation plus personal information channels. */
 export function createApplicationTemplate(context: ApplicationTemplateContext): ApplicationTemplate {

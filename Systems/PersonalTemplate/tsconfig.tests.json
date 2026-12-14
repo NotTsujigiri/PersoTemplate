@@ -10,18 +10,18 @@
     ],
     "paths": {
       "/components/frontend-graph.js": [
-        "../../node_modules/@broccoli/relational-ui-contributor/dist/FrontendGraph/index.d.ts"
+        "../../node_modules/@broccoli/relational-ui-contributor/dist/Api/FrontendGraph/index.d.ts"
       ],
       "/components/application-contract.js": [
-        "../../node_modules/@broccoli/default-template/dist/application-contract.d.ts"
+        "../../node_modules/@broccoli/default-template/dist/Api/application-contract.d.ts"
       ]
     }
   },
   "include": [
-    "*.test.ts",
-    "*.spec.ts",
-    "*.test-support.ts",
-    "playwright.config.ts"
+    "Impl/**/*.test.ts",
+    "Impl/**/*.spec.ts",
+    "Impl/**/*.test-support.ts",
+    "Impl/playwright.config.ts"
   ],
   "exclude": [
     "dist",

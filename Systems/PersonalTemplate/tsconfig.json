@@ -43,10 +43,8 @@
     "erasableSyntaxOnly": true
   },
   "include": [
-    "Template/**/*.ts",
-    "vault.ts",
-    "configuration.ts",
-    "runtime.ts"
+    "Api/**/*.ts",
+    "Impl/**/*.ts"
   ],
   "exclude": [
     "dist",
@@ -55,6 +53,6 @@
     "**/*.test.ts",
     "**/*.spec.ts",
     "**/*.test-support.ts",
-    "playwright.config.ts"
+    "Impl/playwright.config.ts"
   ]
 }

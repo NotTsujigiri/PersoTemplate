@@ -10,14 +10,14 @@
     "Systems/PersonalTemplate"
   ],
   "scripts": {
-    "start": "node Systems/PersonalTemplate/runtime.ts start",
-    "stop": "node Systems/PersonalTemplate/runtime.ts stop",
-    "restart": "node Systems/PersonalTemplate/runtime.ts restart",
-    "mcp:register": "node Systems/PersonalTemplate/runtime.ts register-mcp-client"
+    "start": "node Systems/PersonalTemplate/Api/runtime.ts start",
+    "stop": "node Systems/PersonalTemplate/Api/runtime.ts stop",
+    "restart": "node Systems/PersonalTemplate/Api/runtime.ts restart",
+    "mcp:register": "node Systems/PersonalTemplate/Api/runtime.ts register-mcp-client"
   },
   "broccoli": {
     "preview": {
-      "module": "Systems/PersonalTemplate/runtime.ts",
+      "module": "Systems/PersonalTemplate/Api/runtime.ts",
       "export": "start"
     }
   },
