@@ -2,3 +2,5 @@ node_modules/
 **/dist/
 **/playwright-report/
 *.tgz
+.buildspace/dist/
+.buildspace/graph/
