@@ -5,8 +5,7 @@
     "outDir": "dist",
     "tsBuildInfoFile": "dist/tsconfig.tests.tsbuildinfo",
     "types": [
-      "node",
-      "bun-types/sqlite"
+      "node"
     ],
     "paths": {
       "/components/frontend-graph.js": [

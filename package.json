@@ -26,7 +26,9 @@
   },
   "devDependencies": {
     "@broccoli/application": "0.1.0",
+    "@broccoli/checks-contract": "0.1.0",
     "@broccoli/esbuild-contributor": "0.1.0",
-    "@broccoli/system-engineering-contributor": "0.1.0"
+    "@broccoli/system-engineering-contributor": "0.1.0",
+    "@broccoli/typescript-contributor": "0.1.0"
   }
 }
