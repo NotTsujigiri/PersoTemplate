@@ -65,8 +65,8 @@ test("personal list panels use compact accessible icons and the Broccoli icon is
     remove: "×",
     addNativeTitle: null,
     removeNativeTitle: null,
-    addTooltip: "Add Experience",
-    removeTooltip: "Remove Experience 1",
+    addTooltip: "Edit draft field\nUpdate an optional, nullable, list, reference, or collection field in the draft.\nAdd Experience",
+    removeTooltip: "Edit draft field\nUpdate an optional, nullable, list, reference, or collection field in the draft.\nRemove Experience 1",
     listPanel: true,
     broccoliCentered: true,
   });
@@ -75,7 +75,7 @@ test("personal list panels use compact accessible icons and the Broccoli icon is
   await form.getByRole("button", { name: "Remove Experience 1", exact: true }).click();
   await expect(form.getByRole("textbox", { name: "Experience 1", exact: true })).toHaveValue("Retain this value");
   await expect(form.getByRole("button", { name: "Remove Experience 1", exact: true })).not.toHaveAttribute("title");
-  expect(await readFocusedTooltip("Remove Experience 1")).toBe("Remove Experience 1");
+  expect(await readFocusedTooltip("Remove Experience 1")).toBe("Edit draft field\nUpdate an optional, nullable, list, reference, or collection field in the draft.\nRemove Experience 1");
   await page.setViewportSize({ width: 554, height: 582 });
   await page.screenshot({ path: info.outputPath("profile-controls-narrow.png") });
 });
