@@ -1,3 +1,4 @@
+import { AsyncOperationSurface } from "@broccoli/relational-ui-contributor/operation-binding";
 import { SchemaFormElement } from "@broccoli/relational-ui-contributor/schema-form";
 import { profileFields } from "./profile-fields.ts";
 import { parsePersonalProfile, type PersonalProfile } from "../../Api/Template/profile-values.ts";
@@ -27,7 +28,18 @@ export function createUserChannels<Context = NavigationContext>(
         host.style.cssText = "height:100%;overflow:auto;padding:16px;box-sizing:border-box";
         host.setAttribute("aria-label", "Personal information");
         host.textContent = "Loading personal information…";
-        void (async () => {
+        const loadSurface = new AsyncOperationSurface({
+          targets: () => [host],
+          operationId: "personal-template.load-profile",
+          operationLabel: () => "Load personal information",
+          idleAriaBusy: "remove",
+          reentrant: "supersede",
+          onError: (error) => {
+            host.textContent = String(error);
+          },
+          reportExecution: "on-error",
+        });
+        void loadSurface.run(async () => {
           const adapter =
             typeof options.personalInformation === "function"
               ? options.personalInformation(context)
@@ -42,9 +54,7 @@ export function createUserChannels<Context = NavigationContext>(
               save: (next) => adapter.save(parsePersonalProfile(next)),
             }),
           );
-        })().catch((error: unknown) => {
-          host.textContent = String(error);
-        });
+        }).catch(() => {});
         return host;
       },
     },
