@@ -34,6 +34,7 @@ async function startFileApplication(): Promise<FileApplication> {
   };
   try {
     app = await start({
+      home: directory,
       root,
       store: path.join(directory, "runtime"),
       port: 0,
