@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5500cafe-a1f3-4753-a8a9-7b065ccb2e12.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5500cafe-a1f3-4753-a8a9-7b065ccb2e12.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459544,
+        "description": "HALLA\n\nc'est nul",
+        "title": "TOTO"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5500cafe-a1f3-4753-a8a9-7b065ccb2e12.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5500cafe-a1f3-4753-a8a9-7b065ccb2e12.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-17T21:22:43.008Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-human-user.json",
+        "updatedAt": "2026-12-17T21:22:43.047Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-human-user.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5500cafe-a1f3-4753-a8a9-7b065ccb2e12.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5500cafe-a1f3-4753-a8a9-7b065ccb2e12.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "none",
+        "estimatedValue": "medium",
+        "placement": "backlog",
+        "purpose": "design",
+        "stage": "mocking",
+        "urgency": "the-sooner-the-better"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5500cafe-a1f3-4753-a8a9-7b065ccb2e12.json"
+}
