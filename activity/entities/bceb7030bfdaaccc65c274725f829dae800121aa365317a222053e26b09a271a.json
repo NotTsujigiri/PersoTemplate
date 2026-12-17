@@ -1,0 +1,100 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2a46b5e5-f885-4911-a260-196f928c64eb.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2a46b5e5-f885-4911-a260-196f928c64eb.json#planning%3Aannotation",
+      "properties": {
+        "comment": "when i try to collapse bush / tree in tables i get that error from time to time. Viewed in check and repositories.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "ariaLabel": "Collapse KO",
+            "bounds": {
+              "height": 22,
+              "width": 24,
+              "x": 138.33750915527344,
+              "y": 175.1999969482422
+            },
+            "crop": {
+              "height": 72,
+              "width": 180,
+              "x": 60,
+              "y": 150
+            },
+            "id": "abd275fe-d202-4940-ae10-790531f0722d",
+            "kind": "html",
+            "label": "Collapse KO",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&area=repositories",
+            "pointerPct": {
+              "x": 53.00001356336806,
+              "y": 55.55555555555556
+            },
+            "screenshot": {
+              "hash": "c796a657c49cdc035b1c874021b0ea76b43205828c6ee5e99cbe68e8d59fdba3",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/c796a657c49cdc035b1c874021b0ea76b43205828c6ee5e99cbe68e8d59fdba3",
+              "mime": "image/png",
+              "size": 3045
+            },
+            "selector": "div.dt-row:nth-of-type(3) > div.dt-band > div.dt-cell.dt-tree-cell:nth-of-type(1) > relational-ui-disclosure-button.dt-expander >>> relational-ui-icon-button >>> button",
+            "spaceId": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 71.09381357828775,
+              "y": 67.2727411443537
+            },
+            "viewport": {
+              "height": 818,
+              "width": 1046
+            }
+          },
+          {
+            "ariaLabel": "Error: Target control for 'relational-ui.tree-disclosure' is no longer mounted.",
+            "bounds": {
+              "height": 26,
+              "width": 313.6750183105469,
+              "x": 543.9249877929688,
+              "y": 4.599999904632568
+            },
+            "classes": [
+              "notice-trigger"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 370,
+              "x": 516,
+              "y": 0
+            },
+            "id": "85d604ff-9b61-4c47-9a9b-80c73722d62a",
+            "kind": "html",
+            "label": "Error: Target control for 'relational-ui.tree-disclosure' is no longer mounted.",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&area=repositories",
+            "pointerPct": {
+              "x": 55.83784773543074,
+              "y": 28.333335452609592
+            },
+            "screenshot": {
+              "hash": "4d88c8df3c3c9abf458b2e53b987f126502af90f0f14143d5e9907e6314e4398",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/4d88c8df3c3c9abf458b2e53b987f126502af90f0f14143d5e9907e6314e4398",
+              "mime": "image/png",
+              "size": 7328
+            },
+            "selector": "relational-ui-notice-bar >>> button.notice-trigger",
+            "spaceId": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 56.96183578484143,
+              "y": 60.76923700479361
+            },
+            "textExcerpt": "Target control for 'relational-ui.tree-disclosure' is no longer mounted.",
+            "viewport": {
+              "height": 818,
+              "width": 1046
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2a46b5e5-f885-4911-a260-196f928c64eb.json"
+}
