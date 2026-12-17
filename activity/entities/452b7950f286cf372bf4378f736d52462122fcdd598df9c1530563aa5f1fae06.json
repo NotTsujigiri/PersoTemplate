@@ -1,0 +1,60 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/330064cc-ea6f-40e6-acac-2ec6e7afe1dc.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/330064cc-ea6f-40e6-acac-2ec6e7afe1dc.json#planning%3Aannotation",
+      "properties": {
+        "comment": "state branch changes are now commmited but not yet pushed, i think it would be interesting to be able to control the commit / push behavior and even possibly branch state branches by themselves or as part of a task with buildspace repositories code.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 23.587499618530273,
+              "width": 160,
+              "x": 226.9250030517578,
+              "y": 136.8000030517578
+            },
+            "classes": [
+              "dt-cell",
+              "git-refs-cell"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 216,
+              "x": 199,
+              "y": 113
+            },
+            "id": "819dea31-e2d8-492f-a885-98d6c57b41dd",
+            "kind": "html",
+            "label": "state",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&area=repositories",
+            "pointerPct": {
+              "x": 33.42593157732928,
+              "y": 53.61111958821615
+            },
+            "screenshot": {
+              "hash": "2f5770a2d5b23be72fb2d8deb8daaf85d37a21fe37da43229b99347c22852973",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/2f5770a2d5b23be72fb2d8deb8daaf85d37a21fe37da43229b99347c22852973",
+              "mime": "image/png",
+              "size": 1504
+            },
+            "selector": "div.dt-row:nth-of-type(2) > div.dt-band > div.dt-cell.git-refs-cell:nth-of-type(2)",
+            "spaceId": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+            "tag": "div",
+            "targetPointPct": {
+              "x": 27.6718807220459,
+              "y": 62.7451119919933
+            },
+            "textExcerpt": "state",
+            "viewport": {
+              "height": 818,
+              "width": 892
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/330064cc-ea6f-40e6-acac-2ec6e7afe1dc.json"
+}
