@@ -1,0 +1,59 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e974a2e6-699f-452e-b7b7-df35ca48b50a.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e974a2e6-699f-452e-b7b7-df35ca48b50a.json#planning%3Aannotation",
+      "properties": {
+        "comment": "overall reactivy of the check view when navigating between tab and running check is terrible.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "ariaLabel": "Checks: Checks",
+            "bounds": {
+              "height": 28,
+              "width": 45.60000228881836,
+              "x": 438,
+              "y": 40.79999923706055
+            },
+            "classes": [
+              "dropdown-trigger"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 180,
+              "x": 371,
+              "y": 19
+            },
+            "id": "942b2fa3-5583-4d63-8364-a915343c15b7",
+            "kind": "html",
+            "label": "Checks: Checks",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&area=repositories",
+            "pointerPct": {
+              "x": 46.666666666666664,
+              "y": 52.77777777777778
+            },
+            "screenshot": {
+              "hash": "87f890559811d3ef1c7107a2efa52952449bd7c16d9fd1ebd0152ad2fee2c792",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/87f890559811d3ef1c7107a2efa52952449bd7c16d9fd1ebd0152ad2fee2c792",
+              "mime": "image/png",
+              "size": 2078
+            },
+            "selector": "#pane-38 > relational-ui-view-panel.view-panel > relational-ui-view-toolbar.view-toolbar > relational-ui-dropdown > button.dropdown-trigger",
+            "spaceId": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 37.28069988314144,
+              "y": 57.857145581926616
+            },
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e974a2e6-699f-452e-b7b7-df35ca48b50a.json"
+}

@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ea154a72-1383-420d-9a61-853f064fdf79.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ea154a72-1383-420d-9a61-853f064fdf79.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459408,
+        "description": "Fix two live feedback items on `Annotation drafts` and `annotation-capture`:\n\n1. `+ New` active-pick button styling (`Systems/RelationalUi/Annotation/draft-workspace.ts`, `draft-workspace-styles.ts`, `Systems/EngineeringHarness/Browser/annotations.ts`):\n   - Track global pick mode reactively on `AnnotationDraftsWorkspaceElement` (both when clicked via `+ New` and when toggled via `Alt+C`, distinct from `activeTargetPick` on a target row) and bind `aria-pressed` + active toggle styling on `+ New` so the button clearly shows when annotation pick mode is active.\n\n2. Missing text in captured screenshot when annotating `EntityEditor` relation button `div:nth-of-type(2) > div > div > button` (`Systems/RelationalUi/Annotation/web-capture.ts` / `Systems/RelationalUi/AnnotationCapture/capture.ts`):\n   - Follow `.agents/skills/bug-fixing/SKILL.md` **reproduce-first** strictly:\n     - Gate 1 & 2 on unchanged code: author deterministic simulated input capturing `EntityEditor`'s `Additional relations` target button (`div:nth-of-type(2) > div > div > button`, e.g. `\"test\"` on an annotated task at `area=timeline&entity=...&entityView=entity`), persist normalized recorded output showing the discrepancy (missing button text in the captured crop), and prove exact comparison with the reviewed expected output fails before changing product code.\n     - Diagnose and fix the owning cause in `snapshotDomSurface` / `captureAnnotation`, re-run the identical simulated input until exact comparison passes, and visually inspect recorded dark & light Playwright screenshots via `read_file`.",
+        "title": "Show active pick styling on + New and fix missing text in captured relation-button screenshots"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ea154a72-1383-420d-9a61-853f064fdf79.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ea154a72-1383-420d-9a61-853f064fdf79.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-13T18:59:32.730Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-13T19:48:40.242Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ea154a72-1383-420d-9a61-853f064fdf79.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ea154a72-1383-420d-9a61-853f064fdf79.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "medium",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "now"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ea154a72-1383-420d-9a61-853f064fdf79.json"
+}

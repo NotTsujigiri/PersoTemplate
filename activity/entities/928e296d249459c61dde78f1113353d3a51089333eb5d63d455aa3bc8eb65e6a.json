@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7fb61684-142e-4a22-bd48-28714d9d796c.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7fb61684-142e-4a22-bd48-28714d9d796c.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459494,
+        "description": "Step 2c of `a7b45c1f` (clean-break contract lock-down after Steps 2b.1 and 2b.2):\n\n1. **Remove all legacy callback & duplicate tooltip escape hatches (`AGENTS.md` clean break):**\n   - Delete legacy callback properties/options (`change`, `activate`, `expand`, `collapse`, `save`, `reload` function callbacks, `createAppButtonFactory` raw action closures) and duplicated hardcoded tooltip properties (`tooltip`, `expandTooltip`, `collapseTooltip`, `enableTooltip`, `disableTooltip`) from `RelationalUi` interactive control contracts so TypeScript enforces `Gesture -> Operation` bindings at compile time with zero fallback paths.\n2. **Add deterministic `operation-bound-controls` static check in `@broccoli/relational-ui-contributor` (`Systems/RelationalUi/Impl/CheckContributor/index.ts`):**\n   - Enforce across non-test TypeScript source in every buildspace repository that interactive `RelationalUi` controls (`<relational-ui-icon-button>`, `<relational-ui-icon-toggle-button>`, `<relational-ui-icon-radio-button>`, `<relational-ui-text-radio-button>`, `<relational-ui-spinbox>`, `<relational-ui-dropdown>`, etc.) are never wired via raw `.onclick =`, `addEventListener(\"click\", ...)`, or `@click=` outside their owning `Systems/RelationalUi` control definition modules.\n3. **Verification:**\n   - Full `npm run check:types` + `@broccoli/relational-ui-contributor` checks passing with 0 violations across `TheBroccoli`, `BtrTemplate`, and `PersoTemplate`, plus Playwright verification of derived tooltips and right-click `Inspect operation` on toolbar buttons, radios, toggles, spinboxes, and dropdowns.",
+        "title": "Step 2c: Remove legacy control callback escape hatches and enforce operation-bound-controls check"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7fb61684-142e-4a22-bd48-28714d9d796c.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7fb61684-142e-4a22-bd48-28714d9d796c.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-14T14:10:12.782Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-15T19:38:20.496Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7fb61684-142e-4a22-bd48-28714d9d796c.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7fb61684-142e-4a22-bd48-28714d9d796c.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7fb61684-142e-4a22-bd48-28714d9d796c.json"
+}

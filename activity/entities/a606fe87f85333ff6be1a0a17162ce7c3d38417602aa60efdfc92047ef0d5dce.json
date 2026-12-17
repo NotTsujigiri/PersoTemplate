@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/fa600ceb-7c2d-4915-ab22-c4823ea9bbd7.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/fa600ceb-7c2d-4915-ab22-c4823ea9bbd7.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459486,
+        "description": "When abandoning a parent/top-level task (from Activity Board card placement picker / context-menu operation, Entity Editor Save + `validate` preview, or `planning_mutate`), automatically cascade abandonment to all unfinished descendants in a single atomic transaction instead of leaving child tasks active/queued/waiting or failing on descendant reviews.\n\n## Requirements & Invariants (`Systems/SystemEngineering/Impl/planning.ts`, `Impl/planning-contract.ts`)\n\n1. **Atomic recursive descendant cascade on transition to `placement: \"abandoned\"`:**\n   - Whenever a task `T` transitions to `placement: \"abandoned\"` (`before.entities[T.id]?.placement !== \"abandoned\"`), traverse `descendants(d, T.id)`:\n     - Preserve already-`completed` (`placement === \"completed\"`) and already-`abandoned` descendants untouched (do not overwrite completed work or touch its provenance).\n     - Transition every unfinished non-review descendant task (`backlog | queued | running | blocked`) to `placement = \"abandoned\"`.\n     - For every descendant review task (`desc.review !== undefined`):\n       - If `desc.review.status` is already `\"passed\"` or `\"changes-requested\"`, keep its concluded `review.status` intact (and let `normalizeTaskGraph` close `desc.placement` to `\"completed\"` once all its iteration children are closed).\n       - If `desc.review.status` is non-concluded (`\"draft\" | \"submitted\" | \"blocked\"`):\n         - Enforce `assertNoRunningChecks(desc.id, desc.review, \"Stop active checks and wait for their results before abandoning.\")`.\n         - Enforce human review authority on submitted/blocked reviews: if `desc.review.status !== \"draft\"`, require `hasComponent(actor, humanComponent)` (`\"Only a human can abandon a non-passed review.\"`).\n         - Set `desc.review.status = \"abandoned\"` and `desc.placement = \"abandoned\"` (releasing any session/entity freeze held by that descendant review).\n\n2. **Subtree-scoped freeze check & `validate` parity:**\n   - Support `abandonmentOnly(d, entity, fields)` (analogous to `completionOnly`, when `entity.kind === \"task\"`, `fields[\"placement\"] === \"abandoned\"`, and any other form-echoed fields are unchanged):\n     - Reject only if an **external** active review outside `descendants(d, entity.id)` freezes `entity` or one of its descendants (`!subtree.has(r.id)`), matching subtree deletion semantics (`Impl/planning.ts:1515-1521`).\n     - If `entity` itself is a non-passed review task (`reviewOf(entity)` with `status !== \"passed\"`), allow human `abandonmentOnly` edits (e.g. from Entity Editor) to transition `entity.review.status = \"abandoned\"` and `entity.placement = \"abandoned\"` under the same `humanComponent` + `assertNoRunningChecks` guards.\n   - Apply the same cascade logic during `read({ command: \"validate\" })` so Entity Editor previews `Placement = Abandoned` with zero false freeze/readiness errors before clicking `Save`.\n\n3. **Verification:**\n   - Add deterministic unit/integration tests covering:\n     - Abandoning a top-level task containing `queued`, `running`, `blocked`, `backlog`, and `completed` children/grandchildren plus an active `submitted` human review (like `4f076d08`): unfinished descendants and the submitted review become `abandoned` (`review.status === \"abandoned\"`), `completed` children remain `completed`, review session/target freezes lift, and linked `Input` `effectiveProcessing` updates accordingly.\n     - Rejecting cascade abandonment of a subtree containing a `submitted`/`blocked` review when attempted by a non-human agent actor (`\"Only a human can abandon a non-passed review.\"`), while succeeding for a human actor or when descendant reviews are still `\"draft\"`.\n     - Rejecting abandonment of a child task alone while an external/sibling active review outside its subtree freezes it, while allowing abandonment of the enclosing parent that contains both the target and the review.\n     - Browser/UI verification of abandoning a composite parent task with a submitted child review from the Activity Board / Entity Editor.",
+        "title": "Cascade parent task abandonment to all unfinished descendant tasks and reviews"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/fa600ceb-7c2d-4915-ab22-c4823ea9bbd7.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/fa600ceb-7c2d-4915-ab22-c4823ea9bbd7.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-14T12:44:31.002Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-14T14:05:17.495Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/fa600ceb-7c2d-4915-ab22-c4823ea9bbd7.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/fa600ceb-7c2d-4915-ab22-c4823ea9bbd7.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "medium",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/fa600ceb-7c2d-4915-ab22-c4823ea9bbd7.json"
+}

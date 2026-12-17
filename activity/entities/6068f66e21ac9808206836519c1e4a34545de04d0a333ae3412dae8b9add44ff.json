@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3ad7601f-0479-4271-a640-c33b8314693b.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3ad7601f-0479-4271-a640-c33b8314693b.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459436,
+        "description": "Fix `DataTable` column-options popover tracking, single-row `Apply`/`Clear` buttons, and `Checks` `Collapse all` across virtualized/filtered rows (`Systems/RelationalUi/AnchoredSurface/anchored-surface.ts`, `Systems/RelationalUi/DataTable/index.ts`, `Systems/RelationalUi/DataTable/styles.ts`, `Systems/SystemEngineering/Browser/checks-view.ts`, `Systems/SystemEngineering/Browser/check-runs-table.ts`):\n\n1. **`AnchoredSurface` tracks anchor translation when layout panes/splitters resize (`anchored-surface.ts:182-239`):**\n   - **Root cause (direct fix):** `#observeAnchor()` only observes `this.anchor` (`<button>▾</button>`, whose own `20×20` box does not resize when an adjacent panel like `Annotation drafts` opens and narrows the table) and `window` `resize` (which does not fire on internal flex/splitter layout changes). As a result, `.dt-popover` stays stuck over the right `Annotation drafts` panel instead of following its column header!\n   - Observe every `Element` ancestor along `anchor`'s composed parent chain (`parentElement` / `getRootNode().host` up to `document.documentElement`) in `this.#resizeObserver` while active so any container/splitter/dock resize repositions the anchored surface immediately on the next animation frame (and dismisses/repositions cleanly if the anchor collapses out of view).\n\n2. **Single-row `Apply` & `Clear` buttons in `.dt-popover` (`DataTable/index.ts:1073-1076` & `DataTable/styles.ts:70-76`):**\n   - Put `Apply` and `Clear` on **one horizontal row** (`.dt-popover-actions { display: flex; gap: 6px; ... }`).\n   - Shorten the second button's visible text label to **`Clear`** (keep accessible tooltip or `aria-label` clear, e.g. visible text `Clear`).\n   - Style both `Apply` and `Clear` as proper buttons (`flex: 1; text-align: center; border: 1px solid var(--relational-ui-border); background: var(--relational-ui-control-bg); border-radius: 3px; padding: 5px 8px`) rather than borderless full-width list items.\n\n3. **Fix `Collapse all` in `Checks` (`DataTable/index.ts`, `checks-view.ts:1548-1600`, `check-runs-table.ts:837-865`):**\n   - **Root cause (direct fix):** `checks-view.ts` and `check-runs-table.ts` query `activeTable.querySelectorAll('.dt-row[aria-expanded=\"true\"]')` on a `VirtualListElement`! Any expanded group scrolled outside the ~20-row virtualized DOM window is missed (leaving off-screen groups expanded when pressing `Collapse all`, or falsely disabling `Collapse all` when inside a 600-row expanded group!). In addition, `collapseAllInActiveTab` only populated `manuallyCollapsedAtQuery` when `state.query` was non-empty (not both `manuallyCollapsedAtQuery` and `manuallyCollapsedAtFile`).\n   - Add first-class `hasExpandedRows(): boolean` and `collapseAll(): void` methods directly on `DataTableElement`:\n     - `hasExpandedRows()` inspects the full projected tree (`this.#visible` or `options.rows()` + `this.#opened`/`this.#closed`), never the virtualized DOM, returning `true` whenever any branch row is currently expanded.\n     - `collapseAll()` closes every filter-opened row (`for (const id of this.#opened) this.#closed.add(id)`) AND calls `options.toggleExpanded` with `false` for every expanded owner row across `allRows(options.rows())`, then re-projects once (`this.#reorder()`).\n   - Wire `checks-view.ts` (`Applied`, `Disabled`) and `check-runs-table.ts` (`Check runs`) to `table.hasExpandedRows()` and `table.collapseAll()` (also adding all group IDs to `manuallyCollapsedAtFile` and `manuallyCollapsedAtQuery` and clearing `state.expanded`), and verify with deterministic unit + Playwright tests (covering 100+ virtualized child rows, column value filter active, and scrolled viewport) + inspect dark/light screenshots via `read_file`.",
+        "title": "Track moving headers in AnchoredSurface, put DataTable Apply/Clear on one button row, and fix Checks Collapse all"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3ad7601f-0479-4271-a640-c33b8314693b.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3ad7601f-0479-4271-a640-c33b8314693b.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-13T23:33:20.043Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-14T01:56:26.475Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3ad7601f-0479-4271-a640-c33b8314693b.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3ad7601f-0479-4271-a640-c33b8314693b.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "medium",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "now"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3ad7601f-0479-4271-a640-c33b8314693b.json"
+}

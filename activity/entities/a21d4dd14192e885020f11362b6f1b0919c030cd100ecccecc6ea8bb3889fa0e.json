@@ -1,1 +1,40 @@
-{"components":[{"entityId":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f48c0aab-be8e-4749-af7b-d36b6d332757.json","id":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f48c0aab-be8e-4749-af7b-d36b6d332757.json#planning%3Aidentity","properties":{"context":"99a62c14-535f-4d9a-9ab2-642ed280b795","createdRevision":1533,"description":"## User design update (2026-12-03, while opening Review > Changes)\n> \"firest display of repository was hella slow, without visual feedback and i still don't see broccoli so i suspect its still going on and initialy load is still not fully loaded. Thats an aspect where i think we can start leveraging everything as operation by enforcing relational ui component to provided callback registering for first feedback and completion visual feedback at api level + having a propery ui strategy to display action in progress visually. Add a task on that in queue that depend on the everything as operation task. Make it high value so priority 2 or something of that order.\"\n\n## Original problem statement (user, 2026-11-16)\nEnforce visible feedback within 100 ms through `RelationalUi` itself — via compile-time TypeScript API contracts and component-owned progress presentation — plus timing/timeout instrumentation so slow operations are surfaced and observable.\n\n## Required architecture (building on `968ce7eb` Everything as Operation)\n1. **Compile-time API enforcement in `RelationalUi`:**\n   - Every `RelationalUi` component / surface contract that triggers or awaits an asynchronous operation requires explicit handling of **immediate start / in-progress feedback** (rendered within < 100 ms when not yet settled) and **completion / error visual feedback** at the TypeScript API boundary (or provides it intrinsically inside the `RelationalUi` component when bound to an `Operation`).\n2. **Coherent `RelationalUi` visual strategy for in-progress operations:**\n   - Establish one consistent, non-jarring `RelationalUi` visual pattern across panels, trees, buttons, tabs, and editors when an operation (such as loading a view/tab, saving, or running a check) is in flight — never leaving a newly clicked tab or control visually inert while backend work runs.\n3. **Latency & timeout observability:**\n   - Tie directly into `Operation execution` duration tracking so operations exceeding expected responsiveness thresholds are measurable and surface clear progress/timeout states.","title":"Enforce visible feedback within 100 ms through RelationalUi"},"typeId":"planning:identity"},{"entityId":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f48c0aab-be8e-4749-af7b-d36b6d332757.json","id":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f48c0aab-be8e-4749-af7b-d36b6d332757.json#provenance","properties":{"createdAt":"2026-11-16T07:11:04.320Z","createdBy":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json","updatedAt":"2026-12-03T02:16:35.832Z","updatedBy":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"},"typeId":"provenance"},{"entityId":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f48c0aab-be8e-4749-af7b-d36b6d332757.json","id":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f48c0aab-be8e-4749-af7b-d36b6d332757.json#planning%3Atask","properties":{"placement":"blocked","purpose":"development","stage":"need-analysis","urgency":"asap","estimatedValue":"high","estimatedLeverage":"high"},"typeId":"planning:task"}],"id":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f48c0aab-be8e-4749-af7b-d36b6d332757.json"}
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f48c0aab-be8e-4749-af7b-d36b6d332757.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f48c0aab-be8e-4749-af7b-d36b6d332757.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1533,
+        "description": "Complete compile-time `< 100 ms` visible operation feedback and responsiveness observability across `RelationalUi` (building directly on `a7b45c1f` `Gesture -> Operation` controls and entity-backed operations):\n\n1. **Compile-time `< 100 ms` feedback enforcement across `RelationalUi` async surfaces & controls:**\n   - Ensure every `RelationalUi` interactive control and async surface/view container (`ViewPanelElement`, `DataTableElement`, `TabWorkspace`, `EntityEditorElement`, `RepositoriesViewElement`, `ChecksView`, `ActivityBoard`) renders immediate/deterministic in-progress feedback within `< 100 ms` (`aria-busy=\"true\"`, `data-operation-state=\"running\"`, non-jarring active progress accent without layout shift) whenever a triggered or loading operation has not yet settled, followed by deterministic completion or error state.\n   - Never leave a newly clicked tab, view switcher, toolbar action, or repository row visually inert while backend or worker operations run.\n2. **Responsiveness & error observability (`Feed` + top-right notification bar `9b556fa2`):**\n   - Record `firstFeedbackMs` alongside `durationMs` on `UiOperationExecutionEvent` / `Feed` `Operation execution` entities so operations or surfaces exceeding the `< 100 ms` feedback budget or responsiveness thresholds are directly observable and queryable.\n   - Route failed or timed-out UI operations consistently to both `Feed` and the top-right error/warning/info bar (`9b556fa2`).\n3. **Deterministic verification:**\n   - Record unit and Playwright browser tests holding operations open via deterministic barriers (zero `waitForTimeout` / sleeps) to prove visible busy feedback appears within `< 100 ms`, duplicate invocations are blocked while pending, and completion/failure visuals + `Feed`/status-bar records settle cleanly.",
+        "title": "Enforce < 100 ms visible operation feedback and latency observability across RelationalUi"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f48c0aab-be8e-4749-af7b-d36b6d332757.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f48c0aab-be8e-4749-af7b-d36b6d332757.json#provenance",
+      "properties": {
+        "createdAt": "2026-11-16T07:11:04.320Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-16T03:42:09.893Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f48c0aab-be8e-4749-af7b-d36b6d332757.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f48c0aab-be8e-4749-af7b-d36b6d332757.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f48c0aab-be8e-4749-af7b-d36b6d332757.json"
+}

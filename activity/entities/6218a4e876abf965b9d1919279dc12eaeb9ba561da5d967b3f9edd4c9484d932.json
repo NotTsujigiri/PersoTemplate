@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/559061f2-65a2-406e-8230-1d51f9f158fd.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/559061f2-65a2-406e-8230-1d51f9f158fd.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459424,
+        "description": "List all real (non-derived) `EntityRelation` edges — including outgoing `Requires` (`prerequisite`), incoming `Part of` (`contains`), outgoing `Source` (`source`), and incoming `Reviewed by` (`reviews-target`) — in `EntityEditor`'s relations section (`Systems/SystemEngineering/Browser/planning.ts:2670-2733`):\n\n1. **Root cause (`bug-fixing` direct-fix path — visible at `Systems/SystemEngineering/Browser/planning.ts:2674-2682`):**\n   - `drawRelations` currently builds `boundRelations` from every field in `data.schema.fields[n.kind]` with a `referenceBinding` and filters matching relations out of `EntityEditor`'s `.entity-relations` list.\n   - Because `task.prerequisites` has `referenceBinding: { relationType: \"prerequisite\", direction: \"outgoing\" }` (even though `prerequisites` is not rendered as a scalar property widget in `EntityEditor`!), **outgoing** `prerequisite` relations (`Requires`) are completely hidden from `EntityEditor`'s relations list while **incoming** `prerequisite` relations (`Required by`) are shown. On `graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9d9debae-45cd-4a02-9b98-057329850a72.json`, `Task graph` shows its prerequisite (`82fe2059`) while `EntityEditor` omits it.\n   - Same bug hides incoming `Part of` (`contains`), outgoing `Source` (`source`), and incoming `Reviewed by` (`reviews-target`), violating `ui-antipatterns` (\"Presenting incomplete data\" / \"Offering alternative presentations without access to the underlying model\").\n\n2. **Fix (`Systems/SystemEngineering/Browser/planning.ts`):**\n   - Only exclude `derived: true` relation projections (`creator` and `updater`, which are derived from `Provenance` component properties `createdBy` and `updatedBy` rather than separate persisted relation entities).\n   - Keep **every** non-derived `EntityRelation` edge (`!relation.derived`, including `prerequisite` `Requires` / `Required by`, `contains` `Part of` / `Contains`, `source` `Source` / `Source for`, `reviews-target` `Reviewed by` / `Reviews`, `annotation`, `evidence`, `related`, `attention`, etc.) visible in `EntityEditor`'s `.entity-relations` list, with unlink (`removeRelation` / `update` or `unlink`) working cleanly for every non-derived edge that supports removal.\n   - Check how unlink/delete button in `.entity-relations` behaves for `prerequisite`, `contains`, `source`, and `reviews-target` (verify whether `planning_mutate` `unlink` handles `prerequisite`/`contains`/`source` directly or via field update, and ensure clicking unlink in `EntityEditor` works cleanly without errors for permissible unlinks and is omitted/disabled only for immutable edges like `reviews-target` or `attention` where `unlink` is disallowed!).\n\n3. **Verification:**\n   - Update/add deterministic Playwright coverage in `Systems/ApplicationTests/` verifying that a task with a `prerequisite` (and `parent` / `source`) displays `Requires` (with target title and inspectable relation entity) in `EntityEditor` `.entity-relations` alongside `Task graph`, that `activity-entry-ui.spec.ts` continues to pass (`Created by`/`Updated by` stay on `Provenance` only), and visually inspect recorded dark/light screenshots via `read_file`.",
+        "title": "Show prerequisite and all non-derived EntityRelation edges in EntityEditor relations list"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/559061f2-65a2-406e-8230-1d51f9f158fd.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/559061f2-65a2-406e-8230-1d51f9f158fd.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-13T21:12:40.691Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-13T22:34:13.848Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/559061f2-65a2-406e-8230-1d51f9f158fd.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/559061f2-65a2-406e-8230-1d51f9f158fd.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "medium",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/559061f2-65a2-406e-8230-1d51f9f158fd.json"
+}

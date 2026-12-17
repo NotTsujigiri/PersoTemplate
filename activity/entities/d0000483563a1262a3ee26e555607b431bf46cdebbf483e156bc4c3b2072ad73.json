@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c667b999-01e3-4639-971e-465d01a8d88b.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c667b999-01e3-4639-971e-465d01a8d88b.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459438,
+        "description": "Enforce the standard TypeScript `Api/` + `Impl/` split across every top-level system under `Systems/` (`TheBroccoli`, `BtrTemplate`, and `PersoTemplate`), retire bespoke `system-capability-boundaries` (`Application host runtime boundary`, `RelationalEngine blackbox API test boundary`, `EngineeringHarness browser UI boundary`) and `Systems/ProjectTools/application-boundaries.ts`, enforce what `tsconfig.json` (`rootDir`, `references`, `lib`, `types`) can restrict natively, and add a generic `@broccoli/typescript-contributor` check strictly for fine-grained host runtime capabilities that `tsconfig` cannot restrict.\n\n## Architectural Rules\n1. **Standard TypeScript `Api/` + `Impl/` split (matching `Systems/RelationalEngine`):**\n   - Every top-level workspace package under `Systems/<System>/` separates public contracts/entrypoints (`Api/`) from private implementation and unit tests (`Impl/`), with optional `test/` for blackbox API-only tests.\n   - `package.json` `\"exports\"` (plus `\"bin\"`, `\"broccoli\"`, `\"broccoliTemplate\"` targets) exposes exclusively `Api/` artifacts (`./dist/Api/...`, plus static `.css`/`.d.css.ts`/`.json`/`.html` assets under `Api/`). Catch-all `\"./*\": \"./dist/*.js\"` exports on `SystemEngineering` and `EngineeringHarness` are removed.\n   - External systems never import another system's `Impl/`.\n   - `Api/` owns public types/interfaces/constants, Web Component custom-element classes (`*Element extends LitElement` / `HTMLElement` + `HTMLElementTagNameMap`, delegating internal layout/state/rendering/worker helpers to `Impl/`), and typed factory/delegation entrypoints whose implementation bodies may call own-package `Impl/` as long as emitted `dist/Api/**/*.d.ts` declarations and re-exports never expose `Impl/` symbols or types.\n   - Pure-contract packages (`Api/` with zero private runtime modules) need no dummy `Impl/` files; pure-verification `Systems/ApplicationTests` exposes `\"exports\": {}` and holds only verification suites.\n2. **Compiler boundaries first (`tsconfig.json`), generic TypeScript check only for what `tsconfig` cannot restrict:**\n   - Move `Systems/RelationalEngine/test/` onto its own `Systems/RelationalEngine/test/tsconfig.json` (`rootDir: \".\"`, referencing only `../tsconfig.json` and `../../BlackboxTesting`) so `tsc` natively rejects `../Impl/...` access (`TS6059`) and `package-export-boundaries` rejects `@broccoli/relational-engine/Impl/...`.\n   - Tighten `tsconfig.json` `\"lib\"` and `\"types\"` across `Systems/*` so `tsc` itself enforces coarse environment boundaries (no `\"DOM\"` in headless Node/core packages; no `\"node\"` in pure browser/domain `tsconfig`s where Node types aren't needed).\n   - Delete `system-capability-boundaries` from `Systems/SystemEngineering`, `.buildspace/capability-boundaries.check.ts`, and `Systems/ProjectTools/application-boundaries.ts`.\n   - Add generic check `typescript::restricted-host-capabilities` (`defaultMode: \"opt-out\"` across non-verification `.ts` files, reusing cached per-`tsconfig` `ts.Program` / `TypeChecker`) strictly for fine-grained host capabilities that `tsconfig` `lib`/`types` exposes blanket-wide and cannot restrict per-capability: built-in host modules (`node:*`, bare Node `builtinModules`, `bun:*`) and ambient host I/O globals (`fetch`, `WebSocket`, `EventSource`, `XMLHttpRequest`, `BroadcastChannel`, `localStorage`, `sessionStorage`, `indexedDB`, `process`, `Bun`), with partial configurable opt-outs (`allowImports`, `allowGlobals`) in `.buildspace/*.check.ts` for owning adapter systems.",
+        "title": "Split all top-level Systems/* into Api/Impl and replace system-capability-boundaries with tsconfig + generic TypeScript host-capability check"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c667b999-01e3-4639-971e-465d01a8d88b.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c667b999-01e3-4639-971e-465d01a8d88b.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-14T00:59:30.024Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-14T10:24:16.110Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c667b999-01e3-4639-971e-465d01a8d88b.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c667b999-01e3-4639-971e-465d01a8d88b.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c667b999-01e3-4639-971e-465d01a8d88b.json"
+}

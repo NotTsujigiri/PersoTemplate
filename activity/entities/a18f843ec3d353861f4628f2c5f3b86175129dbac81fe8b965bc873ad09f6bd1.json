@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/fea645bd-4f4f-41e8-8633-c7d36082afc1.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/fea645bd-4f4f-41e8-8633-c7d36082afc1.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459472,
+        "description": "Address `Checks` default collapsed state, instant tab switching, UI responsiveness during `Build` & check runs, and runner-side `10x–100x` batch throughput in `SystemEngineering` (disjoint file scope: `Systems/SystemEngineering/Api/Browser/{checks-view,repository-check-refresh}.ts`, `Systems/SystemEngineering/Impl/Browser/check-runs-table.ts`, `Systems/SystemEngineering/Impl/{check-runner,check-run-store,run-execution,check-contributor-resolver}.ts`):\n\n1. **Default all `Checks` bushes to collapsed (`graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c08f9699-eec6-420e-9ce8-6bb3b6cce2c1.json`):**\n   - In `checks-view.ts` (`Applied`, `Disabled`) and `check-runs-table.ts` (`Check runs` 3-level bush), default **all** expandable rows to **collapsed** (`expanded: false` — remove auto-expansion on `currentScope.kind === \"file\"` in `checks-view.ts:1139` and remove default-expanded runs/types in `check-runs-table.ts`). Groups expand only when explicitly opened by the user or while an active text/column filter matches descendants.\n\n2. **Instant `Checks` tab navigation & non-freezing UI while running `Build` and other checks (`graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e974a2e6-699f-452e-b7b7-df35ca48b50a.json` & `graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e75e15b6-51c3-4892-9b73-58829e02bad6.json`):**\n   - **Server main-thread relief (`CheckRunStore`, `CheckRunner`, `repository-check-refresh.ts`):**\n     - Cache parsed `RunHeader`s and `LatestResult`s in memory inside `CheckRunStore` / `CheckRunner` (updating incrementally in memory when `writeRun` saves a run) instead of re-reading and `JSON.parse`-ing **every historical multi-MB run JSON file from disk on the main HTTP/WebSocket event loop** every 180ms during `checks.latest` / `checks.runs`!\n     - Serialize runs off the hot loop without synchronous `structuredClone(run)` + huge `JSON.stringify` blocking HTTP/WebSocket requests every 180ms (throttle intermediate disk flushes to ~500ms while streaming lightweight status updates, always flushing immediately on start and finish/stop).\n     - In `repository-check-refresh.ts`: do **not** call `checks.fingerprints` (`git status` subprocesses!) on `runsChanged` streaming ticks (only on `filesChanged`), and do **not** re-fetch multi-MB `checks.definitions` when a run settles (`settledRunsChanged` only changes verdicts, never definitions!).\n   - **Browser UI memoization (`checks-view.ts`, `check-runs-table.ts`):**\n     - Memoize `buildBindingRows()` and per-tab `TableRow` projections by `(bindings, latest, fingerprints, scopeKey, query)` and keep tab views lightweight so switching between `Applied`, `Available`, `Disabled`, and `Check runs` takes `< 16ms` instead of rebuilding 16,000+ rows on every tab click or streaming tick.\n\n3. **Runner-side `10x–100x` per-file check throughput (`graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/deae10e0-58af-438c-9727-20c4a0ac0747.json`, runner half):**\n   - Group/order planned contributor check execution in `CheckRunner` / `run-execution.ts` by `(contributorId, repository, target directory)` (while preserving the displayed `run.checks` array order!) so concurrent workers process all files belonging to the same `tsconfig` / package together with **zero `ts.Program` LRU cache thrashing**!\n   - In `run-execution.ts`: skip `existsSync(evidence)` + `await rm(rawCovDir, ...)` filesystem calls when a contributor binding neither created `evidence` nor emitted `script-coverage`, eliminating thousands of Windows filesystem syscalls on 1,500-check runs.\n\nVerify with deterministic performance/unit tests (1,500+ binding run streaming & tab-switch responsiveness) and Playwright verification.",
+        "title": "Default-collapse Checks bushes, cache CheckRunStore headers/verdicts for non-blocking UI & instant tabs, and group check execution for >10x throughput"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/fea645bd-4f4f-41e8-8633-c7d36082afc1.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/fea645bd-4f4f-41e8-8633-c7d36082afc1.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-14T11:38:11.628Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-14T14:26:41.552Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/fea645bd-4f4f-41e8-8633-c7d36082afc1.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/fea645bd-4f4f-41e8-8633-c7d36082afc1.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "the-sooner-the-better"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/fea645bd-4f4f-41e8-8633-c7d36082afc1.json"
+}

@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e9e27ee8-eef0-48ff-89d6-5feb1ae2e207.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e9e27ee8-eef0-48ff-89d6-5feb1ae2e207.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459436,
+        "description": "Eliminate pseudo-ECS property/lifetime hiding across `RelationalEngine`, `SystemEngineering`, and `EntityEditor`, and replace `\"Annotates\"` / `\"Annotated by\"` with accurate relation labels (`Systems/RelationalEngine/**`, `Systems/SystemEngineering/planning*.ts`, `Systems/SystemEngineering/Browser/planning.ts`):\n\n1. **Expose endpoint deletion lifetimes directly on `RELATION_COMPONENT` (`relational:relation`) in `RelationalEngine` & `SystemEngineering`:**\n   - Currently `sourceLifetime` and `targetLifetime` (`'independent' | 'weak' | 'cascade' | 'orphan'`) exist only on in-memory `EntityRelationType` registrations in TypeScript — inspecting a relation entity (such as `0e46d6ff-ff7e-4fab-8a55-8e88cf651050.json` between an `Annotation` and a `Task`) in `EntityEditor` shows only `Type`, `Source`, `Target` on `Relation` (`relational:relation`), hiding the fact that `sourceLifetime` is `'orphan'` (so deleting the task or unlinking deletes the annotation!).\n   - In `Systems/RelationalEngine`:\n     - Register builtin enum data type `relational:endpoint-lifetime` in `BUILTIN_DATA_TYPES` with values `'independent'`, `'weak'`, `'cascade'`, `'orphan'` and crystal-clear human labels & descriptions (`Independent — kept when unlinked or opposite endpoint is deleted`, `Weak — non-retaining observer; kept when opposite endpoint is deleted`, `Cascade — deleted when opposite endpoint is deleted`, `Orphan — deleted when unlinked or opposite endpoint is deleted if no retaining relation remains`).\n     - Extend `RelationProperties` and `RELATION_COMPONENT` (`Systems/RelationalEngine/Impl/ComponentType/RELATION_COMPONENT.ts`) with `type`, `source`, `target`, `sourceLifetime`, and `targetLifetime` (defaulting omitted lifetimes to `'independent'` in `isRelationProperties` or requiring explicit values when instantiated from `EntityRelationType`).\n   - In `Systems/SystemEngineering/planning.ts` (`readValue` relation entity projection at lines 1217–1228, and `schema.componentTypes` / `schema.dataTypes`):\n     - Populate `sourceLifetime: relationType?.sourceLifetime ?? 'independent'` and `targetLifetime: relationType?.targetLifetime ?? 'independent'` on `RELATION_COMPONENT.instance(...)` for every inspected relation entity, and ensure `RELATION_COMPONENT.definition` and `BUILTIN_DATA_TYPES` (`relational:endpoint-lifetime`) are present in `schema` so `EntityEditor` displays `Type`, `Source`, `Target`, `Source lifetime`, and `Target lifetime` on **every** relation!\n\n2. **Expose every entity component and every component property in `EntityEditor` — zero hidden system values (`Systems/SystemEngineering/planning-contract.ts`, `planning-components.ts`, `Browser/planning.ts`):**\n   - Remove `hidden: true` from `annotation` (`context` field at `planning-contract.ts:510`) and remove `hidden` property filtering in `Browser/planning.ts:1883, 1894` (`PlanningField.hidden` should be removed completely so no component property can be silently hidden from `EntityEditor`).\n   - Expose computed/derived workflow properties that systems actively compute and work with (`computedPriority` and `effectiveStage` on `planning:task`, `effectiveProcessing` on `planning:input`, `resolution` on `planning:buildspace`) as read-only properties on their owning `ComponentDefinition` in `EntityEditor` (keeping persisted component storage clean while projecting read-only computed properties into the `EntityEditor` component view so inspecting any `Task`, `Input`, or `Buildspace` shows its live `Computed priority`, `Effective activity type`, `Effective processing`, etc.!).\n   - In `Browser/planning.ts:2300-2462` (`planning:annotation-targets` renderer): render **every** populated property of each `AnnotationTarget` (`id`, `kind`, `label`, `tag`, `selector`, `bounds`, `viewport`, `crop`, `targetPointPct`, `pointerPct`, `screenshot` artifact `id`/`hash`/`mime`/`size`, `context`, `pageUrl`, `role`, `ariaLabel`, `elementId`, `classes`, `textExcerpt`, `quote`, `property`, `ranges`, `linkRef`, `linkLabel`, `spaceId`, `taskId`, `sessionId`, `entityId`, `disabled`, `captureError`) so no data stored on `Annotation` is omitted from `EntityEditor`!\n   - Ensure actor entities carrying extra components (`HUMAN_COMPONENT` `actor:human`, etc.) display every component instance in `EntityEditor`.\n\n3. **Rename `annotation` relation labels (`Systems/SystemEngineering/planning-contract.ts:228-235`):**\n   - An annotation captures a UI element/selection and attaches it to a Task or Input — the Task itself is not what was annotated.\n   - Rename `relationTypes.annotation` from `label: \"Annotates\", reverseLabel: \"Annotated by\"` to **`label: \"Annotation for\"`** (outgoing `annotation -> task | input`) and **`reverseLabel: \"Annotation\"`** (incoming on `task | input`, matching `\"Evidence\"` / `\"Evidence for\"` and `\"Source\"` / `\"Source for\"`).\n\n4. **Verification:**\n   - Do **not** delete user-created task `81a09717` in live `PersoTemplate` (if still present, leave it untouched).\n   - Update unit/semantics/Playwright tests (`RelationalEngine` + `SystemEngineering` + `ApplicationTests`), verify inspecting a task -> `Annotation` relation -> `Relation` component shows `Source lifetime: Orphan...` and `Target lifetime: Independent...` and all `Annotation` + `Task` properties, and visually inspect dark & light screenshots via `read_file`.",
+        "title": "Expose all component properties and Relation endpoint lifetimes in EntityEditor and rename Annotation relation labels"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e9e27ee8-eef0-48ff-89d6-5feb1ae2e207.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e9e27ee8-eef0-48ff-89d6-5feb1ae2e207.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-13T23:33:20.045Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-14T01:56:26.474Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e9e27ee8-eef0-48ff-89d6-5feb1ae2e207.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e9e27ee8-eef0-48ff-89d6-5feb1ae2e207.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "now"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e9e27ee8-eef0-48ff-89d6-5feb1ae2e207.json"
+}

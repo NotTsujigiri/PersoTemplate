@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6e2e6c13-9f65-4564-93d0-2e47fab309ab.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6e2e6c13-9f65-4564-93d0-2e47fab309ab.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459533,
+        "description": "Add `typescript::no-unused-code` to `@broccoli/typescript-contributor` (`Systems/TypeScript`), deploy it to live `:43130`, and run `typescript::no-unused-code` across `Broccoli`, `BtrTemplate`, and `PersoTemplate` **without** auto-fixing/deleting existing repository findings yet so the user can inspect both the check's detected findings and its implementation code in live Broccoli.\n\n### Check Specification (Zero Broccoli `Api`/`Impl` or `*.test.ts` filename conventions)\n1. **Targets & Modes:**\n   - **`package.json` targets (`defaultMode: \"opt-out\"`, `defaultState: \"applied\"`):** Discover one binding per workspace/root `package.json`. Resolve public entry-point `.ts`/`.tsx` files strictly from `package.json` `\"exports\"` (including wildcard `*` targets mapped from `outDir` -> `rootDir` via owning `tsconfig`), falling back when `\"exports\"` is absent to `\"main\"`, `\"module\"`, `\"types\"`, `\"typings\"`, `\"bin\"`, and local `.ts`/`.js` entry scripts in `\"scripts\"` (e.g. `node application.ts`), plus optional `config.entryPoints` (`string[]`).\n   - **Pure TypeScript `tsconfig*.json` targets without an owning `package.json` (`defaultState: \"available\"`, opt-in):** Expose `configSchema` with `entryPoints` (`string-list`); when enabled with `entryPoints`, trace reachability from those configured entry-point files.\n2. **Production vs Non-Production Project Partition (pure `tsconfig` ownership):**\n   - Production `tsconfig`s of a package = `tsconfig*.json` in that package owning >= 1 resolved entry-point file (plus intra-package `tsconfig.references` reachable from them).\n   - Non-production `tsconfig`s = `tsconfig*.json` in that package owning 0 entry-point files (plus `.buildspace` `*.check.ts` files).\n3. **Findings Reported per Binding:**\n   - `unused-file`: file in a production `tsconfig` unreachable via transitive imports / re-exports / dynamic `import()` from the package's entry-point files (note in message if referenced from non-production `tsconfig`s).\n   - `unused-export`: exported symbol/type on a reachable non-entry production file that has 0 external importers among reachable production files AND is not transitively referenced by any live declaration or top-level side-effect statement in its own file (note in message if imported by non-production `tsconfig`s).\n   - `unused-dependency` / `dev-only-dependency`: `dependencies` / `optionalDependencies` unused by any reachable production file/asset/script/tsconfig (report `dev-only-dependency` when referenced only in non-production `tsconfig`s, including packages with `\"exports\": {}`), and `devDependencies` unused across non-production files, `*.check.ts`, scripts, and `tsconfig` `\"types\"`/`\"extends\"`.\n4. **Build Gating & Rollout:**\n   - Do **not** run `no-unused-code` inside `compileSolution` (`resolveBuildRunOptions.isCheckEnabled` returns `false` for `\"no-unused-code\"`, matching `\"no-authored-javascript\"` and `\"restricted-host-capabilities\"`) so `typescript::build` still emits cleanly when existing debt is flagged.\n   - Add thorough deterministic unit tests in `Systems/TypeScript` covering dead files, dead exports, transitive intra-file dead helpers vs live local helpers, test-only production exports/files, wildcard `\"exports\"`, `\"exports\": {}` verification packages, misplaced `dev-only-dependency`, and pure-TS `entryPoints` opt-in.\n   - **Do NOT clean up flagged dead code in other packages yet** — deploy to `:43130` and run all `typescript::no-unused-code` bindings across `Broccoli`, `BtrTemplate`, and `PersoTemplate` so the recorded run and findings are immediately visible in `Checks`.",
+        "title": "Implement, deploy, and run typescript::no-unused-code across buildspace packages (detection pass only)"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6e2e6c13-9f65-4564-93d0-2e47fab309ab.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6e2e6c13-9f65-4564-93d0-2e47fab309ab.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-17T01:31:42.444Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-17T03:09:39.414Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6e2e6c13-9f65-4564-93d0-2e47fab309ab.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6e2e6c13-9f65-4564-93d0-2e47fab309ab.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6e2e6c13-9f65-4564-93d0-2e47fab309ab.json"
+}

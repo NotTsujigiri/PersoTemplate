@@ -1,0 +1,56 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e75e15b6-51c3-4892-9b73-58829e02bad6.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e75e15b6-51c3-4892-9b73-58829e02bad6.json#planning%3Aannotation",
+      "properties": {
+        "comment": "ui become really unresponsive when running check(s), observed with build check.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 29.600000381469727,
+              "width": 94.32500457763672,
+              "x": 694.1500244140625,
+              "y": 40
+            },
+            "crop": {
+              "height": 74,
+              "width": 180,
+              "x": 651,
+              "y": 18
+            },
+            "id": "ed7b608b-f03e-46c0-8f2c-0654fc1e4061",
+            "kind": "html",
+            "label": "Check runs",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&area=repositories",
+            "pointerPct": {
+              "x": 52.111104329427086,
+              "y": 47.56756859856683
+            },
+            "screenshot": {
+              "hash": "db88545dd4df4acda3f81243ce9cc59da41a6064943a5171cd5e07def413a625",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/db88545dd4df4acda3f81243ce9cc59da41a6064943a5171cd5e07def413a625",
+              "mime": "image/png",
+              "size": 2359
+            },
+            "selector": "div.view-tools > relational-ui-text-radio-button >>> button:nth-of-type(4)",
+            "spaceId": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 53.69728165474664,
+              "y": 44.594596597380296
+            },
+            "textExcerpt": "Check runs",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e75e15b6-51c3-4892-9b73-58829e02bad6.json"
+}

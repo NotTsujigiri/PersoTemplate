@@ -1,0 +1,59 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/606c2fc4-94ad-4fb4-8995-dcd5331b77d4.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/606c2fc4-94ad-4fb4-8995-dcd5331b77d4.json#planning%3Aannotation",
+      "properties": {
+        "comment": "Probably need a rename to \"Typescript build\", we will probably in the future have other language build check.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 28,
+              "width": 386.4375,
+              "x": 335,
+              "y": 519
+            },
+            "classes": [
+              "dt-cell"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 442,
+              "x": 307,
+              "y": 497
+            },
+            "id": "3736bf5d-6f9f-4491-b6fb-92e7164dcddf",
+            "kind": "html",
+            "label": "Build",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&area=repositories",
+            "pointerPct": {
+              "x": 16.515837104072396,
+              "y": 51.388888888888886
+            },
+            "screenshot": {
+              "hash": "763c24ac15463e2c7dab869e48a7fcf4c8886a34a2a495f6a814830cb7cf803b",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/763c24ac15463e2c7dab869e48a7fcf4c8886a34a2a495f6a814830cb7cf803b",
+              "mime": "image/png",
+              "size": 6053
+            },
+            "selector": "div.checks-table-stage:nth-of-type(2) > relational-ui-data-table.dt-table > relational-ui-virtual-list > div.dt-row:nth-of-type(29) > div.dt-band > div.dt-cell:nth-of-type(2)",
+            "spaceId": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+            "tag": "div",
+            "targetPointPct": {
+              "x": 11.644832605531295,
+              "y": 53.57142857142857
+            },
+            "textExcerpt": "Build",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/606c2fc4-94ad-4fb4-8995-dcd5331b77d4.json"
+}

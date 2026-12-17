@@ -1,0 +1,56 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f2eeec51-6956-4fef-8fe9-78b2b0275116.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f2eeec51-6956-4fef-8fe9-78b2b0275116.json#planning%3Aannotation",
+      "properties": {
+        "comment": "i don't see the point of this check, you can push back but in my opinion we can get ride of it.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 20,
+              "width": 140.9250030517578,
+              "x": 574.2125244140625,
+              "y": 231.8000030517578
+            },
+            "crop": {
+              "height": 72,
+              "width": 197,
+              "x": 546,
+              "y": 206
+            },
+            "id": "2a438198-c843-4483-992d-c0691ae60ae2",
+            "kind": "html",
+            "label": "Virtualizer isolation",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&area=repositories",
+            "pointerPct": {
+              "x": 58.27410547866434,
+              "y": 51.111157735188804
+            },
+            "screenshot": {
+              "hash": "d45de4a2a35faa4c427932cd5fa87443ecb4c287894c78e117473ce8dd36f05e",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/d45de4a2a35faa4c427932cd5fa87443ecb4c287894c78e117473ce8dd36f05e",
+              "mime": "image/png",
+              "size": 4939
+            },
+            "selector": "div.checks-table-stage:nth-of-type(2) > relational-ui-data-table.dt-table > relational-ui-virtual-list > div.dt-row:nth-of-type(5) > div.dt-band > div.dt-cell:nth-of-type(2) > span",
+            "spaceId": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+            "tag": "span",
+            "targetPointPct": {
+              "x": 61.44222920265263,
+              "y": 55.000152587890625
+            },
+            "textExcerpt": "Virtualizer isolation",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f2eeec51-6956-4fef-8fe9-78b2b0275116.json"
+}

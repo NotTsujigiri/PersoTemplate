@@ -1,0 +1,59 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/093853d1-2355-44c0-8af1-d577b58e3461.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/093853d1-2355-44c0-8af1-d577b58e3461.json#planning%3Aannotation",
+      "properties": {
+        "comment": "when i change things in the activity board i was expecting to see changes in the state branch commited but unless i missed it i see no change in personalTemplate nor broccoli.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "ariaLabel": "Migrate BuildspaceEntities off <repo>/.buildspace/graph/ onto the buildspace orphan state branch",
+            "bounds": {
+              "height": 20,
+              "width": 370.70001220703125,
+              "x": 7.800000190734863,
+              "y": 695.2999877929688
+            },
+            "crop": {
+              "height": 72,
+              "width": 427,
+              "x": 0,
+              "y": 669
+            },
+            "id": "111230c7-5791-4c78-9287-ea6bb92d1dd5",
+            "kind": "html",
+            "label": "Migrate BuildspaceEntities off <repo>/.buildspace/graph/ onto the buildspace orp",
+            "linkLabel": "Migrate BuildspaceEntities off <repo>/.buildspace/graph/ onto the buildspace orphan state branch",
+            "linkRef": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0c867eff-ca74-4248-8286-9db7ca399d6e.json",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F1519e0ae-fec1-45a6-9094-b58679890114.json",
+            "pointerPct": {
+              "x": 38.360663599376096,
+              "y": 49.16670057508681
+            },
+            "screenshot": {
+              "hash": "5667237f696f3c9c8be6883fc362ddbcd6814338094c1daec1120ab5bc477c2d",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/5667237f696f3c9c8be6883fc362ddbcd6814338094c1daec1120ab5bc477c2d",
+              "mime": "image/png",
+              "size": 8340
+            },
+            "selector": "#pane-137 > div.activity-section-scroll:nth-of-type(1) > relational-ui-paged-list.paged-list > div.activity-card-branch:nth-of-type(4) > article.activity-card > div.activity-card-title:nth-of-type(1) > button",
+            "spaceId": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 42.08255415202874,
+              "y": 45.50018310546875
+            },
+            "textExcerpt": "Migrate BuildspaceEntities off <repo>/.buildspace/graph/ onto the buildspace orphan state branch",
+            "viewport": {
+              "height": 818,
+              "width": 1219
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/093853d1-2355-44c0-8af1-d577b58e3461.json"
+}

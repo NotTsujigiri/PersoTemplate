@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/748d738b-4993-4a40-9fcc-fcb715a56cf0.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/748d738b-4993-4a40-9fcc-fcb715a56cf0.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459472,
+        "description": "Address the `TextEditor` gutter column visibility reset annotation from `be3ffc29` (disjoint file scope: `Systems/RelationalUi/{Api,Impl}/TextEditor/**`, `Systems/RelationalUi/{Api,Impl}/LspTextEditor/**`, `Systems/SystemEngineering/Api/Browser/change-editor.ts` & `workbench.ts`):\n\n1. **Persist `TextEditor` gutter column toggles across file changes (`graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/30ebc5bc-cea1-47a3-a12e-bcdca9541739.json`):**\n   - Toggling gutter columns in `TextEditor` (such as `Coverage`, `Numbers`, `Breakpoints`, `Fold`, etc.) currently resets whenever the user selects a different file in `Repositories` / `Checks` / `Changes`.\n   - Persist user-toggled gutter column visibility state across file switches (both when switching documents inside an existing editor instance and when `change-editor` / `workbench` swaps or reconfigures file editors) so toggled gutter columns stay as the user set them.\n\nVerify with deterministic unit + Playwright browser tests switching across multiple files after toggling `Coverage` and other gutter columns, and inspect dark & light screenshots via `read_file`.",
+        "title": "Persist TextEditor gutter column visibility toggles across file switches"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/748d738b-4993-4a40-9fcc-fcb715a56cf0.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/748d738b-4993-4a40-9fcc-fcb715a56cf0.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-14T11:38:11.625Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-14T14:26:41.551Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/748d738b-4993-4a40-9fcc-fcb715a56cf0.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/748d738b-4993-4a40-9fcc-fcb715a56cf0.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "low",
+        "estimatedValue": "medium",
+        "placement": "completed",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "the-sooner-the-better"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/748d738b-4993-4a40-9fcc-fcb715a56cf0.json"
+}

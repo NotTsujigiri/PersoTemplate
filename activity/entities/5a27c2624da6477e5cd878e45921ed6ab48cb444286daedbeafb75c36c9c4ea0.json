@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1bd5fb34-ca4c-4807-9606-ebffa6ae0b7c.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1bd5fb34-ca4c-4807-9606-ebffa6ae0b7c.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459380,
+        "description": "Replace the modal annotation popup and floating batch overlay with the agreed modeless right-docked Annotation drafts split pane, universal Web/DOM target capture, 1:1 live/screenshot pin placement, per-row pin+highlight visibility toggle, and direct Input / Task creation with content-addressed EvidenceEntity attachments.\n\nReference UI & behavior specification (v6 portable mock):\nfile:///C:/Users/vince/.gemini/antigravity/brain/3801ba85-6c55-45a2-af43-8007e65fe7ae/annotation-popup-and-stack.html\n\nResolved design & conflict decisions:\n1. Modeless right-docked Annotation drafts pane (via MultiPaneSplitter / splitPanels, never a floating <dialog> or fixed overlay covering the UI). Annotations in preparation are authored directly in place inside the docked Drafts panel.\n2. Clean target highlight frame + numbered teardrop pin badge only — NO permanent green text label banner above highlight boxes.\n3. Exact 1:1 pin badge parity between live page and screenshot crop/zoom: use the exact same teardrop pin component, exact same target top-right anchor coordinates, and exact same CSS transform (translate(-50%, -50%)).\n4. Per-annotation Pin visibility toggle column in the Drafts DataTable (directly left of the × remove column) + toolbar bulk Pins toggle: toggling off hides BOTH the numbered pin badge AND the target element border highlight simultaneously (including when selected or hovered). Collapsing the Drafts panel hides all live pins and target highlights.\n5. No redundant lower-editor header bar or duplicated DOM navigation buttons: full HTML element & selection CRUD (+⌖ Element, + Selection, ↑ parent, ↓ first child, ← previous sibling, → next sibling / Alt+↑↓←→, ⌖ retarget in place, × delete down to 0 targets) lives in the draft editor's Targets section.\n6. 100% app-agnostic Web/DOM target context (compatible with Broccoli UI, localhost apps, and future embedded browsers): pageUrl, unambiguous CSS selector path, bounds + viewport, cropped screenshot + pointerPct, optional quote/ranges, and strictly optional separate link/entityRef metadata.\n7. Decouple Review discussions & Chat Composer from general UI annotations: keep FeedbackRowsElement + AnnotationDiscussionElement dedicated strictly to inline Review threads in Systems/SystemEngineering/Browser/planning.ts (remove Stack cross-wiring from Review threads), and make Annotation drafts exclusively target Draft | Input | Task (single-draft Draft | Input | Task with 3-enum weighted priority score / 7, plus 2..N multi-select 1 Grouped Task | 1 Grouped Input | N Tasks | N Inputs).\n8. Direct Task and Input creation + EvidenceEntity storage: create Tasks and Inputs directly via planning.mutate (no redundant intermediate Input when creating a Task), and persist captured screenshot PNGs + structured Web/DOM target JSON uniformly as content-addressed EvidenceEntity records via planning.transfer (attach-evidence, linked via source relations on both Task and Input, keeping base64 PNG strings out of planning entity JSON). Clean break: delete superseded modal/overlay/draft-schema code with zero backward-compatibility shims.",
+        "title": "Rework UI Annotations into modeless right-docked Annotation drafts with universal Web/DOM targets and direct Input/Task creation"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1bd5fb34-ca4c-4807-9606-ebffa6ae0b7c.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1bd5fb34-ca4c-4807-9606-ebffa6ae0b7c.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-12T01:20:55.581Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-12T04:48:40.756Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1bd5fb34-ca4c-4807-9606-ebffa6ae0b7c.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1bd5fb34-ca4c-4807-9606-ebffa6ae0b7c.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "now"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1bd5fb34-ca4c-4807-9606-ebffa6ae0b7c.json"
+}

@@ -1,1 +1,40 @@
-{"components":[{"entityId":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ac5fec2b-5088-4fe4-8a96-00295f1e52c0.json","id":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ac5fec2b-5088-4fe4-8a96-00295f1e52c0.json#planning%3Aidentity","properties":{"context":"99a62c14-535f-4d9a-9ab2-642ed280b795","createdRevision":1796880459357,"description":"`SystemEngineering` currently leaks Node/npm/TypeScript/JavaScript assumptions across its check and watcher layers instead of remaining tech-agnostic and delegating language/toolchain knowledge to owning contributors:\n\n1. **Watcher invalidation (`Systems/SystemEngineering/repository-watch.ts:84`):** Hardcodes `node_modules/`, `package.json`, and `*.(test|spec).[cm]?tsx?` to decide when check definitions changed, rather than treating non-Git-ignored working-tree changes uniformly or querying contributor-owned watch predicates/contracts.\n2. **Legacy Node/`package.json` check stack still inside `SystemEngineering`:** `check-discovery.ts`, `check-plan.ts`, `node-check-discovery.ts`, `node-check-model.ts`, `node-check-reporter.ts`, `node-check-run.ts`, `node-test-declarations.ts`, and `affected()` in `check-runner.ts:63-80` (`package.json` scripts, `'test:unit'`, `'check:types'`, `/\\.(?:ts|tsx|mts|cts)$/`) live inside `SystemEngineering` alongside `CheckContributorResolver`.\n3. **Coverage & eligibility filters:** `ts-contract-coverage.ts`, `ts-executable-coverage.ts`, `v8-coverage-shared.ts`, and `isEligibleSourceCoverageFile` in `Browser/repository-composition.ts:103` hardcode TS/JS extensions and `node_modules`.\n\nDesign and execute a clean break so `SystemEngineering` owns only tech-agnostic check orchestration, persistence, and UI, while contributors own all toolchain/file-format semantics.","title":"Remove Node/TypeScript tech-stack leaks from SystemEngineering check system"},"typeId":"planning:identity"},{"entityId":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ac5fec2b-5088-4fe4-8a96-00295f1e52c0.json","id":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ac5fec2b-5088-4fe4-8a96-00295f1e52c0.json#provenance","properties":{"createdAt":"2026-12-11T01:28:22.269Z","createdBy":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json","updatedAt":"2026-12-11T02:06:11.411Z","updatedBy":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"},"typeId":"provenance"},{"entityId":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ac5fec2b-5088-4fe4-8a96-00295f1e52c0.json","id":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ac5fec2b-5088-4fe4-8a96-00295f1e52c0.json#planning%3Atask","properties":{"placement":"backlog","purpose":"design","stage":"design","urgency":"the-sooner-the-better","estimatedValue":"high","estimatedLeverage":"high"},"typeId":"planning:task"}],"id":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ac5fec2b-5088-4fe4-8a96-00295f1e52c0.json"}
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ac5fec2b-5088-4fe4-8a96-00295f1e52c0.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ac5fec2b-5088-4fe4-8a96-00295f1e52c0.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459357,
+        "description": "Remove all Node/npm/TypeScript/JavaScript check and watcher leaks from `Systems/SystemEngineering` so `SystemEngineering` owns only tech-agnostic check orchestration, persistence, and UI while `@broccoli/checks-contract` contributors own all toolchain and file-format semantics:\n\n1. **Delete legacy `package.json` script & Node check discovery/execution from `SystemEngineering`:**\n   - Remove the obsolete `CHECK_SCRIPT` / `package.json` script discovery and Node test runner stack (`check-discovery.ts`, `check-discovery-worker.ts`, `check-plan.ts`, `check-definition-sources.ts`, `node-check-discovery.ts`, `node-check-model.ts`, `node-check-reporter.ts`, `node-check-run.ts`, `node-test-declarations.ts`, `run-checks` script planning, and `affected()` in `Impl/check-runner.ts`), leaving contributor-owned `@broccoli/checks-contract` definitions and bindings as the single check mechanism across `CheckRunner`, `ChecksView`, `Repositories`, and `EngineeringHarness` (`checks_*`).\n2. **Tech-agnostic watcher invalidation (`Systems/SystemEngineering/Impl/repository-watch.ts:84`):**\n   - Replace hardcoded `node_modules/`, `package.json`, and `*.(test|spec).[cm]?tsx?` regexes with contributor-declared definition-watch matching on `@broccoli/checks-contract` (plus `.buildspace/` and `*.check.ts` configuration changes) over non-Git-ignored working-tree paths.\n3. **Coverage & source-eligibility boundaries:**\n   - Move remaining TS/JS extension and `node_modules` checks (`isEligibleSourceCoverageFile`, TS/V8 coverage parsing helpers) behind owning contributor contracts rather than hardcoding them inside `SystemEngineering`.",
+        "title": "Remove Node/TypeScript tech-stack leaks from SystemEngineering check system"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ac5fec2b-5088-4fe4-8a96-00295f1e52c0.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ac5fec2b-5088-4fe4-8a96-00295f1e52c0.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-11T01:28:22.269Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-14T21:58:53.580Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ac5fec2b-5088-4fe4-8a96-00295f1e52c0.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ac5fec2b-5088-4fe4-8a96-00295f1e52c0.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ac5fec2b-5088-4fe4-8a96-00295f1e52c0.json"
+}

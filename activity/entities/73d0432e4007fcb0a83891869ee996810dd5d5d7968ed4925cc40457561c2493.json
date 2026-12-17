@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2f94ee1a-6916-4a9b-b01d-ab61742c30e0.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2f94ee1a-6916-4a9b-b01d-ab61742c30e0.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459378,
+        "description": "Allow jumping from a captured UI annotation (in the Annotation Draft Stack, an Input, or a Task) directly back to the exact UI location and view situation where it was taken.\n\nPrerequisites and scope to analyze:\n1. Serializable view/situation descriptor beyond the top-level URL: active template, buildspace, worktree, split-pane layout / open subviews & active tabs, selected entity / row / expanded bush path, scroll/range anchor, and target DOM/entity identity.\n2. Deterministic restoration pipeline that navigates to the captured situation and highlights/reveals the anchored UI element or text range once views settle.\n3. Graceful fallback when the original DOM element, entity, or worktree state has since changed or been removed (surfacing what diverged alongside the immutable captured screenshot/context).",
+        "title": "Navigate from an annotation back to the UI place and view state where it was captured"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2f94ee1a-6916-4a9b-b01d-ab61742c30e0.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2f94ee1a-6916-4a9b-b01d-ab61742c30e0.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-12T00:36:08.135Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-12T00:37:38.048Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-human-user.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2f94ee1a-6916-4a9b-b01d-ab61742c30e0.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2f94ee1a-6916-4a9b-b01d-ab61742c30e0.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "medium",
+        "estimatedValue": "high",
+        "placement": "backlog",
+        "purpose": "design",
+        "stage": "need-analysis",
+        "urgency": "the-sooner-the-better"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2f94ee1a-6916-4a9b-b01d-ab61742c30e0.json"
+}

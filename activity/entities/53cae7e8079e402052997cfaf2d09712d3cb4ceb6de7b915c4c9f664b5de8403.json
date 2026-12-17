@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0c55ff23-ce71-40c0-a882-67853c590aca.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0c55ff23-ce71-40c0-a882-67853c590aca.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459436,
+        "description": "Fix `Repositories` minimum width and `MultiPaneSplitter` double-click behavior when no `max` pane remains (`Systems/RelationalUi/MultiPaneSplitter/index.ts`, `Systems/RelationalUi/DataTable/column-layout.ts`, `Systems/SystemEngineering/Browser/repositories-view.ts`):\n\n1. **Root causes (`bug-fixing` direct-fix path — visible in `MultiPaneSplitter/index.ts:676-688, 1164-1178` & `column-layout.ts:30-43`):**\n   - **Cause A (`MultiPaneSplitter` homogeneous `[min, min]` stretching to ~50%):** When double-clicking the divider of a 2-pane splitter (`Repositories and details`, `[left, detail]`), `#handleBoundaryDoubleClick` sets **both** panes to `mode: \"min\"`. Because `leftMin + detailMin <= available` (e.g. `260 + 460 <= 1400`), `#fitsWithModes(minBoth)` returns `true` and applies `[min, min]`. Then `#update()` sees `visible.every(p => stateOf(p).mode === \"min\")` (`homogeneous === true`, zero `max` panes left to absorb remaining space!) and executes `(available * size) / total`, **proportionally stretching `Repositories` to ~45–50% of the total viewport width** even though its 3 visible columns are narrow!\n   - **Cause B (`DataTable` `minimumColumnsWidth` for `expand` columns, `column-layout.ts:38`):** For `Item` (`mode: \"expand\", minWidth: 136`), `minimumColumnsWidth` currently computes `Math.max(136, Math.min(136, contentWidth))` = `136px` instead of fitting the visible `Item` content (`Math.max(column.minWidth ?? 0, contentWidth(column))`), while `initialColumnsMinWidth` in `repositories-view.ts:1014` also clamps to `136px`.\n\n2. **Fixes:**\n   - **`MultiPaneSplitter` (`Systems/RelationalUi/MultiPaneSplitter/index.ts`):**\n     - Two panes in a full-extent splitter **cannot both render at their `min` sizes simultaneously** when applying `[min, min]` leaves **zero `max` panes** among visible panes and `minTotal < available` (`Math.abs(minTotal - available) > 0.5`) — one pane must absorb the remaining space!\n     - In `#handleBoundaryDoubleClick` (and stacked boundary double-click), if applying `minBoth` either exceeds `available` (`!#fitsWithModes(minBoth)`) **OR** leaves zero `max` visible panes with `minTotal < available - 0.5`, open the boundary context panel (`Set <before> to Min (fit <after>)`, `Set <after> to Min (fit <before>)`, `Collapse <before>`, `Collapse <after>`) with an accurate header (e.g. `${beforeName} / ${afterName} minimum options` when `minTotal < available`, or `${beforeName} / ${afterName} exceed available ${axis}` when `minTotal > available`) so choosing `Set Repositories to Min (fit Details)` sets `[min, max]` and snaps `Repositories` strictly to its true content minimum width!\n   - **`Repositories` & `DataTable` (`column-layout.ts` & `repositories-view.ts`):**\n     - Ensure `minimumColumnsWidth` (or `Repositories`' `Item` column sizing) accounts for the actual fitted content width of visible rows across all currently visible columns (`Math.max(column.minWidth ?? 0, contentWidth(column))`) so `Repositories`' `min` width fits all visible columns and their visible labels cleanly without dead empty space or unexpected truncation.\n\n3. **Verification:**\n   - Add/update deterministic unit and Playwright browser tests for `MultiPaneSplitter` 2-pane vs 3-pane double-click and `Repositories` with 3 visible columns, and inspect recorded dark & light screenshots via `read_file`.",
+        "title": "Fix Repositories minimum width and MultiPaneSplitter 2-pane double-click Min sizing"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0c55ff23-ce71-40c0-a882-67853c590aca.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0c55ff23-ce71-40c0-a882-67853c590aca.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-13T23:33:20.044Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-14T01:56:26.474Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0c55ff23-ce71-40c0-a882-67853c590aca.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0c55ff23-ce71-40c0-a882-67853c590aca.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "medium",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0c55ff23-ce71-40c0-a882-67853c590aca.json"
+}

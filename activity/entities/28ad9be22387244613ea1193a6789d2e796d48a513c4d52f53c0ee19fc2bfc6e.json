@@ -1,0 +1,59 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1a00066d-b3b6-4a0b-b8d3-691655a9cd0c.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1a00066d-b3b6-4a0b-b8d3-691655a9cd0c.json#planning%3Aannotation",
+      "properties": {
+        "comment": "when you edit an annotation comment you don't have the option to update or restore to the previous comment as button on the bottom right where stack usually is.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "ariaLabel": "Annotation comment",
+            "bounds": {
+              "height": 68,
+              "width": 317.75,
+              "x": 1196.25,
+              "y": 613.2999877929688
+            },
+            "classes": [
+              "comment-textarea"
+            ],
+            "crop": {
+              "height": 112,
+              "width": 374,
+              "x": 1146,
+              "y": 591
+            },
+            "id": "ab8a39a5-f3f6-437b-96c4-dbdc98cac312",
+            "kind": "html",
+            "label": "Annotation comment",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&area=repositories",
+            "pointerPct": {
+              "x": 55.3475935828877,
+              "y": 52.67857142857143
+            },
+            "screenshot": {
+              "hash": "0746e14c8d33222155672a274880c2e2d2b6ca332d0d6b6fbf3023dd382ff78d",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/0746e14c8d33222155672a274880c2e2d2b6ca332d0d6b6fbf3023dd382ff78d",
+              "mime": "image/png",
+              "size": 4691
+            },
+            "selector": "textarea.comment-textarea",
+            "spaceId": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+            "tag": "textarea",
+            "targetPointPct": {
+              "x": 49.33123524783635,
+              "y": 53.97060618681066
+            },
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1a00066d-b3b6-4a0b-b8d3-691655a9cd0c.json"
+}

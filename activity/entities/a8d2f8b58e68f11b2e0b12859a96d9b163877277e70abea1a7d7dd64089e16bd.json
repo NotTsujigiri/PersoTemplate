@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7dd06922-c5a0-4364-919c-28516a800c2c.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7dd06922-c5a0-4364-919c-28516a800c2c.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459380,
+        "description": "Integrate the modeless right-docked Annotation drafts workspace into the Broccoli shell and SystemEngineering planning persistence, remove all legacy modal/destination baggage, and verify visually in Playwright:\n\n1. Shell right-side docking (Systems/EngineeringHarness/Browser/layout.ts, app.ts, annotations.ts):\n   - Dock Annotation drafts on the right of the application body via MultiPaneSplitter (splitPanels) so it sits side-by-side with the annotated UI across views without covering targets, toggled by the top-right annotations tool button (with live draft count badge) or Alt+S, and auto-opened when an annotation is captured.\n   - Delete superseded <dialog class=\"annotation-overlay\">, fixed .annotation-batch overlay, X/Y offset inputs, and dead CSS/helpers.\n2. Clean decoupling from Review discussions & Chat Composer (Systems/SystemEngineering/Browser/planning.ts, Systems/EngineeringHarness/Browser/annotations.ts):\n   - Keep FeedbackRowsElement + AnnotationDiscussionElement dedicated strictly to inline Review discussion threads in planning.ts (removing Stack cross-wiring into the global annotation draft stack and removing Review / Chat Composer delivery providers from annotations.ts so Annotation drafts exclusively targets Draft | Input | Task).\n3. Direct Task & Input creation with content-addressed EvidenceEntity attachments:\n   - Create single/grouped/batch Tasks and Inputs directly via planning.mutate in the chosen Buildspace (with mandatory urgency, estimatedValue, estimatedLeverage; no redundant intermediate Input entity when creating a Task).\n   - Store each captured screenshot PNG and structured Web/DOM target manifest JSON as content-addressed EvidenceEntity artifacts via planning.transfer (attach-evidence, linked via source relations to the created Task or Input, keeping base64 PNG strings out of planning entity JSON) and render attached screenshot + Web/DOM evidence cleanly in entity inspection views.\n4. Verification & Playwright visual acceptance:\n   - Run npm run check:types, focused unit tests, and deterministic Playwright specs (Systems/ApplicationTests/annotations-ui.spec.ts, zero waitForTimeout) recording and visually inspecting dark + light screenshots covering: DataTable cell text capture in screenshot, disabled button capture-phase pick, ↑↓←→ sibling/parent/child DOM stepping, 1:1 pin placement parity between live page and screenshot crop, per-row Pin toggle hiding both pin badge and element border highlight simultaneously, collapsing Drafts hiding all pins/highlights, and creating single & grouped Inputs and Tasks with attached EvidenceEntity records.",
+        "title": "A3: Shell right-pane docking, Review/Chat decoupling, EvidenceEntity Task/Input persistence & Playwright visual verification"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7dd06922-c5a0-4364-919c-28516a800c2c.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7dd06922-c5a0-4364-919c-28516a800c2c.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-12T01:20:55.589Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-12T04:48:40.757Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7dd06922-c5a0-4364-919c-28516a800c2c.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7dd06922-c5a0-4364-919c-28516a800c2c.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "now"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7dd06922-c5a0-4364-919c-28516a800c2c.json"
+}

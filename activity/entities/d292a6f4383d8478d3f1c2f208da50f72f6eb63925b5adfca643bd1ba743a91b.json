@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/49bb0cff-e7ca-46c7-916d-df7cbeb97794.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/49bb0cff-e7ca-46c7-916d-df7cbeb97794.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459410,
+        "description": "Move entity cascade and orphan lifetime semantics out of handwritten `SystemEngineering` loops and into `RelationalEngine` (`EntityStore`) as a declarative `EntityRelationType` contract:\n\n1. `RelationalEngine` (`Systems/RelationalEngine`):\n   - Add `export type EndpointLifetime = 'independent' | 'weak' | 'cascade' | 'orphan'` and optional `sourceLifetime?: EndpointLifetime`, `targetLifetime?: EndpointLifetime` (default `'independent'`) on `EntityRelationType` (`Api/Contracts/EntityRelationType.ts`).\n   - Enforce fixed-point transitive cascade and orphan cleanup inside `EntityStore` (`Impl/EntityStore/EntityStore.ts`) across both `tx.removeEntity(id)` and `tx.disconnect(relationId)`:\n     - `'cascade'`: removing the opposite endpoint via `removeEntity` removes this endpoint transitively (`disconnect` alone leaves this endpoint intact, e.g. unparenting a child task).\n     - `'orphan'`: removing an incident `'orphan'` relation (via either `removeEntity` on the opposite endpoint OR `disconnect` on the relation) removes this endpoint iff it has zero surviving retaining relations in the candidate transaction (where a relation retains endpoint `E` iff the opposite endpoint is alive, the opposite endpoint does not depend on `E` via `'cascade'`/`'orphan'`, and `E`'s side of that relation is not `'weak'`).\n     - `'weak'`: non-retaining observer endpoint (never cascades deletion and never prevents an `'orphan'` candidate from being collected).\n   - Update `registerAndTransact` / `replaceAndTransact` relation-type equality checks to compare `sourceLifetime` and `targetLifetime`, and add comprehensive `RelationalEngine` unit tests covering multi-hop cascades, cycles, shared `1..N` orphan retention, `disconnect` orphan collection, `'weak'` non-retention, and atomic rollback on predicate failure.\n\n2. `SystemEngineering` (`Systems/SystemEngineering`):\n   - Declare endpoint lifetimes on `relationTypes` / `planningRelationTypes` (`contains`: `targetLifetime: 'cascade'`; `annotation`: `sourceLifetime: 'orphan'`; `evidence`: `targetLifetime: 'orphan'`; `discussion`: `targetLifetime: 'orphan'`; `reply`: `sourceLifetime: 'cascade'`; `attention`: `targetLifetime: 'weak'`).\n   - Replace the 4 bespoke cascade deletion loops in `planning.ts` (`op === 'delete'`: `contains` descendants, `discussion`+`reply`, `evidence`, `annotation`) and manual orphan deletion in `planning-transfer.ts` (`detach-annotation` / `detach-evidence`) by executing entity removal / disconnection through `EntityStore`'s transactional lifetime resolution (preserving domain pre-conditions like review-freeze and active-check checks against the computed removal set).\n   - Verify `planning-cascade-delete.test.ts` and `planning.test.ts` pass with zero bespoke cascade loops remaining.",
+        "title": "Move entity cascade and orphan deletion to declarative EntityRelationType lifetimes in RelationalEngine"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/49bb0cff-e7ca-46c7-916d-df7cbeb97794.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/49bb0cff-e7ca-46c7-916d-df7cbeb97794.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-13T19:48:13.414Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-13T21:01:06.096Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/49bb0cff-e7ca-46c7-916d-df7cbeb97794.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/49bb0cff-e7ca-46c7-916d-df7cbeb97794.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/49bb0cff-e7ca-46c7-916d-df7cbeb97794.json"
+}

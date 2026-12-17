@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bbc8e664-5604-41d5-8d40-74cdf5b07833.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bbc8e664-5604-41d5-8d40-74cdf5b07833.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459390,
+        "description": "In `Systems/SystemEngineering`:\n- Introduce first-class `AnnotationEntity` (`kind: 'annotation'`, component `planning:annotation` labeled `\"Annotation\"`) with `context: string | null`, `comment: string`, and `targets: AnnotationTarget[]` (storing each target's full captured metadata + optional content-addressed screenshot `ArtifactReference` via `store.evidence`).\n- `AnnotationEntity` must NOT carry `planning:identity` (`\"Activity board entry\"`), `PROVENANCE_COMPONENT` (`\"Provenance\"`), or `sessionLink` (`\"Session\"`), and must be excluded from derived `creator` / `updater` attribution relations. Derive its human-readable display summary from `comment` for relation tables and headers.\n- Add `annotation` relation (`source: ['annotation'], target: ['task', 'input']`, `label: 'Annotates'`, `reverseLabel: 'Annotated by'`) and atomic transfer/mutation support to create/attach and cascade-delete `Annotation` entities with 1 entity + 1 relation per annotation.\n- Remove `section[aria-label=\"Attached evidence\"]` from `Task` / `Input` EntityEditor (`Systems/SystemEngineering/Browser/planning.ts`), remove `sessionLink` (`Session?`) and `\"Open evidence\"` button, and strip `planning:identity` / `PROVENANCE_COMPONENT` from `EvidenceEntity` too so non-board records never appear as Activity board entries.\n- Render `planning:annotation-targets` in `EntityEditor` with full drafting parity: cropped screenshot preview + 1:1 overlaid teardrop pin (`createPinElement`) + click-to-zoom modal, target `#` / `kind` / `label` / `<tag>` / `disabled`, `Selector`, `Bounds` + `Viewport`, `Page` link, optional `Quote` / `Ranges`, and optional `Link / Ref`.",
+        "title": "A1: First-class Annotation entity contract and EntityEditor target renderer in SystemEngineering"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bbc8e664-5604-41d5-8d40-74cdf5b07833.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bbc8e664-5604-41d5-8d40-74cdf5b07833.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-13T16:32:04.739Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-13T17:18:07.932Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bbc8e664-5604-41d5-8d40-74cdf5b07833.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bbc8e664-5604-41d5-8d40-74cdf5b07833.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "now"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bbc8e664-5604-41d5-8d40-74cdf5b07833.json"
+}

@@ -1,0 +1,60 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b29769af-421a-4890-8448-fc7c7b0b8f64.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b29769af-421a-4890-8448-fc7c7b0b8f64.json#planning%3Aannotation",
+      "properties": {
+        "comment": "the line for when there is no value for depth is not needed. You can remove it.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 14.625,
+              "width": 32,
+              "x": 7,
+              "y": 77.4749984741211
+            },
+            "classes": [
+              "repo-col-cell",
+              "repo-col-depth"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 180,
+              "x": 0,
+              "y": 49
+            },
+            "id": "463eded8-e640-430b-9d57-5ea69a02aac6",
+            "kind": "html",
+            "label": "—",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&area=repositories",
+            "pointerPct": {
+              "x": 9.444444444444445,
+              "y": 48.61111111111111
+            },
+            "screenshot": {
+              "hash": "376ff0122c45121f994b084b955f64ae977f5ae0fd3622adcea08b060f8afdf1",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/376ff0122c45121f994b084b955f64ae977f5ae0fd3622adcea08b060f8afdf1",
+              "mime": "image/png",
+              "size": 4020
+            },
+            "selector": "div.dt-row:nth-of-type(1) > div.dt-band > div.dt-cell:nth-of-type(1) > span.repo-col-cell.repo-col-depth",
+            "spaceId": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+            "tag": "span",
+            "targetPointPct": {
+              "x": 31.25,
+              "y": 44.61539504874466
+            },
+            "textExcerpt": "—",
+            "viewport": {
+              "height": 818,
+              "width": 1087
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b29769af-421a-4890-8448-fc7c7b0b8f64.json"
+}

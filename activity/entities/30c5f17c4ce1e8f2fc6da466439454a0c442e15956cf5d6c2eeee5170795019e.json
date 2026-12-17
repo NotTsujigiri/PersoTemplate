@@ -1,1 +1,53 @@
-{"components":[{"entityId":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5d669db2-f038-447e-9f7f-99cbd97bebfc.json","id":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5d669db2-f038-447e-9f7f-99cbd97bebfc.json#planning%3Aidentity","properties":{"context":"99a62c14-535f-4d9a-9ab2-642ed280b795","createdRevision":444,"description":"The user reviews the UI editor's own mockup through the implemented UI editor in Review → Changes. Use this final task to try the real workflow: inspect the editor design, make the agreed kinds of mockup changes, compare revisions, annotate and discuss feedback, and revisit the saved work.\n\nIterate on the editor and its mockup using that same surface until the user is satisfied. Identify any capability that still requires leaving the editor and decide its scope with the user. Preserve feedback and versions; require an explicit human review outcome before this block is accepted. This is a review task, not an automatic demonstration by the agent.","title":"Review the UI editor inside the UI editor"},"typeId":"planning:identity"},{"entityId":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5d669db2-f038-447e-9f7f-99cbd97bebfc.json","id":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5d669db2-f038-447e-9f7f-99cbd97bebfc.json#provenance","properties":{"createdAt":"2026-10-10T09:48:39.973Z","createdBy":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-agent-codex.json","updatedAt":"2026-11-28T19:48:42.003Z","updatedBy":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"},"typeId":"provenance"},{"entityId":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5d669db2-f038-447e-9f7f-99cbd97bebfc.json","id":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5d669db2-f038-447e-9f7f-99cbd97bebfc.json#planning%3Atask","properties":{"placement":"blocked","purpose":"review","review":{"outcomes":{},"reviewers":[{"actorId":"human:user","required":true}],"runnables":[],"status":"draft","target":null},"sessionIds":[],"stage":"review","urgency":"now","estimatedValue":"high","estimatedLeverage":"none"},"typeId":"planning:task"}],"id":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5d669db2-f038-447e-9f7f-99cbd97bebfc.json"}
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5d669db2-f038-447e-9f7f-99cbd97bebfc.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5d669db2-f038-447e-9f7f-99cbd97bebfc.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 444,
+        "description": "The user reviews the UI editor's own mockup through the implemented UI editor in Review → Changes. Use this final task to try the real workflow: inspect the editor design, make the agreed kinds of mockup changes, compare revisions, annotate and discuss feedback, and revisit the saved work.\n\nIterate on the editor and its mockup using that same surface until the user is satisfied. Identify any capability that still requires leaving the editor and decide its scope with the user. Preserve feedback and versions; require an explicit human review outcome before this block is accepted. This is a review task, not an automatic demonstration by the agent.",
+        "title": "Review the UI editor inside the UI editor"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5d669db2-f038-447e-9f7f-99cbd97bebfc.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5d669db2-f038-447e-9f7f-99cbd97bebfc.json#provenance",
+      "properties": {
+        "createdAt": "2026-10-10T09:48:39.973Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-agent-codex.json",
+        "updatedAt": "2026-12-16T19:50:57.708Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-human-user.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5d669db2-f038-447e-9f7f-99cbd97bebfc.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5d669db2-f038-447e-9f7f-99cbd97bebfc.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "none",
+        "estimatedValue": "high",
+        "placement": "abandoned",
+        "purpose": "review",
+        "review": {
+          "outcomes": {},
+          "reviewers": [
+            {
+              "actorId": "human:user",
+              "required": true
+            }
+          ],
+          "runnables": [],
+          "status": "abandoned",
+          "target": null
+        },
+        "sessionIds": [],
+        "stage": "review",
+        "urgency": "now"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5d669db2-f038-447e-9f7f-99cbd97bebfc.json"
+}

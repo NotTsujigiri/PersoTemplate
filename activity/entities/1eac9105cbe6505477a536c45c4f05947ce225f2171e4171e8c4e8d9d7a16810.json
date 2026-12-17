@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e253b7ea-1fd1-405b-a1b5-d1cd93d56436.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e253b7ea-1fd1-405b-a1b5-d1cd93d56436.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459494,
+        "description": "Step 2b.1 of `a7b45c1f` (runs in parallel with Step 2b.2 once Step 2a `f830f21b` lands):\n\n1. Migrate every interactive `RelationalUi` control caller across `Systems/SystemEngineering` (`Api/Browser/activity-board.ts`, `buildspace-view.ts`, `checks-view.ts`, `planning.ts`, `repositories-view.ts`, `repository-composition.ts`, `repository-git.ts`, `repository-graph.ts`, `ui-editor.ts`, `Impl/Browser/check-blackbox-view.ts`, `check-debugger-view.ts`, `check-result-view.ts`, `check-runs-table.ts`, `production-coverage-view.ts`, and `Systems/SystemEngineering` tests) from raw callbacks / hardcoded tooltip strings to `Gesture -> Operation` bindings.\n2. Register any missing browser-side or service operations under their real owning contributor IDs (`system-engineering`, `planning`, `checks`, `filesystem`, `git`) with clear `label`, `description` (driving hover tooltips directly), `effect` (`\"read\"` vs `\"write\"`), and typed `inputs` / `outputs`.\n3. Verify `npm run check:types` and focused `SystemEngineering` unit + Playwright specs pass with right-click `Inspect operation` working on toolbar buttons, tabs/radios, spinboxes, and dropdowns.",
+        "title": "Step 2b.1: Migrate SystemEngineering browser controls to Gesture -> Operation bindings"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e253b7ea-1fd1-405b-a1b5-d1cd93d56436.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e253b7ea-1fd1-405b-a1b5-d1cd93d56436.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-14T14:10:12.771Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-15T17:44:05.108Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e253b7ea-1fd1-405b-a1b5-d1cd93d56436.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e253b7ea-1fd1-405b-a1b5-d1cd93d56436.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e253b7ea-1fd1-405b-a1b5-d1cd93d56436.json"
+}

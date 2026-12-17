@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4ef3351d-aa19-4624-ac89-c2e1623fa2dc.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4ef3351d-aa19-4624-ac89-c2e1623fa2dc.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459424,
+        "description": "Add a `Collapse all` icon button to the `Checks` toolbar and fix `Stop this run` in `Check runs` (`Systems/SystemEngineering/Browser/checks-view.ts`, `check-runs-table.ts`, `repositories-view.ts`, `Systems/SystemEngineering/check-runner.ts`, `run-execution.ts`, `check-contributor-resolver.ts`):\n\n1. **`Collapse all` icon button in `div[aria-label=\"Checks tools\"]` (`checks-view.ts` & `check-runs-table.ts`):**\n   - Add a `RelationalUiIconButtonElement` (`themedIconButtonOptions({ icon: \"chevron-right\", label: \"Collapse all\" })`) to the `Checks tools` toolbar (`options.tools` and fallback `.checks-view-toolbar`).\n   - On bush tabs:\n     - `Applied` and `Disabled` (2-level bush `Check type -> Applied check`): clicking `Collapse all` collapses all expanded Level-1 type groups (including auto-expanded groups when at `file` scope or filtered, via `state.expanded.clear()` + recording collapsed group IDs in `manuallyCollapsedAtFile`) and refreshes the active table; disable the button when no row in the active tab is currently expanded.\n     - `Check runs` (3-level bush `Run -> Check type -> Check result`): expose `hasExpanded(): boolean` and `collapseAll(): void` on `CheckRunsController` (`state.expanded.clear(); table.refresh();`), wire `Collapse all` in `Checks tools` to collapse all expanded rows in `Check runs`, and disable it when nothing is expanded (keep hidden or disabled on flat `Available` tab where `tree: false`).\n\n2. **Fix `Stop this run` in `Check runs` (**`bug-fixing` reproduce-first mandatory**):**\n   - Follow `.agents/skills/bug-fixing/SKILL.md` **Reproduce first**:\n     1. Author deterministic simulated input exercising `Stop this run` in `Check runs` on a multi-item contributor/worker check run (like `HTML element replacements` running in `worker-ipc` across multiple files) and persist normalized recorded output after clicking `Stop this run`.\n     2. Prove exact comparison against reviewed expected output fails on the unchanged product before touching product code.\n   - Diagnose and fix all underlying causes:\n     - **`CheckRunner.stop(runId)` & `checks.stop` settlement (`check-runner.ts:382-385`):** `stop(runId)` currently triggers `active.stop()` synchronously and returns `{ stopped: true }` *before* `active.finished` aborts the worker, marks remaining queued items `Skipped`, and writes `\"status\": \"Stopped\"` + `durationMs` to disk — AND if a stale run record on disk has `status === \"Running\"` with no in-memory `#active` entry (e.g. after server restart, or check `stoppable`), handle/reconcile cleanly. Make `stop(runId)` await `active.finished` (or await fast abort settlement) so by the time `checks.stop` resolves, the run record on disk is already `\"Stopped\"` and `stoppable: false` and `runsChanged` has fired.\n     - **Fast worker-process tree termination on Windows (`check-contributor-resolver.ts:195-236`):** In `runWorkerIpc`, `onAbort` currently calls `child.kill()` without `stopWindowsProcessTree(child.pid)` (`taskkill /T /F`), which on Windows can leave child/grandchild processes alive or delay exit by 10+ seconds. Kill the Windows process tree promptly on abort and resolve/reject immediately without waiting 10s for stdio drain.\n     - **Immediate UI refresh in `check-runs-table.ts:682-687` & `checks-view.ts`:** In `check-runs-table.ts`, `stop.onclick` fires `void api('checks.stop', { runId }).catch(options.failed)` without refreshing `check-runs-table` or re-enabling on error, and `checks-view.ts` only refreshes `runsCtrl` if `prevRuns !== currentChecks.runs`. Ensure `stop.onclick` awaits `api('checks.stop', { id: options.scopeId, runId })` (check server input contract for `checks.stop`), immediately calls `await refresh()` (and re-enables `stop` if the call fails), and ensure `runsChanged` live-pushes updated run headers to open `Checks` / `Check runs` views.\n   - Re-run the identical simulated input and accept only when normalized recorded output matches expected output 1:1, plus inspect Playwright dark/light screenshots via `read_file`.",
+        "title": "Add Collapse all button to Checks toolbar and fix Stop this run in Check runs"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4ef3351d-aa19-4624-ac89-c2e1623fa2dc.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4ef3351d-aa19-4624-ac89-c2e1623fa2dc.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-13T21:12:40.690Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-13T22:34:13.847Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4ef3351d-aa19-4624-ac89-c2e1623fa2dc.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4ef3351d-aa19-4624-ac89-c2e1623fa2dc.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "medium",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4ef3351d-aa19-4624-ac89-c2e1623fa2dc.json"
+}

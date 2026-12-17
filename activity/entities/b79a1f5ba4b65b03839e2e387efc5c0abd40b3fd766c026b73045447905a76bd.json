@@ -1,0 +1,59 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6225220a-49c0-4b45-9184-47aef9c8f987.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6225220a-49c0-4b45-9184-47aef9c8f987.json#planning%3Aannotation",
+      "properties": {
+        "comment": "depth column is style to wide compared to what it need to display its content.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 19.137500762939453,
+              "width": 44,
+              "x": 1,
+              "y": 291.2250061035156
+            },
+            "classes": [
+              "dt-cell"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 180,
+              "x": 0,
+              "y": 265
+            },
+            "id": "6e9d815b-ff06-48c1-84d2-053dd75e7cac",
+            "kind": "html",
+            "label": "0",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&area=repositories&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Fbe3ffc29-e957-4033-9951-b8235341a9e6.json&entityView=entity&file=Broccoli%3A%3A.gitignore&viewer=view-picker",
+            "pointerPct": {
+              "x": 2.999996609157986,
+              "y": 55.833350287543404
+            },
+            "screenshot": {
+              "hash": "12bda5005508792da4bff647db3139bc089bf4413f3cd2d3be96612f68059900",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/12bda5005508792da4bff647db3139bc089bf4413f3cd2d3be96612f68059900",
+              "mime": "image/png",
+              "size": 3784
+            },
+            "selector": "div.dt-row:nth-of-type(10) > div.dt-band > div.dt-cell:nth-of-type(1)",
+            "spaceId": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+            "tag": "div",
+            "targetPointPct": {
+              "x": 9.99998612837358,
+              "y": 73.02419619273793
+            },
+            "textExcerpt": "0",
+            "viewport": {
+              "height": 818,
+              "width": 1219
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6225220a-49c0-4b45-9184-47aef9c8f987.json"
+}

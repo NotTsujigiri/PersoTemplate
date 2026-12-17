@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b98c11b8-97e5-4905-8556-ab8ddfd68a55.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b98c11b8-97e5-4905-8556-ab8ddfd68a55.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459472,
+        "description": "Address 7 `DataTableElement`, `Repositories`, and `MultiPaneSplitter` annotations from `be3ffc29` (disjoint file scope: `Systems/RelationalUi/{Api,Impl}/DataTable/**`, `Systems/RelationalUi/{Api,Impl}/MultiPaneSplitter/**`, `Systems/RelationalUi/Api/Theme/**`, `Systems/SystemEngineering/Api/Browser/repositories-view.ts`):\n\n1. **Sticky ancestor rows in `DataTableElement` (`graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/00cc8ca0-285a-47e7-9c9e-211f83f18e99.json`):**\n   - Restore sticky ancestor hierarchy rows when scrolling through expanded trees/bushes in `DataTableElement` (such as `Repositories`): expanded ancestors of the topmost visible row stack stickily at the top of the list viewport (immediately below `.dt-headers`, or at the top edge when headers are hidden), maintaining exact column band alignment, tree indentation, selection/click, and expand/collapse interaction.\n\n2. **`Ctrl+A` / `Cmd+A` selects table rows instead of whole-page browser text (`graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/38502eea-0ef5-4921-8d50-cf8e88c68cd8.json`, part 1):**\n   - In `DataTableElement` keyboard handling (whenever the event target is not an editable `<input>`, `<textarea>`, or `[contenteditable]`), intercept `Ctrl+A` / `Cmd+A` (`event.preventDefault()`), select all currently projected/visible rows in the table (emitting selection change; or keep single active row selected if `multiSelect === false`), and never allow browser whole-page text selection.\n\n3. **Shared middle-ground font size across all tables (`graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/38502eea-0ef5-4921-8d50-cf8e88c68cd8.json`, part 2):**\n   - `Repositories` / `Annotation drafts` table font size is slightly too small (`11px`–`11.5px`) while `Checks` is slightly too large (`13px`). Define one shared `DataTableElement` font-size token (`--relational-ui-table-font-size: 12px`) applied uniformly across all `DataTableElement` tables (`Repositories`, `Checks`, `Check runs`, `Annotation drafts`, `Git commits`, etc.) and remove per-view table font-size overrides (updating canvas text measurement in `DataTableElement` so measured widths match the unified font size).\n\n4. **Tight `Checks` column width when `Repositories` headers are hidden (`graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bfa97a28-3801-4b76-abc1-e94adbe803be.json`):**\n   - With headers hidden, `Repositories`' `Checks` column is ~2× wider than its `x / y` cell content. Remove header-inflated `minWidth` / over-measurement on `checks` (and ensure `DataTableElement` `fit` width uses only cell content width when `showHeader === false`) so hidden-header `Checks` fits its content tightly.\n\n5. **Min-sized `Repositories` must display all visible columns including `Checks` (`graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ba43a088-269b-4903-8443-fb8a2fa42e28.json`):**\n   - Setting `Repositories` splitter pane to `Min` currently clips/hides the `Checks` column (`Depth` + `Item` consume the pane width). Fix `minimumColumnsWidth` + `repositories-view.ts` `setMinimumSize` (accounting for container borders/padding/scrollbar and all visible columns) so `Min`-sized `Repositories` shows every visible column (`Depth`, `Item`, `Checks`, etc.) in full with zero clipping.\n\n6. **Remove empty `Depth` `\"—\"` dash (`graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b29769af-421a-4890-8448-fc7c7b0b8f64.json`):**\n   - Render empty `\"\"` instead of `\"—\"` in `Repositories` `Depth` cells when a row has no depth value.\n\n7. **Remove splitter double-click context panel header label (`graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e704dc45-2830-45fe-85f7-6de541eaf690.json`):**\n   - Remove `.splitter-context-header` (`\"Repositories / Details minimum options\"`, etc.) from `MultiPaneSplitter`'s double-click boundary context panel so only the action items render.\n\nVerify with deterministic unit + Playwright tests and visually inspect dark & light screenshots via `read_file`.",
+        "title": "DataTable sticky rows, Ctrl+A & unified font size, Repositories Depth/Checks/Min sizing, and MultiPaneSplitter header removal"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b98c11b8-97e5-4905-8556-ab8ddfd68a55.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b98c11b8-97e5-4905-8556-ab8ddfd68a55.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-14T11:38:11.623Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-14T14:26:41.551Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b98c11b8-97e5-4905-8556-ab8ddfd68a55.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b98c11b8-97e5-4905-8556-ab8ddfd68a55.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "medium",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "the-sooner-the-better"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b98c11b8-97e5-4905-8556-ab8ddfd68a55.json"
+}

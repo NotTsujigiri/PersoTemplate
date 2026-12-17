@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7b49c57d-005d-4ecc-83b1-16e8ca6a6e00.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7b49c57d-005d-4ecc-83b1-16e8ca6a6e00.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459442,
+        "description": "Abandoned as a duplicate of existing review-gated task `f8ae6dbe` / `dd6767d8` (`Replace all flagged <select> elements with RelationalUi DropdownElement`), which is gated on submitted human review `92583304` (`Review <select> HTML element check custom-element config and RelationalUi cleanup`).",
+        "title": "Replace 3 remaining raw <select> elements in DefaultTemplate and EngineeringHarness with DropdownElement"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7b49c57d-005d-4ecc-83b1-16e8ca6a6e00.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7b49c57d-005d-4ecc-83b1-16e8ca6a6e00.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-14T01:58:30.062Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-14T10:28:43.685Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7b49c57d-005d-4ecc-83b1-16e8ca6a6e00.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7b49c57d-005d-4ecc-83b1-16e8ca6a6e00.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "medium",
+        "estimatedValue": "medium",
+        "placement": "abandoned",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "the-sooner-the-better"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7b49c57d-005d-4ecc-83b1-16e8ca6a6e00.json"
+}

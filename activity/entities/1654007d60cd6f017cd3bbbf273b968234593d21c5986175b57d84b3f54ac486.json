@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3b17db7a-e1f3-47ad-b52b-1d0e421932e5.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3b17db7a-e1f3-47ad-b52b-1d0e421932e5.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459386,
+        "description": "Parent task consolidating all user feedback on the live UI annotation system and Annotation drafts panel:\n\n1. First-class `Annotation` entity model & EntityEditor presentation (`SystemEngineering`):\n   - Replace the `2 EvidenceEntity + 2 relations` attachment pattern with 1 `Annotation` entity (`kind: 'annotation'`, component `planning:annotation` labeled `\"Annotation\"`) + 1 `annotation` relation linking the `Annotation` entity and the `Task` or `Input` it annotates.\n   - `Annotation` entity carries `comment` (`string`) and `targets` (`AnnotationTarget[]` with full drafted DOM/selection capture details + optional content-addressed screenshot `ArtifactReference` on disk) — with NO `Activity board entry` (`planning:identity`), NO `Provenance` (`provenance`), NO `Session` (`sessionLink`), and NO `\"Open evidence\"` button.\n   - Remove the `section[aria-label=\"Attached evidence\"]` panel from `Task` / `Input` EntityEditor (`Browser/planning.ts`) and strip `Activity board entry`, `Provenance`, `Session`, and `\"Open evidence\"` from `Evidence` as well.\n   - Render `Annotation` `targets` in `EntityEditor` with full drafting parity (cropped screenshot + 1:1 overlaid teardrop pin + click-to-zoom, label/kind/tag/disabled, Selector, Bounds + Viewport, Page URL, Quote/Ranges, Link/Ref).\n\n2. `Annotation drafts` workspace UI, top bar & column-header pick reachability (`RelationalUi` + `DefaultTemplate`):\n   - Remove redundant top-right `'annotation-pick'` (`Pick element`) icon button from `broccoli-application-tools`.\n   - Adopt standard `ViewToolbarElement` (`relational-ui-view-toolbar`) view-panel styling for the `Annotation drafts` top bar; remove `All` and `×` (`Collapse drafts panel`) buttons.\n   - Remove the `Target(s)` column from the `Annotation drafts` `DataTableElement`, and merge `Pin` and `Trash` into one single headerless column (`label: ''`) rendering `[Pin toggle, Trash-bin icon]` side by side.\n   - Remove permanent empty-state instructional text labels in both `Draft list` and `Draft editor`, and anchor the `DataTableElement` scrollbar flush at the bottom of the `Draft list` area.\n   - Fix Pick mode and pin/highlight placement on `DataTableElement` column headers across Light DOM and Shadow DOM (including inside `#annotation-drafts-dock`).\n\n3. Harness integration, `PersoTemplate` planning graph migration (`71b81fd6` + `9c76f3ba` -> 1 `Annotation` entity on `3b17db7a`), deterministic Playwright UI tests + screenshot visual inspection, and live `:43130` redeployment.",
+        "title": "Rework UI annotations into first-class Annotation entities and refine Annotation drafts UI"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3b17db7a-e1f3-47ad-b52b-1d0e421932e5.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3b17db7a-e1f3-47ad-b52b-1d0e421932e5.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-13T02:36:18.450Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-human-user.json",
+        "updatedAt": "2026-12-13T18:13:35.006Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3b17db7a-e1f3-47ad-b52b-1d0e421932e5.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3b17db7a-e1f3-47ad-b52b-1d0e421932e5.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "now"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3b17db7a-e1f3-47ad-b52b-1d0e421932e5.json"
+}

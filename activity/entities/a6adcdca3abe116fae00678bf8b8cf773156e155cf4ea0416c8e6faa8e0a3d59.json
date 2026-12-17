@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9c10c0ce-1500-43bb-892b-7774ebb08457.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9c10c0ce-1500-43bb-892b-7774ebb08457.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459438,
+        "description": "Final enforcement & capability-check cutover across `TheBroccoli`, `BtrTemplate`, and `PersoTemplate`:\n\n1. **Enforce mandatory `Api/` + `Impl/` layout on every workspace under `Systems/*` (`Systems/TypeScript` `package-export-boundaries` & `Systems/ProjectTools` `api-boundaries`):**\n   - Remove the legacy opt-in check (`hasApiImplSplitLayout` / `hasApiLayout` returning `false` when neither `Api/` nor `Impl/` exists): every workspace package under `Systems/*` (except pure-verification `Systems/ApplicationTests` which has `\"exports\": {}` and only verification sources) MUST have `Api/` (and `Impl/` whenever non-exported implementation files exist), with all `\"exports\"` targeting `Api/`.\n   - Add unit tests verifying unsplit packages under `Systems/*` are deterministically rejected.\n\n2. **Delete `system-capability-boundaries` and all bespoke predecessor artifacts (`AGENTS.md` clean-break rule):**\n   - Remove `system-capability-boundaries` from `Systems/SystemEngineering` (`domain-check-contributor.ts`).\n   - Delete `TheBroccoli/.buildspace/capability-boundaries.check.ts`.\n   - Delete `Systems/ProjectTools` `application-boundaries` (`application-boundaries.ts`, its `package.json` export, and any exclusively owned test).\n\n3. **Add generic `@broccoli/typescript-contributor` check `typescript::restricted-host-capabilities` strictly for capabilities `tsconfig` cannot restrict:**\n   - First verify `tsconfig.json` `\"lib\"` and `\"types\"` across `Systems/*` restrict everything `tsc` can natively restrict (no `\"DOM\"` on headless packages; no `\"node\"` where Node types aren't needed).\n   - Implement `typescript::restricted-host-capabilities` (`Restricted host capabilities`, `defaultMode: \"opt-out\"`, per non-verification `.ts` file, reusing the shared cached per-`tsconfig` `ts.Program` & `TypeChecker` with a fast lexical pre-filter for sub-millisecond execution):\n     - Restricts built-in host runtime module imports (`node:*`, bare Node `builtinModules`, `bun:*`) and ambient host I/O globals (`fetch`, `WebSocket`, `EventSource`, `XMLHttpRequest`, `BroadcastChannel`, `localStorage`, `sessionStorage`, `indexedDB`, `process`, `Bun`) that `lib.dom.d.ts` or `@types/node` exposes blanket-wide (using `TypeChecker` symbol resolution so local identifiers/parameters with the same name never trigger false positives).\n     - Supports partial configurable opt-outs in `.buildspace/*.check.ts` (`allowImports?: readonly string[]`, `allowGlobals?: readonly string[]`, plus optional `denyImports` / `denyGlobals`) for the specific adapter systems that own each host capability (`Filesystem`, `Git`, `HttpRelationalEngineBridge`, `BetterAuth`, `Lsp`, `Application`, `NodeTest`, `Playwright`, etc.), keeping pure domain & UI orchestration systems (`RelationalEngine`, `ChecksContract`, `EngineeringHarness`, etc.) zero-opt-out clean by default.\n   - Author concise, accurate `.buildspace/*.check.ts` partial opt-outs across `TheBroccoli`, `BtrTemplate`, and `PersoTemplate` for the exact host modules/globals each adapter system owns.\n\n4. **End-to-End Verification & Green `master` Checks:**\n   - Run `npm run check:types`, full builds, unit/integration tests, and Playwright browser tests across `TheBroccoli`, `BtrTemplate`, and `PersoTemplate`.\n   - Restart live `PersoTemplate` on `:43130` and run `checks_run` across all 3 repositories so `master` shows green up-to-date results for `Build`, `Package export boundaries`, and `Restricted host capabilities`.",
+        "title": "T3: Enforce mandatory Api/Impl on Systems/*, delete system-capability-boundaries, and land typescript::restricted-host-capabilities"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9c10c0ce-1500-43bb-892b-7774ebb08457.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9c10c0ce-1500-43bb-892b-7774ebb08457.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-14T00:59:30.056Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-14T10:24:16.110Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9c10c0ce-1500-43bb-892b-7774ebb08457.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9c10c0ce-1500-43bb-892b-7774ebb08457.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9c10c0ce-1500-43bb-892b-7774ebb08457.json"
+}

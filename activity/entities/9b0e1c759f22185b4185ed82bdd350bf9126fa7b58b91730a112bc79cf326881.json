@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9bd6aee3-3627-4301-bdc5-cef9f4dc273b.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9bd6aee3-3627-4301-bdc5-cef9f4dc273b.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459529,
+        "description": "Live PersoTemplate (:43130) crashed with a 4,096 MB Node V8 heap OOM 77s into running 1,537 `web-components::html-element-replacements` checks (`Run 20261216T201924375Z-2eedef70`), after `checks.start` itself blocked for 55.2s (`exec-1797452309191-803-f21d8473`), and clicking `Defined in` on `Broccoli`-owned checks threw `ENOENT` on `PersoTemplate:Systems/WebComponents/Impl/check-contributor.ts` (`exec-1797452268402-779-4bc06713`).\n\nFix all three owning defects under the `bug-fixing` Reproduce-First workflow:\n1. **Eliminate 4 GB main-server heap retention during large multi-project check runs:**\n   - Isolate heavy TS-program-creating check contributors (`@broccoli/web-components-contributor`, `@broccoli/lit-contributor`) off the main HTTP/RelationalEngine server heap (matching `@broccoli/typescript-contributor`'s worker isolation or routing execution via `WarmWorkerPool` with bounded memory recycling) so contributor AST/TypeChecker runs never OOM or stall the main server.\n   - Fix `Systems/ProjectTools/Api/ts-program-cache.ts`: `runCache.verifiedPrograms` currently holds unbounded strong `CachedTsProgramEntry` references across every `tsconfig*.json` touched in a `runId` (~60 projects), defeating `sharedProgramsByConfig` LRU eviction, and `TS_PROGRAM_SHARED_CACHE_LIMIT = 32` (`32 * ~130 MB > 4 GB`) is far too large. Replace `verifiedPrograms` with a `WeakSet<CachedTsProgramEntry>` (or non-retaining stamp set), bound `TS_PROGRAM_SHARED_CACHE_LIMIT` tightly (e.g. `4`, leveraging `groupExecutionOrder`'s `(contributorId, repository, targetDir)` locality), and deterministically release per-run caches (`clearHtmlElementRunCache(runId)` / `wcRunSessions.delete(runId)` / `clearTsProgramRunCache(runId)`) when a run settles.\n2. **Eliminate the 55s `checks.start` re-discovery stall after prior runs:**\n   - `Systems/SystemEngineering/Impl/check-runner.ts` (`beforeFinish` and `cleanupRun`) unconditionally deletes `this.#resolved` and calls `this.#resolver.invalidateScope(scopeId)` when any check run finishes, forcing the next `checks.start` / `checks.definitions` to cold-discover all 1,537+ bindings even when zero files, commits, configs, or `.tsbuildinfo` stamps changed. Preserve `#resolved` / `#resolveCache` when watched stamps are unchanged (invalidating only recommendation/verdict caches as needed), and in `CheckContributorResolver.resolve`, avoid redundant cold discovery passes when a workspace contributor's `(contributorId, implementationHash)` already matches `deployed/`.\n3. **Normalize `definedIn.repository` against active buildspace repository names:**\n   - `Systems/ChecksContract/Impl/source-location.ts` extracts `definedIn.repository` from the Git `origin` URL slug (`\"TheBroccoli\"`), while the buildspace mounts that checkout as `\"Broccoli\"`. Normalize `definedIn.repository` in `CheckContributorResolver` against the buildspace's `context.repositories` (matching canonical checkout roots / origin URLs) so clicking `Defined in` opens `Broccoli:Systems/...` cleanly instead of failing with `ENOENT` against `PersoTemplate`.",
+        "title": "Fix 4 GB V8 heap OOM on 1,500+ check runs, 55s checks.start re-discovery stall, and cross-repo Defined in ENOENT"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9bd6aee3-3627-4301-bdc5-cef9f4dc273b.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9bd6aee3-3627-4301-bdc5-cef9f4dc273b.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-16T20:29:06.469Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-17T01:30:31.350Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9bd6aee3-3627-4301-bdc5-cef9f4dc273b.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9bd6aee3-3627-4301-bdc5-cef9f4dc273b.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "now"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9bd6aee3-3627-4301-bdc5-cef9f4dc273b.json"
+}

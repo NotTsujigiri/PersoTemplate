@@ -1,0 +1,59 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ba43a088-269b-4903-8443-fb8a2fa42e28.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ba43a088-269b-4903-8443-fb8a2fa42e28.json#planning%3Aannotation",
+      "properties": {
+        "comment": "min sized repositories does not show the checks column.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 24,
+              "width": 416.8000183105469,
+              "x": 1,
+              "y": 72.80000305175781
+            },
+            "classes": [
+              "dt-band"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 473,
+              "x": 0,
+              "y": 49
+            },
+            "id": "0ba5c151-23a5-43c7-ba42-dd9db6b0c66a",
+            "kind": "html",
+            "label": "Depth↑1▾Item↑2▾",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&area=repositories",
+            "pointerPct": {
+              "x": 81.18393234672304,
+              "y": 45.83333333333333
+            },
+            "screenshot": {
+              "hash": "66fb36c576d31a3a1319974c0d4254d367ab812f06598bcd1be0c298d3e465a7",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/66fb36c576d31a3a1319974c0d4254d367ab812f06598bcd1be0c298d3e465a7",
+              "mime": "image/png",
+              "size": 5989
+            },
+            "selector": "div.view-content.checks-tree > relational-ui-data-table.dt-table > div.dt-headers > div.dt-band",
+            "spaceId": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+            "tag": "div",
+            "targetPointPct": {
+              "x": 91.89059097272799,
+              "y": 38.33332061767578
+            },
+            "textExcerpt": "Depth↑1▾Item↑2▾",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ba43a088-269b-4903-8443-fb8a2fa42e28.json"
+}

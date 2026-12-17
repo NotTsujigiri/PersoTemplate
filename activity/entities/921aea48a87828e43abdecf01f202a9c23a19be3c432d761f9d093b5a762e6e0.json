@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0ab82dd0-9518-40ac-a364-e73a6f2617a9.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0ab82dd0-9518-40ac-a364-e73a6f2617a9.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459424,
+        "description": "Anchor the **pointy extremity** of the Broccoli annotation teardrop pin (`border-radius: 10px 10px 10px 2px`, bottom-left corner) at the exact clicked cursor coordinate instead of centering the pin body over the cursor (`Systems/RelationalUi/Annotation/overlay.ts` and focused tests):\n\n1. **Root cause (`bug-fixing` direct-fix path — visible at `Systems/RelationalUi/Annotation/overlay.ts:86-87`):**\n   - `.ui-pin` has `border-radius: 10px 10px 10px 2px` (its pointy tip is the bottom-left corner `(0, 100%)` of the badge box), yet line 87 applies `transform: translate(-50%, -50%)`, centering the circular body over `(left: x, top: y)` instead of placing the pointy tip on `(x, y)`.\n\n2. **Fix (`Systems/RelationalUi/Annotation/overlay.ts`, plus verify `draft-workspace.ts` & `Browser/planning.ts`):**\n   - Change `.ui-pin` transform to `transform: translate(0, -100%)` (`transform-origin: 0 100%`) so the bottom-left pointy extremity lands at the exact `(left, top)` coordinate on:\n     - the live viewport `.ui-pin.live-pin`,\n     - the draft editor screenshot `.ui-pin.shot-pin`,\n     - the `EntityEditor` `Annotation` target screenshot preview and zoom modal.\n   - Ensure `targetPinPoint` fallback (when no pointer click was used, e.g. keyboard DOM navigation) still places the pointy tip cleanly inside/on the top-right corner without clipping off-frame in cropped screenshots (`web-capture.ts` crop padding covers the `~22px` badge extending right and above `(x, y)`).\n\n3. **Verification:**\n   - Update unit and Playwright browser tests to assert the **bottom-left pointy extremity** (`pinRect.left ≈ clickX`, `pinRect.bottom ≈ clickY` within 1px) matches the clicked point in both live overlay and screenshot preview, and visually inspect recorded dark & light Playwright screenshots via `read_file`.",
+        "title": "Place Broccoli annotation pins at the exact clicked point in live overlay and captured screenshots"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0ab82dd0-9518-40ac-a364-e73a6f2617a9.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0ab82dd0-9518-40ac-a364-e73a6f2617a9.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-13T21:12:40.690Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-14T01:56:26.475Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0ab82dd0-9518-40ac-a364-e73a6f2617a9.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0ab82dd0-9518-40ac-a364-e73a6f2617a9.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "medium",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "now"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0ab82dd0-9518-40ac-a364-e73a6f2617a9.json"
+}

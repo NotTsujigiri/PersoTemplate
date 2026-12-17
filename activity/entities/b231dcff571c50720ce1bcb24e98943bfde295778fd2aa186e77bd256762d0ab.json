@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/68a8a269-4086-4f54-96ab-e17f879d3874.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/68a8a269-4086-4f54-96ab-e17f879d3874.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459436,
+        "description": "Make check freshness per-check via `inputFingerprint`, make listing and running hundreds/thousands of atomic checks blazingly fast (milliseconds per check), and populate green up-to-date check results on `master` (`Systems/ChecksContract/**`, `Systems/SystemEngineering/check-runner.ts`, `run-execution.ts`, `check-contributor-resolver.ts`, `Systems/SystemEngineering/Browser/check-model.ts`, `Systems/TypeScript/check-contributor.ts`, `Systems/WebComponents/check-contributor.ts`, `Systems/WebComponents/html-element-check.ts`, `Systems/Git/check-contributor.ts`):\n\n1. **Per-check `inputFingerprint` freshness instead of whole-repository invalidation (`run-execution.ts`, `check-runner.ts`, `Browser/check-model.ts`):**\n   - **Root cause:** `run-execution.ts:313-341` drops `outcome.inputFingerprint` instead of saving it on `TestResult`, and `CheckModel.current(run)` (`Browser/check-model.ts:61-65`) compares whole-repository `Workspace.fingerprint()`, marking **every single check in the repository** (`0/64` `Build`, `0/600` `HTML element replacements`, `0/300` `No empty folder`, etc.) `Out of date` whenever *any* single file in the repository changes!\n   - Persist `inputFingerprint` on `TestResult` and `LatestResult` (`check-runner.ts:412`), and publish each binding's current `inputFingerprint` on `CheckBinding` / `CheckDefinition` during discovery/resolution (or lightweight fingerprint map) for contributors (`typescript`, `web-components`, `git`, `system-engineering`).\n   - In `CheckModel.verdict(definition)`: when both the binding/definition and `LatestResult` carry `inputFingerprint` (and `implementationHash` matches if recorded), `current` is `entry.inputFingerprint === definition.inputFingerprint`! Fall back to `this.current(run)` (`commit.fingerprint`) only for checks without an `inputFingerprint` (e.g. raw package scripts).\n   - Consequence: modifying one file marks **only** checks whose inputs actually depend on that file as `Out of date`, while keeping untouched checks green and current across commits and worktrees!\n\n2. **Blazingly fast check listing & millisecond-per-check execution for hundreds/thousands of checks:**\n   - **Eliminate 600× cold subprocess spawns (`check-contributor-resolver.ts:195-330, 1190-1199`):**\n     - Do **not** force `executionMode = \"ipc\"` just because `binding.configuredIn !== undefined || binding.config !== undefined` when the contributor's `implementationHash` matches the deployed in-process contributor (`config` is plain JSON data evaluated by the deployed contributor code!).\n     - When `executionMode === \"ipc\"` IS required (e.g. a worktree modified the contributor's own source so `implementationHash` differs from `deployed`), use a **persistent warm worker process pool** keyed by `(contributorEntryPath, cwd)` (reusing one warm Node IPC child across all bindings in a run/discovery/recommend pass, killing the process tree immediately via `terminateWorkerProcessTree` on `AbortSignal` or `releaseWorktree` / idle timeout) instead of spawning a cold Node process per file!\n   - **Eliminate 5,000× redundant repo scans & 2,000× `ts.createProgram` builds (`Systems/TypeScript/check-contributor.ts` & `Systems/WebComponents/html-element-check.ts` + `check-contributor.ts`):**\n     - In `TypeScript/check-contributor.ts`: cache `RepositoryTypeScriptInventory`, `compileSolution` project reports, and `ts.Program` / `TypeChecker` per `(runId)` (and content-signature/mtime cache across discovery/recommend) so running 64 `Build` checks + 4,000+ file type-safety checks scans `tsconfig` inventory **once**, runs `SolutionBuilder` **once** across the repository's composite graph, and shares **one `ts.Program` per owning `tsconfig.json`** (~0.5–2 ms per file check instead of seconds!).\n     - In `WebComponents/html-element-check.ts` & `check-contributor.ts`: cache `discoverCustomElements` and `loadCheckRulesForRepositories` per `(runId / repository rules hash)`; add a fast lexical pre-filter before touching `ts.createProgram` (if a `.ts` file contains none of the configured forbidden tag names, `createElement`, `innerHTML`, `outerHTML`, `el`, `element`, etc., return `Passed` in < 0.2 ms without building a `ts.Program`!); and when TypeScript AST/TypeChecker inspection is needed, reuse a cached `ts.Program` per owning `tsconfig.json` instead of calling `ts.createProgram` per file (17,000 ms/file -> **~1 ms/file**!).\n     - Profile and cache `checks_definitions` / `CheckContributorResolver.resolve` (currently 77s cold -> < 2s!) so opening `Repositories` / `Checks` or calling `checks_definitions` is near-instant.\n   - **Coalesce disk writes & parallelize pure checks in `run-execution.ts`:**\n     - Currently `execute(plan)` calls `await save()` before AND after every single check (`4,000` full-file multi-MB JSON rewrites for 2,000 checks!) and runs `for (const plan of request.plan) await execute(plan)` with concurrency 1.\n     - Throttle/coalesce intermediate `save()` + `changed()` notifications (at most 1 disk write every ~200ms while checks stream, plus unconditional `await save()` on initial creation and final completion/stop) and execute independent contributor bindings with bounded concurrency while preserving deterministic `run.checks` order and prompt `AbortSignal` cancellation.\n\n3. **Verification & Green `master` Run:**\n   - Add deterministic tests verifying:\n     a) per-check `inputFingerprint` keeps untouched checks `current: true` (`Passed`) after an unrelated commit in the same repository while marking the modified file's check `Out of date`,\n     b) running 200+ file checks completes in a few seconds (< 10ms/check average) and remains immediately stoppable.\n   - Upon integration onto `master` and live `:43130` reload, run the applied build & static/architectural/component checks across `PersoTemplate`, `BtrTemplate`, and `Broccoli` via Broccoli's `CheckRunner` (`checks_run`) so `master` shows `64/64` `Build` and green up-to-date applied checks in the live UI!",
+        "title": "Per-check inputFingerprint freshness, millisecond-per-check cached/warm execution, and green master check results"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/68a8a269-4086-4f54-96ab-e17f879d3874.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/68a8a269-4086-4f54-96ab-e17f879d3874.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-13T23:33:20.045Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-14T02:04:52.042Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/68a8a269-4086-4f54-96ab-e17f879d3874.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/68a8a269-4086-4f54-96ab-e17f879d3874.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "now"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/68a8a269-4086-4f54-96ab-e17f879d3874.json"
+}

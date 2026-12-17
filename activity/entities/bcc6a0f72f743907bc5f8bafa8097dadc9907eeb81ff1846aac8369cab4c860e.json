@@ -1,0 +1,36 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f5c96c9b-e6c1-4c37-826c-48fe12b97f47.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f5c96c9b-e6c1-4c37-826c-48fe12b97f47.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459533,
+        "description": "package.json (\"exports\", \"dependencies\", \"devDependencies\", \"workspaces\", \"scripts\") is an npm package manifest standard used across both Node.js and browser packages rather than pure TypeScript. For now, package-export-boundaries and no-unused-code live together inside @broccoli/typescript-contributor to reuse its cached ts.Program worker without extra system boilerplate; extract all package.json-targeted checks together into a dedicated @broccoli/npm-contributor if/when non-TypeScript npm packages or standalone manifest checks justify a separate contributor.",
+        "title": "Extract package.json checks (package-export-boundaries, no-unused-code) into a dedicated @broccoli/npm-contributor when non-TS packages are needed"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f5c96c9b-e6c1-4c37-826c-48fe12b97f47.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f5c96c9b-e6c1-4c37-826c-48fe12b97f47.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-17T01:31:42.443Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-17T01:31:42.499Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f5c96c9b-e6c1-4c37-826c-48fe12b97f47.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f5c96c9b-e6c1-4c37-826c-48fe12b97f47.json#planning%3Ainput",
+      "properties": {
+        "meaning": "idea",
+        "processing": "unprocessed"
+      },
+      "typeId": "planning:input"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f5c96c9b-e6c1-4c37-826c-48fe12b97f47.json"
+}

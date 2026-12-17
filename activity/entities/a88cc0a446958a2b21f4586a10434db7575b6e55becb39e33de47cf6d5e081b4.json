@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/04fe89a9-05ed-4cc6-9bac-a69acc1b9e48.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/04fe89a9-05ed-4cc6-9bac-a69acc1b9e48.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459438,
+        "description": "Split the 8 check-contributor and language-tooling systems into `Api/` and `Impl/` (disjoint directory scope):\n1. `Systems/Esbuild`\n2. `Systems/Lit`\n3. `Systems/NodeTest`\n4. `Systems/Playwright`\n5. `Systems/WebComponents`\n6. `Systems/Lsp`\n7. `Systems/Json`\n8. `Systems/TypeScript`\n\nRequirements:\n- Preserve existing public `package.json` `\"exports\"` subpath keys and update `\"exports\"` + `\"broccoli\": { \"checkContributor\": { \"entry\": \"./dist/Api/...\" } }` (plus TypeScript completion plugin export if public) to target `./dist/Api/...`.\n- Keep public contracts and thin typed contributor/factory entrypoints in `Api/`; move concrete engines, AST analyzers, worker implementations, and `*.test.ts` unit tests into `Impl/` (zero `.d.ts` `Impl/` leaks).\n- Tighten `tsconfig.json` `\"lib\"` (omit `\"DOM\"` on headless Node contributors).\n- Verify `npm run check:types`, package builds, `package-export-boundaries`, and unit tests across all 8 systems.",
+        "title": "T2b: Split Esbuild, Lit, NodeTest, Playwright, WebComponents, Lsp, Json, and TypeScript into Api/Impl"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/04fe89a9-05ed-4cc6-9bac-a69acc1b9e48.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/04fe89a9-05ed-4cc6-9bac-a69acc1b9e48.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-14T00:59:30.036Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-14T03:31:33.408Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/04fe89a9-05ed-4cc6-9bac-a69acc1b9e48.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/04fe89a9-05ed-4cc6-9bac-a69acc1b9e48.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/04fe89a9-05ed-4cc6-9bac-a69acc1b9e48.json"
+}

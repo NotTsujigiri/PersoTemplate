@@ -1,0 +1,55 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/deae10e0-58af-438c-9727-20c4a0ac0747.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/deae10e0-58af-438c-9727-20c4a0ac0747.json#planning%3Aannotation",
+      "properties": {
+        "comment": "even at 1s which is a big improvement compared to yesterday 15s with 1500 checks it will still take almost 30min to go through all files this checks apply to.\n\nwe probably need a x10 again ideally more.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 30,
+              "width": 1008,
+              "x": 1,
+              "y": 202.8000030517578
+            },
+            "classes": [
+              "dt-band"
+            ],
+            "crop": {
+              "height": 74,
+              "width": 1064,
+              "x": 0,
+              "y": 181
+            },
+            "id": "6ca68e61-54bb-4149-b5d1-b8e0a9b7d94d",
+            "kind": "html",
+            "label": "PersoTemplate/Systems/PersonalTemplate/Api/Template/application.ts1s",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&area=repositories",
+            "pointerPct": {
+              "x": 94.64285714285714,
+              "y": 32.162166286159206
+            },
+            "screenshot": {
+              "hash": "4ce49e948ff64308230e08cf52db7eed11e89687f67270d6e2f1e41dde0de446",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/4ce49e948ff64308230e08cf52db7eed11e89687f67270d6e2f1e41dde0de446",
+              "mime": "image/png",
+              "size": 10997
+            },
+            "selector": "div.check-runs > relational-ui-data-table.dt-table > relational-ui-virtual-list > div.dt-row:nth-of-type(4) > div.dt-band",
+            "spaceId": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+            "tag": "div",
+            "textExcerpt": "PersoTemplate/Systems/PersonalTemplate/Api/Template/application.ts1s",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/deae10e0-58af-438c-9727-20c4a0ac0747.json"
+}

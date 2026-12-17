@@ -1,0 +1,59 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b100ed95-5ea0-414e-b4ac-1f2f1c9ee249.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b100ed95-5ea0-414e-b4ac-1f2f1c9ee249.json#planning%3Aannotation",
+      "properties": {
+        "comment": "For some unknown reason no javascript check is applied only on one file ?\n\nAlso rename it to No javascript.\n\nA significant number of our check share the same issue, with them being aplied to 1 or 2 files.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 28,
+              "width": 595.7875366210938,
+              "x": 582,
+              "y": 424.20001220703125
+            },
+            "classes": [
+              "dt-cell"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 652,
+              "x": 554,
+              "y": 402
+            },
+            "id": "6345cc5f-dcb4-46a3-9608-b511f2e84614",
+            "kind": "html",
+            "label": "No authored JavaScript",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&area=repositories",
+            "pointerPct": {
+              "x": 36.34969325153374,
+              "y": 44.44444444444444
+            },
+            "screenshot": {
+              "hash": "8b7fbab450a3ecc2101ff113a661a8f29e35b2597e14a6e5d5edee9afa09de95",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/8b7fbab450a3ecc2101ff113a661a8f29e35b2597e14a6e5d5edee9afa09de95",
+              "mime": "image/png",
+              "size": 7212
+            },
+            "selector": "div.checks-table-stage:nth-of-type(2) > relational-ui-data-table.dt-table > relational-ui-virtual-list > div.dt-row:nth-of-type(26) > div.dt-band > div.dt-cell:nth-of-type(2)",
+            "spaceId": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+            "tag": "div",
+            "targetPointPct": {
+              "x": 35.079619353118304,
+              "y": 34.99995640345982
+            },
+            "textExcerpt": "No authored JavaScript",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b100ed95-5ea0-414e-b4ac-1f2f1c9ee249.json"
+}

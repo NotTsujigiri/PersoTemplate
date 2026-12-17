@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ec19822e-1fa5-4179-8e83-9d9c62869ec8.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ec19822e-1fa5-4179-8e83-9d9c62869ec8.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459472,
+        "description": "Address check naming, removal of `Virtualizer isolation`, 1–2 file target discovery bugs, and per-`tsconfig` `ts.Program` reuse inside `TypeScript`, `WebComponents`, `Lit`, and `RelationalUi` check contributors (disjoint file scope: `Systems/TypeScript/{Api,Impl}/**`, `Systems/WebComponents/{Api,Impl}/**`, `Systems/Lit/{Api,Impl}/**`, `Systems/RelationalUi/{Api,Impl}/check-contributor*` & `CheckContributor/**`):\n\n1. **Rename `\"Build\"` to `\"TypeScript build\"` (`graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/606c2fc4-94ad-4fb4-8995-dcd5331b77d4.json`):**\n   - Update `TYPE_SCRIPT_CHECK_TITLES.build` from `\"Build\"` to `\"TypeScript build\"` (or `\"Typescript build\"` — verify tests/assertions) so TypeScript project builds are disambiguated from future language build checks.\n\n2. **Delete `Virtualizer isolation` (`graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f2eeec51-6956-4fef-8fe9-78b2b0275116.json`):**\n   - Remove `virtualizer-isolation` (`Virtualizer isolation`) completely from `Systems/RelationalUi` check contributor (`@lit-labs/virtualizer` is already isolated inside `Systems/RelationalUi/Impl/VirtualList/` by `package-export-boundaries` and `Impl/` privacy) and remove tests belonging exclusively to it.\n\n3. **Fix `\"No javascript\"` & checks applied to only 1 or 2 files (`graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b100ed95-5ea0-414e-b4ac-1f2f1c9ee249.json`):**\n   - **Root cause A (1-file `\"No authored JavaScript\"`):** `web-components::no-authored-javascript` had the duplicate title `\"No authored JavaScript\"` and bound only to `.html` files (`1` `.html` file in `Broccoli`), while `typescript::no-authored-javascript` emitted `0` bindings unless a `.js` file already existed!\n     - Remove the duplicate `web-components::no-authored-javascript` check and unify authored `.js`/`.mjs`/`.cjs`/`.jsx` + inline HTML `<script>`/`on*=`/`javascript:` detection under `typescript::no-authored-javascript`, renamed to **`\"No javascript\"`** (exact requested title), binding across every non-ignored repository folder (or workspace/directory + `.html`/`.js` targets across the repository, matching `No empty folder` directory coverage so it applies across the whole repository tree rather than 0 or 1 file!).\n   - **Root cause B (2-file `.lit.ts` filter in `WebComponents` & `Lit` contributors):** `Systems/WebComponents/Impl/check-contributor.ts:961` (`tsFiles.filter(file => file.endsWith(\".lit.ts\"))`) and `Systems/Lit/Impl/check-contributor.ts` only bound component checks (`One component per file`, `Custom element identity`, `Construction without arguments`, `Visible without supplied data`, `Concrete element types`, `Component documentation`, `Components use Lit`, `Components use Lit decorators`) to `.lit.ts` files — matching **only 2 files** in `Broccoli` while missing ~75 custom-element files!\n     - Discover all production `.ts` files defining or registering custom elements (fast lexical pre-filter for `@customElement`, `customElements.define`, `extends LitElement`, `extends HTMLElement` + AST confirmation) so component checks bind to all actual custom-element files across the repositories.\n\n4. **Share cached per-`tsconfig` `ts.Program` & fast lexical pre-filters in `WebComponents` and `Lit` (`graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/deae10e0-58af-438c-9727-20c4a0ac0747.json`, contributor half):**\n   - Eliminate per-file `ts.createProgram` (~`1,000ms`/file!) in `WebComponents` (`inspectComponentFile` & `html-element-check.ts`) and `Lit` (`lit-analysis.ts`) by reusing a bounded per-`tsconfig.json` `ts.Program` / `TypeChecker` cache within a run session (and raising `TypeScript` `repoSession.programs` cache or pairing with `tsconfig`-ordered execution so `ts.Program` never rebuilds per file), dropping per-file check execution from `~1s` to `< 5ms`!\n\nVerify with contributor unit tests and benchmark a 200+ file check batch completing in a few seconds.",
+        "title": "Rename TypeScript build & No javascript, delete Virtualizer isolation, fix 1-2 file component check discovery, and cache per-tsconfig Programs in contributors"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ec19822e-1fa5-4179-8e83-9d9c62869ec8.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ec19822e-1fa5-4179-8e83-9d9c62869ec8.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-14T11:38:11.627Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-14T14:26:41.552Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ec19822e-1fa5-4179-8e83-9d9c62869ec8.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ec19822e-1fa5-4179-8e83-9d9c62869ec8.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "the-sooner-the-better"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ec19822e-1fa5-4179-8e83-9d9c62869ec8.json"
+}

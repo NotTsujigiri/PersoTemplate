@@ -1,1 +1,40 @@
-{"components":[{"entityId":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9b556fa2-552a-4efe-bc60-99891da115ac.json","id":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9b556fa2-552a-4efe-bc60-99891da115ac.json#planning%3Aidentity","properties":{"context":"99a62c14-535f-4d9a-9ab2-642ed280b795","createdRevision":1339,"description":"Discuss how Broccoli should present errors, warnings and information consistently, including transient failures and incomplete graph coverage. Avoid permanent status strips consuming view space. Decide the presentation before implementation.","title":"Define a shared strategy for user errors, warnings and information"},"typeId":"planning:identity"},{"entityId":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9b556fa2-552a-4efe-bc60-99891da115ac.json","id":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9b556fa2-552a-4efe-bc60-99891da115ac.json#provenance","properties":{"createdAt":"2026-11-03T20:14:00.989Z","createdBy":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-agent-codex.json","updatedAt":"2026-11-25T17:04:50.069Z","updatedBy":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"},"typeId":"provenance"},{"entityId":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9b556fa2-552a-4efe-bc60-99891da115ac.json","id":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9b556fa2-552a-4efe-bc60-99891da115ac.json#planning%3Atask","properties":{"placement":"backlog","purpose":"planning","stage":"need-analysis","urgency":"asap","estimatedValue":"high","estimatedLeverage":"high"},"typeId":"planning:task"}],"id":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9b556fa2-552a-4efe-bc60-99891da115ac.json"}
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9b556fa2-552a-4efe-bc60-99891da115ac.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9b556fa2-552a-4efe-bc60-99891da115ac.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1339,
+        "description": "## Agreed strategy & UI (user, 2026-12-14 + prior sessions)\n\n1. **Top-right inline message area next to `Feed` (zero permanent vertical status strips, zero corner toasts):**\n   - Inside `.app-header` immediately to the left of the top-right `Feed` icon button (`Systems/DefaultTemplate/Api/application-tools.ts`, `shell.ts`, built as a reusable `RelationalUi` component), render an inline area displaying the **most recent unacknowledged** `error` / `warning` / `info` item (severity styling/icon, single-line ellipsized message with full tooltip, plus unacknowledged count indicator when multiple exist; empty/collapsed when all items are acknowledged so right-aligned tool icons never jump and zero workspace height is consumed).\n   - Remove `<div id=\"error\" role=\"alert\" hidden></div>` (`Systems/EngineeringHarness/Api/Browser/index.html:20`) and `$(\"#error\")` (`Systems/EngineeringHarness/Api/Browser/app.ts:64,214-220`) along with any ad-hoc permanent error strips.\n2. **Click to expand unacknowledged history (`most recent -> oldest`) with multi-select & batch acknowledge:**\n   - Clicking the top-right message area toggles an `AnchoredSurface` popover listing all **non-acknowledged** `error` / `warning` / `info` items ordered **most recent to oldest**.\n   - Use `DataTableElement` multi-select (Click, Ctrl+Click, Shift+Click, `Ctrl+A`) and expose **Acknowledge** (for the selected 1..N items) and **Acknowledge all** actions in the popover toolbar. Once acknowledged, items leave the unacknowledged popover and the inline bar updates to the newest remaining unacknowledged item (or clears when none remain).\n3. **True Entity-Component & `Attention` backing (no shadow state outside `RelationalEngine`):**\n   - Materialize user notices (`severity: \"error\" | \"warning\" | \"info\"`, `message`, optional `details` / `recoveryUrl` / `operation`) as real `RelationalEngine` entities (`Feed` / notice component + provenance) tracked by standard `Actor -> Entity` `Attention` relations (`new` -> `acknowledged`) and exposed in `EntityEditor` / `Feed`.\n   - Failed or refused GUI-triggered operations and `reportError` / warning / info calls automatically surface as unacknowledged entries (`Attention = new`) in this top-right area (while unrenderable preview/view panes continue rendering their error inside that pane, and broken graph/entity/field invariants continue highlighting the affected element in theme error/warning color).\n4. **Verification:**\n   - Deterministic unit tests + Playwright browser spec verifying inline display of the latest `error`/`warning`/`info` next to `Feed`, clicking to expand the newest-first unacknowledged list, multi-selecting a subset to acknowledge, acknowledging all, and inspected Playwright screenshots.",
+        "title": "Top-right error/warning/info bar & unacknowledged multi-select popover next to Feed"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9b556fa2-552a-4efe-bc60-99891da115ac.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9b556fa2-552a-4efe-bc60-99891da115ac.json#provenance",
+      "properties": {
+        "createdAt": "2026-11-03T20:14:00.989Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-agent-codex.json",
+        "updatedAt": "2026-12-14T16:09:45.408Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9b556fa2-552a-4efe-bc60-99891da115ac.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9b556fa2-552a-4efe-bc60-99891da115ac.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9b556fa2-552a-4efe-bc60-99891da115ac.json"
+}

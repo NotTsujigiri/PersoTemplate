@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cb8d1df4-5b16-4847-aa05-1e76bb1499a5.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cb8d1df4-5b16-4847-aa05-1e76bb1499a5.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459424,
+        "description": "Fix two usability and correctness issues in `DataTableElement` column-options value filtering (`Systems/RelationalUi/DataTable/index.ts` & `Systems/RelationalUi/DataTable/styles.ts`):\n\n1. **Filtered `Select all` (`DataTable/index.ts:1060-1065`):**\n   - Currently `Select all` ignores `this.#search` and toggles all `this.#choices`, selecting filtered-out values when a `Find <Column> values` query is active.\n   - Make `Select all` operate strictly on the currently matching/visible choices (`visibleChoices`):\n     - When `this.#search.trim()` is empty, `Select all` checks/unchecks all `this.#choices` as today (`.checked` when all choices are enabled, `.indeterminate` when some but not all choices are enabled).\n     - When `this.#search.trim()` is non-empty:\n       - Checking `Select all` selects **only** the matching `visibleChoices` (never selecting filtered-out values; specifically, if all choices started checked before typing a filter query, `this.#enabled` still holds filtered-out values, so `.checked` must only be `true` when `visibleChoices.length > 0 && visibleChoices.every(c => this.#enabled.has(c.value)) && this.#enabled.size === visibleChoices.length`, with `.indeterminate = someVisibleOrOutside && !strictlyOnlyAllVisibleSelected`, so clicking `Select all` after typing a search query immediately selects **only** the filtered visible values `new Set(visibleChoices.map(c => c.value))`, and clicking it again clears them!).\n       - Disable `Select all` when `visibleChoices.length === 0`.\n\n2. **Scrollable values list with fixed `Apply` and `Clear` footer (`DataTable/index.ts` & `DataTable/styles.ts`):**\n   - Currently `.dt-popover` has a single outer scrollbar (`overflow: auto`), pushing `Apply` and `Clear <Column> conditions` to the bottom of a long value list.\n   - Restructure `.dt-popover` as a bounded flex column (`display: flex; flex-direction: column; max-height: 65vh; overflow: hidden`) so header controls (`Width`, `Overflow`, sort rules, `Find <Column> values` input, and `Select all`) stay fixed above, **only the values checkbox list container scrolls** (`overflow-y: auto; flex: 1 1 auto; min-height: 0`), and `Apply` + `Clear <Column> conditions` remain permanently visible outside the values scroll area at the bottom of the popover.\n\n3. **Verification:**\n   - Direct fix path (`bug-fixing` skill: root cause is directly visible at `DataTable/index.ts:1061`).\n   - Add deterministic unit/component tests and Playwright visual verification (dark & light screenshots inspected via `read_file`) proving filtered `Select all` never selects filtered-out values and `Apply`/`Clear` stay visible outside the values scroll container when a column has many distinct values.",
+        "title": "Scope DataTable value-filter Select all to filtered values and pin Apply/Clear outside the values scroll area"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cb8d1df4-5b16-4847-aa05-1e76bb1499a5.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cb8d1df4-5b16-4847-aa05-1e76bb1499a5.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-13T21:12:40.689Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-13T22:34:13.847Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cb8d1df4-5b16-4847-aa05-1e76bb1499a5.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cb8d1df4-5b16-4847-aa05-1e76bb1499a5.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "medium",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cb8d1df4-5b16-4847-aa05-1e76bb1499a5.json"
+}

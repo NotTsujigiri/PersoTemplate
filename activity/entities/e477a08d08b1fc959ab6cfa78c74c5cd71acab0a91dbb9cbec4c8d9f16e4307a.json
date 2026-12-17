@@ -1,0 +1,59 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/741cc1a2-7c35-45ee-8d0a-21c5018c6bff.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/741cc1a2-7c35-45ee-8d0a-21c5018c6bff.json#planning%3Aannotation",
+      "properties": {
+        "comment": "when moving task between placement / attention tracking group we still have the old spinner in addition to the new spinner.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "ariaLabel": "Enforce < 100 ms visible operation feedback and latency observability across RelationalUi",
+            "bounds": {
+              "height": 20,
+              "width": 374.95001220703125,
+              "x": 7.800000190734863,
+              "y": 531.5
+            },
+            "crop": {
+              "height": 72,
+              "width": 431,
+              "x": 0,
+              "y": 506
+            },
+            "id": "06e4aca5-592a-47ab-a0ff-3880e96ef814",
+            "kind": "html",
+            "label": "Enforce < 100 ms visible operation feedback and latency observability across Rel",
+            "linkLabel": "Enforce < 100 ms visible operation feedback and latency observability across RelationalUi",
+            "linkRef": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f48c0aab-be8e-4749-af7b-d36b6d332757.json",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F4f076d08-0ea0-4cfa-bac6-6872dcd379d6.json",
+            "pointerPct": {
+              "x": 65.93967800627175,
+              "y": 53.33336724175347
+            },
+            "screenshot": {
+              "hash": "52ad07b0de9f0cbcd09b015833807833f1769fe03a097dc1fdc143aa7331db08",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/52ad07b0de9f0cbcd09b015833807833f1769fe03a097dc1fdc143aa7331db08",
+              "mime": "image/png",
+              "size": 7319
+            },
+            "selector": "#pane-97 > div.activity-section-scroll:nth-of-type(1) > relational-ui-paged-list.paged-list > div.activity-card-branch:nth-of-type(1) > article.activity-card > div.activity-card-title:nth-of-type(1) > button",
+            "spaceId": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 73.71649633756519,
+              "y": 64.5001220703125
+            },
+            "textExcerpt": "Enforce < 100 ms visible operation feedback and latency observability across RelationalUi",
+            "viewport": {
+              "height": 818,
+              "width": 1170
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/741cc1a2-7c35-45ee-8d0a-21c5018c6bff.json"
+}

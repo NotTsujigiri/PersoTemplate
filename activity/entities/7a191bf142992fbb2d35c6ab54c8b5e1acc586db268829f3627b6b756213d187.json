@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/be383108-29cb-422b-b968-bcdbaea1be27.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/be383108-29cb-422b-b968-bcdbaea1be27.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459390,
+        "description": "In `Systems/EngineeringHarness`, `Systems/ApplicationTests`, and `PersoTemplate`:\n- Wire `Systems/EngineeringHarness/Browser/app.ts` and `annotations.ts` to the new `AnnotationEntity` creation flow (1 `Annotation` entity + 1 `annotation` relation per annotation draft; clean `Task.description` / `Input.description` without `Target 1: ...` header spam; removed `'annotation-pick'` top-bar tool; `#annotation-drafts-dock` without `data-annotation-ui`).\n- Migrate `PersoTemplate` planning state cleanly: convert `71b81fd6` (`target-1-pick-element.png`) + `9c76f3ba` (`target-1-pick-element-target.json`) and their 4 relations on `3b17db7a` into 1 `Annotation` entity + 1 `annotation` relation (and migrate any remaining persisted `evidence` entities across `PersoTemplate`, `BtrTemplate`, `TheBroccoli` to the stripped `EvidenceEntity` component shape with zero backward-compatibility shims).\n- Update/add deterministic unit & Playwright UI specs (`annotations-ui.spec.ts` and planning entity tests), inspect dark/light screenshots visually via `read_file`, sync `TheBroccoli` + `BtrTemplate` + `PersoTemplate`, redeploy `PersoTemplate/deployed`, and restart live `:43130`.",
+        "title": "A3: EngineeringHarness wiring, PersoTemplate annotation state migration & Playwright visual verification"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/be383108-29cb-422b-b968-bcdbaea1be27.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/be383108-29cb-422b-b968-bcdbaea1be27.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-13T16:32:04.743Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-13T18:13:35.006Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/be383108-29cb-422b-b968-bcdbaea1be27.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/be383108-29cb-422b-b968-bcdbaea1be27.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "integration",
+        "stage": "verification",
+        "urgency": "now"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/be383108-29cb-422b-b968-bcdbaea1be27.json"
+}

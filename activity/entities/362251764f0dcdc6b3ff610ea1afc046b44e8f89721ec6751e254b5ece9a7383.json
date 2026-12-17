@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a5d3a523-6eae-480f-9ce0-10655bc59409.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a5d3a523-6eae-480f-9ce0-10655bc59409.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459523,
+        "description": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e1ef8bbd-60be-4960-b3d7-e38a1d9c52b9.json\nwe still have this kind of status bar even though we have the top right area to display info / warning / error\n\ngraph://planning-26535745-4644-4770-af7c-1980c773377b/entries/741cc1a2-7c35-45ee-8d0a-21c5018c6bff.json\nwhen moving task between placement / attention tracking group we still have the old spinner in addition to the new spinner.\n\ngraph://planning-26535745-4644-4770-af7c-1980c773377b/entries/093853d1-2355-44c0-8af1-d577b58e3461.json\nwhen i change things in the activity board i was expecting to see changes in the state branch commited but unless i missed it i see no change in personalTemplate nor broccoli.\n\ngraph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6225220a-49c0-4b45-9184-47aef9c8f987.json\ndepth column is style to wide compared to what it need to display its content.",
+        "title": "UI adjustments (4 items): Saved., Enforce < 100 ms visible operation feedback and latency observability across Rel…"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a5d3a523-6eae-480f-9ce0-10655bc59409.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a5d3a523-6eae-480f-9ce0-10655bc59409.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-16T20:28:38.294Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-human-user.json",
+        "updatedAt": "2026-12-17T04:13:56.648Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a5d3a523-6eae-480f-9ce0-10655bc59409.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a5d3a523-6eae-480f-9ce0-10655bc59409.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "none",
+        "estimatedValue": "low",
+        "placement": "completed",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "whenever"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a5d3a523-6eae-480f-9ce0-10655bc59409.json"
+}

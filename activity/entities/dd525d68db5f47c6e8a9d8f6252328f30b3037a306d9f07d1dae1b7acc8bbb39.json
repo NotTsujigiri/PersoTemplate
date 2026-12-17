@@ -1,0 +1,57 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c08f9699-eec6-420e-9ce8-6bb3b6cce2c1.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c08f9699-eec6-420e-9ce8-6bb3b6cce2c1.json#planning%3Aannotation",
+      "properties": {
+        "comment": "Default foldability should be collapsed. Right now i am forced to click this way too often because its not.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "ariaLabel": "Collapse all",
+            "bounds": {
+              "height": 28,
+              "width": 28,
+              "x": 902.4625244140625,
+              "y": 40.79999923706055
+            },
+            "crop": {
+              "height": 72,
+              "width": 180,
+              "x": 826,
+              "y": 19
+            },
+            "disabled": true,
+            "id": "f1c2bf72-33f9-45cd-80c2-26e451fa345c",
+            "kind": "html",
+            "label": "Collapse all",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&area=repositories",
+            "pointerPct": {
+              "x": 47.77777777777778,
+              "y": 54.166666666666664
+            },
+            "screenshot": {
+              "hash": "9acdd7c1e35438357c3121e80b7e805ca71e11fd8d8ce0cf36eb1e97f916f4c5",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/9acdd7c1e35438357c3121e80b7e805ca71e11fd8d8ce0cf36eb1e97f916f4c5",
+              "mime": "image/png",
+              "size": 1729
+            },
+            "selector": "#pane-38 > relational-ui-view-panel.view-panel > relational-ui-view-toolbar.view-toolbar > div.view-tools > relational-ui-icon-button:nth-of-type(1) >>> button",
+            "spaceId": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 34.062412806919646,
+              "y": 61.428574153355186
+            },
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c08f9699-eec6-420e-9ce8-6bb3b6cce2c1.json"
+}

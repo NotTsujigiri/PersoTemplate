@@ -1,0 +1,59 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/30ebc5bc-cea1-47a3-a12e-bcdca9541739.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/30ebc5bc-cea1-47a3-a12e-bcdca9541739.json#planning%3Aannotation",
+      "properties": {
+        "comment": "toggle for gutter column info of the text editor are reset between each file change. They should not.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 26.200000762939453,
+              "width": 115.6500015258789,
+              "x": 435.8000183105469,
+              "y": 266
+            },
+            "classes": [
+              "menu-item"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 180,
+              "x": 404,
+              "y": 243
+            },
+            "id": "adc2059c-579f-455f-9f5f-206b82f95c30",
+            "kind": "html",
+            "label": "Coverage",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&area=repositories&file=Broccoli%3A%3ASystems%2FHarness%2FApi%2Fchat.ts&viewer=code",
+            "pointerPct": {
+              "x": 36.666666666666664,
+              "y": 51.388888888888886
+            },
+            "screenshot": {
+              "hash": "155f73a3963e10e2e18d62f3f42ec55b16d9e0b0d42fed4ad672aed48202439f",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/155f73a3963e10e2e18d62f3f42ec55b16d9e0b0d42fed4ad672aed48202439f",
+              "mime": "image/png",
+              "size": 3223
+            },
+            "selector": "button.menu-item:nth-of-type(2)",
+            "spaceId": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 29.571968212901602,
+              "y": 53.43511294779558
+            },
+            "textExcerpt": "Coverage",
+            "viewport": {
+              "height": 818,
+              "width": 1087
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/30ebc5bc-cea1-47a3-a12e-bcdca9541739.json"
+}

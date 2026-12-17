@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/29a64d74-7097-4edd-824a-c7b582b19509.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/29a64d74-7097-4edd-824a-c7b582b19509.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459494,
+        "description": "Step 2b.2 of `a7b45c1f` (runs in parallel with Step 2b.1 once Step 2a `f830f21b` lands):\n\n1. Migrate every interactive `RelationalUi` control caller across:\n   - `Systems/Harness` (`Impl/ChatView/agent-panels.ts`, `chat-controls.ts`, `message-card.ts`, `participants-bush.ts`, `participants-overlay.ts`),\n   - `Systems/EngineeringHarness` (`Api/Browser/app.ts`, `hub.ts`, top-right tools),\n   - `Systems/DefaultTemplate` (`Api/application-tools.ts`, `shell.ts`, template/workspace controls),\n   - `PersoTemplate` (`Systems/PersonalTemplate/Impl/Template/channels.ts`, `profile-fields.ts`) and `BtrTemplate` (verify 0 legacy control usages),\n   - `Systems/ApplicationTests` direct control fixture usages.\n2. Register any missing UI operations under their real owning contributor IDs (`harness`, `chat`, `sessions`, `workspace`, `feed`, etc.) with accurate `label`, `description`, `effect`, and typed ports, removing duplicated hardcoded tooltip strings.\n3. Verify `npm run check:types` across `TheBroccoli`, `BtrTemplate`, and `PersoTemplate`, plus focused `Harness` / `DefaultTemplate` unit and Playwright specs.",
+        "title": "Step 2b.2: Migrate Harness, EngineeringHarness, DefaultTemplate, and template repos to Gesture -> Operation bindings"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/29a64d74-7097-4edd-824a-c7b582b19509.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/29a64d74-7097-4edd-824a-c7b582b19509.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-14T14:10:12.776Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-15T00:45:48.478Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/29a64d74-7097-4edd-824a-c7b582b19509.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/29a64d74-7097-4edd-824a-c7b582b19509.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/29a64d74-7097-4edd-824a-c7b582b19509.json"
+}

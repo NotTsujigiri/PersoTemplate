@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/947b3941-4c5e-4120-9349-3796efb64faa.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/947b3941-4c5e-4120-9349-3796efb64faa.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459438,
+        "description": "Stage 1 foundation before parallel `Systems/*` fan-out:\n1. **Update boundary checkers for static `Api/` assets, pure-contract `Api/` packages, and pure-verification `ApplicationTests` (`Systems/ProjectTools/api-boundaries.ts`, `Systems/TypeScript/package-boundaries.ts`):**\n   - Allow static public assets under `./Api/...` or `./dist/Api/...` (`.css`, `.d.css.ts`, `.json`, `.html`, `.svg`, `.png`) in `package.json` `\"exports\"` of split packages.\n   - Do not fail `api-impl-roots` when a package has `Api/` and zero private implementation files (pure-contract package) or when a package is pure-verification (`\"exports\": {}` and all owned sources are verification files).\n2. **Isolate `Systems/RelationalEngine/test/` onto its own `Systems/RelationalEngine/test/tsconfig.json`:**\n   - Remove `\"test/**/*.ts\"` from `Systems/RelationalEngine/tsconfig.tests.json`.\n   - Create `Systems/RelationalEngine/test/tsconfig.json` (`composite: true`, `rootDir: \".\"`, `outDir: \"../dist/blackbox-tests\"` or `./dist` with distinct `tsBuildInfoFile`, `references: [{ \"path\": \"../tsconfig.json\" }, { \"path\": \"../../BlackboxTesting\" }]`) so `tsc` itself rejects `../Impl/...` imports (`TS6059`) and `node-test` discovers and executes the blackbox tests cleanly.\n3. **Make `Systems/ApplicationTests` pure verification + split leaf foundations `Systems/ProjectTools` & `Systems/BrowserTestSupport` into `Api/` and `Impl/`:**\n   - Relocate `Systems/ApplicationTests/fixture-organisation-template.ts` into `Systems/BrowserTestSupport` (`Api/` + `Impl/`), update callers of `@broccoli/application-tests/fixture-organisation`, set `\"exports\": {}` in `Systems/ApplicationTests/package.json`, and organize `Systems/ApplicationTests` verification files cleanly.\n   - Split `Systems/ProjectTools` and `Systems/BrowserTestSupport` into `Api/` and `Impl/` (updating their `package.json` `\"exports\"` / `\"bin\"` targets to `./dist/Api/...` while preserving existing export subpath keys so downstream consumers continue building cleanly).\n   - Verify `npm run check:types`, `ProjectTools` + `BrowserTestSupport` + `RelationalEngine` builds and unit/blackbox tests pass.",
+        "title": "T1: Prepare boundary checkers for Api assets, isolate RelationalEngine/test/tsconfig.json, and split ProjectTools, BrowserTestSupport & ApplicationTests"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/947b3941-4c5e-4120-9349-3796efb64faa.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/947b3941-4c5e-4120-9349-3796efb64faa.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-14T00:59:30.032Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-14T02:46:43.676Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/947b3941-4c5e-4120-9349-3796efb64faa.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/947b3941-4c5e-4120-9349-3796efb64faa.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/947b3941-4c5e-4120-9349-3796efb64faa.json"
+}

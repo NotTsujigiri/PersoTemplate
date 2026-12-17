@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e275ee4a-eeb9-4809-a076-d12c10945ba4.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e275ee4a-eeb9-4809-a076-d12c10945ba4.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459438,
+        "description": "Split `Systems/RelationalUi` into top-level `Systems/RelationalUi/Api/...` and `Systems/RelationalUi/Impl/...` (disjoint directory scope):\n\nRequirements:\n- Standard Web Components TypeScript pattern:\n  - `Systems/RelationalUi/Api/<Area>/...` owns public custom-element classes (`*Element extends LitElement` / `HTMLElement`, tag name constants, `HTMLElementTagNameMap`), public contracts/options/event types, public CSS token/style assets (`tokens.css`, `styles.css` + `.d.css.ts`), and typed contributor / check-contributor entrypoints.\n  - `Systems/RelationalUi/Impl/<Area>/...` owns private non-exported sub-elements, internal layout/math/state/rendering/capture/worker modules (`column-layout`, `splitter-system` internals, `force-layout`, `spatial-layout-worker`, `dag-rows-worker`, `web-capture` internals, parsers, internal style helpers), and all `*.test.ts` / `*.spec.ts` / `*.test-support.ts` files.\n- Preserve existing `Systems/RelationalUi/package.json` `\"exports\"` subpath keys, pointing every target to `./dist/Api/...` (and `./Api/...` for `.d.css.ts` / copied CSS assets, updating CSS copy/build references as needed) and `\"broccoli.checkContributor.entry\"` to `./dist/Api/check-contributor.js`.\n- Ensure zero `Impl/` symbol or module leaks in any emitted `dist/Api/**/*.d.ts` declaration (`package-export-boundaries` + `checkApiBoundaries` 100% green).\n- Tighten `tsconfig` `\"types\"` (separate browser UI compilation from Node-only `check-contributor`/test `tsconfig` if needed so browser UI sources do not carry unnecessary `\"types\": [\"node\"]`).\n- Verify `npm run check:types`, `RelationalUi` build, unit tests, and component browser tests.",
+        "title": "T2d: Split Systems/RelationalUi into top-level Api/ and Impl/"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e275ee4a-eeb9-4809-a076-d12c10945ba4.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e275ee4a-eeb9-4809-a076-d12c10945ba4.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-14T00:59:30.045Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-14T03:51:03.326Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e275ee4a-eeb9-4809-a076-d12c10945ba4.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e275ee4a-eeb9-4809-a076-d12c10945ba4.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e275ee4a-eeb9-4809-a076-d12c10945ba4.json"
+}

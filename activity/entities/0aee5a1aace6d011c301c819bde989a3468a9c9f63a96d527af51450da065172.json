@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/be3ffc29-e957-4033-9951-b8235341a9e6.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/be3ffc29-e957-4033-9951-b8235341a9e6.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459453,
+        "description": "toggle for gutter column info of the text editor are reset between each file change. They should not.\n\nthe line for when there is no value for depth is not needed. You can remove it.\n\ncheck column with header hidden is pretty much twice the width it needs to be to display its content.\n\nthrough the transition to table for repositories we lost the sticky row capability.\n\nmin sized repositories does not show the checks column.\n\noverall reactivy of the check view when navigating between tab and running check is terrible.\n\neven at 1s which is a big improvement compared to yesterday 15s with 1500 checks it will still take almost 30min to go through all files this checks apply to.\n\nwe probably need a x10 again ideally more.\n\ni don't see the point of this check, you can push back but in my opinion we can get ride of it.\n\nui become really unresponsive when running check(s), observed with build check.\n\nFor some unknown reason no javascript check is applied only on one file ?\n\nAlso rename it to No javascript.\n\nA significant number of our check share the same issue, with them being aplied to 1 or 2 files.\n\nremove this label shown when double clicking splitter edges\n\nProbably need a rename to \"Typescript build\", we will probably in the future have other language build check.\n\nDefault foldability should be collapsed. Right now i am forced to click this way too often because its not.\n\nif this is toggled of, new annotation once stacked should have their pin toggled off.\n\n# column is pretty much twice the width need to display its content.\n\nwhen you edit an annotation comment you don't have the option to update or restore to the previous comment as button on the bottom right where stack usually is.\n\nctrl + a instead of selecting all the item of the table select all the ui text of the whole page. Issue is not specific to this table but true for all tables.\n\nFont size for this table and repositories is a little to low while for check its a little to high. A middle ground shared by all table would do wonder.\n\nComplement post grouped task creation through the annotation system but description of the loosed task should probably contains the url of each annotation ahead of the comment so there is no inference to do to find which annotation is for which comment to access the annotation content.",
+        "title": "UI adjustments (17 items): Coverage, —…"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/be3ffc29-e957-4033-9951-b8235341a9e6.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/be3ffc29-e957-4033-9951-b8235341a9e6.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-14T11:27:07.087Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-human-user.json",
+        "updatedAt": "2026-12-14T14:26:41.550Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/be3ffc29-e957-4033-9951-b8235341a9e6.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/be3ffc29-e957-4033-9951-b8235341a9e6.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "none",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "the-sooner-the-better"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/be3ffc29-e957-4033-9951-b8235341a9e6.json"
+}

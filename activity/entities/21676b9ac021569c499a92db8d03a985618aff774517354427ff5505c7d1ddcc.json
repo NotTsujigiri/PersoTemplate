@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/36d92997-09a5-4df6-b5d4-043a631bb6a9.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/36d92997-09a5-4df6-b5d4-043a631bb6a9.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459438,
+        "description": "Split the host runtime and all 3 template systems across `TheBroccoli`, `BtrTemplate`, and `PersoTemplate` into `Api/` and `Impl/`:\n1. `TheBroccoli/Systems/DefaultTemplate` (update `\"exports\"` and `\"broccoliTemplate\"` `entry` / `sourceEntry` / `sources` to `Api/` & `Impl/`)\n2. `TheBroccoli/Systems/Application` (update `\"exports\"` including `./browser-components.json` to `Api/`)\n3. `BtrTemplate/Systems/Template` (declare `\"workspaces\": [\"Systems/Template\"]` in `BtrTemplate/package.json` with `BtrTemplate/Systems/Template/package.json` `@btr/template` + `tsconfig.json` matching `PersoTemplate`, and split `Systems/Template/Api/` + `Systems/Template/Impl/`)\n4. `PersoTemplate/Systems/PersonalTemplate` (split `Systems/PersonalTemplate/Api/` + `Systems/PersonalTemplate/Impl/`, updating `PersoTemplate/package.json` scripts & `broccoli.preview` path to `Systems/PersonalTemplate/Api/runtime.ts`)\n\nRequirements:\n- Ensure zero `Impl/` `.d.ts` leaks across all 4 packages and clean builds + `npm run check:types` across `TheBroccoli`, `BtrTemplate`, and `PersoTemplate`.",
+        "title": "T2f: Split DefaultTemplate, Application, BtrTemplate/Systems/Template, and PersoTemplate/Systems/PersonalTemplate into Api/Impl"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/36d92997-09a5-4df6-b5d4-043a631bb6a9.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/36d92997-09a5-4df6-b5d4-043a631bb6a9.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-14T00:59:30.052Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-14T06:30:18.856Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/36d92997-09a5-4df6-b5d4-043a631bb6a9.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/36d92997-09a5-4df6-b5d4-043a631bb6a9.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/36d92997-09a5-4df6-b5d4-043a631bb6a9.json"
+}

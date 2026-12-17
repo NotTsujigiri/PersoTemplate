@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/080a2e2e-67db-4f89-8f99-bd362aba1e54.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/080a2e2e-67db-4f89-8f99-bd362aba1e54.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459380,
+        "description": "Implement universal Web/DOM target capture, capture-phase Pick mode, Shadow-DOM-capable target-cropped screenshot capture, and 1:1 live/screenshot pin & highlight overlay primitives in Systems/RelationalUi:\n\n1. Universal Web/DOM target discovery & DOM traversal:\n   - Capture-phase Pick mode toggle (Alt+C and top-bar trigger) that hits disabled controls (e.g. button:disabled / input:disabled) as well as Shadow DOM / Lit elements without triggering underlying UI clicks.\n   - Right-click OperationContextMenu 'Annotate' and 'Attach element to active draft' actions, plus floating text-selection 'Annotate' + '+' multi-range accumulation pill.\n   - App-agnostic Web/DOM target descriptor: standard document pageUrl, unambiguous CSS selector path, viewport bounds (x, y, width, height) & viewport size, optional text quote/ranges, and optional separate link/entityRef (from a[href] or host data-entity-url, never replacing or concatenated onto the CSS selector).\n   - 4-way DOM neighbor stepping: parent (↑), first element child (↓), previous element sibling (←), next element sibling (→).\n2. Fast, accurate Shadow-DOM target screenshot crop (Systems/RelationalUi/AnnotationCapture/capture.ts):\n   - Reuse a warm headless Chromium instance (with network aborted and credentials/password fields redacted) and serialize open Shadow DOM roots (getHTML({ serializableShadowRoots: true }) + adopted stylesheets) so Lit components (DataTableElement cells, SpinboxElement, IconButton, etc.) render their text and borders faithfully.\n   - Crop around the target element bounds with padding (ensuring the full target width/height + top-right anchor fit without asymmetric clamping) and preserve workbench.ts's relational-annotation-request preview PNG hook.\n3. Canonical teardrop pin badge & tagless highlight overlay:\n   - Remove any permanent green text label tag above target highlight boxes — render only the clean highlight border/fill (.target-highlight-box) + numbered teardrop pin badge.\n   - Compute pin anchor at the exact same target top-right point and CSS transform (translate(-50%, -50%)) on the live page and as normalized pointerPct inside the screenshot crop & zoom dialog so page and screenshot badge placement match 1:1.\n   - Respect per-draft pinVisible (hiding BOTH pin badge AND target border highlight when false) and hide all pins/highlights whenever the docked Drafts pane is collapsed.",
+        "title": "A1: Universal Web/DOM capture, capture-phase Pick mode, Shadow-DOM screenshot crop & 1:1 pin/highlight overlay"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/080a2e2e-67db-4f89-8f99-bd362aba1e54.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/080a2e2e-67db-4f89-8f99-bd362aba1e54.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-12T01:20:55.582Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-12T02:11:31.752Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/080a2e2e-67db-4f89-8f99-bd362aba1e54.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/080a2e2e-67db-4f89-8f99-bd362aba1e54.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "now"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/080a2e2e-67db-4f89-8f99-bd362aba1e54.json"
+}

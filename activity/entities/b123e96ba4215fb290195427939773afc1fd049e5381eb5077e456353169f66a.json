@@ -1,0 +1,60 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/00cc8ca0-285a-47e7-9c9e-211f83f18e99.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/00cc8ca0-285a-47e7-9c9e-211f83f18e99.json#planning%3Aannotation",
+      "properties": {
+        "comment": "through the transition to table for repositories we lost the sticky row capability.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "ariaLabel": "Sort by Item",
+            "bounds": {
+              "height": 21.850000381469727,
+              "width": 261,
+              "x": 81,
+              "y": 73.875
+            },
+            "classes": [
+              "dt-heading-label"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 317,
+              "x": 53,
+              "y": 49
+            },
+            "id": "02ed8d58-fe8a-4dfd-92ac-ab68f5fb36e6",
+            "kind": "html",
+            "label": "Sort by Item",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&area=repositories",
+            "pointerPct": {
+              "x": 56.90852505175473,
+              "y": 59.1666751437717
+            },
+            "screenshot": {
+              "hash": "40eb2fd6b444c2289113438f92f61cafda608bcc526c894e7a8a023bef91f0f3",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/40eb2fd6b444c2289113438f92f61cafda608bcc526c894e7a8a023bef91f0f3",
+              "mime": "image/png",
+              "size": 4158
+            },
+            "selector": "div.view-content.checks-tree > relational-ui-data-table.dt-table > div.dt-headers > div.dt-band > relational-ui-column-heading.dt-heading:nth-of-type(2) > button.dt-heading-label:nth-of-type(1)",
+            "spaceId": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 58.390813951748086,
+              "y": 81.12130798197892
+            },
+            "textExcerpt": "Item↑2",
+            "viewport": {
+              "height": 818,
+              "width": 1087
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/00cc8ca0-285a-47e7-9c9e-211f83f18e99.json"
+}

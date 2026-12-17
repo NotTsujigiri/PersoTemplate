@@ -1,1 +1,299 @@
-{"components":[{"entityId":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/014b3a5b-e1f6-43ca-9436-2e223ed7f16b.json","id":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/014b3a5b-e1f6-43ca-9436-2e223ed7f16b.json#planning%3Aidentity","properties":{"context":"99a62c14-535f-4d9a-9ab2-642ed280b795","createdRevision":2283,"description":"Human milestone review (`human:user`, blocking `1c32628c`) covering the end-to-end `@broccoli/relational-engine` blackbox testing, coverage, and debugger workflow on `TheBroccoli` (`4f205bf9`):\n\n1. **Exemplar Blackbox API Test & Delta Recording (`1a046091`, `77ff9da2`):** Inspect the BlackboxTesting delta-only recording framework, Input bush <-> code navigation, and `@broccoli/relational-engine` API test (`Systems/Depth0/RelationalEngine` `test:api`).\n2. **Per-Test-Subexpression Coverage (`4a00af3c`):** Inspect expression-mode highlighting and sub-expression coverage navigation in `TextEditor`.\n3. **Integrated Check Debugger UI (`df5fccfc`, `264905f6`, `17e6cd09`):** Inspect breakpoints (enlarged gutter circle + centered paused arrow), `Run` gating while debugging, `F5`/`F10`/`F11`/`Shift+F11`/Stop controls, navigable call stack, and expandable `Locals` tree.\n4. **Bidirectional Coverage & Smart Coverage Goals (`50e371ae`):** Inspect production-file coverage overlay (`production <-> checks` navigation), File -> System -> Repository `% line`/`% block` rollups, and the `(depth, dependents)` `Coverage goals` check (`npm run check:coverage`) breakdown before scaling out the remaining `RelationalEngine` blackbox API checks (`1c32628c`).","title":"Review RelationalEngine API check, Blackbox Testing, bidirectional coverage, and Debugger UI"},"typeId":"planning:identity"},{"entityId":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/014b3a5b-e1f6-43ca-9436-2e223ed7f16b.json","id":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/014b3a5b-e1f6-43ca-9436-2e223ed7f16b.json#provenance","properties":{"createdAt":"2026-12-02T18:08:43.588Z","createdBy":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json","updatedAt":"2026-12-03T11:17:22.377Z","updatedBy":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"},"typeId":"provenance"},{"entityId":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/014b3a5b-e1f6-43ca-9436-2e223ed7f16b.json","id":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/014b3a5b-e1f6-43ca-9436-2e223ed7f16b.json#planning%3Atask","properties":{"placement":"blocked","purpose":"review","review":{"outcomes":{},"reviewers":[{"actorId":"human:user","required":true}],"runnables":[],"status":"submitted","target":{"entities":{"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/17e6cd09-3aed-4838-b683-65a9864e8411.json":{"components":[{"entityId":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/17e6cd09-3aed-4838-b683-65a9864e8411.json","id":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/17e6cd09-3aed-4838-b683-65a9864e8411.json#planning%3Aidentity","properties":{"context":"99a62c14-535f-4d9a-9ab2-642ed280b795","createdRevision":2328,"description":"## User feedback on `264905f6` (`5b4a42c1`, 2026-12-03)\n1. **Center paused arrow inside the breakpoint circle:**\n   - Currently `.paused-arrow` juts out to the right of `.breakpoint-dot`. Place the paused arrow **inside** the breakpoint circle and center it horizontally (`Systems/Depth3/RelationalUi/Depth5/TextEditor/index.ts`, `styles.ts`).\n2. **Disable `Run this check` while debugging:**\n   - In `Check result tools` (`button[aria-label=\"Run this check\"]` in `Systems/Depth4/SystemEngineering/Depth1/Browser/check-result-view.ts` / `repositories-view.ts`), disable `Run this check` whenever an active debug session is running/paused for that check.\n\n## Done (`45298d2d`)\n- Centered `.paused-arrow` horizontally and vertically inside the `(9, 9)` `.breakpoint-dot` ring (`Systems/Depth3/RelationalUi/Depth5/TextEditor/index.ts`, `styles.ts`), removing `.paused-arrow-halo` so both enabled (`r=7.4`) and disabled (`r=6.4`) circles remain intact.\n- Updated `CheckDebuggerController` (`isDebuggingCheck`, immediate `startingCheckId` toolbar sync, `broccoli-checks-changed` listener with snapshot deduplication) and `check-result-view.ts` so `Run this check` disables immediately while debugging that check and restores when exited/stopped.\n- Verified via `breakpoints.test.ts` (3/3), `check-debugger-view.test.ts` (2/2), `@broccoli/relational-ui-contributor` (338/338), and dark/light Playwright screenshots in `check-coverage-and-debugger-ui.spec.ts` (1/1).","title":"Center Debugger paused arrow inside breakpoint circle and disable Run while debugging"},"typeId":"planning:identity"},{"entityId":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/17e6cd09-3aed-4838-b683-65a9864e8411.json","id":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/17e6cd09-3aed-4838-b683-65a9864e8411.json#provenance","properties":{"createdAt":"2026-12-03T02:16:35.764Z","createdBy":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json","updatedAt":"2026-12-03T08:21:18.683Z","updatedBy":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"},"typeId":"provenance"},{"entityId":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/17e6cd09-3aed-4838-b683-65a9864e8411.json","id":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/17e6cd09-3aed-4838-b683-65a9864e8411.json#planning%3Atask","properties":{"placement":"completed","purpose":"development","stage":"implementation","urgency":"whenever","estimatedValue":"low","estimatedLeverage":"low"},"typeId":"planning:task"}],"id":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/17e6cd09-3aed-4838-b683-65a9864e8411.json"},"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1a046091-46cb-4f5e-94a1-434b34d910ac.json":{"components":[{"entityId":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1a046091-46cb-4f5e-94a1-434b34d910ac.json","id":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1a046091-46cb-4f5e-94a1-434b34d910ac.json#planning%3Aidentity","properties":{"context":"99a62c14-535f-4d9a-9ab2-642ed280b795","createdRevision":2324,"description":"## Agreed architecture from review of `77ff9da2` (2026-12-03)\nMove all recording, persistence, snapshot comparison, and output presentation out of test bodies into a dedicated **Blackbox Testing** system built on `RelationalEngine` + `RelationalUi` (zero `@broccoli/project-tools` dependency; `BrowserTestSupport` layers on top of it):\n\n1. **Pure-stimulus test bodies (`Systems/Depth0/RelationalEngine/test/engine-lifecycle-and-exchange.test.ts`):**\n   - Keep single-system blackbox API tests co-located in `Systems/Depth0/RelationalEngine/test/` (`devDependencies` + `tsconfig.tests.json` DAG, without affecting `Depth0` production depth).\n   - Test body owns ONLY fixture setup and simulated API calls — zero `fs` reads/writes, zero `encodeResultAttachment`, zero `assert.deepEqual`, zero hand-written step descriptions or duplicated `stimulus` objects.\n2. **Delta-only persistence & Input bush <-> code navigation:**\n   - Persist ONLY `(input step reference + serializable runtime args, return/error, state delta)` on disk — never repeat unchanged state across steps; reconstruct full world state at Step `k` in memory by folding `delta[0..k]` on demand.\n   - Map each item in the **Input bush** (`DataTable` / `Bush`) directly to its **sub-line call/expression span (and call stack for loops/helpers) in the test body** so clicking an input highlights/navigates `TextEditor` to the exact test code, with best-effort capture of serializable runtime argument values.\n3. **Domain SUT Adapter (`RelationalEngine` adapter) & extensible Output UI via `ViewDiscovery`:**\n   - Exposing recordable I/O and domain views belongs to a per-SUT adapter (not the generic testing core).\n   - Build the `RelationalEngine` SUT adapter emitting recorded step deltas and reconstructed step states as typed `RelationalEngine` entities/components so existing `RelationalUi` views (`EntityEditorElement`, `GraphEditorElement`, delta/diff view, with raw JSON only as fallback) inspect outputs automatically via `ViewDiscovery`.\n\n## Done (`fb16ad7a`)\n- Created `Systems/Depth1/BlackboxTesting` (`@broccoli/blackbox-testing`, runtime dependency only on `@broccoli/relational-engine`) with delta-only trace recording/folding (`fold(initialState, delta[0..k]) === fullState(k)`), AST + V8 call-stack span capture (synchronized with `node-subexpression-coverage.ts` via `AsyncLocalStorage`), self-contained check evidence protocol, generic `BlackboxSession`, and `RelationalEngine` domain adapter (`relationalEngineStateCodec`, `projectEngineWorldStep`, `runRelationalEngineBlackboxTest`).\n- Rewrote `Systems/Depth0/RelationalEngine/test/engine-lifecycle-and-exchange.test.ts` as a pure-stimulus blackbox spec (`@broccoli/blackbox-testing` in `devDependencies`, keeping `RelationalEngine` at `Depth0`) with delta-only baseline `lifecycle-and-exchange.json` and tightened `scripts/check-engine-boundaries.ts` + `Systems/Depth0/ProjectTools/owned-builds.ts`.\n- Added `Trace` (`check-blackbox-view.ts` + `check-result-view.ts`) pairing a hierarchical `DataTableElement` Input bush (`<->` `TextEditorElement` Expression-mode call-span navigation) with `createViewDiscovery`-driven `Delta`, `Entity editor`, `Graph` (`DependencyGraphElement`), and `JSON` output views, verified in dark & light themes via `blackbox-testing-ui.spec.ts`.","title":"Build Blackbox Testing system with delta-only recording, Input bush <-> code navigation, and RelationalEngine adapter"},"typeId":"planning:identity"},{"entityId":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1a046091-46cb-4f5e-94a1-434b34d910ac.json","id":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1a046091-46cb-4f5e-94a1-434b34d910ac.json#provenance","properties":{"createdAt":"2026-12-03T01:17:06.087Z","createdBy":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json","updatedAt":"2026-12-03T04:25:01.531Z","updatedBy":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"},"typeId":"provenance"},{"entityId":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1a046091-46cb-4f5e-94a1-434b34d910ac.json","id":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1a046091-46cb-4f5e-94a1-434b34d910ac.json#planning%3Atask","properties":{"placement":"completed","purpose":"development","stage":"implementation","urgency":"asap","estimatedValue":"high","estimatedLeverage":"high"},"typeId":"planning:task"}],"id":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1a046091-46cb-4f5e-94a1-434b34d910ac.json"},"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/264905f6-bff7-49ea-a749-44ddbfcd7539.json":{"components":[{"entityId":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/264905f6-bff7-49ea-a749-44ddbfcd7539.json","id":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/264905f6-bff7-49ea-a749-44ddbfcd7539.json#planning%3Aidentity","properties":{"context":"99a62c14-535f-4d9a-9ab2-642ed280b795","createdRevision":2324,"description":"## User review feedback on `df5fccfc` (2026-12-03)\n> \"debugger i think the only remark i remember is that i don't like the readability of the cursor pointing where we currently at when debugging and the breaking circle size feel like there is margin we could reduce to make the circle itself bigger.\"\n\n## Scope (`Systems/Depth3/RelationalUi/Depth5/TextEditor/styles.ts:74-86`, `index.ts`)\n1. **Enlarge gutter breakpoint circle:** Reduce wasted inner margin around `.breakpoint-dot` inside `.text-editor-breakpoint-rail` so the breakpoint circle fills the gutter cleanly and is immediately legible in both `enabled` (solid) and `disabled` (hollow ring) states.\n2. **Make paused-execution cursor clearly readable:** Redesign the paused-line gutter indicator (`.paused-arrow` + paused line highlight in both Text and Expression modes) so the current execution pointer stands out unmistakably even when stopped directly on an enabled breakpoint dot.\n3. Verify visually via deterministic Playwright screenshots in both Text and Expression modes.\n\n## Done\n\nIntegrated onto `master` at commit `5b4a42c1` (`5b4a42c1d3f7aeb655a9b07074e13d139754a225`):\n- Enlarged `.text-editor-breakpoint-rail` to `20px` (`<svg viewBox=\"0 0 18 18\">`) and enlarged `.breakpoint-dot` from `r=\"4.6\"` (`~8px` diameter) to `r=\"7.4\"` (`14.8px` diameter) for enabled/hover states and `r=\"6.4\"` with `stroke-width: 2` for disabled hollow rings in saturated crimson (`light-dark(#c82828, #e5484d)`).\n- Replaced the tiny stubby paused marker with a bold stemmed right-pointing golden SVG execution arrow (`paint-order: stroke fill` dark contour + `.paused-arrow-halo` moat when paused on a breakpoint so the solid circle's left crescent and arcs remain clearly visible alongside the arrow) plus active sub-expression column highlighting (`[data-paused-token=\"true\"]`) across both Text and Expression modes in dark and light themes.\n- Verified across 12 dark/light Playwright screenshots in `check-coverage-and-debugger-ui.spec.ts` and `337/337` `RelationalUi` unit tests.","title":"Improve Debugger paused-execution cursor readability and enlarge gutter breakpoint circle"},"typeId":"planning:identity"},{"entityId":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/264905f6-bff7-49ea-a749-44ddbfcd7539.json","id":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/264905f6-bff7-49ea-a749-44ddbfcd7539.json#provenance","properties":{"createdAt":"2026-12-03T01:17:06.086Z","createdBy":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json","updatedAt":"2026-12-03T01:58:33.064Z","updatedBy":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"},"typeId":"provenance"},{"entityId":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/264905f6-bff7-49ea-a749-44ddbfcd7539.json","id":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/264905f6-bff7-49ea-a749-44ddbfcd7539.json#planning%3Atask","properties":{"placement":"completed","purpose":"development","stage":"implementation","urgency":"the-sooner-the-better","estimatedValue":"medium","estimatedLeverage":"low"},"typeId":"planning:task"}],"id":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/264905f6-bff7-49ea-a749-44ddbfcd7539.json"},"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4a00af3c-415b-4fa0-b876-6926f6c2c195.json":{"components":[{"entityId":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4a00af3c-415b-4fa0-b876-6926f6c2c195.json","id":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4a00af3c-415b-4fa0-b876-6926f6c2c195.json#planning%3Aidentity","properties":{"context":"99a62c14-535f-4d9a-9ab2-642ed280b795","createdRevision":2150,"description":"Enable selecting any expression or sub-expression inside a test body (leveraging `TextEditor` expression mode) after running a check, and viewing/navigating the exact code ranges covered by evaluating that specific expression/sub-expression (via V8 `node:inspector` `Profiler` precise coverage + source-map/AST projection).","title":"Add per-test-subexpression coverage inspection and navigation via TextEditor expression mode"},"typeId":"planning:identity"},{"entityId":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4a00af3c-415b-4fa0-b876-6926f6c2c195.json","id":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4a00af3c-415b-4fa0-b876-6926f6c2c195.json#provenance","properties":{"createdAt":"2026-12-01T02:46:43.197Z","createdBy":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json","updatedAt":"2026-12-01T06:50:22.796Z","updatedBy":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"},"typeId":"provenance"},{"entityId":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4a00af3c-415b-4fa0-b876-6926f6c2c195.json","id":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4a00af3c-415b-4fa0-b876-6926f6c2c195.json#planning%3Atask","properties":{"placement":"completed","purpose":"development","stage":"implementation","urgency":"asap","estimatedValue":"high","estimatedLeverage":"high"},"typeId":"planning:task"}],"id":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4a00af3c-415b-4fa0-b876-6926f6c2c195.json"},"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/50e371ae-e4a2-41f5-8672-8f9ee8cb4793.json":{"components":[{"entityId":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/50e371ae-e4a2-41f5-8672-8f9ee8cb4793.json","id":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/50e371ae-e4a2-41f5-8672-8f9ee8cb4793.json#planning%3Aidentity","properties":{"context":"99a62c14-535f-4d9a-9ab2-642ed280b795","createdRevision":2324,"description":"## Agreed architecture from review of `4a00af3c` (2026-12-03)\nExpand check coverage from one-way single-run `test -> production` into a bidirectional workspace coverage system with multi-level stats and smart `(depth, dependents)` `% line` + `% block` goal checks (no overrides for V1):\n\n1. **Bidirectional coverage (`Test sub-expression <-> Production source range`):**\n   - Index V8 precise block coverage across check runs (keyed by source hash so stale coverage is explicit).\n   - In `TextEditor` on any **production** source file, support toggling a coverage overlay (covered vs. uncovered lines/blocks) and inspecting **which check(s) / test sub-expressions cover a clicked production line/range** with 1-click navigation back to the test code.\n2. **Multi-level `% line` and `% block` roll-up stats:**\n   - Compute and surface both **`% line`** and **`% executable block/branch`** coverage at **File -> System (`DepthN`) -> Repository** granularity in `Repositories`.\n3. **Smart `(depth, dependents)` Coverage Goal Check (no overrides in V1):**\n   - Deterministic workspace check evaluating each system's `% line` and `% block` coverage against thresholds computed from `d = systemDepth` and `f = transitiveDependentSystems`:\n     - `lineGoal = clamp(round(75 - 4 * d + 5 * log2(1 + f)), 60, 95)`\n     - `blockGoal = clamp(round(68 - 4 * d + 5 * log2(1 + f)), 50, 90)`\n4. **Full UI visibility of formula, intermediate values, and per-system results (`ui-antipatterns`):**\n   - Expose the **formula** (sourced from its authoritative definition/ contextual help), **intermediate inputs per system** (`d = depth`, `f = transitiveDependentSystems` + which systems depend on it, unclamped vs. clamped terms), **computed targets** (`lineGoal %`, `blockGoal %`), and **actual coverage** (`covered / total` + `% line` and `% block`, pass/gap) directly in the UI — both in the Coverage Goal check's structured `DataTable` / `EntityEditor` breakdown for every system and when inspecting a system in `Repositories`.\n\n## Done (`4f205bf9`)\n- Indexed V8 precise block coverage (`coverage-index.ts`, `ts-executable-coverage.ts`, `v8-coverage-shared.ts`) with source-hash staleness tracking and bidirectional `production <-> checks` navigation (`production-coverage-view.ts`, `TextEditor` coverage overlay in `Systems/Depth3/RelationalUi/Depth5/TextEditor/`).\n- Surfaced File -> System (`DepthN`) -> Repository `% line` and `% block` rollups in `Repositories`, plus deterministic `(depth, transitiveDependents)` coverage goal check `check:coverage` (`coverage-goals.ts`, `check-coverage-goals.ts`, `coverage-goals-view.ts`) exposing formula, inputs, unclamped/clamped terms, targets, and gaps.\n- Verified on `4f205bf9` (plus `npm run build`, `@broccoli/relational-engine` `test:unit`/`test:api`, `@broccoli/relational-ui-contributor` / `@broccoli/default-template` / `SystemEngineering` focused unit tests, `PersoTemplate` type/tsc builds, and `bidirectional-coverage-and-goals-ui.spec.ts` + `repository-file-deeplink-ui.spec.ts` in Playwright).","title":"Add bidirectional coverage (production <-> checks), file/system/repo stats, and smart (depth, dependents) % line & % block check"},"typeId":"planning:identity"},{"entityId":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/50e371ae-e4a2-41f5-8672-8f9ee8cb4793.json","id":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/50e371ae-e4a2-41f5-8672-8f9ee8cb4793.json#provenance","properties":{"createdAt":"2026-12-03T01:17:06.089Z","createdBy":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json","updatedAt":"2026-12-03T11:16:55.320Z","updatedBy":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"},"typeId":"provenance"},{"entityId":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/50e371ae-e4a2-41f5-8672-8f9ee8cb4793.json","id":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/50e371ae-e4a2-41f5-8672-8f9ee8cb4793.json#planning%3Atask","properties":{"placement":"completed","purpose":"development","stage":"implementation","urgency":"asap","estimatedValue":"high","estimatedLeverage":"high"},"typeId":"planning:task"}],"id":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/50e371ae-e4a2-41f5-8672-8f9ee8cb4793.json"},"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/df5fccfc-57d3-4289-90ce-597bd3d7bbc1.json":{"components":[{"entityId":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/df5fccfc-57d3-4289-90ce-597bd3d7bbc1.json","id":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/df5fccfc-57d3-4289-90ce-597bd3d7bbc1.json#planning%3Aidentity","properties":{"context":"99a62c14-535f-4d9a-9ab2-642ed280b795","createdRevision":2150,"description":"Add an integrated Debugger UI in Broccoli to debug checks/tests interactively (backed by `node:inspector` `Debugger` and `Runtime` domains):\n- Breakpoints: add/remove/toggle breakpoints directly from the left rail (gutter) in `TextEditor`, plus a flat breakpoint list supporting enable, disable, remove, and click-to-navigate.\n- Execution controls: classical debugger keyboard shortcuts (`F5` Continue, `F10` Step Over, `F11` Step Into, `Shift+F11` Step Out, `Shift+F5` Stop) paired with matching icon buttons.\n- Call stack: navigable call-stack list when paused; selecting a frame navigates `TextEditor` to that frame's source location and updates `Locals`.\n- `Locals` variable inspector: expandable tree (\"bush\") inspecting local/scope variables and nested object/array properties for the selected call-stack frame.\n\n## Done (2026-12-01, commit `78a2bcd9`)\n- Added `debug`, `debug-continue`, `debug-step-over`, `debug-step-into`, and `debug-step-out` icons in `@broccoli/relational-ui-contributor` and optional left-rail breakpoints + paused-line marker/highlight in `TextEditorElement` (both Text and Expression modes).\n- Added `CheckDebugManager`, RFC6455 loopback V8 Inspector client, and bidirectional `.ts` ↔ `dist/*.js` `SourceMap` mapping in `@broccoli/system-engineering-contributor`, plus `checks:debug-*` operations and reactive invalidations in `@broccoli/engineering-harness-contributor`.\n- Composed the 3-pane `Debugger` view (`Breakpoints` flat list, navigable `Call stack`, and `Locals` `BushElement` tree) + toolbar controls in `check-debugger-view.ts` and `check-result-view.ts`.","title":"Add Broccoli check Debugger UI (breakpoints, F5/F10/F11 controls, navigable call stack, and Locals tree)"},"typeId":"planning:identity"},{"entityId":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/df5fccfc-57d3-4289-90ce-597bd3d7bbc1.json","id":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/df5fccfc-57d3-4289-90ce-597bd3d7bbc1.json#provenance","properties":{"createdAt":"2026-12-01T02:46:43.199Z","createdBy":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json","updatedAt":"2026-12-01T07:57:49.776Z","updatedBy":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"},"typeId":"provenance"},{"entityId":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/df5fccfc-57d3-4289-90ce-597bd3d7bbc1.json","id":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/df5fccfc-57d3-4289-90ce-597bd3d7bbc1.json#planning%3Atask","properties":{"placement":"completed","purpose":"development","stage":"implementation","urgency":"asap","estimatedValue":"high","estimatedLeverage":"high"},"typeId":"planning:task"}],"id":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/df5fccfc-57d3-4289-90ce-597bd3d7bbc1.json"}},"revision":2343,"sessions":[],"submittedAt":"2026-12-03T11:17:22.331Z"}},"sessionIds":[],"stage":"review","urgency":"now","estimatedValue":"high","estimatedLeverage":"none"},"typeId":"planning:task"}],"id":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/014b3a5b-e1f6-43ca-9436-2e223ed7f16b.json"}
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/014b3a5b-e1f6-43ca-9436-2e223ed7f16b.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/014b3a5b-e1f6-43ca-9436-2e223ed7f16b.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 2283,
+        "description": "Human milestone review (`human:user`, blocking `1c32628c`) covering the end-to-end `@broccoli/relational-engine` blackbox testing, coverage, and debugger workflow on `TheBroccoli` (`4f205bf9`):\n\n1. **Exemplar Blackbox API Test & Delta Recording (`1a046091`, `77ff9da2`):** Inspect the BlackboxTesting delta-only recording framework, Input bush <-> code navigation, and `@broccoli/relational-engine` API test (`Systems/Depth0/RelationalEngine` `test:api`).\n2. **Per-Test-Subexpression Coverage (`4a00af3c`):** Inspect expression-mode highlighting and sub-expression coverage navigation in `TextEditor`.\n3. **Integrated Check Debugger UI (`df5fccfc`, `264905f6`, `17e6cd09`):** Inspect breakpoints (enlarged gutter circle + centered paused arrow), `Run` gating while debugging, `F5`/`F10`/`F11`/`Shift+F11`/Stop controls, navigable call stack, and expandable `Locals` tree.\n4. **Bidirectional Coverage & Smart Coverage Goals (`50e371ae`):** Inspect production-file coverage overlay (`production <-> checks` navigation), File -> System -> Repository `% line`/`% block` rollups, and the `(depth, dependents)` `Coverage goals` check (`npm run check:coverage`) breakdown before scaling out the remaining `RelationalEngine` blackbox API checks (`1c32628c`).",
+        "title": "Review RelationalEngine API check, Blackbox Testing, bidirectional coverage, and Debugger UI"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/014b3a5b-e1f6-43ca-9436-2e223ed7f16b.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/014b3a5b-e1f6-43ca-9436-2e223ed7f16b.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-02T18:08:43.588Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-16T19:51:05.000Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-human-user.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/014b3a5b-e1f6-43ca-9436-2e223ed7f16b.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/014b3a5b-e1f6-43ca-9436-2e223ed7f16b.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "none",
+        "estimatedValue": "high",
+        "placement": "abandoned",
+        "purpose": "review",
+        "review": {
+          "outcomes": {},
+          "reviewers": [
+            {
+              "actorId": "human:user",
+              "required": true
+            }
+          ],
+          "runnables": [],
+          "status": "abandoned",
+          "target": {
+            "entities": {
+              "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/17e6cd09-3aed-4838-b683-65a9864e8411.json": {
+                "components": [
+                  {
+                    "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/17e6cd09-3aed-4838-b683-65a9864e8411.json",
+                    "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/17e6cd09-3aed-4838-b683-65a9864e8411.json#planning%3Aidentity",
+                    "properties": {
+                      "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+                      "createdRevision": 2328,
+                      "description": "## User feedback on `264905f6` (`5b4a42c1`, 2026-12-03)\n1. **Center paused arrow inside the breakpoint circle:**\n   - Currently `.paused-arrow` juts out to the right of `.breakpoint-dot`. Place the paused arrow **inside** the breakpoint circle and center it horizontally (`Systems/Depth3/RelationalUi/Depth5/TextEditor/index.ts`, `styles.ts`).\n2. **Disable `Run this check` while debugging:**\n   - In `Check result tools` (`button[aria-label=\"Run this check\"]` in `Systems/Depth4/SystemEngineering/Depth1/Browser/check-result-view.ts` / `repositories-view.ts`), disable `Run this check` whenever an active debug session is running/paused for that check.\n\n## Done (`45298d2d`)\n- Centered `.paused-arrow` horizontally and vertically inside the `(9, 9)` `.breakpoint-dot` ring (`Systems/Depth3/RelationalUi/Depth5/TextEditor/index.ts`, `styles.ts`), removing `.paused-arrow-halo` so both enabled (`r=7.4`) and disabled (`r=6.4`) circles remain intact.\n- Updated `CheckDebuggerController` (`isDebuggingCheck`, immediate `startingCheckId` toolbar sync, `broccoli-checks-changed` listener with snapshot deduplication) and `check-result-view.ts` so `Run this check` disables immediately while debugging that check and restores when exited/stopped.\n- Verified via `breakpoints.test.ts` (3/3), `check-debugger-view.test.ts` (2/2), `@broccoli/relational-ui-contributor` (338/338), and dark/light Playwright screenshots in `check-coverage-and-debugger-ui.spec.ts` (1/1).",
+                      "title": "Center Debugger paused arrow inside breakpoint circle and disable Run while debugging"
+                    },
+                    "typeId": "planning:identity"
+                  },
+                  {
+                    "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/17e6cd09-3aed-4838-b683-65a9864e8411.json",
+                    "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/17e6cd09-3aed-4838-b683-65a9864e8411.json#provenance",
+                    "properties": {
+                      "createdAt": "2026-12-03T02:16:35.764Z",
+                      "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+                      "updatedAt": "2026-12-03T08:21:18.683Z",
+                      "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+                    },
+                    "typeId": "provenance"
+                  },
+                  {
+                    "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/17e6cd09-3aed-4838-b683-65a9864e8411.json",
+                    "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/17e6cd09-3aed-4838-b683-65a9864e8411.json#planning%3Atask",
+                    "properties": {
+                      "estimatedLeverage": "low",
+                      "estimatedValue": "low",
+                      "placement": "completed",
+                      "purpose": "development",
+                      "stage": "implementation",
+                      "urgency": "whenever"
+                    },
+                    "typeId": "planning:task"
+                  }
+                ],
+                "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/17e6cd09-3aed-4838-b683-65a9864e8411.json"
+              },
+              "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1a046091-46cb-4f5e-94a1-434b34d910ac.json": {
+                "components": [
+                  {
+                    "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1a046091-46cb-4f5e-94a1-434b34d910ac.json",
+                    "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1a046091-46cb-4f5e-94a1-434b34d910ac.json#planning%3Aidentity",
+                    "properties": {
+                      "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+                      "createdRevision": 2324,
+                      "description": "## Agreed architecture from review of `77ff9da2` (2026-12-03)\nMove all recording, persistence, snapshot comparison, and output presentation out of test bodies into a dedicated **Blackbox Testing** system built on `RelationalEngine` + `RelationalUi` (zero `@broccoli/project-tools` dependency; `BrowserTestSupport` layers on top of it):\n\n1. **Pure-stimulus test bodies (`Systems/Depth0/RelationalEngine/test/engine-lifecycle-and-exchange.test.ts`):**\n   - Keep single-system blackbox API tests co-located in `Systems/Depth0/RelationalEngine/test/` (`devDependencies` + `tsconfig.tests.json` DAG, without affecting `Depth0` production depth).\n   - Test body owns ONLY fixture setup and simulated API calls — zero `fs` reads/writes, zero `encodeResultAttachment`, zero `assert.deepEqual`, zero hand-written step descriptions or duplicated `stimulus` objects.\n2. **Delta-only persistence & Input bush <-> code navigation:**\n   - Persist ONLY `(input step reference + serializable runtime args, return/error, state delta)` on disk — never repeat unchanged state across steps; reconstruct full world state at Step `k` in memory by folding `delta[0..k]` on demand.\n   - Map each item in the **Input bush** (`DataTable` / `Bush`) directly to its **sub-line call/expression span (and call stack for loops/helpers) in the test body** so clicking an input highlights/navigates `TextEditor` to the exact test code, with best-effort capture of serializable runtime argument values.\n3. **Domain SUT Adapter (`RelationalEngine` adapter) & extensible Output UI via `ViewDiscovery`:**\n   - Exposing recordable I/O and domain views belongs to a per-SUT adapter (not the generic testing core).\n   - Build the `RelationalEngine` SUT adapter emitting recorded step deltas and reconstructed step states as typed `RelationalEngine` entities/components so existing `RelationalUi` views (`EntityEditorElement`, `GraphEditorElement`, delta/diff view, with raw JSON only as fallback) inspect outputs automatically via `ViewDiscovery`.\n\n## Done (`fb16ad7a`)\n- Created `Systems/Depth1/BlackboxTesting` (`@broccoli/blackbox-testing`, runtime dependency only on `@broccoli/relational-engine`) with delta-only trace recording/folding (`fold(initialState, delta[0..k]) === fullState(k)`), AST + V8 call-stack span capture (synchronized with `node-subexpression-coverage.ts` via `AsyncLocalStorage`), self-contained check evidence protocol, generic `BlackboxSession`, and `RelationalEngine` domain adapter (`relationalEngineStateCodec`, `projectEngineWorldStep`, `runRelationalEngineBlackboxTest`).\n- Rewrote `Systems/Depth0/RelationalEngine/test/engine-lifecycle-and-exchange.test.ts` as a pure-stimulus blackbox spec (`@broccoli/blackbox-testing` in `devDependencies`, keeping `RelationalEngine` at `Depth0`) with delta-only baseline `lifecycle-and-exchange.json` and tightened `scripts/check-engine-boundaries.ts` + `Systems/Depth0/ProjectTools/owned-builds.ts`.\n- Added `Trace` (`check-blackbox-view.ts` + `check-result-view.ts`) pairing a hierarchical `DataTableElement` Input bush (`<->` `TextEditorElement` Expression-mode call-span navigation) with `createViewDiscovery`-driven `Delta`, `Entity editor`, `Graph` (`DependencyGraphElement`), and `JSON` output views, verified in dark & light themes via `blackbox-testing-ui.spec.ts`.",
+                      "title": "Build Blackbox Testing system with delta-only recording, Input bush <-> code navigation, and RelationalEngine adapter"
+                    },
+                    "typeId": "planning:identity"
+                  },
+                  {
+                    "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1a046091-46cb-4f5e-94a1-434b34d910ac.json",
+                    "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1a046091-46cb-4f5e-94a1-434b34d910ac.json#provenance",
+                    "properties": {
+                      "createdAt": "2026-12-03T01:17:06.087Z",
+                      "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+                      "updatedAt": "2026-12-03T04:25:01.531Z",
+                      "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+                    },
+                    "typeId": "provenance"
+                  },
+                  {
+                    "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1a046091-46cb-4f5e-94a1-434b34d910ac.json",
+                    "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1a046091-46cb-4f5e-94a1-434b34d910ac.json#planning%3Atask",
+                    "properties": {
+                      "estimatedLeverage": "high",
+                      "estimatedValue": "high",
+                      "placement": "completed",
+                      "purpose": "development",
+                      "stage": "implementation",
+                      "urgency": "asap"
+                    },
+                    "typeId": "planning:task"
+                  }
+                ],
+                "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1a046091-46cb-4f5e-94a1-434b34d910ac.json"
+              },
+              "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/264905f6-bff7-49ea-a749-44ddbfcd7539.json": {
+                "components": [
+                  {
+                    "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/264905f6-bff7-49ea-a749-44ddbfcd7539.json",
+                    "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/264905f6-bff7-49ea-a749-44ddbfcd7539.json#planning%3Aidentity",
+                    "properties": {
+                      "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+                      "createdRevision": 2324,
+                      "description": "## User review feedback on `df5fccfc` (2026-12-03)\n> \"debugger i think the only remark i remember is that i don't like the readability of the cursor pointing where we currently at when debugging and the breaking circle size feel like there is margin we could reduce to make the circle itself bigger.\"\n\n## Scope (`Systems/Depth3/RelationalUi/Depth5/TextEditor/styles.ts:74-86`, `index.ts`)\n1. **Enlarge gutter breakpoint circle:** Reduce wasted inner margin around `.breakpoint-dot` inside `.text-editor-breakpoint-rail` so the breakpoint circle fills the gutter cleanly and is immediately legible in both `enabled` (solid) and `disabled` (hollow ring) states.\n2. **Make paused-execution cursor clearly readable:** Redesign the paused-line gutter indicator (`.paused-arrow` + paused line highlight in both Text and Expression modes) so the current execution pointer stands out unmistakably even when stopped directly on an enabled breakpoint dot.\n3. Verify visually via deterministic Playwright screenshots in both Text and Expression modes.\n\n## Done\n\nIntegrated onto `master` at commit `5b4a42c1` (`5b4a42c1d3f7aeb655a9b07074e13d139754a225`):\n- Enlarged `.text-editor-breakpoint-rail` to `20px` (`<svg viewBox=\"0 0 18 18\">`) and enlarged `.breakpoint-dot` from `r=\"4.6\"` (`~8px` diameter) to `r=\"7.4\"` (`14.8px` diameter) for enabled/hover states and `r=\"6.4\"` with `stroke-width: 2` for disabled hollow rings in saturated crimson (`light-dark(#c82828, #e5484d)`).\n- Replaced the tiny stubby paused marker with a bold stemmed right-pointing golden SVG execution arrow (`paint-order: stroke fill` dark contour + `.paused-arrow-halo` moat when paused on a breakpoint so the solid circle's left crescent and arcs remain clearly visible alongside the arrow) plus active sub-expression column highlighting (`[data-paused-token=\"true\"]`) across both Text and Expression modes in dark and light themes.\n- Verified across 12 dark/light Playwright screenshots in `check-coverage-and-debugger-ui.spec.ts` and `337/337` `RelationalUi` unit tests.",
+                      "title": "Improve Debugger paused-execution cursor readability and enlarge gutter breakpoint circle"
+                    },
+                    "typeId": "planning:identity"
+                  },
+                  {
+                    "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/264905f6-bff7-49ea-a749-44ddbfcd7539.json",
+                    "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/264905f6-bff7-49ea-a749-44ddbfcd7539.json#provenance",
+                    "properties": {
+                      "createdAt": "2026-12-03T01:17:06.086Z",
+                      "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+                      "updatedAt": "2026-12-03T01:58:33.064Z",
+                      "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+                    },
+                    "typeId": "provenance"
+                  },
+                  {
+                    "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/264905f6-bff7-49ea-a749-44ddbfcd7539.json",
+                    "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/264905f6-bff7-49ea-a749-44ddbfcd7539.json#planning%3Atask",
+                    "properties": {
+                      "estimatedLeverage": "low",
+                      "estimatedValue": "medium",
+                      "placement": "completed",
+                      "purpose": "development",
+                      "stage": "implementation",
+                      "urgency": "the-sooner-the-better"
+                    },
+                    "typeId": "planning:task"
+                  }
+                ],
+                "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/264905f6-bff7-49ea-a749-44ddbfcd7539.json"
+              },
+              "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4a00af3c-415b-4fa0-b876-6926f6c2c195.json": {
+                "components": [
+                  {
+                    "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4a00af3c-415b-4fa0-b876-6926f6c2c195.json",
+                    "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4a00af3c-415b-4fa0-b876-6926f6c2c195.json#planning%3Aidentity",
+                    "properties": {
+                      "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+                      "createdRevision": 2150,
+                      "description": "Enable selecting any expression or sub-expression inside a test body (leveraging `TextEditor` expression mode) after running a check, and viewing/navigating the exact code ranges covered by evaluating that specific expression/sub-expression (via V8 `node:inspector` `Profiler` precise coverage + source-map/AST projection).",
+                      "title": "Add per-test-subexpression coverage inspection and navigation via TextEditor expression mode"
+                    },
+                    "typeId": "planning:identity"
+                  },
+                  {
+                    "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4a00af3c-415b-4fa0-b876-6926f6c2c195.json",
+                    "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4a00af3c-415b-4fa0-b876-6926f6c2c195.json#provenance",
+                    "properties": {
+                      "createdAt": "2026-12-01T02:46:43.197Z",
+                      "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+                      "updatedAt": "2026-12-01T06:50:22.796Z",
+                      "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+                    },
+                    "typeId": "provenance"
+                  },
+                  {
+                    "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4a00af3c-415b-4fa0-b876-6926f6c2c195.json",
+                    "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4a00af3c-415b-4fa0-b876-6926f6c2c195.json#planning%3Atask",
+                    "properties": {
+                      "estimatedLeverage": "high",
+                      "estimatedValue": "high",
+                      "placement": "completed",
+                      "purpose": "development",
+                      "stage": "implementation",
+                      "urgency": "asap"
+                    },
+                    "typeId": "planning:task"
+                  }
+                ],
+                "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4a00af3c-415b-4fa0-b876-6926f6c2c195.json"
+              },
+              "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/50e371ae-e4a2-41f5-8672-8f9ee8cb4793.json": {
+                "components": [
+                  {
+                    "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/50e371ae-e4a2-41f5-8672-8f9ee8cb4793.json",
+                    "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/50e371ae-e4a2-41f5-8672-8f9ee8cb4793.json#planning%3Aidentity",
+                    "properties": {
+                      "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+                      "createdRevision": 2324,
+                      "description": "## Agreed architecture from review of `4a00af3c` (2026-12-03)\nExpand check coverage from one-way single-run `test -> production` into a bidirectional workspace coverage system with multi-level stats and smart `(depth, dependents)` `% line` + `% block` goal checks (no overrides for V1):\n\n1. **Bidirectional coverage (`Test sub-expression <-> Production source range`):**\n   - Index V8 precise block coverage across check runs (keyed by source hash so stale coverage is explicit).\n   - In `TextEditor` on any **production** source file, support toggling a coverage overlay (covered vs. uncovered lines/blocks) and inspecting **which check(s) / test sub-expressions cover a clicked production line/range** with 1-click navigation back to the test code.\n2. **Multi-level `% line` and `% block` roll-up stats:**\n   - Compute and surface both **`% line`** and **`% executable block/branch`** coverage at **File -> System (`DepthN`) -> Repository** granularity in `Repositories`.\n3. **Smart `(depth, dependents)` Coverage Goal Check (no overrides in V1):**\n   - Deterministic workspace check evaluating each system's `% line` and `% block` coverage against thresholds computed from `d = systemDepth` and `f = transitiveDependentSystems`:\n     - `lineGoal = clamp(round(75 - 4 * d + 5 * log2(1 + f)), 60, 95)`\n     - `blockGoal = clamp(round(68 - 4 * d + 5 * log2(1 + f)), 50, 90)`\n4. **Full UI visibility of formula, intermediate values, and per-system results (`ui-antipatterns`):**\n   - Expose the **formula** (sourced from its authoritative definition/ contextual help), **intermediate inputs per system** (`d = depth`, `f = transitiveDependentSystems` + which systems depend on it, unclamped vs. clamped terms), **computed targets** (`lineGoal %`, `blockGoal %`), and **actual coverage** (`covered / total` + `% line` and `% block`, pass/gap) directly in the UI — both in the Coverage Goal check's structured `DataTable` / `EntityEditor` breakdown for every system and when inspecting a system in `Repositories`.\n\n## Done (`4f205bf9`)\n- Indexed V8 precise block coverage (`coverage-index.ts`, `ts-executable-coverage.ts`, `v8-coverage-shared.ts`) with source-hash staleness tracking and bidirectional `production <-> checks` navigation (`production-coverage-view.ts`, `TextEditor` coverage overlay in `Systems/Depth3/RelationalUi/Depth5/TextEditor/`).\n- Surfaced File -> System (`DepthN`) -> Repository `% line` and `% block` rollups in `Repositories`, plus deterministic `(depth, transitiveDependents)` coverage goal check `check:coverage` (`coverage-goals.ts`, `check-coverage-goals.ts`, `coverage-goals-view.ts`) exposing formula, inputs, unclamped/clamped terms, targets, and gaps.\n- Verified on `4f205bf9` (plus `npm run build`, `@broccoli/relational-engine` `test:unit`/`test:api`, `@broccoli/relational-ui-contributor` / `@broccoli/default-template` / `SystemEngineering` focused unit tests, `PersoTemplate` type/tsc builds, and `bidirectional-coverage-and-goals-ui.spec.ts` + `repository-file-deeplink-ui.spec.ts` in Playwright).",
+                      "title": "Add bidirectional coverage (production <-> checks), file/system/repo stats, and smart (depth, dependents) % line & % block check"
+                    },
+                    "typeId": "planning:identity"
+                  },
+                  {
+                    "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/50e371ae-e4a2-41f5-8672-8f9ee8cb4793.json",
+                    "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/50e371ae-e4a2-41f5-8672-8f9ee8cb4793.json#provenance",
+                    "properties": {
+                      "createdAt": "2026-12-03T01:17:06.089Z",
+                      "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+                      "updatedAt": "2026-12-03T11:16:55.320Z",
+                      "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+                    },
+                    "typeId": "provenance"
+                  },
+                  {
+                    "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/50e371ae-e4a2-41f5-8672-8f9ee8cb4793.json",
+                    "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/50e371ae-e4a2-41f5-8672-8f9ee8cb4793.json#planning%3Atask",
+                    "properties": {
+                      "estimatedLeverage": "high",
+                      "estimatedValue": "high",
+                      "placement": "completed",
+                      "purpose": "development",
+                      "stage": "implementation",
+                      "urgency": "asap"
+                    },
+                    "typeId": "planning:task"
+                  }
+                ],
+                "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/50e371ae-e4a2-41f5-8672-8f9ee8cb4793.json"
+              },
+              "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/df5fccfc-57d3-4289-90ce-597bd3d7bbc1.json": {
+                "components": [
+                  {
+                    "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/df5fccfc-57d3-4289-90ce-597bd3d7bbc1.json",
+                    "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/df5fccfc-57d3-4289-90ce-597bd3d7bbc1.json#planning%3Aidentity",
+                    "properties": {
+                      "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+                      "createdRevision": 2150,
+                      "description": "Add an integrated Debugger UI in Broccoli to debug checks/tests interactively (backed by `node:inspector` `Debugger` and `Runtime` domains):\n- Breakpoints: add/remove/toggle breakpoints directly from the left rail (gutter) in `TextEditor`, plus a flat breakpoint list supporting enable, disable, remove, and click-to-navigate.\n- Execution controls: classical debugger keyboard shortcuts (`F5` Continue, `F10` Step Over, `F11` Step Into, `Shift+F11` Step Out, `Shift+F5` Stop) paired with matching icon buttons.\n- Call stack: navigable call-stack list when paused; selecting a frame navigates `TextEditor` to that frame's source location and updates `Locals`.\n- `Locals` variable inspector: expandable tree (\"bush\") inspecting local/scope variables and nested object/array properties for the selected call-stack frame.\n\n## Done (2026-12-01, commit `78a2bcd9`)\n- Added `debug`, `debug-continue`, `debug-step-over`, `debug-step-into`, and `debug-step-out` icons in `@broccoli/relational-ui-contributor` and optional left-rail breakpoints + paused-line marker/highlight in `TextEditorElement` (both Text and Expression modes).\n- Added `CheckDebugManager`, RFC6455 loopback V8 Inspector client, and bidirectional `.ts` ↔ `dist/*.js` `SourceMap` mapping in `@broccoli/system-engineering-contributor`, plus `checks:debug-*` operations and reactive invalidations in `@broccoli/engineering-harness-contributor`.\n- Composed the 3-pane `Debugger` view (`Breakpoints` flat list, navigable `Call stack`, and `Locals` `BushElement` tree) + toolbar controls in `check-debugger-view.ts` and `check-result-view.ts`.",
+                      "title": "Add Broccoli check Debugger UI (breakpoints, F5/F10/F11 controls, navigable call stack, and Locals tree)"
+                    },
+                    "typeId": "planning:identity"
+                  },
+                  {
+                    "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/df5fccfc-57d3-4289-90ce-597bd3d7bbc1.json",
+                    "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/df5fccfc-57d3-4289-90ce-597bd3d7bbc1.json#provenance",
+                    "properties": {
+                      "createdAt": "2026-12-01T02:46:43.199Z",
+                      "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+                      "updatedAt": "2026-12-01T07:57:49.776Z",
+                      "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+                    },
+                    "typeId": "provenance"
+                  },
+                  {
+                    "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/df5fccfc-57d3-4289-90ce-597bd3d7bbc1.json",
+                    "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/df5fccfc-57d3-4289-90ce-597bd3d7bbc1.json#planning%3Atask",
+                    "properties": {
+                      "estimatedLeverage": "high",
+                      "estimatedValue": "high",
+                      "placement": "completed",
+                      "purpose": "development",
+                      "stage": "implementation",
+                      "urgency": "asap"
+                    },
+                    "typeId": "planning:task"
+                  }
+                ],
+                "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/df5fccfc-57d3-4289-90ce-597bd3d7bbc1.json"
+              }
+            },
+            "revision": 2343,
+            "sessions": [],
+            "submittedAt": "2026-12-03T11:17:22.331Z"
+          }
+        },
+        "sessionIds": [],
+        "stage": "review",
+        "urgency": "now"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/014b3a5b-e1f6-43ca-9436-2e223ed7f16b.json"
+}

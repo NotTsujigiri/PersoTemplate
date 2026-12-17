@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5bbd8b6c-f8d4-4231-99ea-47ede1ae8cab.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5bbd8b6c-f8d4-4231-99ea-47ede1ae8cab.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459380,
+        "description": "Build the modeless right-docked Annotation drafts workspace component in Systems/RelationalUi/Annotation (matching v6 reference mock file:///C:/Users/vince/.gemini/antigravity/brain/3801ba85-6c55-45a2-af43-8007e65fe7ae/annotation-popup-and-stack.html, composing RelationalUi components with zero raw <select> and zero modal <dialog>):\n\n1. Upper split — Drafts DataTableElement stack:\n   - Columns: #, Target(s), Comment, State (Preparing / Stacked / Input / Backlog / Queued), Pin (individual per-annotation toggle button directly left of × remove that toggles BOTH the live numbered pin badge AND the target element border highlight simultaneously, including when selected or hovered), and × (remove draft).\n   - View toolbar: '+ New' (activates Pick mode), '⌖ Pins' (bulk-toggles all rows' pinVisible flags without a separate hidden mask so turning any single row back on immediately shows its pin & highlight), 'All' (select all), delete selected, and '×' collapse panel.\n   - Row selection: Click, Ctrl+Click, Shift+Click; preparing a new annotation reuses an untouched empty preparing row or commits an earlier non-empty preparing row instead of piling empty drafts.\n2. Lower split — Headerless in-place draft editor (no redundant editor top bar or duplicated navigation buttons):\n   - Targets CRUD section: '+⌖ Element' (pick & attach HTML element), '+ Selection' (attach current text selection), per-target '↑' parent / '↓' child / '←' prev sibling / '→' next sibling (and Alt+↑↓←→ shortcuts), '⌖' retarget in place, '×' remove target (down to 0 targets), collapsible screenshot preview with overlaid canonical teardrop pin + click-to-zoom modal, and Web/DOM metadata grid (Selector, Bounds, Page, optional Link/Ref).\n   - Single-draft authoring: comment textarea, 'Draft | Input | Task' TextRadioButton + live '<score> / 7' computed weighted priority pill in Task mode, Input fields (Buildspace, Meaning), Task fields (Title auto-filled from first comment line unless manually edited, Buildspace, Placement Backlog|Queued, Purpose, Activity type, Urgency, Est. value, Est. leverage), and footer actions (Cancel/Discard, Stack via Ctrl+Enter, Create Input / Create Task via Alt+Enter).\n   - Multi-draft (2..N selected) batch/group editor: '1 Grouped Task | 1 Grouped Input | N Tasks | N Inputs' with grouped title/preview and shared schema fields.\n3. Replace obsolete IndexedDB draft store schema cleanly (persisting drafts + pinVisible + mode + inputFields/taskFields + Web/DOM target contexts).",
+        "title": "A2: Modeless Annotation drafts workspace, per-row Pin+highlight toggle column, HTML target CRUD & single/grouped Input/Task editor"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5bbd8b6c-f8d4-4231-99ea-47ede1ae8cab.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5bbd8b6c-f8d4-4231-99ea-47ede1ae8cab.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-12T01:20:55.585Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-12T02:11:31.752Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5bbd8b6c-f8d4-4231-99ea-47ede1ae8cab.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5bbd8b6c-f8d4-4231-99ea-47ede1ae8cab.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "now"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5bbd8b6c-f8d4-4231-99ea-47ede1ae8cab.json"
+}

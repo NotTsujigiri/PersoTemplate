@@ -1,1 +1,40 @@
-{"components":[{"entityId":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a7b45c1f-7dc4-4141-8385-c8795d7e5b9a.json","id":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a7b45c1f-7dc4-4141-8385-c8795d7e5b9a.json#planning%3Aidentity","properties":{"context":"99a62c14-535f-4d9a-9ab2-642ed280b795","createdRevision":2328,"description":"Complete the true end-to-end architecture of `Everything as Operation` across `RelationalEngine`, `RelationalUi`, `Harness`, and browser contributors (addressing all architectural gaps identified while reviewing `5c93d574`):\n1. Rationalize engines, contributors, `Agent usage`, and `OperationDefinition` (no shadow `ui:...` engine, no `\"ui-operations\"` catch-all contributor, delete dead `evaluation` field, attach `Agent usage` onto `Operation definition` entities instead of separate `harness:usage:...` entities).\n2. Enforce `Gesture -> Operation` bindings at the `RelationalUi` TypeScript API boundary across all interactive controls (leaving no callback escape hatch by design), derive hover tooltips directly from `OperationDefinition.description` + gesture hints, enable `Inspect operation` on right-click everywhere (toolbar buttons, radio buttons, spinboxes, dropdowns), and migrate all callers.\n3. Materialize UI targets (including `Repositories` files/folders/checks) as real `frontend:...` entities and drive context menus declaratively from `OperationDefinition.applicableTo` rather than hardcoded per-view `if` lists.","title":"Complete Everything as Operation: frontend engine, API-enforced Gesture -> Operation controls, and entity-backed applicableTo menus"},"typeId":"planning:identity"},{"entityId":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a7b45c1f-7dc4-4141-8385-c8795d7e5b9a.json","id":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a7b45c1f-7dc4-4141-8385-c8795d7e5b9a.json#provenance","properties":{"createdAt":"2026-12-03T02:16:35.767Z","createdBy":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json","updatedAt":"2026-12-03T03:26:53.479Z","updatedBy":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"},"typeId":"provenance"},{"entityId":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a7b45c1f-7dc4-4141-8385-c8795d7e5b9a.json","id":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a7b45c1f-7dc4-4141-8385-c8795d7e5b9a.json#planning%3Atask","properties":{"placement":"running","purpose":"development","stage":"implementation","urgency":"asap","estimatedValue":"high","estimatedLeverage":"high"},"typeId":"planning:task"}],"id":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a7b45c1f-7dc4-4141-8385-c8795d7e5b9a.json"}
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a7b45c1f-7dc4-4141-8385-c8795d7e5b9a.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a7b45c1f-7dc4-4141-8385-c8795d7e5b9a.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 2328,
+        "description": "Complete the end-to-end `Everything as Operation` architecture across `RelationalEngine`, `RelationalEngineApplication`, `RelationalUi`, `Harness`, `SystemEngineering`, `EngineeringHarness`, `DefaultTemplate`, and downstream templates (`BtrTemplate`, `PersoTemplate`):\n\n1. **Step 1 (`78792fdb`, completed):** Retired shadow `ui:...` engine & `\"ui-operations\"` catch-all contributor, moved browser operations onto `frontend:<uuid>` under real contributors, deleted dead `evaluation`, and unified `Agent usage` onto `Operation definition` entities.\n2. **Step 2a (`f830f21b`):** Land `Gesture -> Operation` runtime in `RelationalUi` (`FrontendGraph`, `UiContext`, `OperationContextMenu`), synchronous/reactive `OperationDefinitionDescriptor` lookup for single-source-of-truth tooltips, universal right-click `Inspect operation` across Shadow DOM & light DOM controls, immediate (`< 100 ms`) control-level busy/error lifecycle + error routing to Feed/status bar, and migrate all internal `Systems/RelationalUi` controls & surfaces.\n3. **Step 2b.1 & Step 2b.2 (parallel fan-out):** Migrate all interactive control callers in `Systems/SystemEngineering` (2b.1) and `Systems/Harness` + `EngineeringHarness` + `DefaultTemplate` + `PersoTemplate` + `BtrTemplate` + `ApplicationTests` (2b.2) onto `Gesture -> Operation` bindings under their owning contributors.\n4. **Step 2c:** Remove all legacy callback & duplicate tooltip props from `RelationalUi` interactive control contracts (zero escape hatches) and add the deterministic `operation-bound-controls` static check in `@broccoli/relational-ui-contributor`.\n5. **Step 3 (`43dee5d3`):** Materialize `Repositories` entries and UI selection targets as real `frontend:<uuid>` entities (`data-entity-id` / `data-engine-id`) and drive right-click context menus declaratively from `OperationDefinition.applicableTo`, eliminating imperative per-view `relational-context-operations` `if` lists.\n6. **Follow-on (`f48c0aab`):** Complete compile-time `< 100 ms` visible start/in-progress & completion/error feedback and `firstFeedbackMs`/`durationMs` observability across all `RelationalUi` async views and surfaces.",
+        "title": "Complete Everything as Operation: frontend engine, API-enforced Gesture -> Operation controls, and entity-backed applicableTo menus"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a7b45c1f-7dc4-4141-8385-c8795d7e5b9a.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a7b45c1f-7dc4-4141-8385-c8795d7e5b9a.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-03T02:16:35.767Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-16T00:40:45.383Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a7b45c1f-7dc4-4141-8385-c8795d7e5b9a.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a7b45c1f-7dc4-4141-8385-c8795d7e5b9a.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a7b45c1f-7dc4-4141-8385-c8795d7e5b9a.json"
+}

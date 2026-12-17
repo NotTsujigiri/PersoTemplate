@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8c418201-b438-4c18-99b5-3d6b53fc23d8.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8c418201-b438-4c18-99b5-3d6b53fc23d8.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459472,
+        "description": "Address 4 `Annotation drafts` and grouped-task annotation URL items from `be3ffc29` (disjoint file scope: `Systems/RelationalUi/{Api,Impl}/Annotation/**`, `Systems/SystemEngineering/Api/Browser/planning.ts`):\n\n1. **Tighten `#` column width in `Annotation drafts` (`graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/89ce5cb9-5e01-4c54-9737-a3635868a918.json`):**\n   - The `#` column (`46px` wide for `\"14\"`) is ~2× wider than needed. Configure `#` as a tight `fit` column with minimal `minWidth` (~`22px`) and compact cell padding so 1–2 digit row numbers take only the width they need.\n\n2. **Inherit `⌖ Pins` off state when stacking new annotations (`graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a1339d45-3ce9-436b-9560-a9362bcff424.json`):**\n   - When the toolbar `⌖ Pins` toggle is currently toggled **off**, stacking a newly prepared annotation must set that stacked annotation's individual pin visibility to **off** (`pinVisible: false`) so its pin and border highlight stay hidden.\n\n3. **`Update` and `Restore` buttons when editing a stacked annotation's comment (`graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1a00066d-b3b6-4a0b-b8d3-691655a9cd0c.json`):**\n   - When selecting an already-stacked annotation in `Annotation drafts` and editing its comment textarea, keep a draft buffer rather than mutating irreversibly in place, and render **`Restore`** (reverts the textarea back to the stacked comment) and **`Update`** (saves the edited comment onto the stacked annotation) buttons in the bottom-right footer slot where `Stack` sits during initial creation (disabled/hidden appropriately when clean vs dirty).\n\n4. **Include each `Annotation` entity's canonical `graph://` URL ahead of its comment in grouped Task/Input descriptions (bottom note in `be3ffc29`):**\n   - When creating a grouped Task or Input from stacked annotations, format each item in the created Task/Input `description` with the created `Annotation` entity's canonical `graph://...` URL immediately ahead of its comment (e.g. `graph://planning-.../entries/<annotation-id>.json\\n<comment>`, separated by `\\n\\n`) so readers can jump directly from each comment paragraph to its `Annotation` entity without inference.\n\nVerify with deterministic unit + Playwright tests and visually inspect dark & light screenshots via `read_file`.",
+        "title": "Annotation drafts # column fit, Pins-off inheritance, comment Update/Restore buttons, and grouped Task/Input annotation URLs"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8c418201-b438-4c18-99b5-3d6b53fc23d8.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8c418201-b438-4c18-99b5-3d6b53fc23d8.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-14T11:38:11.624Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-14T14:26:41.551Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8c418201-b438-4c18-99b5-3d6b53fc23d8.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8c418201-b438-4c18-99b5-3d6b53fc23d8.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "medium",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "the-sooner-the-better"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8c418201-b438-4c18-99b5-3d6b53fc23d8.json"
+}
