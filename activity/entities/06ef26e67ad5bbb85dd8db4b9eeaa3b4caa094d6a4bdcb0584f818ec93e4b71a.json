@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/fe691125-3b28-4fb8-87fc-4371a1881e56.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/fe691125-3b28-4fb8-87fc-4371a1881e56.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459541,
+        "description": "Add `typescript::no-duplicated-code` (`\"No duplicated code\"`) to `@broccoli/typescript-contributor` (`Systems/TypeScript`), deploy it to live `:43130`, and run a detection pass across `Broccoli`, `BtrTemplate`, and `PersoTemplate` **without** fixing existing repository clones yet so the user can inspect both what it detects and its implementation code.\n\n### Check Specification (Zero Broccoli conventions, lean ~300-450 LoC implementation)\n1. **Target & Scope:**\n   - One binding per repository root (`target: { kind: \"folder\", repository: repo.name, path: \"\", label: repo.name }`, `defaultMode: \"opt-out\"`, `defaultState: \"applied\"`), scanning all authored non-declaration `.ts`/`.tsx` production files in `inventory.typescriptFiles` (excluding `.d.ts`, `*.(test|spec).ts` / non-production test files by default or configurable `includeTests?: boolean`, plus configurable `minTokens` default `120` and `minLines` default `18` via `configSchema`).\n2. **Type-2 Structural Clone Algorithm (`Systems/TypeScript/Impl/duplicated-code.ts`):**\n   - Combine **AST subtree Merkle hashing** on substantive declarations/functions/methods/classes with **sliding-window Karp-Rabin hashing over consecutive AST statement sequences** inside blocks/files:\n     - Strip comments/whitespace; ignore `ImportDeclaration`, pure type-only declarations (`InterfaceDeclaration`, `TypeAliasDeclaration`), and 1-statement pass-through wrappers.\n     - Canonicalize local parameter/variable binding identifiers by scope index (`$0, $1, ...`) while preserving external function/method/property names, literals/operators, and AST `SyntaxKind` structure so copy-pasted logic with renamed local variables is caught deterministically in $O(N)$ time (< 2s across 1,600 files).\n     - **Maximal-clone subsumption:** Merge/subsume overlapping or contained sub-clones so each duplicated block is reported once as a clean maximal clone group (`duplicated-code` rule) with line ranges, line/token counts, and all occurrence locations attached in `sources` so clicking opens each duplicate directly in `Checks`.\n3. **Build Gating, Tests & Rollout:**\n   - Return `false` for `\"no-duplicated-code\"` in `resolveBuildRunOptions.isCheckEnabled` so `compileSolution` (`typescript::build`) emit is never blocked by existing clones.\n   - Include `\"duplicated-code\"` in `TYPESCRIPT_CONTRIBUTOR_IMPLEMENTATION_HASH` sibling list.\n   - Add deterministic unit tests in `Systems/TypeScript/Impl/duplicated-code.test.ts` covering Type-2 renamed-variable function clones, sliding-window statement clones inside large functions, cross-package clones, subsumption of nested sub-clones, and exemption of short forwarding wrappers / pure type interfaces.\n   - **Do NOT deduplicate existing repository clones yet** — deploy to `:43130` and trigger `checks_run` of `typescript::no-duplicated-code` on `Broccoli`, `BtrTemplate`, and `PersoTemplate` so the recorded results are immediately visible in `Checks`.",
+        "title": "Implement, deploy, and run typescript::no-duplicated-code across buildspace repositories (detection pass only)"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/fe691125-3b28-4fb8-87fc-4371a1881e56.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/fe691125-3b28-4fb8-87fc-4371a1881e56.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-17T17:47:52.680Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-17T17:47:52.735Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/fe691125-3b28-4fb8-87fc-4371a1881e56.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/fe691125-3b28-4fb8-87fc-4371a1881e56.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/fe691125-3b28-4fb8-87fc-4371a1881e56.json"
+}

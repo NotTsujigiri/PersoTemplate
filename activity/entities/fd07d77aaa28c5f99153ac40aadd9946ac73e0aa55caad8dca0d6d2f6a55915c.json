@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4a6066f6-54c9-451f-9b81-fd1ec4149b3f.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4a6066f6-54c9-451f-9b81-fd1ec4149b3f.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459541,
+        "description": "After the user tests triggering built-in `Fix` from the `Checks` UI on `typescript::no-unused-code`, run the non-ambiguous autofixes and have an agent resolve all remaining ambiguous findings (dead internal exports, dead internal files, test-only production exports/files, `DefaultTemplate/Api/template.ts` export wiring) plus delete the leftover `37`-file (`5,115`-LoC) `Systems/SystemEngineering/{Api,Impl}/WebComponents` duplicate copy and stale `\"exports\"` subpaths, confirming `typescript::no-unused-code` passes 100% green across `Broccoli`, `BtrTemplate`, and `PersoTemplate`.",
+        "title": "Resolve remaining non-autofixable typescript::no-unused-code findings and remove SystemEngineering/*/WebComponents duplicate"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4a6066f6-54c9-451f-9b81-fd1ec4149b3f.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4a6066f6-54c9-451f-9b81-fd1ec4149b3f.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-17T17:47:52.681Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-17T17:47:52.735Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4a6066f6-54c9-451f-9b81-fd1ec4149b3f.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4a6066f6-54c9-451f-9b81-fd1ec4149b3f.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "medium",
+        "estimatedValue": "medium",
+        "placement": "backlog",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "the-sooner-the-better"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4a6066f6-54c9-451f-9b81-fd1ec4149b3f.json"
+}

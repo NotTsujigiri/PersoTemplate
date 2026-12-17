@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2e5b8c00-82ca-4d87-955e-659ca8a7f5c2.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2e5b8c00-82ca-4d87-955e-659ca8a7f5c2.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459541,
+        "description": "Create `Systems/BroccoliConventions` (`@broccoli/broccoli-conventions-contributor`) to own Broccoli-specific repository and package layout checks (`Systems/*` `Api/` + `Impl/` split roots — removing the dead `isPureContract` exception — `./dist/Api/...` export target rule, and `Api/`-never-reexports-`Impl/` symbol rule), removing those Broccoli-specific rules from `@broccoli/typescript-contributor` (`Systems/TypeScript/Impl/package-boundaries.ts`) so `typescript::package-export-boundaries` stays 100% generic to standard `package.json` `\"exports\"`, and deleting the duplicate `api-boundaries.ts` / `organisation.ts` copy in `@broccoli/project-tools`.",
+        "title": "Extract Systems/BroccoliConventions (@broccoli/broccoli-conventions-contributor) for Api/Impl split rules and delete duplicate ProjectTools api-boundaries"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2e5b8c00-82ca-4d87-955e-659ca8a7f5c2.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2e5b8c00-82ca-4d87-955e-659ca8a7f5c2.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-17T17:47:52.683Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-17T17:47:52.735Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2e5b8c00-82ca-4d87-955e-659ca8a7f5c2.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2e5b8c00-82ca-4d87-955e-659ca8a7f5c2.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "high",
+        "estimatedValue": "medium",
+        "placement": "backlog",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "the-sooner-the-better"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2e5b8c00-82ca-4d87-955e-659ca8a7f5c2.json"
+}
