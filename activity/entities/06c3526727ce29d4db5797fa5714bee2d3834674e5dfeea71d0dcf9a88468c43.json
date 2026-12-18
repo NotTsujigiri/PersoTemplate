@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2dff97c9-6247-436b-9de8-25ad37d07bbd.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2dff97c9-6247-436b-9de8-25ad37d07bbd.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459574,
+        "description": "Diagnose, reproduce first (per `.agents/skills/bug-fixing/SKILL.md`), and fix the regression where running checks (including `typescript::duplicate-literals`, `typescript::string-record-literal-access`, `typescript::unknown-usages`, `typescript::untyped-string-discrimination`, and `typescript::no-duplicated-code`) produces no visible findings or verdict in `Checks` UI.\n\n### Known Failing Links to Reproduce & Fix End-to-End\n1. **Buildspace Check Verdict / `LatestResult` Repository Mismatch (`check-runner.ts`, `check-run-store.ts`, `check-model.ts`, `checks-view.ts`):**\n   - `resolveOwningRepository` (`Systems/SystemEngineering/Impl/check-runner.ts`) assigns `definition.repository = binding.definedIn.repository` (e.g. `\"Broccoli\"`), whereas `buildRunSummary` (`Systems/SystemEngineering/Impl/check-run-store.ts`) indexes `TestResult` records without `repository` under `ownerRepo = resolvedRun.commits[0]?.repository` (e.g. `\"PersoTemplate\"`).\n   - As a result, `CheckModel.verdict` (`Systems/SystemEngineering/Api/Browser/check-model.ts`) looks up `\"Broccoli\\0\" + resultKey`, misses `\"PersoTemplate\\0\" + resultKey`, and leaves buildspace checks stuck displaying `\"Not run\"` in `Applied checks` even immediately after a run finishes!\n   - Ensure buildspace check bindings and results match deterministically across Buildspace scope and Repository scope (`resolveScopedSplit`, `recordedTargetsOf`, and multi-repository `ResultSource` navigation).\n2. **Findings Stripped / Missing or Choking in `CheckResultView` (`check-result-view.ts`, `check-run-store.ts`, `checks-view.ts`):**\n   - `loadAggregatedAndSync` (`Systems/SystemEngineering/Impl/Browser/check-result-view.ts`) calls `checks.run` (`outlineResults` in `check-run-store.ts`), which strips `failure` and `output` from findings.\n   - Selecting/clicking a check row in `Applied checks` that has recorded results must reliably open and display its `Findings` bush (rather than trapping the user in `Configure` because `recordedTargetsOf` was empty or because clicking a leaf binding row bypassed `Result`).\n   - Ensure large finding bushes (such as `typescript::duplicate-literals` with tens of thousands of occurrences across hundreds of literal groups) serialize, validate, and render fast and reliably in `CheckResultView` without validation timeouts, payload drops, or UI stalls (e.g. lazy-render or cap serialized per-group child occurrences cleanly if needed while keeping accurate totals and exact `ResultSource` token range reveal).\n3. **Verification:**\n   - Reproduce first with deterministic automated tests covering buildspace check execution -> `Applied checks` verdict update -> `Findings` bush display & expansion -> source range reveal.\n   - Verify in Playwright against real runs of `typescript::duplicate-literals`, `typescript::string-record-literal-access`, `typescript::unknown-usages`, `typescript::untyped-string-discrimination`, `typescript::no-duplicated-code`, and `typescript::no-unused-code`, visually inspecting screenshots, then hot-deploy to `:43130` and ensure fresh runs of these checks are recorded and inspectable in the live app.",
+        "title": "Fix missing findings and buildspace check verdicts in Checks UI"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2dff97c9-6247-436b-9de8-25ad37d07bbd.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2dff97c9-6247-436b-9de8-25ad37d07bbd.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-18T07:01:13.481Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-18T07:01:13.578Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2dff97c9-6247-436b-9de8-25ad37d07bbd.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2dff97c9-6247-436b-9de8-25ad37d07bbd.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2dff97c9-6247-436b-9de8-25ad37d07bbd.json"
+}

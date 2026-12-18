@@ -6,7 +6,7 @@
       "properties": {
         "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
         "createdRevision": 1796880459562,
-        "description": "Add a `Size` (`File size`) column to the `Repositories` table (`Systems/SystemEngineering/Api/Browser/repositories-view.ts` & `Systems/Filesystem`):\n\n1. **Filesystem Entry Byte Size (`Systems/Filesystem`):**\n   - Populate byte `size: number` on file entries returned by `FileAccess.files(...)` (`Systems/Filesystem/Api/Contracts/contracts.ts` & `Systems/Filesystem/Impl/Files/index.ts`, `0` or omitted on raw directory entries) from `lstat`/`stat` during directory traversal.\n2. **Repositories Table `Size` Column (`Systems/SystemEngineering/Api/Browser/repositories-view.ts`):**\n   - Add `'size'` (`Size`, `mode: 'fit'`, `overflow: 'collapse'`) to `RepositoriesColumnKey` and `defaultRepositoriesColumns()` (preserving persisted column compatibility in `readPersistedColumnState()` so existing `localStorage` states pick up the new `Size` column cleanly).\n   - Display formatted human-readable byte size (`B`, `KB`, `MB`, `GB`) on file rows and the aggregated byte sum of contained files on folder, system, repository, and buildspace container rows, with exact byte count in the cell tooltip and numeric byte-size sorting (`sortRules`).\n   - Ensure the `Repositories` pane minimum width calculation accounts for all visible columns including `Size`.\n3. **Verification:**\n   - Add deterministic unit tests + Playwright UI tests (inspecting recorded screenshots to verify alignment, sorting, and pane min-width), and deploy to `:43130`.",
+        "description": "Rework the `Size` (`File size`) column in `Repositories` (`Systems/SystemEngineering/Api/Browser/repositories-view.ts` & `Systems/Filesystem`) so file sizes and aggregated folder/system/repository totals are available immediately without manual folder expansion:\n\n1. **Upfront Recursive File & Size Loading (`Systems/SystemEngineering/Api/Browser/repositories-view.ts` & `Systems/Filesystem`):**\n   - Today `Repositories` fetches directories lazily one folder level at a time (`recursive: false`) and only sums *currently loaded* children, making `Size` useless for finding large `.ts` files or comparing system/folder sizes without manually expanding every subtree.\n   - Fetch the recursive repository file inventory (with byte sizes, honoring `Repositories` exclusion/visibility rules so `.git`, `node_modules`, etc. are not traversed needlessly if excluded, or matching exact `Repositories` tree semantics efficiently) upfront when `Repositories` loads or refreshes.\n   - Populate full recursive byte totals immediately on unexpanded Buildspace, Repository, System, and Folder rows as well as leaf File rows.\n   - Ensure filtering/searching (e.g. `.ts` files) and sorting by `Size` descending immediately surfaces the largest `.ts` files across the buildspace without manual folder-by-folder expansion.\n2. **Verification:**\n   - Add deterministic unit tests + Playwright UI tests verifying that on initial load (before expanding any system or folder), container rows show non-zero recursive byte totals and filtering/sorting by `Size` descending surfaces the largest `.ts` files immediately. Inspect recorded Playwright screenshots and hot-deploy to `:43130`.",
         "title": "Add file size column to Repositories view"
       },
       "typeId": "planning:identity"
@@ -17,7 +17,7 @@
       "properties": {
         "createdAt": "2026-12-18T03:15:43.119Z",
         "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
-        "updatedAt": "2026-12-18T04:50:02.993Z",
+        "updatedAt": "2026-12-18T07:01:13.577Z",
         "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
       },
       "typeId": "provenance"
@@ -28,7 +28,7 @@
       "properties": {
         "estimatedLeverage": "none",
         "estimatedValue": "high",
-        "placement": "completed",
+        "placement": "queued",
         "purpose": "development",
         "stage": "implementation",
         "urgency": "the-sooner-the-better"
