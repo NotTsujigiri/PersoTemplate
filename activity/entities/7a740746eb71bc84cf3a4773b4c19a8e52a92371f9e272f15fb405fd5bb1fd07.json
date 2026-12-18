@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/db30e495-7c10-4142-9d60-d723a38c60ee.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/db30e495-7c10-4142-9d60-d723a38c60ee.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459553,
+        "description": "Eliminate contract/schema divergence and `Record<string, unknown>` / `dataType: \"json\"` type erasure across `RelationalEngine` and `RelationalEngineApplication`:\n\n- **Current defect:**\n  - `dataOperation` (`Systems/RelationalEngineApplication/Api/ApplicationContracts/contracts.ts`) and contributor operations (`Filesystem`, `Git`, `Planning`, etc.) erase inputs/outputs to `(request: Record<string, unknown>) => unknown` over a single `dataType: \"json\"` port, and `OperationInvocation` erases calls to `{ operationId: string; inputs: Readonly<Record<string, unknown>> }`.\n  - `createComponentType<T>(definition, isT)` maintains three separate representations (static TypeScript `interface`, hand-written `isT` runtime guard, and `ComponentDefinition.properties` metadata often degraded to `dataType: \"json\"`) that can and already do diverge.\n  - Browser views still call `BrowserApi` (`(route: string, body?: unknown) => Promise<unknown>`) and maintain `758` hand-written `isRecord`/`read*` runtime decoder functions across `281` files.\n- **Target:**\n  - Declare component, data-type, and operation port schemas **once** as `const` contract values and mechanically derive compile-time TypeScript types (`TInput`, `TOutput`, `TProperties`), boundary runtime validation, and UI schema metadata from that single source so divergence is impossible.\n  - Invoke operations via exported typed contract symbols (`OperationContract<TInput, TOutput>`), retire `BrowserApi`, and delete redundant hand-written boundary decoder functions.",
+        "title": "Unify operation and component contracts onto single-source schema-derived TypeScript types"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/db30e495-7c10-4142-9d60-d723a38c60ee.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/db30e495-7c10-4142-9d60-d723a38c60ee.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-18T02:05:34.427Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-18T02:05:34.485Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/db30e495-7c10-4142-9d60-d723a38c60ee.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/db30e495-7c10-4142-9d60-d723a38c60ee.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "backlog",
+        "purpose": "design",
+        "stage": "design",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/db30e495-7c10-4142-9d60-d723a38c60ee.json"
+}

@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/72bf924d-90f3-41da-9676-3645eea3c2af.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/72bf924d-90f3-41da-9676-3645eea3c2af.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459553,
+        "description": "Implement a detection-only TypeScript AST check `typescript::duplicate-literals` (label: `\"Duplicate literals\"`) in `Systems/TypeScript` and run it on the live buildspace so we can inspect its findings bush in `Checks` UI and evaluate leverage / configuration needs.\n\n### Scope\n1. **AST Detection (`Systems/TypeScript`):**\n   - Coordinate integration with `0dffe220` (`targetKind: \"buildspace\"` and `ResultSource` `repository` / `endLine` / `endColumn` range highlighting) so `typescript::duplicate-literals` scans authored production `.ts`/`.tsx` files across the buildspace (excluding `*.d.ts`, `*.test.ts`, `*.spec.ts`, and `/Verification/`).\n   - Using the TypeScript AST (`ts.createSourceFile`), scan runtime value-position literals — including `const` / variable / class-field initializers, call arguments, object property values, array elements, binary comparisons, `switch`/`case` expressions, ternary branches, and parameter defaults:\n     - **String literals:** `ts.StringLiteral` and `ts.NoSubstitutionTemplateLiteral`, excluding module specifiers (`import` / `export ... from` / dynamic `import(...)` / `require(...)`), directive prologues (`\"use strict\"`), property keys in declaration signatures, type-only AST subtrees (`ts.TypeNode` / `LiteralTypeNode` / `import type`), and empty string `\"\"`.\n     - **Numeric literals:** `ts.NumericLiteral` (and prefix `-<NumericLiteral>`), excluding type-only AST subtrees (`ts.TypeNode`) and `0`, `1`, `-1`.\n   - Group occurrences by `(kind, normalizedValue)` and report every literal occurring `>= 2` times across the scanned production codebase — explicitly **including** duplicate literals assigned to separate `const` variables in the same or different files.\n2. **Exploitable Bush Findings (`kind: \"finding\"` at every level):**\n   - **Level 1:** Category rows (`String literals (<groups> groups, <occurrences> occurrences)` and `Numeric literals (<groups> groups, <occurrences> occurrences)`).\n   - **Level 2 (sorted by distinct file count descending, then occurrence count descending):** One group row per literal value showing literal preview, occurrence count, and distinct file/repo spread (e.g. `\"entityId\" — 28 occurrences across 9 files`).\n   - **Level 3:** Each occurrence (`<repo>/<relativePath>:<line>:<col> — <compact enclosing statement/declaration snippet>`) with full `ResultSource` (`repository`, `uri`, `line`, `column`, `endLine`, `endColumn`) for exact token range reveal in `TextEditorElement`.\n3. **Verification & Live Run:**\n   - Detection only (no autofix yet). Add deterministic unit tests, hot-deploy to `:43130`, and execute `checks_run` for `typescript::duplicate-literals` so the findings bush is immediately inspectable in `Checks` UI.",
+        "title": "Add typescript::duplicate-literals AST detection check with bush findings"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/72bf924d-90f3-41da-9676-3645eea3c2af.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/72bf924d-90f3-41da-9676-3645eea3c2af.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-18T02:05:34.425Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-18T02:05:34.485Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/72bf924d-90f3-41da-9676-3645eea3c2af.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/72bf924d-90f3-41da-9676-3645eea3c2af.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/72bf924d-90f3-41da-9676-3645eea3c2af.json"
+}

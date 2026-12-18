@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2776d17a-17e0-4ba8-b0d1-7f4e7b163cf1.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2776d17a-17e0-4ba8-b0d1-7f4e7b163cf1.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459553,
+        "description": "Audit `AGENTS.md` in `Broccoli` (`TheBroccoli/AGENTS.md`), `BtrTemplate` (`BtrTemplate/AGENTS.md`), and `PersoTemplate` (`PersoTemplate/AGENTS.md`) against active applied `Checks`, and delete every instruction already enforced mechanically by an active check (as well as prose encouraging `unknown` escape hatches):\n\n1. **`BtrTemplate/AGENTS.md` and `PersoTemplate/AGENTS.md`:**\n   - Remove prose duplicating `typescript::no-authored-javascript`, `typescript::no-orphan-typescript`, `typescript::typescript-config`, `typescript::no-any`, `typescript::no-unchecked-type-assertions`, `typescript::no-non-null-assertions`, `typescript::no-compiler-suppressions`, `typescript::no-broad-or-empty-object-types`, and `typescript::no-dynamic-code-evaluation`, plus `\"Parse untrusted input as unknown...\"`.\n   - Keep only the non-mechanical governance constraint (never weaken, bypass, or exclude checks or introduce typing exceptions without explicit user authorization).\n2. **`TheBroccoli/AGENTS.md`:**\n   - Remove `## Type safety is mandatory` bullets that duplicate active `typescript::*` checks (`no-authored-javascript`, `no-any`, `no-unchecked-type-assertions`, `no-non-null-assertions`, `no-compiler-suppressions`, `no-dynamic-code-evaluation`, `typescript-config` / `skipLibCheck`, `check:types` architecture copy, and `\"External data may enter as unknown...\"`), retaining only the governance ban on weakening/bypassing checks or adding exceptions without explicit user authorization.\n   - Trim mechanical dependency bullets in line 26 that duplicate `typescript::package-export-boundaries`, `typescript::no-unused-code`, `typescript::typescript-config`, and `system-engineering::acyclic-system-dependencies` (undeclared transitive packages, cross-project imports bypassing declared dependencies/project references, unused dependencies), retaining semantic boundary rules not yet verified by checks.\n3. Verify tests pass across all 3 repositories and sync live worktrees (without touching `no-unused-code` autofix targets that the user is testing manually).",
+        "title": "Remove rules already enforced by active checks from AGENTS.md across Broccoli, BtrTemplate, and PersoTemplate"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2776d17a-17e0-4ba8-b0d1-7f4e7b163cf1.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2776d17a-17e0-4ba8-b0d1-7f4e7b163cf1.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-18T02:05:34.426Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-18T02:05:34.485Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2776d17a-17e0-4ba8-b0d1-7f4e7b163cf1.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2776d17a-17e0-4ba8-b0d1-7f4e7b163cf1.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "medium",
+        "estimatedValue": "medium",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2776d17a-17e0-4ba8-b0d1-7f4e7b163cf1.json"
+}

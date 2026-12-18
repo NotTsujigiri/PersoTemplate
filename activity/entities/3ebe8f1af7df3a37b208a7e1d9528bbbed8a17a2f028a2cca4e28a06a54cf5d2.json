@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e76be203-0604-4bbc-9f4c-4b82444a2079.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e76be203-0604-4bbc-9f4c-4b82444a2079.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459553,
+        "description": "Discuss and design a check-run statistics and RETEX system so preemptive agent context injection is driven by measured failure rates rather than static `AGENTS.md` prose:\n\n1. **Failure Attribution Telemetry:** Record check-run failures attributed to `(actor / agent harness, model, checkId)` on agent-authored changes (before review/fix loops mask initial failure rates).\n2. **Data-Driven Preemptive Injection:** Surface recurring check failures per `(agent, model)` to decide which concise reminders are worth injecting preemptively for specific models/agents.\n3. **RETEX Measurement Loop:** Track post-injection check failure rate deltas and token overhead vs saved retry turns so injections that do not measurably improve outcomes are automatically flagged for removal.",
+        "title": "Discuss check-failure statistics per agent/model for data-driven context injection and RETEX measurement"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e76be203-0604-4bbc-9f4c-4b82444a2079.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e76be203-0604-4bbc-9f4c-4b82444a2079.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-18T02:05:34.427Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-18T02:05:34.485Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e76be203-0604-4bbc-9f4c-4b82444a2079.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e76be203-0604-4bbc-9f4c-4b82444a2079.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "backlog",
+        "purpose": "discussion",
+        "stage": "need-analysis",
+        "urgency": "whenever"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e76be203-0604-4bbc-9f4c-4b82444a2079.json"
+}
