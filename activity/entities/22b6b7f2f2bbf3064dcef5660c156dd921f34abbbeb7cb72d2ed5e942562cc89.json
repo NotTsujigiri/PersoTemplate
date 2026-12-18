@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/94abc347-2d6b-495a-8ecb-6e1345dcf684.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/94abc347-2d6b-495a-8ecb-6e1345dcf684.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459561,
+        "description": "Keep `build` and `start` strictly separate while making `start` / `stop` / `restart` / `mcp:register` and `broccoli.preview.module` run the compiled `dist/*.js` product of `build` rather than raw `.ts` source files:\n\n1. **Root `package.json` entrypoints (`Broccoli`, `BtrTemplate`, `PersoTemplate`):**\n   - Point `\"start\"`, `\"stop\"`, `\"restart\"`, `\"mcp:register\"`, and `\"broccoli.preview.module\"` to the compiled build output (`dist/application.js` in `TheBroccoli/package.json`, `Systems/Template/dist/Api/runtime.js` in `BtrTemplate/package.json`, `Systems/PersonalTemplate/dist/Api/runtime.js` in `PersoTemplate/package.json`) — do **not** run `tsc` inside `start`.\n   - Ensure an explicit `\"build\"` script exists if absent so building remains a distinct explicit action from starting.\n2. **Launcher / Deployed Supervisor (`Systems/Application`):**\n   - Ensure `resolveApplicationEntrypoint` and `restart-supervisor` launch the compiled `dist/*.js` entrypoint (and remove any `.ts` supervisor fallback in `node-entry.ts` if obsolete), failing clearly if `dist/` has not been built yet (while first-time `bootstrap` into `~/.Broccoli/<Template>/deployed/` builds `deployed/` once during bootstrap and then runs the compiled `dist/*.js` artifact).\n   - Update any tests/fixtures expecting `.ts` in `broccoli.preview.module` or `npm start`, verify across all 3 repositories, and update the deployed `:43130` runtime entrypoint when deploying.",
+        "title": "Run compiled dist/*.js build artifacts in start and preview entrypoints without coupling build into start"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/94abc347-2d6b-495a-8ecb-6e1345dcf684.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/94abc347-2d6b-495a-8ecb-6e1345dcf684.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-18T03:09:43.180Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-18T03:09:43.219Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/94abc347-2d6b-495a-8ecb-6e1345dcf684.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/94abc347-2d6b-495a-8ecb-6e1345dcf684.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "none",
+        "estimatedValue": "low",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "when-bored"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/94abc347-2d6b-495a-8ecb-6e1345dcf684.json"
+}
