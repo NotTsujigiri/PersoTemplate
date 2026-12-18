@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/451fe231-1848-44f6-8aeb-a3135dc6119a.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/451fe231-1848-44f6-8aeb-a3135dc6119a.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459556,
+        "description": "Implement a detection-only TypeScript AST check `typescript::unknown-usages` (label: `\"Unknown usages\"`) in `Systems/TypeScript` and run it on the live buildspace so we can inspect every `unknown` usage category in a bush in `Checks` UI before deciding what to ban vs allow/configure.\n\n### Scope\n1. **AST Detection (`Systems/TypeScript`):**\n   - Scan authored production `.ts`/`.tsx` files across the buildspace (`targetKind: \"buildspace\"`, excluding `*.d.ts`, `*.test.ts`, `*.spec.ts`, and `/Verification/`), coordinating cleanly with `0dffe220` and `72bf924d` in `Systems/TypeScript/Impl/check-contributor.ts`.\n   - Using the TypeScript AST (`ts.SyntaxKind.UnknownKeyword`), detect every explicit `unknown` type node and classify it deterministically by its enclosing AST context:\n     1. **`Exported / Api contract signatures`** — `unknown` inside an `Api/` file's exported function, method, class, type alias, or interface signature (including `Record<..., unknown>`, `Promise<unknown>`, parameters, and return types).\n     2. **`Type predicates & guards`** — parameter of a function returning a type predicate (`(value: unknown): value is T`).\n     3. **`Internal function / type contracts`** — non-exported or `Impl/` function parameters, return types, fields, type aliases, or `Record<..., unknown>` / `unknown[]` containers.\n     4. **`External deserialization bindings`** — variable declarations initialized directly from `JSON.parse(...)` or raw external parse calls (`const parsed: unknown = JSON.parse(...)`).\n     5. **`Catch / Promise rejection bindings`** — `catch (error: unknown)` clauses and `.catch((error: unknown) => ...)` callbacks.\n     6. **`Other unknown usages`** — any remaining `unknown` type nodes (e.g. generic type arguments).\n2. **Exploitable 3-Level `kind: \"finding\"` Bush:**\n   - **Level 1 (Category, sorted by occurrence count descending):** `<Category label> (<count> usages across <files> files)`.\n   - **Level 2 (File group, sorted by occurrence count descending):** `<repo>/<relativePath> (<count> usages)`.\n   - **Level 3 (Occurrence):** `<repo>/<relativePath>:<line>:<col> — <compact enclosing declaration/statement snippet>` with full `ResultSource` (`repository`, `uri`, `line`, `column`, `endLine`, `endColumn`) so clicking highlights the exact `unknown` token in `TextEditorElement`.\n3. **Verification & Live Run:**\n   - Detection only (no exemptions hidden and no autofix). Add deterministic unit tests, hot-deploy to `:43130`, and execute `checks_run` on `typescript::unknown-usages` so its findings bush is immediately inspectable in `Checks` UI.",
+        "title": "Add typescript::unknown-usages AST detection check with bush findings"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/451fe231-1848-44f6-8aeb-a3135dc6119a.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/451fe231-1848-44f6-8aeb-a3135dc6119a.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-18T02:20:06.569Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-18T02:20:06.721Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/451fe231-1848-44f6-8aeb-a3135dc6119a.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/451fe231-1848-44f6-8aeb-a3135dc6119a.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/451fe231-1848-44f6-8aeb-a3135dc6119a.json"
+}
