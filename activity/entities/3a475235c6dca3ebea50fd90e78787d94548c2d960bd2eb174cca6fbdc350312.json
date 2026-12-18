@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/869a6cb7-c47f-46ce-a1f7-21a7bfdc5d3f.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/869a6cb7-c47f-46ce-a1f7-21a7bfdc5d3f.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459562,
+        "description": "Add a `Lines` (`+/-`) column to the `Git commits` table in the Git view (`Systems/SystemEngineering/Api/Browser/repository-git.ts` & `Systems/Git`) showing the sum of `+added` and `−removed` lines across all changed files for each commit (as well as for the uncommitted `Working tree changes` row):\n\n1. **Git History Aggregation (`Systems/Git`):**\n   - Compute per-commit aggregate `{ added: number; removed: number }` (sum of text file insertions and deletions across all files changed by the commit against its first parent, matching the per-file `Changed files` diff semantics) in a single batched `git log` pass so loading 100 commits never spawns per-commit git subprocesses.\n   - Expose `lines: { readonly added: number; readonly removed: number }` (or optional binary/text summary consistent with `GitChangedFile['lines']`) on `GitCommit` in `@broccoli/git-contributor/contracts`.\n2. **Git Commits Table Column (`Systems/SystemEngineering/Api/Browser/repository-git.ts`):**\n   - Add a `Lines` (`lines`) column to the `Git commits` `DataTableElement`, reusing `gitLineCounts`, `gitLineCountsWidth`, `lineText`, and `lineTooltip` from `Impl/Browser/git-line-counts.ts` for consistent `+added −removed` styling, measurement, and tooltips.\n   - Render the summed `+added −removed` across `row.files` on the `Working tree changes` row as well (empty on `Load more commits`), and support sorting/filtering on added/removed/total lines if commit sorting/query fields apply.\n3. **Verification:**\n   - Add deterministic unit tests for batched `GitCommit` line-count aggregation (including root commits, merge commits against first parent, binary-only commits, and empty commits) and Playwright UI verification in the Git view (inspecting recorded screenshots), then deploy to `:43130`.",
+        "title": "Add per-commit +/- line count sum column to Git view commit list"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/869a6cb7-c47f-46ce-a1f7-21a7bfdc5d3f.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/869a6cb7-c47f-46ce-a1f7-21a7bfdc5d3f.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-18T03:15:43.118Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-18T03:15:43.149Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/869a6cb7-c47f-46ce-a1f7-21a7bfdc5d3f.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/869a6cb7-c47f-46ce-a1f7-21a7bfdc5d3f.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "none",
+        "estimatedValue": "high",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "the-sooner-the-better"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/869a6cb7-c47f-46ce-a1f7-21a7bfdc5d3f.json"
+}

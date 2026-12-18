@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9ca20cd5-e2f9-4268-b0f0-736eaaf8bd41.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9ca20cd5-e2f9-4268-b0f0-736eaaf8bd41.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459562,
+        "description": "Add a `Size` (`File size`) column to the `Repositories` table (`Systems/SystemEngineering/Api/Browser/repositories-view.ts` & `Systems/Filesystem`):\n\n1. **Filesystem Entry Byte Size (`Systems/Filesystem`):**\n   - Populate byte `size: number` on file entries returned by `FileAccess.files(...)` (`Systems/Filesystem/Api/Contracts/contracts.ts` & `Systems/Filesystem/Impl/Files/index.ts`, `0` or omitted on raw directory entries) from `lstat`/`stat` during directory traversal.\n2. **Repositories Table `Size` Column (`Systems/SystemEngineering/Api/Browser/repositories-view.ts`):**\n   - Add `'size'` (`Size`, `mode: 'fit'`, `overflow: 'collapse'`) to `RepositoriesColumnKey` and `defaultRepositoriesColumns()` (preserving persisted column compatibility in `readPersistedColumnState()` so existing `localStorage` states pick up the new `Size` column cleanly).\n   - Display formatted human-readable byte size (`B`, `KB`, `MB`, `GB`) on file rows and the aggregated byte sum of contained files on folder, system, repository, and buildspace container rows, with exact byte count in the cell tooltip and numeric byte-size sorting (`sortRules`).\n   - Ensure the `Repositories` pane minimum width calculation accounts for all visible columns including `Size`.\n3. **Verification:**\n   - Add deterministic unit tests + Playwright UI tests (inspecting recorded screenshots to verify alignment, sorting, and pane min-width), and deploy to `:43130`.",
+        "title": "Add file size column to Repositories view"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9ca20cd5-e2f9-4268-b0f0-736eaaf8bd41.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9ca20cd5-e2f9-4268-b0f0-736eaaf8bd41.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-18T03:15:43.119Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-18T03:15:43.149Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9ca20cd5-e2f9-4268-b0f0-736eaaf8bd41.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9ca20cd5-e2f9-4268-b0f0-736eaaf8bd41.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "none",
+        "estimatedValue": "high",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "the-sooner-the-better"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9ca20cd5-e2f9-4268-b0f0-736eaaf8bd41.json"
+}
