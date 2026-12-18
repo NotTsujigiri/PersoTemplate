@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ec989d3e-2c54-40b2-8f44-2cebcb73e054.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ec989d3e-2c54-40b2-8f44-2cebcb73e054.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459559,
+        "description": "Implement a detection-only TypeScript AST + `TypeChecker` check `typescript::string-record-literal-access` (label: `\"String-keyed record literal access\"`) in `Systems/TypeScript` and run it on the live buildspace so we can inspect its findings bush in `Checks` UI.\n\n### Scope\n1. **TypeChecker Detection (`Systems/TypeScript`):**\n   - Scan authored production `.ts`/`.tsx` files across the buildspace (`targetKind: \"buildspace\"`, excluding `*.d.ts`, `*.test.ts`, `*.spec.ts`, and `/Verification/`), using full `ts.Program` + `ts.TypeChecker` per project/tsconfig.\n   - Inspect `ts.ElementAccessExpression` nodes `target[arg]` where `arg` is a non-empty `ts.StringLiteral` or `ts.NoSubstitutionTemplateLiteral` (e.g. `request[\"path\"]`, `inputs[\"entityId\"]`).\n   - Resolve `targetType = checker.getNonNullableType(checker.getTypeAtLocation(target))`. Flag the access when:\n     - `checker.getPropertyOfType(targetType, literalKey) === undefined` (i.e. `literalKey` is **not** a declared named property on a struct/interface/class), **and**\n     - `checker.getIndexTypeOfType(targetType, ts.IndexKind.String) !== undefined` (i.e. `target` is a string-indexed dictionary/bag such as `Record<string, T>` or `{ [key: string]: T }` being accessed with hardcoded struct-like field names).\n     - Exclude `process.env[\"...\"]` / `NodeJS.ProcessEnv` environment variable lookups? Wait: do NOT hide anything silently — instead classify `process.env` / `ProcessEnv` in its own Level 1/Level 2 bucket if present so all raw findings remain 100% visible in the bush!\n2. **Exploitable 3-Level `kind: \"finding\"` Bush:**\n   - **Level 1 (Repository / System, sorted by occurrence count descending):** `<repo>/<system> (<groups> string-keyed bags, <count> literal accesses)`.\n   - **Level 2 (sorted by distinct literal keys accessed descending, then occurrence count descending):** Grouped by the target symbol/declaration (or `<file>:<targetExpr>`), listing the distinct literal keys accessed on that bag (e.g. `request: Record<string, unknown> (Filesystem/Impl/index.ts) — 8 keys: \"root\", \"path\", \"recursive\", \"maximumBytes\", ... (14 accesses)`), directly revealing the missing struct shape.\n   - **Level 3:** Each `target[\"key\"]` occurrence (`<repo>/<relativePath>:<line>:<col> — <compact snippet>`) with full `ResultSource` (`repository`, `uri`, `line`, `column`, `endLine`, `endColumn`) for exact range highlight in `TextEditorElement`.\n3. **Verification & Live Run:**\n   - Detection only (no autofix). Add deterministic unit tests verifying `Record<string, unknown>` and `{ [k: string]: string }` literal indexing are flagged while declared interface properties (`person[\"name\"]`) and dynamic variable keys (`map[dynamicKey]`) are not flagged. Hot-deploy to `:43130` and run `checks_run` on `typescript::string-record-literal-access`.",
+        "title": "Add typescript::string-record-literal-access TypeChecker detection check with bush findings"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ec989d3e-2c54-40b2-8f44-2cebcb73e054.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ec989d3e-2c54-40b2-8f44-2cebcb73e054.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-18T02:32:34.438Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-18T02:32:34.515Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ec989d3e-2c54-40b2-8f44-2cebcb73e054.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ec989d3e-2c54-40b2-8f44-2cebcb73e054.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ec989d3e-2c54-40b2-8f44-2cebcb73e054.json"
+}

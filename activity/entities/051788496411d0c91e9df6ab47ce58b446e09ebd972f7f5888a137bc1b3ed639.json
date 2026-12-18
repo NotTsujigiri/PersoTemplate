@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/247ce78b-37b6-4037-9121-ea139fa0b54f.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/247ce78b-37b6-4037-9121-ea139fa0b54f.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459559,
+        "description": "Implement a detection-only TypeScript AST + `TypeChecker` check `typescript::untyped-string-discrimination` (label: `\"Untyped string discrimination\"`) in `Systems/TypeScript` and run it on the live buildspace so we can inspect its findings bush in `Checks` UI.\n\n### Scope\n1. **TypeChecker Detection (`Systems/TypeScript`):**\n   - Scan authored production `.ts`/`.tsx` files across the buildspace (`targetKind: \"buildspace\"`, excluding `*.d.ts`, `*.test.ts`, `*.spec.ts`, and `/Verification/`), using full `ts.Program` + `ts.TypeChecker` per project/tsconfig.\n   - Detect runtime discrimination of an expression `expr` against non-empty string literals (`\"\"` excluded so emptiness checks like `s === \"\"` are not flagged):\n     - Binary equality/inequality (`===`, `!==`, `==`, `!=`) where one side is `expr` and the other is a non-empty `ts.StringLiteral` / `ts.NoSubstitutionTemplateLiteral` (excluding `typeof x === \"...\"`, which TypeScript types as a finite union anyway).\n     - `switch (expr)` statements having one or more `case \"<nonEmptyStringLiteral>\":` clauses.\n   - Flag the site when `expr`'s static type from `checker.getTypeAtLocation(expr)` — after stripping `undefined` and `null` union members — includes unconstrained **`ts.TypeFlags.String`** (i.e. plain `string`, rather than a finite string-literal union `\"a\" | \"b\"`, template-literal pattern type, or branded string intersection `string & { ... }`).\n2. **Exploitable 3-Level `kind: \"finding\"` Bush:**\n   - **Level 1:** Construct category (`Switch on plain string (<groups> targets, <cases> literal cases)` and `Equality comparison on plain string (<groups> targets, <sites> comparisons)`).\n   - **Level 2 (sorted by distinct compared literal count descending, then occurrence count descending):** Grouped by the resolved target symbol/declaration (or `<file>:<expr>` when anonymous), showing the symbol name, its declared container/file, and the set of compared string literals (e.g. `kind: string (planning-view-values.ts) — compared against \"task\", \"input\", \"review\" (12 sites)`), exposing the missing union/enum directly.\n   - **Level 3:** Each occurrence (`<repo>/<relativePath>:<line>:<col> — <compact snippet>`) with full `ResultSource` (`repository`, `uri`, `line`, `column`, `endLine`, `endColumn`) for exact range highlight in `TextEditorElement`.\n3. **Verification & Live Run:**\n   - Detection only (no autofix). Add deterministic unit tests covering plain `string` vs `string | undefined` (flagged) vs literal union `\"a\" | \"b\"` and branded `string & { __brand: ... }` and `typeof x === \"string\"` and `s === \"\"` (not flagged). Hot-deploy to `:43130` and run `checks_run` on `typescript::untyped-string-discrimination`.",
+        "title": "Add typescript::untyped-string-discrimination TypeChecker detection check with bush findings"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/247ce78b-37b6-4037-9121-ea139fa0b54f.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/247ce78b-37b6-4037-9121-ea139fa0b54f.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-18T02:32:34.437Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-18T02:32:34.515Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/247ce78b-37b6-4037-9121-ea139fa0b54f.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/247ce78b-37b6-4037-9121-ea139fa0b54f.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/247ce78b-37b6-4037-9121-ea139fa0b54f.json"
+}
