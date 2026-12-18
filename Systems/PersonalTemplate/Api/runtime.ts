@@ -9,7 +9,7 @@ import {
 import { composePersonalConfiguration } from "./configuration.ts";
 
 /** The repository this application starts from: `npm start` runs in PersoTemplate's root. */
-const root = fileURLToPath(new URL("../../../", import.meta.url));
+const root = fileURLToPath(new URL("../../../../", import.meta.url));
 const template = "PersoTemplate";
 
 /** Start the personal application: the Broccoli default template, Btr Organisation, and Perso with the user's private space. */
