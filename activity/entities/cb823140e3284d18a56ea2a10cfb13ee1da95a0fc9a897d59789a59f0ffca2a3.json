@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0dffe220-c0e9-4e82-b0e8-8f15c89c4661.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0dffe220-c0e9-4e82-b0e8-8f15c89c4661.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459551,
+        "description": "Rework `typescript::no-duplicated-code` into a buildspace-level check with dependency-direction classification and a human-exploitable `Findings` bush + full range highlighting, and support viewing aggregated findings across a check-type group or multi-selected checks in `Checks` UI.\n\n### 1. Buildspace-level `typescript::no-duplicated-code` + Dependency Direction (`Systems/TypeScript`)\n- Change `typescript::no-duplicated-code` to `targetKind: \"buildspace\"` (one binding per buildspace: `{ kind: \"buildspace\", entityId: context.buildspaceId, label: context.buildspaceId }`, `defaultMode: \"opt-out\"`, `defaultState: \"applied\"`), scanning authored non-declaration `.ts`/`.tsx` production files across **all repositories in `context.repositories`** in one unified pass.\n- Build the transitive dependency DAG across the buildspace:\n  1. Inter-repository dependencies (package dependencies / `.buildspace/config.json` / tsconfig references across repos, e.g. `PersoTemplate -> BtrTemplate -> Broccoli`),\n  2. Package/system dependencies (`package.json` `dependencies` / `optionalDependencies` / `devDependencies` across all packages in all buildspace repos),\n  3. Intra-package module import DAG.\n- Classify occurrences within each clone group using transitive reachability (`A` is upstream of `B` iff `B` depends on `A` and `A` does not depend on `B`):\n  - **Directed (`Upstream <- Duplicate`):** Minimal upstream root(s) marked `Upstream (canonical)`, downstream consumers marked `Duplicate` (reported as duplicating the upstream root they already depend on).\n  - **Incomparable (`Sibling || Sibling`) / Same-file:** Mutually independent roots marked `Sibling` (or `Same file` when inside one file) without arbitrary alphabetical blame.\n\n### 2. Multi-level `Findings` Bush + Range Highlighting + Cross-Repo Sources (`Systems/ProjectTools`, `Systems/TypeScript`, `Systems/SystemEngineering`)\n- Extend `ResultSource` in `@broccoli/project-tools/test-result` (`Api/test-result-contracts.ts` & `Impl/test-result.ts`) with optional `repository?: string`, `endLine?: number`, `endColumn?: number`.\n- Emit `no-duplicated-code` results as a **3-level `kind: \"finding\"` bush** (note: use `kind: \"finding\"` on every bush level because `heldResults()` flattens `kind: \"stage\"`!):\n  - **Level 1 (File / package cluster, sorted by total duplicated lines descending):** Groups all cloned blocks for a file tuple, showing direction, total duplicated lines, and block count (e.g. `Broccoli/Systems/SystemEngineering/.../html-element-check.ts -> duplicates Broccoli/Systems/WebComponents/.../html-element-check.ts (724 lines, 14 blocks)` or `Broccoli/Systems/NodeTest/Impl/v8-coverage.ts || Broccoli/Systems/Playwright/Impl/v8-coverage.ts (675 lines, 10 blocks)`).\n  - **Level 2 (Each cloned block, sorted by block lines descending):** e.g. `126 lines (937 tokens) · lines 1463-1588 <-> 1925-2048`, carrying primary `ResultSource` with full `line..endLine`, `column..endColumn`, and `repository`.\n  - **Level 3 (Each occurrence row):** Clearly labeled `Duplicate · <repo>/<path>:<startLine>-<endLine>` vs `Upstream (canonical) · <repo>/<path>:<startLine>-<endLine>` (or `Sibling · ...`), each carrying its exact `ResultSource` (`repository`, `uri`, `line`, `column`, `endLine`, `endColumn`).\n- In `Systems/SystemEngineering/Impl/Browser/check-result-view.ts`:\n  - When `source.line !== undefined` and `(source.endLine !== undefined || source.endColumn !== undefined)`, reveal and highlight the **entire multi-line range** via `ownerSpanForRange` + `editor.reveal(span)` instead of single-line `revealLine`.\n  - Resolve file reads against `source.repository ?? rowResult.repository ?? nestedRepository` so cross-repo buildspace findings and multi-repo selections open cleanly without `ENOENT`.\n  - Default `drawDetails` to **`Findings` (`nested`)** whenever child findings exist (and stop attaching a redundant single-finding `result.failure` onto the top-level stage in `Systems/TypeScript/Impl/check-contributor.ts`).\n\n### 3. Aggregated Findings View for Check-Type Row Selection & Multi-Selection (`Systems/SystemEngineering/Api/Browser/checks-view.ts` & `Impl/Browser/check-result-view.ts`)\n- In `Applied checks`:\n  - Make the `Result` cell on check-type group rows (`kind: \"type\"`) clickable (`checks-result-trigger`) when >= 1 binding has a recorded result.\n  - When the user **selects a check-type group row** (e.g. `No unused code`) or **multi-selects 2+ rows** in `Applied checks` (whenever >= 1 covered binding has a recorded result), display an **aggregated `Findings / Results` bush** in the bottom inspector showing all findings across all selected bindings (loading each unique `runId` at most once, grouping under each binding's target row, and preserving each finding's `repository` and range highlight).\n  - Provide `Result` and `Configure` view tabs on the bottom `ViewPanelElement` when a single check-type group or single binding with a recorded result is selected so configuration CRUD remains 1 click away.\n- Cover all 3 parts with deterministic unit tests + Playwright UI tests (verifying bush collapse/expand, full multi-line selection highlight in `TextEditorElement`, and aggregated findings when selecting `No unused code` group row / multi-selecting checks, visually inspecting Playwright screenshots), hot-deploy to `:43130`, and run a read-only `checks_run` of the buildspace `typescript::no-duplicated-code` check.",
+        "title": "Rework typescript::no-duplicated-code to buildspace scope with dependency direction, bush findings, range highlight, and multi-check findings aggregation"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0dffe220-c0e9-4e82-b0e8-8f15c89c4661.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0dffe220-c0e9-4e82-b0e8-8f15c89c4661.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-18T00:19:55.023Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-18T00:19:55.094Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0dffe220-c0e9-4e82-b0e8-8f15c89c4661.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0dffe220-c0e9-4e82-b0e8-8f15c89c4661.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0dffe220-c0e9-4e82-b0e8-8f15c89c4661.json"
+}
