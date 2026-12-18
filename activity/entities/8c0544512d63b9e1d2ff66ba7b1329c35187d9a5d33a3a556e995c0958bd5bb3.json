@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/94303d91-0342-4e6b-9804-3bd9a5ee4345.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/94303d91-0342-4e6b-9804-3bd9a5ee4345.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459564,
+        "description": "Holistic discussion and need analysis gating all downstream Activity board tasks before planning implementation:\n\n1. **Entry & reflection component model:** Dedicated components for tasks, inputs, reviews, annotations, goals/needs, user stories, design/need-analysis formats, and interactive `RelationalUi`-based reflection support documents (replacing overloaded free-text `description` conventions).\n2. **Relations vs. properties & persistence:** Clean relational boundaries for `Saved in` (composed buildspace persistence), prerequisites, sources, reviews, per-actor attention tracking, actor assignment vs. active execution, and per-actor value/leverage/urgency priority computation.\n3. **Lifecycle, iterations & discussions:** How iteration history, open questions, agent-noticed shortcomings, parallel discussion threads (`Discussion graph stack`), multi-reviewer ordering, and worktree/branch state are represented and surfaced on the Activity board.\n4. **Outcome:** Agree on the coherent target model and UI, then replan, reuse, or close the downstream child tasks under `Improve activity board`.",
+        "title": "Discuss and define next-generation Activity board needs and architecture"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/94303d91-0342-4e6b-9804-3bd9a5ee4345.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/94303d91-0342-4e6b-9804-3bd9a5ee4345.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-18T03:29:26.892Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-18T03:29:27.242Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/94303d91-0342-4e6b-9804-3bd9a5ee4345.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/94303d91-0342-4e6b-9804-3bd9a5ee4345.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "backlog",
+        "purpose": "discussion",
+        "stage": "need-analysis",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/94303d91-0342-4e6b-9804-3bd9a5ee4345.json"
+}

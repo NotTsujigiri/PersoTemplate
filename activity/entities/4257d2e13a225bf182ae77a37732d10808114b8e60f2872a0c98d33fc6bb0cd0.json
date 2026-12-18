@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2da2ee9f-c600-4563-b00e-d837641ad469.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2da2ee9f-c600-4563-b00e-d837641ad469.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459564,
+        "description": "Umbrella task consolidating Activity board evolution — entry component architecture, reflection/thinking support documents, description & iteration decomposition, relation-vs-property boundaries, actor assignment & orchestration, worktree/branch interplay, review ordering, and board layout — gated first by a unified discussion / need-analysis step so we design the next-level system coherently rather than patching piece by piece. Once the unified need analysis is agreed, replan, reuse, or close the downstream child tasks accordingly.",
+        "title": "Improve activity board"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2da2ee9f-c600-4563-b00e-d837641ad469.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2da2ee9f-c600-4563-b00e-d837641ad469.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-18T03:29:26.876Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-18T03:29:27.241Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2da2ee9f-c600-4563-b00e-d837641ad469.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2da2ee9f-c600-4563-b00e-d837641ad469.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "backlog",
+        "purpose": "development",
+        "stage": "need-analysis",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2da2ee9f-c600-4563-b00e-d837641ad469.json"
+}
