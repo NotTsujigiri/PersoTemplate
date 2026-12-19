@@ -1,0 +1,56 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0073af3c-3cc6-49d8-bbd8-045bba814802.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0073af3c-3cc6-49d8-bbd8-045bba814802.json#planning%3Aannotation",
+      "properties": {
+        "comment": "i don't have the same operation context menu for folding than i have in repositories. Considering i have the mouse left click scroll i think it mean that repositories is adding the operation instead of having the ui component make them available for everywhere its used.\n\nI also have no way to collapse all the top level item of a bush.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "ariaLabel": "Expand KO",
+            "bounds": {
+              "height": 22,
+              "width": 24,
+              "x": 5,
+              "y": 330.0249938964844
+            },
+            "crop": {
+              "height": 72,
+              "width": 180,
+              "x": 0,
+              "y": 305
+            },
+            "id": "4ba82a2a-a20f-4b80-9f1a-e371004f4bce",
+            "kind": "html",
+            "label": "Expand KO",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&area=repositories&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Fc31537fd-1e68-4be5-8ee9-3979c061fe60.json",
+            "pointerPct": {
+              "x": 9.88889906141493,
+              "y": 50.277794731987846
+            },
+            "screenshot": {
+              "hash": "acfb4535a74353a8c9acee2a65344b5e5b2373a4ccd20c5349367d71257b6006",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/acfb4535a74353a8c9acee2a65344b5e5b2373a4ccd20c5349367d71257b6006",
+              "mime": "image/png",
+              "size": 4292
+            },
+            "selector": "div.dt-row:nth-of-type(8) > div.dt-band > div.dt-cell.dt-tree-cell:nth-of-type(1) > relational-ui-disclosure-button.dt-expander >>> relational-ui-icon-button >>> button",
+            "spaceId": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 53.33340962727865,
+              "y": 50.79553777521307
+            },
+            "viewport": {
+              "height": 818,
+              "width": 1134
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0073af3c-3cc6-49d8-bbd8-045bba814802.json"
+}

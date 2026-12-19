@@ -1,0 +1,59 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/172d207e-709e-434d-b95c-875ae1e04dad.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/172d207e-709e-434d-b95c-875ae1e04dad.json#planning%3Aannotation",
+      "properties": {
+        "comment": "for checks without auto fix it would be nice to be able to create a task to tell agent to fix it from the table in applied / check runs / findings as long as result are fresh. (obviously its a complement to having sensible branch policy but until we have that in place it would be a nice band-aid) it would also be interesting when you are prototyping / robustifying new check and seeing how agent react to fix request.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 30,
+              "width": 793,
+              "x": 259,
+              "y": 165.1999969482422
+            },
+            "classes": [
+              "dt-band"
+            ],
+            "crop": {
+              "height": 74,
+              "width": 849,
+              "x": 231,
+              "y": 143
+            },
+            "id": "3689c284-5a88-4b5d-859c-1c81a7477294",
+            "kind": "html",
+            "label": "KONo duplicated codea0208743-615e-436b-b650-4295c2b58001typescript9s",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&area=repositories&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Fc31537fd-1e68-4be5-8ee9-3979c061fe60.json",
+            "pointerPct": {
+              "x": 41.22497055359246,
+              "y": 38.648656896642734
+            },
+            "screenshot": {
+              "hash": "4352b38b924c71125662e857ff407c57052a38080f31f979882a54862460af58",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/4352b38b924c71125662e857ff407c57052a38080f31f979882a54862460af58",
+              "mime": "image/png",
+              "size": 9779
+            },
+            "selector": "div.checks-table-stage:nth-of-type(2) > relational-ui-data-table.dt-table > relational-ui-virtual-list > div.dt-row:nth-of-type(3) > div.dt-band",
+            "spaceId": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+            "tag": "div",
+            "targetPointPct": {
+              "x": 40.605296343001264,
+              "y": 21.333363850911457
+            },
+            "textExcerpt": "KONo duplicated codea0208743-615e-436b-b650-4295c2b58001typescript9s",
+            "viewport": {
+              "height": 818,
+              "width": 1134
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/172d207e-709e-434d-b95c-875ae1e04dad.json"
+}

@@ -1,0 +1,60 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/09e67185-2a26-49dc-8643-d857df705353.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/09e67185-2a26-49dc-8643-d857df705353.json#planning%3Aannotation",
+      "properties": {
+        "comment": "clicking configured in cell should show the config editor view.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "ariaLabel": "Sort by Configured in",
+            "bounds": {
+              "height": 26.600000381469727,
+              "width": 163.1999969482422,
+              "x": 757.0499877929688,
+              "y": 76.0999984741211
+            },
+            "classes": [
+              "dt-heading-label"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 219,
+              "x": 729,
+              "y": 53
+            },
+            "id": "10bb7d00-0ffb-4b0d-8c81-bcf1845cb6dd",
+            "kind": "html",
+            "label": "Sort by Configured in",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&area=repositories&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Fc31537fd-1e68-4be5-8ee9-3979c061fe60.json",
+            "pointerPct": {
+              "x": 68.12791519513414,
+              "y": 46.94444868299696
+            },
+            "screenshot": {
+              "hash": "bcc1f18db90ab3e299ec6016d9bcfec3ea11d98b3331ed8bb467f20723878827",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/bcc1f18db90ab3e299ec6016d9bcfec3ea11d98b3331ed8bb467f20723878827",
+              "mime": "image/png",
+              "size": 1611
+            },
+            "selector": "relational-ui-column-heading.dt-heading:nth-of-type(5) > button.dt-heading-label:nth-of-type(1)",
+            "spaceId": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 74.23415977317511,
+              "y": 40.2255805420613
+            },
+            "textExcerpt": "Configured in",
+            "viewport": {
+              "height": 818,
+              "width": 1219
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/09e67185-2a26-49dc-8643-d857df705353.json"
+}

@@ -1,0 +1,59 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/de1da735-85c0-4ff0-94d2-e3c8243731fe.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/de1da735-85c0-4ff0-94d2-e3c8243731fe.json#planning%3Aannotation",
+      "properties": {
+        "comment": "clicking there should open in a text editor the definition in a row below the table instead of exiting the check view.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 18.600000381469727,
+              "width": 184,
+              "x": 779.4500122070312,
+              "y": 140.90000915527344
+            },
+            "classes": [
+              "checks-cell-link"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 240,
+              "x": 751,
+              "y": 114
+            },
+            "id": "5cce5aa9-799d-42d1-9427-afbba96b0fec",
+            "kind": "html",
+            "label": "Broccoli/Systems/TypeScript/Impl/check-contributor.ts:280",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&area=repositories&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Fc31537fd-1e68-4be5-8ee9-3979c061fe60.json",
+            "pointerPct": {
+              "x": 58.333333333333336,
+              "y": 51.11111534966363
+            },
+            "screenshot": {
+              "hash": "8f37ca8516fa3b4b47a8be77ec407e4061d457f02d2b29798df2c6fe50c0af46",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/8f37ca8516fa3b4b47a8be77ec407e4061d457f02d2b29798df2c6fe50c0af46",
+              "mime": "image/png",
+              "size": 4385
+            },
+            "selector": "div.dt-row:nth-of-type(2) > div.dt-band > div.dt-cell:nth-of-type(5) > button.checks-cell-link",
+            "spaceId": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 60.62499336574388,
+              "y": 53.22577254539874
+            },
+            "textExcerpt": "Broccoli/Systems/TypeScript/Impl/check-contributor.ts:280",
+            "viewport": {
+              "height": 818,
+              "width": 1219
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/de1da735-85c0-4ff0-94d2-e3c8243731fe.json"
+}

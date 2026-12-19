@@ -1,0 +1,59 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ab79784e-4efe-4357-9dff-22c46f86996d.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ab79784e-4efe-4357-9dff-22c46f86996d.json#planning%3Aannotation",
+      "properties": {
+        "comment": "clicking this column should open the view picker in the row below.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 23,
+              "width": 191,
+              "x": 311.45001220703125,
+              "y": 138.6999969482422
+            },
+            "classes": [
+              "dt-cell"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 247,
+              "x": 283,
+              "y": 113
+            },
+            "id": "f894e1f3-b5c1-415b-afce-3f9de46b413d",
+            "kind": "html",
+            "label": "No broad or empty object types",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&area=repositories&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Fc31537fd-1e68-4be5-8ee9-3979c061fe60.json",
+            "pointerPct": {
+              "x": 70.60728497833375,
+              "y": 35.83333757188585
+            },
+            "screenshot": {
+              "hash": "5036a44c30f43996dd5358131f228166577ec216491e6465b916b25972f23b79",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/5036a44c30f43996dd5358131f228166577ec216491e6465b916b25972f23b79",
+              "mime": "image/png",
+              "size": 4732
+            },
+            "selector": "div.checks-table-stage:nth-of-type(2) > relational-ui-data-table.dt-table > relational-ui-virtual-list > div.dt-row:nth-of-type(2) > div.dt-band > div.dt-cell:nth-of-type(2)",
+            "spaceId": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+            "tag": "div",
+            "targetPointPct": {
+              "x": 76.41360297877127,
+              "y": 0.4348091457201087
+            },
+            "textExcerpt": "No broad or empty object types",
+            "viewport": {
+              "height": 818,
+              "width": 1219
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ab79784e-4efe-4357-9dff-22c46f86996d.json"
+}

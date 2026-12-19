@@ -1,0 +1,59 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/39ae2d83-c3b6-47e4-8679-7abdc0c79cc9.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/39ae2d83-c3b6-47e4-8679-7abdc0c79cc9.json#planning%3Aannotation",
+      "properties": {
+        "comment": "the id of the buildspace is displayed instead of its name. We might have the same issue in other places",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 18.600000381469727,
+              "width": 184,
+              "x": 522.7374877929688,
+              "y": 140.90000915527344
+            },
+            "classes": [
+              "checks-cell-link"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 240,
+              "x": 495,
+              "y": 114
+            },
+            "id": "4a801ab8-bed2-45d3-a786-32bb4790fa68",
+            "kind": "html",
+            "label": "a0208743-615e-436b-b650-4295c2b58001",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&area=repositories&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Fc31537fd-1e68-4be5-8ee9-3979c061fe60.json",
+            "pointerPct": {
+              "x": 40.33332824707031,
+              "y": 46.666675143771705
+            },
+            "screenshot": {
+              "hash": "33423ef9e6a7675380a83e9aae23e8b9704097d658498b7d8585dce435b4714f",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/33423ef9e6a7675380a83e9aae23e8b9704097d658498b7d8585dce435b4714f",
+              "mime": "image/png",
+              "size": 4387
+            },
+            "selector": "div.dt-row:nth-of-type(2) > div.dt-band > div.dt-cell:nth-of-type(4) > button.checks-cell-link",
+            "spaceId": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 37.533967391304344,
+              "y": 36.02148823027481
+            },
+            "textExcerpt": "a0208743-615e-436b-b650-4295c2b58001",
+            "viewport": {
+              "height": 818,
+              "width": 1163
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/39ae2d83-c3b6-47e4-8679-7abdc0c79cc9.json"
+}

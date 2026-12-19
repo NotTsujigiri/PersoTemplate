@@ -1,0 +1,60 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/83ecf87c-c8d4-479d-a153-5e9442e5dffb.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/83ecf87c-c8d4-479d-a153-5e9442e5dffb.json#planning%3Aannotation",
+      "properties": {
+        "comment": "don't know how it happen but sometime The buildspace row disappear without any visible filter / column filter applied.\n\nit shouldn't.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "ariaLabel": "Repositories",
+            "bounds": {
+              "height": 745.6000366210938,
+              "width": 541.0499877929688,
+              "x": 1,
+              "y": 72.80000305175781
+            },
+            "classes": [
+              "dt-table"
+            ],
+            "crop": {
+              "height": 790,
+              "width": 597,
+              "x": 0,
+              "y": 28
+            },
+            "id": "e98a6123-08d8-42ff-b053-efa6235828f5",
+            "kind": "html",
+            "label": "Repositories",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&area=repositories&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Fc31537fd-1e68-4be5-8ee9-3979c061fe60.json",
+            "pointerPct": {
+              "x": 79.832507058404,
+              "y": 33.36708938019185
+            },
+            "screenshot": {
+              "hash": "ada7dd208b48986d2a78013fb03e8f10096f97382df1ad20472d4a849da3b662",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/ada7dd208b48986d2a78013fb03e8f10096f97382df1ad20472d4a849da3b662",
+              "mime": "image/png",
+              "size": 22903
+            },
+            "selector": "div.view-content.checks-tree > relational-ui-data-table.dt-table",
+            "spaceId": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+            "tag": "relational-ui-data-table",
+            "targetPointPct": {
+              "x": 87.90316567212619,
+              "y": 29.345492530192796
+            },
+            "textExcerpt": "Depth▾Item▾Checks▾0Broccoli5189/297501BtrTemplate19/872PersoTemplate45/222",
+            "viewport": {
+              "height": 818,
+              "width": 1219
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/83ecf87c-c8d4-479d-a153-5e9442e5dffb.json"
+}

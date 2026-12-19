@@ -1,0 +1,61 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/dbdd2111-2df3-4515-9850-40aec13b471e.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/dbdd2111-2df3-4515-9850-40aec13b471e.json#planning%3Aannotation",
+      "properties": {
+        "comment": "time since last update of visible task activity board entries isn't kept up to date in the ui without refresh.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 13.75,
+              "width": 16.537500381469727,
+              "x": 133.4875030517578,
+              "y": 538.7250366210938
+            },
+            "classes": [
+              "activity-age"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 180,
+              "x": 52,
+              "y": 510
+            },
+            "id": "abe65c20-ce61-46fe-b518-9617d67ac823",
+            "kind": "html",
+            "label": "18s",
+            "linkLabel": "being able to annotate things outside of broccoli itself. Like annotate things in the windows file explorer or in a web browser or whatever.",
+            "linkRef": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/04e19a2d-f870-4b3b-add9-8a4607b9884b.json",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F04e19a2d-f870-4b3b-add9-8a4607b9884b.json&entityView=entity",
+            "pointerPct": {
+              "x": 49.22222561306423,
+              "y": 55.55555555555556
+            },
+            "screenshot": {
+              "hash": "20f09c76c595bcb3e9ccf4ed3ea8c5ddf909dc7d2144cad14a0b9b31770f0826",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/20f09c76c595bcb3e9ccf4ed3ea8c5ddf909dc7d2144cad14a0b9b31770f0826",
+              "mime": "image/png",
+              "size": 3273
+            },
+            "selector": "article.activity-card.selected > div.activity-card-metadata:nth-of-type(2) > time.activity-age",
+            "spaceId": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+            "tag": "time",
+            "targetPointPct": {
+              "x": 43.0083318983767,
+              "y": 81.99973366477272
+            },
+            "textExcerpt": "18s",
+            "viewport": {
+              "height": 818,
+              "width": 1219
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/dbdd2111-2df3-4515-9850-40aec13b471e.json"
+}
