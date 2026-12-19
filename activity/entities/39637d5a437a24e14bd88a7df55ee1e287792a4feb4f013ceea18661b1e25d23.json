@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b8f576f4-8bc3-4512-9c3e-a5d6f02fd606.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b8f576f4-8bc3-4512-9c3e-a5d6f02fd606.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459601,
+        "description": "Split from parent 8a9164e8 without modifying parent:\n\n1. graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bf730a52-ffbe-4c44-b4e5-eda4f040a1ee.json — Remove declaration/configuration `IconRadioButton` group from `.checks-bottom-tools` (ensure check definition & config locations remain accessible from Checks view).\n2. graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d4ce1757-510c-4ec3-9de4-63b22278de2a.json — Remove `span.checks-bottom-title` (`Result · Run ...`).\n3. graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/84890979-5fcf-45c3-a471-2d863cbe7109.json — Remove `Close inspector` button from `checks-bottom-pane` toolbar.\n4. graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c7d39bb1-1526-4393-8b02-24431a956b4e.json — Remove `Check runs` button from `.checks-bottom-tools`.\n5. graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/10acb6f3-7724-4993-bd58-81570ad8c989.json — Remove `Run this check` button from `.checks-bottom-tools`.\n6. graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f25a6254-2156-4094-a73b-581ff74ff3d8.json — Remove `Fix this check` button from `.checks-bottom-tools`.\n7. graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1949a5d6-cc86-4808-bd62-2ae63ffa6fbb.json — Move `button.checks-row-fix-btn` out of the `Check` cell into its own dedicated `Fix` column in the Applied checks table.",
+        "title": "Checks bottom toolbar cleanup and dedicated Applied checks Fix column"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b8f576f4-8bc3-4512-9c3e-a5d6f02fd606.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b8f576f4-8bc3-4512-9c3e-a5d6f02fd606.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-19T06:30:37.613Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-19T06:30:37.703Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b8f576f4-8bc3-4512-9c3e-a5d6f02fd606.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b8f576f4-8bc3-4512-9c3e-a5d6f02fd606.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "low",
+        "estimatedValue": "high",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "now"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b8f576f4-8bc3-4512-9c3e-a5d6f02fd606.json"
+}

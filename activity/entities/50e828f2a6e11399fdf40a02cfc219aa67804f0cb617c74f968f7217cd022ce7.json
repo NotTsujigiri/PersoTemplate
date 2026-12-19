@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4cb4860b-41bd-4107-b200-7207c3ba5f0c.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4cb4860b-41bd-4107-b200-7207c3ba5f0c.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459601,
+        "description": "Split from parent 62321942 without modifying parent:\n\n1. graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/80ad67b8-a3a4-4a78-9bdf-fa451cf6b1f0.json — Batch creating a task/input from multiple stacked annotations so all annotation entities + relations + created task/input persist in ONE atomic state-branch commit instead of N+1 sequential commits.\n2. graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/904a600a-4553-4210-851c-777788069cf0.json — Clear the active annotation target selection when Stack is pressed (preserve selection on Update / Cancel).\n3. graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ca51f50b-7baa-4bc0-bfc9-2a11364fc491.json — Support sibling-range target selection both as an icon button in `.context-chip-head` (alongside `↑` / `↓`) and by holding + dragging the pointer when placing a pin.",
+        "title": "Annotation drafts: single-commit batch submit, clear selection on Stack, and sibling-range pin capture"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4cb4860b-41bd-4107-b200-7207c3ba5f0c.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4cb4860b-41bd-4107-b200-7207c3ba5f0c.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-19T06:30:37.605Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-19T06:30:37.701Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4cb4860b-41bd-4107-b200-7207c3ba5f0c.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4cb4860b-41bd-4107-b200-7207c3ba5f0c.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "medium",
+        "estimatedValue": "high",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "now"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4cb4860b-41bd-4107-b200-7207c3ba5f0c.json"
+}

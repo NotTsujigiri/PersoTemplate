@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b5366ce3-827f-44f3-accb-01885436d50a.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b5366ce3-827f-44f3-accb-01885436d50a.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459601,
+        "description": "Split from parent 8a9164e8 without modifying parent:\n\n1. graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c8eb7311-0e3e-40ce-b912-c444462f944a.json (Tooltips) — Stop auto-spawning `RelationalUi` tooltips on pointer hover / focus (fixing unwanted tooltip on dropdown open and button-group hover glitches), and expose an explicit `Show tooltip` UI operation in the right-click `OperationContextMenu` for elements with tooltip/help content.\n2. graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c8eb7311-0e3e-40ce-b912-c444462f944a.json (Pin capture) — Diagnose, reproduce in a regression test, and fix why annotation pin capture failed with `captureError: \"Invalid annotation snapshot.\"` after 13 annotations / on toolbar dropdown targets.",
+        "title": "On-demand Show tooltip context operation (replacing hover/focus auto-spawn) and Invalid annotation snapshot pin fix"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b5366ce3-827f-44f3-accb-01885436d50a.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b5366ce3-827f-44f3-accb-01885436d50a.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-19T06:30:37.618Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-19T06:30:37.703Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b5366ce3-827f-44f3-accb-01885436d50a.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b5366ce3-827f-44f3-accb-01885436d50a.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "now"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b5366ce3-827f-44f3-accb-01885436d50a.json"
+}

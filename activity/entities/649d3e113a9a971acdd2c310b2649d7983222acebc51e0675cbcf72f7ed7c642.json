@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a79b4301-d283-49cd-a2cc-7ae893dfc96e.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a79b4301-d283-49cd-a2cc-7ae893dfc96e.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459601,
+        "description": "Diagnosed root cause of live Broccoli server (`PID 9560`) growing to 5–6.1 GB committed RAM / 3.78h CPU + `tsserver.js` holding 1.57 GB commit overnight:\n\n1. `CheckRunStore` (`Systems/SystemEngineering/Impl/check-run-store.ts`): `this.#cache` parses and retains all 255 run JSONs (`205+ MB` on disk, including 33–43 MB buildspace static-check runs) with 100% of their deep diagnostic finding `outlinedChildren` trees permanently in V8 heap. Prune pure diagnostic finding subtrees (`!node.check && !node.key` and no descendant check/key) out of the multi-run `RunSummary` cache, and load full check/finding trees for a single `runId` on demand with a bounded 3-run LRU.\n2. `Systems/TypeScript/Impl/server.ts` & `Systems/Lsp/Impl/manager.ts`: Pass `--maxTsServerMemory=1024` to `tsserver` and evict inactive LSP server instances after 15 minutes of zero LSP request/change activity (transparently re-initializing on next editor interaction).",
+        "title": "Fix Broccoli server RAM bloat (CheckRunStore multi-GB finding cache and idle tsserver eviction)"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a79b4301-d283-49cd-a2cc-7ae893dfc96e.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a79b4301-d283-49cd-a2cc-7ae893dfc96e.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-19T06:30:37.620Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-19T06:30:37.704Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a79b4301-d283-49cd-a2cc-7ae893dfc96e.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a79b4301-d283-49cd-a2cc-7ae893dfc96e.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "now"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a79b4301-d283-49cd-a2cc-7ae893dfc96e.json"
+}

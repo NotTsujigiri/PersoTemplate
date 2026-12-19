@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ea970c77-644c-491c-8600-34f7fb95c5a0.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ea970c77-644c-491c-8600-34f7fb95c5a0.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459601,
+        "description": "Split from parent 8a9164e8 without modifying parent:\n\n1. graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d6bd2f93-b37d-4c81-bbe5-561feba1507f.json — Fix `DataTableElement` so changing sort or filter never expands folded bush/tree rows.\n2. graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/09715608-c626-4b40-a67d-af5b691a6359.json — Fix `Collapse all` failing to collapse rows reliably (including after sort/filter interactions).\n3. graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/29107023-722e-440a-b21a-4257eba7a4ee.json — Clean-break delete `ExpansionButtonGroup` (`Expand all` + `Collapse all` paired component) from `RelationalUi` and replace every usage across views with a single standalone `Collapse all` icon button.",
+        "title": "DataTable & toolbars: preserve folding across sort/filter, fix Collapse all, and remove ExpansionButtonGroup"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ea970c77-644c-491c-8600-34f7fb95c5a0.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ea970c77-644c-491c-8600-34f7fb95c5a0.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-19T06:30:37.611Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-19T06:30:37.703Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ea970c77-644c-491c-8600-34f7fb95c5a0.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ea970c77-644c-491c-8600-34f7fb95c5a0.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "now"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ea970c77-644c-491c-8600-34f7fb95c5a0.json"
+}

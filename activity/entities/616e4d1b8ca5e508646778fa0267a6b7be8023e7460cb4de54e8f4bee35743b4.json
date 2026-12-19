@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3db47892-f146-4c5c-9a5d-faceef49e4d9.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3db47892-f146-4c5c-9a5d-faceef49e4d9.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459601,
+        "description": "User browser feedback on `http://localhost:43130/` floating text-selection `Annotate | +` control:\n- Dismiss the floating text-selection `Annotate | +` popup immediately when text selection becomes empty/collapsed (`selectionchange`, Escape, blur, or scroll).\n- Match its visual styling and tokens to Broccoli's right-click `OperationContextMenu` (`MenuElement`), and ensure annotation overlay/pin capture handles or ignores its own floating control cleanly.\n- Verify end-to-end text-selection annotation capture into the reworked `AnnotationDraftsWorkspace` (extending annotation target capture cleanly if text-range association regressed).",
+        "title": "Fix text-selection Annotate+ popup dismissal, OperationContextMenu styling parity, and text-target capture"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3db47892-f146-4c5c-9a5d-faceef49e4d9.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3db47892-f146-4c5c-9a5d-faceef49e4d9.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-19T06:30:37.621Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-19T06:30:37.704Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3db47892-f146-4c5c-9a5d-faceef49e4d9.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3db47892-f146-4c5c-9a5d-faceef49e4d9.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "medium",
+        "estimatedValue": "high",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "now"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3db47892-f146-4c5c-9a5d-faceef49e4d9.json"
+}

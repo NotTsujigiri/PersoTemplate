@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/61b46609-0417-480f-a1f1-429cc70ec17c.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/61b46609-0417-480f-a1f1-429cc70ec17c.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459601,
+        "description": "Split from parent 62321942 without modifying parent:\n\n- graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a99a70f6-19f6-463c-a49f-46c64079fbef.json — Create a reusable `RelationalUi` interactive pie-chart proportion component where dragging a slice boundary adjusts one side / two adjacent weights and scrolling on a slice adjusts two sides equally, with simple value labels (no spinboxes, no lock icon buttons). Remove inline priority weights from the Activity board view toolbar; put a toolbar trigger button that opens an anchored context panel containing the pie chart with Cancel / Apply icon buttons.",
+        "title": "Activity board priority weights: reusable RelationalUi pie-chart in context panel with Cancel / Apply"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/61b46609-0417-480f-a1f1-429cc70ec17c.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/61b46609-0417-480f-a1f1-429cc70ec17c.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-19T06:30:37.607Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-19T06:30:37.702Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/61b46609-0417-480f-a1f1-429cc70ec17c.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/61b46609-0417-480f-a1f1-429cc70ec17c.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "medium",
+        "estimatedValue": "high",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "now"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/61b46609-0417-480f-a1f1-429cc70ec17c.json"
+}

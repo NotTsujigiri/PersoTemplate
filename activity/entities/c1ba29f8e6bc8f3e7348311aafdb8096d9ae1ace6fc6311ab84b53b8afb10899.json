@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f9f3b37c-bd4b-4c25-a76c-568bd878fbb6.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f9f3b37c-bd4b-4c25-a76c-568bd878fbb6.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459601,
+        "description": "Split from parent 62321942 without modifying parent:\n\n1. graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7500b81c-f094-48e3-a95c-23d13d1c2137.json — Add a dedicated `Fix` column with Fix action button in `CheckResultView` findings table.\n2. graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ce981159-6372-4bb1-860b-e39076e75d37.json — Add a dedicated `Fix` column in `CheckRunsTable` (`Check runs`), ensuring Fix is never offered or enabled for outdated check run results whose repository fingerprint no longer matches current repository state.",
+        "title": "Checks UI: add Fix columns to CheckResultView findings and CheckRunsTable (guarded on outdated runs)"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f9f3b37c-bd4b-4c25-a76c-568bd878fbb6.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f9f3b37c-bd4b-4c25-a76c-568bd878fbb6.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-19T06:30:37.609Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-19T06:30:37.702Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f9f3b37c-bd4b-4c25-a76c-568bd878fbb6.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f9f3b37c-bd4b-4c25-a76c-568bd878fbb6.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "low",
+        "estimatedValue": "high",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "now"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f9f3b37c-bd4b-4c25-a76c-568bd878fbb6.json"
+}

@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/30eda829-1c09-4d2e-aaea-4e29e9075f3f.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/30eda829-1c09-4d2e-aaea-4e29e9075f3f.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459601,
+        "description": "Split from parent 8a9164e8 without modifying parent:\n\n1. graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/60aa4607-a5ff-46ab-9347-524bb6bb8ef3.json — Ensure findings for `no-unused-code` (and all other TypeScript/buildspace checks) carry full `line`/`column`/`endLine`/`endColumn` spans and selecting/opening a finding selects that exact character range in `TextEditor`.\n2. graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a1817faa-0c09-479b-a99f-966322a4c184.json — Support multi-line content with dynamic variable row height in `CheckResultView` findings table (fixing missing separator between title and message and removing redundant `[Auto-fixable]` text clutter) and rename the `\"Name\"` column header to match its actual finding content (e.g. `\"Finding\"`).",
+        "title": "CheckResultView findings: exact TextEditor character-range selection and multi-line auto-sized Finding rows"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/30eda829-1c09-4d2e-aaea-4e29e9075f3f.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/30eda829-1c09-4d2e-aaea-4e29e9075f3f.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-19T06:30:37.616Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-19T06:30:37.703Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/30eda829-1c09-4d2e-aaea-4e29e9075f3f.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/30eda829-1c09-4d2e-aaea-4e29e9075f3f.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "medium",
+        "estimatedValue": "high",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "now"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/30eda829-1c09-4d2e-aaea-4e29e9075f3f.json"
+}
