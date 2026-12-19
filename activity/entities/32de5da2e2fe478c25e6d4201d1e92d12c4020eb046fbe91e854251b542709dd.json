@@ -6,7 +6,7 @@
       "properties": {
         "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
         "createdRevision": 1796880459593,
-        "description": "creating a task from multiple annotation take ages because each annotation + task is a commit on its own when it could clearly be done in one commit.\n\nthis is really unergonomic i suggest a pie chart in a context panelwhere you can one side at a time or scroll to move two side equally. Make the pie chart a reusable relational ui component. Don't show the pie chart in the view tool panel. Put a button to access it and have it in a context panel with cancel / apply icon buttons\n\nReplace the spinbox by simple labels and remove the lock icon button and the apply button.\n\nlast annotation selection persist even after stack is pressed which is a confusing visual feedback. I would prefer you clear the selection on stack. (keep it on update / cancel)\n\nadd a column for finding with the fix button.\n\nadd a fix column. (carefull of not proposing the fix for outdated check run results)\n\nwould be interesting to be able to have sibbling range as an option among those icon button + by hold + dragging with the mouse cursor when putting the pin in place.",
+        "description": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/80ad67b8-a3a4-4a78-9bdf-fa451cf6b1f0.json\ncreating a task from multiple annotation take ages because each annotation + task is a commit on its own when it could clearly be done in one commit.\n\ngraph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a99a70f6-19f6-463c-a49f-46c64079fbef.json\nthis is really unergonomic i suggest a pie chart in a context panelwhere you can one side at a time or scroll to move two side equally. Make the pie chart a reusable relational ui component. Don't show the pie chart in the view tool panel. Put a button to access it and have it in a context panel with cancel / apply icon buttons\n\nReplace the spinbox by simple labels and remove the lock icon button and the apply button.\n\ngraph://planning-26535745-4644-4770-af7c-1980c773377b/entries/904a600a-4553-4210-851c-777788069cf0.json\nlast annotation selection persist even after stack is pressed which is a confusing visual feedback. I would prefer you clear the selection on stack. (keep it on update / cancel)\n\ngraph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7500b81c-f094-48e3-a95c-23d13d1c2137.json\nadd a column for finding with the fix button.\n\ngraph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ce981159-6372-4bb1-860b-e39076e75d37.json\nadd a fix column. (carefull of not proposing the fix for outdated check run results)\n\ngraph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ca51f50b-7baa-4bc0-bfc9-2a11364fc491.json\nwould be interesting to be able to have sibbling range as an option among those icon button + by hold + dragging with the mouse cursor when putting the pin in place.",
         "title": "UI adjustments (6 items): Annotation drafts 0 + New ⌖ Pins Annotation drafts: Modeless annotation drafts s, Priority weights…"
       },
       "typeId": "planning:identity"
@@ -17,7 +17,7 @@
       "properties": {
         "createdAt": "2026-12-19T06:11:05.185Z",
         "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-human-user.json",
-        "updatedAt": "2026-12-19T06:11:05.253Z",
+        "updatedAt": "2026-12-19T06:15:58.282Z",
         "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-human-user.json"
       },
       "typeId": "provenance"
