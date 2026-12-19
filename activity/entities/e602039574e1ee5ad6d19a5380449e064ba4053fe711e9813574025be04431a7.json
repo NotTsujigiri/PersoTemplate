@@ -1,0 +1,44 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c8eb7311-0e3e-40ce-b912-c444462f944a.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c8eb7311-0e3e-40ce-b912-c444462f944a.json#planning%3Aannotation",
+      "properties": {
+        "comment": "When you open a dropdown the selected item tooltip is shown.\n\nI would say overall tooltip spawn is kind of annoying right now. I wonder if hover is the right trigger. I suggest we make an action show tooltip and for now its reachable from the right click operation context panel and when we to the shortcut binding i will pick a default keybind for it over hover / focus.\n\nAlso pin is bugged for some reason but since the comment is for all tooltips it doesn't matter for this annotation.\n\nYou need however to identify why the pin system stopped working. (did 13 annotations before without any issue).",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "ariaLabel": "Result details: Findings",
+            "bounds": {
+              "height": 28,
+              "width": 45.60000228881836,
+              "x": 288.4125061035156,
+              "y": 475
+            },
+            "captureError": "Invalid annotation snapshot.",
+            "classes": [
+              "dropdown-trigger"
+            ],
+            "id": "68c62f08-a296-477f-910d-565a42838d5d",
+            "kind": "html",
+            "label": "Result details: Findings",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F247ce78b-37b6-4037-9121-ea139fa0b54f.json&entityView=entity&area=repositories",
+            "selector": "#pane-70 > relational-ui-view-toolbar.view-toolbar > relational-ui-dropdown > button.dropdown-trigger",
+            "spaceId": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 93.83224551724992,
+              "y": 53.57142857142857
+            },
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c8eb7311-0e3e-40ce-b912-c444462f944a.json"
+}
