@@ -1,0 +1,59 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/60aa4607-a5ff-46ab-9347-524bb6bb8ef3.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/60aa4607-a5ff-46ab-9347-524bb6bb8ef3.json#planning%3Aannotation",
+      "properties": {
+        "comment": "finding for no unused code don't select the char range in the text editor the finding is talking about.\n\nMight be applicable for other checks.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 26,
+              "width": 406.7124938964844,
+              "x": 357.4125061035156,
+              "y": 634.2000122070312
+            },
+            "classes": [
+              "dt-cell"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 463,
+              "x": 329,
+              "y": 611
+            },
+            "id": "50c292e5-5904-424a-a43e-476c71eb7f76",
+            "kind": "html",
+            "label": "[Manual review] unused-export · OperationExecutionLogOptionsExport 'OperationExe",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F247ce78b-37b6-4037-9121-ea139fa0b54f.json&entityView=entity&area=repositories",
+            "pointerPct": {
+              "x": 64.06048307151053,
+              "y": 38.611094156901046
+            },
+            "screenshot": {
+              "hash": "106ac86d0cfc31fb20cf1d17b255540f2454532ce1bba9bfd13c87ade74cf85a",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/106ac86d0cfc31fb20cf1d17b255540f2454532ce1bba9bfd13c87ade74cf85a",
+              "mime": "image/png",
+              "size": 6580
+            },
+            "selector": "#pane-65 > div.view-content > relational-ui-data-table.dt-table > relational-ui-virtual-list > div.dt-row:nth-of-type(1) > div.dt-band > div.dt-cell:nth-of-type(2)",
+            "spaceId": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+            "tag": "div",
+            "targetPointPct": {
+              "x": 65.94032259698338,
+              "y": 17.692213792067307
+            },
+            "textExcerpt": "[Manual review] unused-export · OperationExecutionLogOptionsExport 'OperationExecutionLogOptions' is never referenced by any reachable production module [Manual review]",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/60aa4607-a5ff-46ab-9347-524bb6bb8ef3.json"
+}
