@@ -1,0 +1,59 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7500b81c-f094-48e3-a95c-23d13d1c2137.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7500b81c-f094-48e3-a95c-23d13d1c2137.json#planning%3Aannotation",
+      "properties": {
+        "comment": "add a column for finding with the fix button.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 30,
+              "width": 656.2625122070312,
+              "x": 368,
+              "y": 545.9125366210938
+            },
+            "classes": [
+              "dt-band"
+            ],
+            "crop": {
+              "height": 76,
+              "width": 712,
+              "x": 340,
+              "y": 522
+            },
+            "id": "8f9ea435-9d4d-476d-99fb-dc31b7d8a5d8",
+            "kind": "html",
+            "label": "Result▾Name▾Location▾",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F2dff97c9-6247-436b-9de8-25ad37d07bbd.json&area=repositories&entityView=entity",
+            "pointerPct": {
+              "x": 24.83145895968662,
+              "y": 31.57894736842105
+            },
+            "screenshot": {
+              "hash": "899d8180ebebb29b09424890af582f0413d458e6221d7ac6c30bbcf18f6cac94",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/899d8180ebebb29b09424890af582f0413d458e6221d7ac6c30bbcf18f6cac94",
+              "mime": "image/png",
+              "size": 5910
+            },
+            "selector": "#pane-86 > div.view-content > relational-ui-data-table.dt-table > div.dt-headers:nth-of-type(1) > div.dt-band",
+            "spaceId": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+            "tag": "div",
+            "targetPointPct": {
+              "x": 22.673851549519377,
+              "y": 0.2915445963541667
+            },
+            "textExcerpt": "Result▾Name▾Location▾",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7500b81c-f094-48e3-a95c-23d13d1c2137.json"
+}
