@@ -1,0 +1,53 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/12887e01-7144-40de-9cd5-9357bb8b92df.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/12887e01-7144-40de-9cd5-9357bb8b92df.json#planning%3Aannotation",
+      "properties": {
+        "comment": "the fact urls are not clickable and clicking additional relations means moving to another entity make it really unergonomic to review completed change.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 177.60000610351562,
+              "width": 526.2875366210938,
+              "x": 313.3999938964844,
+              "y": 388.20001220703125
+            },
+            "classes": [
+              "schema-control",
+              "schema-multiline"
+            ],
+            "id": "a005e2b0-2cb1-4ade-acc0-2e9c18d28b6f",
+            "kind": "selection",
+            "label": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f25a6254-2156-4094",
+            "linkLabel": "UI adjustments (13 items): Collapse all, Expand all…",
+            "linkRef": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F8a9164e8-3269-4d17-b451-a1944ac5a483.json#property=description&start=2328&end=2461&quote=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Ff25a6254-2156-4094-a73b-581ff74ff3d8.json%0Aremove+i+don%27t+like+it+there.",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F8a9164e8-3269-4d17-b451-a1944ac5a483.json&entityView=entity",
+            "property": "description",
+            "quote": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f25a6254-2156-4094-a73b-581ff74ff3d8.json\nremove i don't like it there.",
+            "ranges": [
+              {
+                "coordinateSpace": "property-text",
+                "end": 2461,
+                "property": "description",
+                "reference": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F8a9164e8-3269-4d17-b451-a1944ac5a483.json#property=description&start=2328&end=2461&quote=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Ff25a6254-2156-4094-a73b-581ff74ff3d8.json%0Aremove+i+don%27t+like+it+there.",
+                "start": 2328,
+                "text": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f25a6254-2156-4094-a73b-581ff74ff3d8.json\nremove i don't like it there."
+              }
+            ],
+            "selector": "div.schema-structured-value > textarea.schema-control.schema-multiline",
+            "spaceId": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+            "tag": "textarea",
+            "viewport": {
+              "height": 818,
+              "width": 1107
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/12887e01-7144-40de-9cd5-9357bb8b92df.json"
+}
