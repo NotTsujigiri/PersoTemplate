@@ -1,0 +1,56 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bf730a52-ffbe-4c44-b4e5-eda4f040a1ee.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bf730a52-ffbe-4c44-b4e5-eda4f040a1ee.json#planning%3Aannotation",
+      "properties": {
+        "comment": "you can remove this button group. We can access (or we should be able to at least) the location where a check body is defined and configured from the check view so those two button are  unecessary .\n\nSide note not specific to those button but moving directly between two button from a button group make it so the second button tooltip never appear. Might not be limited to button group.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "ariaLabel": "Where the check is declared: Systems/TypeScript/Impl/check-contributor.ts:3604",
+            "bounds": {
+              "height": 28,
+              "width": 30,
+              "x": 737.3500366210938,
+              "y": 301.3999938964844
+            },
+            "crop": {
+              "height": 72,
+              "width": 180,
+              "x": 662,
+              "y": 279
+            },
+            "id": "bebe0358-2e92-4d5a-b940-2b96b094defe",
+            "kind": "html",
+            "label": "Where the check is declared: Systems/TypeScript/Impl/check-contributor.ts:3604",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F247ce78b-37b6-4037-9121-ea139fa0b54f.json&entityView=entity&area=repositories",
+            "pointerPct": {
+              "x": 54.44444444444444,
+              "y": 53.055572509765625
+            },
+            "screenshot": {
+              "hash": "0fb606b4e0b2528b3d7100246ce778bd9c1f994297a23cecafbe9772f85d7f92",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/0fb606b4e0b2528b3d7100246ce778bd9c1f994297a23cecafbe9772f85d7f92",
+              "mime": "image/png",
+              "size": 2278
+            },
+            "selector": "div.checks-bottom-tools:nth-of-type(1) > relational-ui-icon-radio-button >>> button:nth-of-type(1)",
+            "spaceId": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 75.4998779296875,
+              "y": 56.428636823381694
+            },
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bf730a52-ffbe-4c44-b4e5-eda4f040a1ee.json"
+}
