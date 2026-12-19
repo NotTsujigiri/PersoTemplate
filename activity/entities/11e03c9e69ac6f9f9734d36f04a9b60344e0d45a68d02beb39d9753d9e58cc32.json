@@ -1,0 +1,36 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/04e19a2d-f870-4b3b-add9-8a4607b9884b.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/04e19a2d-f870-4b3b-add9-8a4607b9884b.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459618,
+        "description": "",
+        "title": "being able to annotate things outside of broccoli itself. Like annotate things in the windows file explorer or in a web browser or whatever."
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/04e19a2d-f870-4b3b-add9-8a4607b9884b.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/04e19a2d-f870-4b3b-add9-8a4607b9884b.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-19T23:28:34.786Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-human-user.json",
+        "updatedAt": "2026-12-19T23:28:34.849Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-human-user.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/04e19a2d-f870-4b3b-add9-8a4607b9884b.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/04e19a2d-f870-4b3b-add9-8a4607b9884b.json#planning%3Ainput",
+      "properties": {
+        "meaning": "idea",
+        "processing": "unprocessed"
+      },
+      "typeId": "planning:input"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/04e19a2d-f870-4b3b-add9-8a4607b9884b.json"
+}
