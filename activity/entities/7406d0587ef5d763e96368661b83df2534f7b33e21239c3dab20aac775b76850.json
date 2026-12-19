@@ -1,0 +1,60 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a99a70f6-19f6-463c-a49f-46c64079fbef.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a99a70f6-19f6-463c-a49f-46c64079fbef.json#planning%3Aannotation",
+      "properties": {
+        "comment": "this is really unergonomic i suggest a pie chart in a context panelwhere you can one side at a time or scroll to move two side equally. Make the pie chart a reusable relational ui component. Don't show the pie chart in the view tool panel. Put a button to access it and have it in a context panel with cancel / apply icon buttons\n\nReplace the spinbox by simple labels and remove the lock icon button and the apply button.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "ariaLabel": "Priority weights",
+            "bounds": {
+              "height": 28,
+              "width": 457.63751220703125,
+              "x": 92.5999984741211,
+              "y": 40
+            },
+            "classes": [
+              "activity-priority-weights"
+            ],
+            "crop": {
+              "height": 74,
+              "width": 514,
+              "x": 65,
+              "y": 16
+            },
+            "id": "fec1a8b1-9894-4806-ab21-0e87791aba0e",
+            "kind": "html",
+            "label": "Priority weights",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F247ce78b-37b6-4037-9121-ea139fa0b54f.json&entityView=entity&area=timeline",
+            "pointerPct": {
+              "x": 88.05448183289761,
+              "y": 32.9729750349715
+            },
+            "screenshot": {
+              "hash": "2382c8b837c35c94b602e9d5a888f2f36fe44859bf3308fc68c56fe50dd5ad5c",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/2382c8b837c35c94b602e9d5a888f2f36fe44859bf3308fc68c56fe50dd5ad5c",
+              "mime": "image/png",
+              "size": 5445
+            },
+            "selector": "div.activity-priority-weights",
+            "spaceId": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+            "tag": "div",
+            "targetPointPct": {
+              "x": 92.86826949507284,
+              "y": 1.428576878138951
+            },
+            "textExcerpt": "UrgencyValueLeverage",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a99a70f6-19f6-463c-a49f-46c64079fbef.json"
+}
