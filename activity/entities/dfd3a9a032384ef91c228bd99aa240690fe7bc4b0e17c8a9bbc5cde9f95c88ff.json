@@ -1,0 +1,59 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/80ad67b8-a3a4-4a78-9bdf-fa451cf6b1f0.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/80ad67b8-a3a4-4a78-9bdf-fa451cf6b1f0.json#planning%3Aannotation",
+      "properties": {
+        "comment": "creating a task from multiple annotation take ages because each annotation + task is a commit on its own when it could clearly be done in one commit.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 36.79999923706055,
+              "width": 438.5375061035156,
+              "x": 639.0625,
+              "y": 36
+            },
+            "classes": [
+              "view-toolbar"
+            ],
+            "crop": {
+              "height": 81,
+              "width": 495,
+              "x": 583,
+              "y": 14
+            },
+            "id": "edd08563-fcb7-452f-88bb-2c13e987324e",
+            "kind": "html",
+            "label": "Annotation drafts 0 + New ⌖ Pins Annotation drafts: Modeless annotation drafts s",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F247ce78b-37b6-4037-9121-ea139fa0b54f.json&entityView=entity&area=repositories",
+            "pointerPct": {
+              "x": 62.30303523516414,
+              "y": 30.617287718219522
+            },
+            "screenshot": {
+              "hash": "374440ddbf708b5a03d10427b5d2669daf94a72f8e4a06f3e00273fd3968426d",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/374440ddbf708b5a03d10427b5d2669daf94a72f8e4a06f3e00273fd3968426d",
+              "mime": "image/png",
+              "size": 6941
+            },
+            "selector": "relational-ui-annotation-drafts-workspace > relational-ui-view-toolbar.view-toolbar",
+            "spaceId": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+            "tag": "relational-ui-view-toolbar",
+            "targetPointPct": {
+              "x": 57.54069398901057,
+              "y": 7.608704102738092
+            },
+            "textExcerpt": "Annotation drafts\n        0\n      \n\n      \n        \n          + New\n        \n\n        \n          ⌖ Pins\n        \n\n        \n          \n        \n      \n    Annotation drafts: Modeless annotation drafts stack. Pick elements or text to prepare ",
+            "viewport": {
+              "height": 818,
+              "width": 1078
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/80ad67b8-a3a4-4a78-9bdf-fa451cf6b1f0.json"
+}
