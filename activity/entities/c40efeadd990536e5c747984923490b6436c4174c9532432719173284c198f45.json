@@ -1,0 +1,56 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/10acb6f3-7724-4993-bd58-81570ad8c989.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/10acb6f3-7724-4993-bd58-81570ad8c989.json#planning%3Aannotation",
+      "properties": {
+        "comment": "remove we already havein the check view a button to do that.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "ariaLabel": "Run this check",
+            "bounds": {
+              "height": 28,
+              "width": 28,
+              "x": 508.5500183105469,
+              "y": 301.3999938964844
+            },
+            "crop": {
+              "height": 72,
+              "width": 180,
+              "x": 433,
+              "y": 279
+            },
+            "id": "d6d8fda3-63b5-4812-81a3-8213671c1a08",
+            "kind": "html",
+            "label": "Run this check",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F247ce78b-37b6-4037-9121-ea139fa0b54f.json&entityView=entity&area=repositories",
+            "pointerPct": {
+              "x": 53.66668701171875,
+              "y": 60.83335876464844
+            },
+            "screenshot": {
+              "hash": "52f56799afe1a7cb365216f3ad91de4744cef99a5b9ba2d1dbfbeb48bc8cef31",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/52f56799afe1a7cb365216f3ad91de4744cef99a5b9ba2d1dbfbeb48bc8cef31",
+              "mime": "image/png",
+              "size": 3874
+            },
+            "selector": "div.checks-bottom-tools:nth-of-type(1) > relational-ui-icon-button:nth-of-type(2) >>> button",
+            "spaceId": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 75.1786368233817,
+              "y": 76.42865862165179
+            },
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/10acb6f3-7724-4993-bd58-81570ad8c989.json"
+}
