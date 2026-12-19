@@ -1,0 +1,56 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/09715608-c626-4b40-a67d-af5b691a6359.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/09715608-c626-4b40-a67d-af5b691a6359.json#planning%3Aannotation",
+      "properties": {
+        "comment": "I don't know why but collapse all does not work sometime even after repeatidly clicking it. Might be related to sorting change but would not bet on it.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "ariaLabel": "Collapse all",
+            "bounds": {
+              "height": 28,
+              "width": 28,
+              "x": 268.3625183105469,
+              "y": 40
+            },
+            "crop": {
+              "height": 72,
+              "width": 180,
+              "x": 192,
+              "y": 18
+            },
+            "id": "9915533f-49c4-4a7a-9a47-fd2ebebb9388",
+            "kind": "html",
+            "label": "Collapse all",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F247ce78b-37b6-4037-9121-ea139fa0b54f.json&entityView=entity&area=repositories&file=Broccoli%3A%3ASystems%2FRelationalUi%2FImpl%2FDataTable%2Ftable.browser.spec.ts-snapshots%2Fa-tree-table-draws-its-structure-around-owner-content-and-follows-pointer-and-keyboard-chromium-win32.json&viewer=code",
+            "pointerPct": {
+              "x": 50.55555555555556,
+              "y": 45.83333333333333
+            },
+            "screenshot": {
+              "hash": "4ad86d09f6ecdc3867de59bed21e27e52a362fa24acdb29eebc3b43b5a6cce30",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/4ad86d09f6ecdc3867de59bed21e27e52a362fa24acdb29eebc3b43b5a6cce30",
+              "mime": "image/png",
+              "size": 2522
+            },
+            "selector": "#pane-37 > relational-ui-view-toolbar.view-toolbar > div.view-tools > relational-ui-expansion-button-group >>> relational-ui-icon-button-group >>> relational-ui-icon-button:nth-of-type(2) >>> button",
+            "spaceId": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 52.276720319475444,
+              "y": 39.285714285714285
+            },
+            "viewport": {
+              "height": 818,
+              "width": 1078
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/09715608-c626-4b40-a67d-af5b691a6359.json"
+}
