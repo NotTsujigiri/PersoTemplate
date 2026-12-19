@@ -1,0 +1,59 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a1817faa-0c09-479b-a99f-966322a4c184.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a1817faa-0c09-479b-a99f-966322a4c184.json#planning%3Aannotation",
+      "properties": {
+        "comment": "considering the amount of info, one line of text doesn't work. I would suggest allowing multi line content and having rows size accordingly.\n\nAlso name for the header doesn't really match with the content.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 26,
+              "width": 1385,
+              "x": 357.4125061035156,
+              "y": 634.2000122070312
+            },
+            "classes": [
+              "dt-cell"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 1441,
+              "x": 79,
+              "y": 611
+            },
+            "id": "5b8237e2-cb93-4331-87b1-6f5bd835a47a",
+            "kind": "html",
+            "label": "[Auto-fixable] unused-export · ESBUILD_CONTRIBUTOR_IMPLEMENTATION_HASHExport 'ES",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F247ce78b-37b6-4037-9121-ea139fa0b54f.json&entityView=entity&area=repositories",
+            "pointerPct": {
+              "x": 29.548925628767996,
+              "y": 35.27781168619792
+            },
+            "screenshot": {
+              "hash": "b160815558dd9f87677d7a6f878ad7f70821353741b501ce582d2f9146da9e5a",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/b160815558dd9f87677d7a6f878ad7f70821353741b501ce582d2f9146da9e5a",
+              "mime": "image/png",
+              "size": 15058
+            },
+            "selector": "#pane-70 > div.view-content > relational-ui-data-table.dt-table > relational-ui-virtual-list > div.dt-row:nth-of-type(1) > div.dt-band > div.dt-cell:nth-of-type(2)",
+            "spaceId": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+            "tag": "div",
+            "targetPointPct": {
+              "x": 10.641697632276625,
+              "y": 8.461585411658653
+            },
+            "textExcerpt": "[Auto-fixable] unused-export · ESBUILD_CONTRIBUTOR_IMPLEMENTATION_HASHExport 'ESBUILD_CONTRIBUTOR_IMPLEMENTATION_HASH' is never imported by any reachable production module (used only locally in this file — remove 'export') [Auto-fixable]",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a1817faa-0c09-479b-a99f-966322a4c184.json"
+}
