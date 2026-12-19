@@ -1,0 +1,59 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cddf460d-bd86-4677-b2dc-37bf93a1c66d.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cddf460d-bd86-4677-b2dc-37bf93a1c66d.json#planning%3Aannotation",
+      "properties": {
+        "comment": "give fix its own column instead of putting it in finding. Make it a button like in applied in the checks view and check runs",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 26.600000381469727,
+              "width": 133.1999969482422,
+              "x": 332,
+              "y": 547.6124877929688
+            },
+            "classes": [
+              "dt-heading-label"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 189,
+              "x": 304,
+              "y": 525
+            },
+            "id": "0e9afa24-fbed-4e40-a06c-43e97785f7b0",
+            "kind": "html",
+            "label": "Finding",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&area=repositories&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F8a9164e8-3269-4d17-b451-a1944ac5a483.json&entityView=entity",
+            "pointerPct": {
+              "x": 77.77777777777779,
+              "y": 33.61112806532118
+            },
+            "screenshot": {
+              "hash": "e88c3bf3ebf01599802c0317a578c3dd392b8cb2a5cdbf126a9b15a4b28bc288",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/e88c3bf3ebf01599802c0317a578c3dd392b8cb2a5cdbf126a9b15a4b28bc288",
+              "mime": "image/png",
+              "size": 1821
+            },
+            "selector": "relational-ui-column-heading.dt-heading:nth-of-type(2) > span.dt-heading-label",
+            "spaceId": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+            "tag": "span",
+            "targetPointPct": {
+              "x": 89.33934138620145,
+              "y": 5.96813680938295
+            },
+            "textExcerpt": "Finding",
+            "viewport": {
+              "height": 818,
+              "width": 1107
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cddf460d-bd86-4677-b2dc-37bf93a1c66d.json"
+}

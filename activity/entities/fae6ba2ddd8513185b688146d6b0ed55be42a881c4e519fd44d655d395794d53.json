@@ -1,0 +1,56 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d08e5207-c068-4279-9daf-2d73216d242d.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d08e5207-c068-4279-9daf-2d73216d242d.json#planning%3Aannotation",
+      "properties": {
+        "comment": "pie char dragging of edges is incomprehensible. It should just follow the mouse cursor. No need to do something fancy. Right now for some reason there is one which when dragged move the two other.\n\nWhen all three are stacked the dragging sensibility is also not matching the mouse cursor motion.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "ariaLabel": "Priority weights",
+            "bounds": {
+              "height": 184,
+              "width": 184,
+              "x": 20.80000114440918,
+              "y": 86.80000305175781
+            },
+            "crop": {
+              "height": 228,
+              "width": 240,
+              "x": 0,
+              "y": 65
+            },
+            "id": "0dd2685f-cbbe-4ed1-918a-7586f3a2ac64",
+            "kind": "html",
+            "label": "Priority weights",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F8a9164e8-3269-4d17-b451-a1944ac5a483.json&entityView=entity",
+            "pointerPct": {
+              "x": 47.083333333333336,
+              "y": 20.175438596491226
+            },
+            "screenshot": {
+              "hash": "920172e4788b167ecd86cfca8191d03b1aaff428a0663b073d60ce39d987c838",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/920172e4788b167ecd86cfca8191d03b1aaff428a0663b073d60ce39d987c838",
+              "mime": "image/png",
+              "size": 9881
+            },
+            "selector": "relational-ui-pie-chart >>> svg",
+            "spaceId": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+            "tag": "svg",
+            "targetPointPct": {
+              "x": 50.1086950302124,
+              "y": 13.15217225447945
+            },
+            "viewport": {
+              "height": 818,
+              "width": 1107
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d08e5207-c068-4279-9daf-2d73216d242d.json"
+}

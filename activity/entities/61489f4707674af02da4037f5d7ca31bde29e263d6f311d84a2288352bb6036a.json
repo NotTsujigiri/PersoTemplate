@@ -1,0 +1,53 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6c514bca-65c9-49ac-be6a-7b9a783b0ea0.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6c514bca-65c9-49ac-be6a-7b9a783b0ea0.json#planning%3Aannotation",
+      "properties": {
+        "comment": "this does not seems to be fixed.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 177.60000610351562,
+              "width": 413.8000183105469,
+              "x": 455,
+              "y": 388.20001220703125
+            },
+            "classes": [
+              "schema-control",
+              "schema-multiline"
+            ],
+            "id": "995c9013-1e9a-4e28-af86-d7e4a0c5ecef",
+            "kind": "selection",
+            "label": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/60aa4607-a5ff-46ab",
+            "linkLabel": "UI adjustments (13 items): Collapse all, Expand all…",
+            "linkRef": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F8a9164e8-3269-4d17-b451-a1944ac5a483.json#property=description&start=2080&end=2287&quote=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F60aa4607-a5ff-46ab-9347-524bb6bb8ef3.json%0Afinding+for+no+unused+code+don%27t+select+the+char+range+in+the+text+editor+the+finding+is+talking+about.",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F8a9164e8-3269-4d17-b451-a1944ac5a483.json&entityView=entity",
+            "property": "description",
+            "quote": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/60aa4607-a5ff-46ab-9347-524bb6bb8ef3.json\nfinding for no unused code don't select the char range in the text editor the finding is talking about.",
+            "ranges": [
+              {
+                "coordinateSpace": "property-text",
+                "end": 2287,
+                "property": "description",
+                "reference": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F8a9164e8-3269-4d17-b451-a1944ac5a483.json#property=description&start=2080&end=2287&quote=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F60aa4607-a5ff-46ab-9347-524bb6bb8ef3.json%0Afinding+for+no+unused+code+don%27t+select+the+char+range+in+the+text+editor+the+finding+is+talking+about.",
+                "start": 2080,
+                "text": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/60aa4607-a5ff-46ab-9347-524bb6bb8ef3.json\nfinding for no unused code don't select the char range in the text editor the finding is talking about."
+              }
+            ],
+            "selector": "div.schema-structured-value > textarea.schema-control.schema-multiline",
+            "spaceId": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+            "tag": "textarea",
+            "viewport": {
+              "height": 818,
+              "width": 1107
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6c514bca-65c9-49ac-be6a-7b9a783b0ea0.json"
+}

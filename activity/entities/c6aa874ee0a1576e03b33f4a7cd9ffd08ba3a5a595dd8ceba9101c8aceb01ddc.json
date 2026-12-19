@@ -1,0 +1,60 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/920fbca0-84d2-413e-a78f-951e64e1fade.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/920fbca0-84d2-413e-a78f-951e64e1fade.json#planning%3Aannotation",
+      "properties": {
+        "comment": "font size differ between datatables. It should not. I like the font size of the checks view datatable. Use it for every other datatables.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "ariaLabel": "Applied checks",
+            "bounds": {
+              "height": 124.4000015258789,
+              "width": 632.6875,
+              "x": 259,
+              "y": 74.4000015258789
+            },
+            "classes": [
+              "dt-table"
+            ],
+            "crop": {
+              "height": 168,
+              "width": 689,
+              "x": 231,
+              "y": 52
+            },
+            "id": "e0d25caf-0474-4491-bf57-be35a2b8169c",
+            "kind": "html",
+            "label": "Applied checks",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&area=repositories&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F8a9164e8-3269-4d17-b451-a1944ac5a483.json&entityView=entity",
+            "pointerPct": {
+              "x": 93.93325606347514,
+              "y": 85.00001998174757
+            },
+            "screenshot": {
+              "hash": "89c991926bfd77723baeb2b5484c2b2c17b2a84d51d6f8263eb6e9a09a84a197",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/89c991926bfd77723baeb2b5484c2b2c17b2a84d51d6f8263eb6e9a09a84a197",
+              "mime": "image/png",
+              "size": 20771
+            },
+            "selector": "div.checks-table-stage:nth-of-type(2) > relational-ui-data-table.dt-table",
+            "spaceId": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+            "tag": "relational-ui-data-table",
+            "targetPointPct": {
+              "x": 97.86824210646547,
+              "y": 96.78459048765384
+            },
+            "textExcerpt": "Result↑▾Check▾Fix▾Applied to▾Contributor▾Duration▾0/65TypeScript build65 targetstypescript4m 29s0/65TypeScript configuration65 targetstypescript327 ms0/442No javascript442 targetstypescript5s2/2371No orphan TypeScript files2371 targetstypes",
+            "viewport": {
+              "height": 818,
+              "width": 1107
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/920fbca0-84d2-413e-a78f-951e64e1fade.json"
+}

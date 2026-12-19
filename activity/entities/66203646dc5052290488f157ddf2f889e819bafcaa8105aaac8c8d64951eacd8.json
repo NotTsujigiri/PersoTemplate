@@ -1,0 +1,64 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a5286ca2-6903-4f06-b1c6-0156b65f3328.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a5286ca2-6903-4f06-b1c6-0156b65f3328.json#planning%3Aannotation",
+      "properties": {
+        "comment": "check is marked as outdated but fix is proposed breaking the ivnariant i told you that outdated check result can't be used to fix things.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 25.637500762939453,
+              "width": 371,
+              "x": 259,
+              "y": 308.57501220703125
+            },
+            "classes": [
+              "dt-cell",
+              "dt-tree-cell"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 427,
+              "x": 231,
+              "y": 285
+            },
+            "id": "45b49854-d6b0-413b-8776-ab4314ec4c4d",
+            "kind": "html",
+            "label": "Out of date … Fix",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&area=repositories&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F62321942-e14d-4ef6-9459-75fab8d09537.json&entityView=entity",
+            "pointerPct": {
+              "x": 92.7400468384075,
+              "y": 63.611136542426216
+            },
+            "screenshot": {
+              "hash": "cf3236e880200bc0e16ad382eb043cb2c20b702372687301ead830f854e5d838",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/cf3236e880200bc0e16ad382eb043cb2c20b702372687301ead830f854e5d838",
+              "mime": "image/png",
+              "size": 8468
+            },
+            "selector": "div.checks-table-stage:nth-of-type(2) > relational-ui-data-table.dt-table > relational-ui-virtual-list > div.dt-row:nth-of-type(14) > div.dt-band > div.dt-cell.dt-tree-cell:nth-of-type(1)",
+            "siblingRange": {
+              "count": 3,
+              "endSelector": "div.checks-table-stage:nth-of-type(2) > relational-ui-data-table.dt-table > relational-ui-virtual-list > div.dt-row:nth-of-type(14) > div.dt-band > div.dt-cell:nth-of-type(3)"
+            },
+            "spaceId": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+            "tag": "div",
+            "targetPointPct": {
+              "x": 99.19137466307278,
+              "y": 86.68944102243853
+            },
+            "textExcerpt": "Out of date · No unused code · Fix",
+            "viewport": {
+              "height": 818,
+              "width": 1107
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a5286ca2-6903-4f06-b1c6-0156b65f3328.json"
+}
