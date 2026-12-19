@@ -1,0 +1,56 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ce981159-6372-4bb1-860b-e39076e75d37.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ce981159-6372-4bb1-860b-e39076e75d37.json#planning%3Aannotation",
+      "properties": {
+        "comment": "add a fix column. (carefull of not proposing the fix for outdated check run results)",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 29.600000381469727,
+              "width": 94.32500457763672,
+              "x": 653.9375,
+              "y": 40
+            },
+            "crop": {
+              "height": 74,
+              "width": 180,
+              "x": 611,
+              "y": 18
+            },
+            "id": "6be75842-10d6-4aae-bec6-f0971ab51c22",
+            "kind": "html",
+            "label": "Check runs",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F2dff97c9-6247-436b-9de8-25ad37d07bbd.json&area=repositories&entityView=entity",
+            "pointerPct": {
+              "x": 51.22222900390625,
+              "y": 38.918923042915964
+            },
+            "screenshot": {
+              "hash": "93e13836b7c2f17a0f68d609797dce97e346138167053a40d41a9e10c885f2f9",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/93e13836b7c2f17a0f68d609797dce97e346138167053a40d41a9e10c885f2f9",
+              "mime": "image/png",
+              "size": 1963
+            },
+            "selector": "div.view-tools > relational-ui-text-radio-button >>> button:nth-of-type(4)",
+            "spaceId": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 52.226355490377344,
+              "y": 22.972982986901478
+            },
+            "textExcerpt": "Check runs",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ce981159-6372-4bb1-860b-e39076e75d37.json"
+}
