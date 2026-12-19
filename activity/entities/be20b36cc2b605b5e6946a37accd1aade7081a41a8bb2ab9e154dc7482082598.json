@@ -1,0 +1,60 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/904a600a-4553-4210-851c-777788069cf0.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/904a600a-4553-4210-851c-777788069cf0.json#planning%3Aannotation",
+      "properties": {
+        "comment": "last annotation selection persist even after stack is pressed which is a confusing visual feedback. I would prefer you clear the selection on stack. (keep it on update / cancel)",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 24,
+              "width": 44.72500228881836,
+              "x": 1469.2750244140625,
+              "y": 789.4000244140625
+            },
+            "classes": [
+              "rui-btn",
+              "primary"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 180,
+              "x": 1340,
+              "y": 746
+            },
+            "id": "93cf4e78-7a66-47f0-98bb-5120fab95bf0",
+            "kind": "html",
+            "label": "Stack",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F2dff97c9-6247-436b-9de8-25ad37d07bbd.json&area=repositories&entityView=entity",
+            "pointerPct": {
+              "x": 77.22222222222223,
+              "y": 75
+            },
+            "screenshot": {
+              "hash": "d3f382f13bc8f2128e4a2c3663c938ce394283963f98f990f8ad26deefa8c813",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/d3f382f13bc8f2128e4a2c3663c938ce394283963f98f990f8ad26deefa8c813",
+              "mime": "image/png",
+              "size": 1093
+            },
+            "selector": "button.rui-btn.primary",
+            "spaceId": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 21.743935356642403,
+              "y": 44.16656494140625
+            },
+            "textExcerpt": "Stack",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/904a600a-4553-4210-851c-777788069cf0.json"
+}
