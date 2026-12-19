@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/739f053d-ef2d-4b02-8cb3-08182fa6d44c.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/739f053d-ef2d-4b02-8cb3-08182fa6d44c.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459615,
+        "description": "Split from parent 9384d4bf without modifying parent:\n\n1. graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cddf460d-bd86-4677-b2dc-37bf93a1c66d.json — Dedicated Fix button column in Check result -> Findings (single-run and aggregated), reusing createFixButtonElement and removing inline fix labels/badges from the Finding cell.\n2. graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a5286ca2-6903-4f06-b1c6-0156b65f3328.json — Never propose or allow Fix on outdated check results across Checks -> Applied (group & binding rows), Check runs, Check result -> Findings, right-click Fix ops, and CheckRunner.fix server-side guard.\n3. graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6c514bca-65c9-49ac-be6a-7b9a783b0ea0.json — Fix visible character-range selection/highlight in TextEditorElement when clicking a no-unused-code (or other check) finding in aggregated and single-binding Check result (including painted highlight when textarea is unfocused).",
+        "title": "Checks & Check result: dedicated Findings Fix column, outdated Fix guards, and TextEditor char-range highlight"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/739f053d-ef2d-4b02-8cb3-08182fa6d44c.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/739f053d-ef2d-4b02-8cb3-08182fa6d44c.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-19T22:12:35.262Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-19T22:12:35.334Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/739f053d-ef2d-4b02-8cb3-08182fa6d44c.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/739f053d-ef2d-4b02-8cb3-08182fa6d44c.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "running",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "now"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/739f053d-ef2d-4b02-8cb3-08182fa6d44c.json"
+}

@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0d5c50a8-6677-41c6-8988-ab2e8321435f.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0d5c50a8-6677-41c6-8988-ab2e8321435f.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459615,
+        "description": "Split from parent 9384d4bf without modifying parent:\n\n- graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/920fbca0-84d2-413e-a78f-951e64e1fade.json — Measure exact computed font-size of Checks -> Applied checks DataTableElement, make it the single canonical font-size owned by DataTableElement (RelationalUi), and remove divergent per-view / compact / consumer CSS font-size overrides across all DataTableElement instances.",
+        "title": "DataTableElement: unify font size across all DataTables to match Checks Applied table"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0d5c50a8-6677-41c6-8988-ab2e8321435f.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0d5c50a8-6677-41c6-8988-ab2e8321435f.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-19T22:12:35.266Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-19T22:12:35.335Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0d5c50a8-6677-41c6-8988-ab2e8321435f.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0d5c50a8-6677-41c6-8988-ab2e8321435f.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "running",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "now"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0d5c50a8-6677-41c6-8988-ab2e8321435f.json"
+}

@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/fef15874-88cb-4741-9006-99f3dba1a29f.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/fef15874-88cb-4741-9006-99f3dba1a29f.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459615,
+        "description": "Split from parent 9384d4bf without modifying parent:\n\n- graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d08e5207-c068-4279-9daf-2d73216d242d.json — Fix PieChart edge dragging so any dragged boundary ray tracks the mouse cursor polar angle directly while all other rays stay fixed on screen (retaining startAngle/phase offset for wrap-around boundary) and stacked [0,0,1] edges track 1:1 with cursor motion.",
+        "title": "PieChart: make edge dragging track cursor angle directly including wrap-around and stacked rays"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/fef15874-88cb-4741-9006-99f3dba1a29f.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/fef15874-88cb-4741-9006-99f3dba1a29f.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-19T22:12:35.268Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-19T22:12:35.335Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/fef15874-88cb-4741-9006-99f3dba1a29f.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/fef15874-88cb-4741-9006-99f3dba1a29f.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "medium",
+        "estimatedValue": "high",
+        "placement": "running",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "now"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/fef15874-88cb-4741-9006-99f3dba1a29f.json"
+}
