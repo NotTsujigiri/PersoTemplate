@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a894e586-2025-488d-a62e-6f5b3eb02d02.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a894e586-2025-488d-a62e-6f5b3eb02d02.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1797797170091,
+        "description": "Start from master -> merge to master -> push origin/master -> merge into prep/first-user-onboarding. Replace generic object schemas in annotation_drafts with complete html/uri/ui/drafts schemas, allow omitted attachment.id (auto-UUID), extend application-uri (uri.resolve) for graph://, repo://, broccoli://app/page/*, and broccoli://app/buildspace/*, expose uri_resolve and uri_destinations over MCP, wire navigateUri in annotations.ts, and include SPA click-to-navigate fixes on master.",
+        "title": "Self-describing annotation_drafts MCP schema and MCP URI/destination discovery"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a894e586-2025-488d-a62e-6f5b3eb02d02.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a894e586-2025-488d-a62e-6f5b3eb02d02.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-20T20:06:13.946Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-20T20:06:14.050Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a894e586-2025-488d-a62e-6f5b3eb02d02.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a894e586-2025-488d-a62e-6f5b3eb02d02.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a894e586-2025-488d-a62e-6f5b3eb02d02.json"
+}
