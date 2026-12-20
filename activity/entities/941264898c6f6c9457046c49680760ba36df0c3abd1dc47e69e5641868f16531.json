@@ -1,0 +1,81 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/887a0e86-ef87-43c4-9a41-9b06d9d8dab0.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/887a0e86-ef87-43c4-9a41-9b06d9d8dab0.json#planning%3Aannotation",
+      "properties": {
+        "comment": "thats what i though would exactly happen. Discussion through annotation is really high value. Right now i can't really answer to your annotation in the same annotation which mean i have to do a dedicated annotation to do so and its annoying.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 21.399999618530273,
+              "width": 502.125,
+              "x": 369.4750061035156,
+              "y": 100.0999984741211
+            },
+            "classes": [
+              "dt-cell"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 558,
+              "x": 341,
+              "y": 75
+            },
+            "id": "10fc349b-e24e-406f-98f3-b0611314d911",
+            "kind": "html",
+            "label": "Recommended #1 (Quick 10-min alignment -> immediate worker batch): Agree on a co",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F9048b02a-1459-4705-a26f-efef7c3d0c03.json&community=private&entityView=entity",
+            "pointerPct": {
+              "x": 61.93549043388777,
+              "y": 64.16667302449545
+            },
+            "screenshot": {
+              "hash": "16b42e38bbaa03f27266d33605e6e399b67e5a5fc854b1cdcd3c7acd8359ce28",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/16b42e38bbaa03f27266d33605e6e399b67e5a5fc854b1cdcd3c7acd8359ce28",
+              "mime": "image/png",
+              "size": 7677
+            },
+            "selector": "div.dt-row:nth-of-type(1) > div.dt-band > div.dt-cell:nth-of-type(2)",
+            "tag": "div",
+            "targetPointPct": {
+              "x": 63.15659059349328,
+              "y": 98.59816111980263
+            },
+            "textExcerpt": "Recommended #1 (Quick 10-min alignment -> immediate worker batch):\nAgree on a concise 3-part check description standard (1. concrete pattern flagged, 2. why it causes bugs/bloat, 3. what to write instead).\nWhy first: Low decision cost, imme",
+            "viewport": {
+              "height": 818,
+              "width": 1110
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "columnKey": "comment",
+            "contributionId": "annotation-drafts",
+            "id": "c9683c71-03c5-498f-b09a-bc43c09bbe06",
+            "kind": "ui",
+            "label": "Recommended #1 (Quick 10-min alignment -> immediate worker batch):\nAgree on a co",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F9048b02a-1459-4705-a26f-efef7c3d0c03.json&community=private&entityView=entity",
+            "rowId": "draft-418bb4b6-5641-4b1a-9494-411fc1d84922",
+            "selector": "",
+            "surface": "data-table",
+            "tableId": "annotation-drafts",
+            "tag": "data-table",
+            "viewport": {
+              "height": 818,
+              "width": 1110
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/887a0e86-ef87-43c4-9a41-9b06d9d8dab0.json"
+}
