@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b9b5c75c-336f-4477-8852-65b2be96f13b.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b9b5c75c-336f-4477-8852-65b2be96f13b.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459635,
+        "description": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/20f3f776-3403-4729-8e66-44d2faeb4f5b.json\ninstead of having a label at the bottom + lines in cells it would be better to have spinner in cells (or for the whole column if the whole column is fetched in one go) where information are fetching.\n\nMight be some value we can extra as capacity for our data table component there.\n\ngraph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b70748d7-e0a0-49bb-871a-69df7fe65495.json\nDuration is the sum of its children duration but considering we are running multiple checks in parralel it would be interesting to have both info. The current one and the duration a run took from start to finish and make them distinct and explicit. Right now runs duration can be lower than check duration which is confusing because its opaque.\n\ngraph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cddee119-414b-45e8-9b31-dbc9144e2d2a.json\ninstead of fix better put the number of fix available over the total number of potential fix (probably sum of findings). \n\ntrue at the check type level / check level / findings in applied / check run / findings.\n\ngraph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7a1709b4-f82e-4197-a0de-9f8cde732288.json\nwhen area of the pie are fully collapsed, it would be interesting interesting to have multiple non superposed dot (but without gap between them and from the outside toward the inside) along the edge  filled each with the color of their respective collapsed area.\n\ngraph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a8cc54dc-7f87-42dc-a4c9-a921afe64905.json\nLets add a new factor. Complexity. I let you pick the enumarotr label as long the number of enumerator match estimated value (i think its 3 ?).\n\nThe higher the complexity the lower the priority score.\n\ngraph://planning-26535745-4644-4770-af7c-1980c773377b/entries/69574fa3-63ed-441c-88fc-97f0635786ff.json\noperation failed and yet i had no error message at the top. Meaning that operation failure are displayed in our info / warning / error notification area. I'd like them to.\n\ngraph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a6ef4b31-818c-4ff4-8754-01877c1f10f2.json\nstill not using the operation context menu (i can't the the second column nor the icon column) Also we have an icon for annotation we can reuse (the one used at the top right) and yet operation context menu doesn't use it.\n\ngraph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bc30e407-7790-43ba-a908-9d0b3d5378d6.json\nwhen selecting text near a text editing input field in enity editor the annotation is over the selected text instead of being below / on top.\n\ngraph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b22f73c5-ca12-484e-b50f-d31f655b2cbb.json\ntop right already tell us the number + most of the time we can just scroll down or sort by number descending  to see the total number of annotation. So just a waste of width overall.\n\ngraph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6a8ef16b-e9d4-4f7c-8d8b-16195bdf7aa6.json\na non negligable number of table don't have persistence of configuration.\n\nI suspect a structural issue we could potentially solve at datatable level.\n\nWe might even be able to find more issue of that kind in other relationalEngineApplicationUi component and it would be nice not having me to highlight those issue repeatidly after each dev.\n\nAlso you can notice in the annotation picture that we can see the text underneath the context panel for some reasons ?\n\nLast thing is that i wanted to extend post element attachement the range of element but clicking the button closed the context menu. I think overall the action in the annotation panel should probably be opt out of this context panel closing mechanism. (might need more thinking for context panel in the annotation draft panel itself ?)\n\ngraph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1f1752a7-ec95-45ee-8f18-262b0e325886.json\nthose flag button are not clickable for some reason ? it is however desirable for them to be.\n\nAlso don't know how but since they are a subset of the column and activity board flag button for the same topic i think we need to have a logic in how we handle those local override to impact the \"parent\" flags visually ?",
+        "title": "UI adjustments (11 items): Inspecting repository components & models…, 16m 0s…"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b9b5c75c-336f-4477-8852-65b2be96f13b.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b9b5c75c-336f-4477-8852-65b2be96f13b.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-20T04:21:13.917Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-human-user.json",
+        "updatedAt": "2026-12-20T04:21:13.966Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-human-user.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b9b5c75c-336f-4477-8852-65b2be96f13b.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b9b5c75c-336f-4477-8852-65b2be96f13b.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "low",
+        "estimatedValue": "high",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b9b5c75c-336f-4477-8852-65b2be96f13b.json"
+}

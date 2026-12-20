@@ -1,0 +1,63 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a8cc54dc-7f87-42dc-a4c9-a921afe64905.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a8cc54dc-7f87-42dc-a4c9-a921afe64905.json#planning%3Aannotation",
+      "properties": {
+        "comment": "Lets add a new factor. Complexity. I let you pick the enumarotr label as long the number of enumerator match estimated value (i think its 3 ?).\n\nThe higher the complexity the lower the priority score.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 251.99999618530273,
+              "width": 430.3000183105469,
+              "x": 471.5,
+              "y": 289.2375183105469
+            },
+            "crop": {
+              "height": 296,
+              "width": 486,
+              "x": 444,
+              "y": 267
+            },
+            "id": "5e188158-7982-4f80-81c2-b939b7b8e1b0",
+            "kind": "html",
+            "label": "Urgency?Type: Urgency enumNowASAPThe sooner the betterWheneverWhen bored … Compu",
+            "linkLabel": "DataTableElement: unify font size across all DataTables to match Checks Applied table",
+            "linkRef": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F0d5c50a8-6677-41c6-8988-ab2e8321435f.json",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F0d5c50a8-6677-41c6-8988-ab2e8321435f.json&area=timeline&entityView=entity",
+            "pointerPct": {
+              "x": 76.50206766010803,
+              "y": 89.66217041015625
+            },
+            "property": "urgency",
+            "screenshot": {
+              "hash": "1e26a019f2bf31d7ab50f6b7da5051a7983fc07af1135c1ef2c7a840909905d7",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/1e26a019f2bf31d7ab50f6b7da5051a7983fc07af1135c1ef2c7a840909905d7",
+              "mime": "image/png",
+              "size": 15880
+            },
+            "selector": "relational-ui-schema-field:nth-of-type(9)",
+            "siblingRange": {
+              "count": 4,
+              "endSelector": "relational-ui-schema-field:nth-of-type(12)"
+            },
+            "spaceId": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+            "tag": "relational-ui-schema-field",
+            "targetPointPct": {
+              "x": 80.01395170279639,
+              "y": 96.49305943826735
+            },
+            "textExcerpt": "Urgency?Type: Urgency enumNowASAPThe sooner the betterWheneverWhen bored · Estimated value?Type: Estimated value enumHighMediumLowUnknown · Estimated leverage?Type: Estimated leverage enumHighMediumLowNone · Computed priority?Type: NumberRe",
+            "viewport": {
+              "height": 818,
+              "width": 1219
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a8cc54dc-7f87-42dc-a4c9-a921afe64905.json"
+}

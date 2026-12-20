@@ -1,0 +1,56 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7a1709b4-f82e-4197-a0de-9f8cde732288.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7a1709b4-f82e-4197-a0de-9f8cde732288.json#planning%3Aannotation",
+      "properties": {
+        "comment": "when area of the pie are fully collapsed, it would be interesting interesting to have multiple non superposed dot (but without gap between them and from the outside toward the inside) along the edge  filled each with the color of their respective collapsed area.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "ariaLabel": "Priority weights",
+            "bounds": {
+              "height": 184,
+              "width": 184,
+              "x": 106.80000305175781,
+              "y": 86.80000305175781
+            },
+            "crop": {
+              "height": 228,
+              "width": 240,
+              "x": 79,
+              "y": 65
+            },
+            "id": "1c4df2dd-9588-4ebf-a9d3-f989ce763b72",
+            "kind": "html",
+            "label": "Priority weights",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F0d5c50a8-6677-41c6-8988-ab2e8321435f.json&area=timeline&entityView=entity",
+            "pointerPct": {
+              "x": 50.416666666666664,
+              "y": 21.49122807017544
+            },
+            "screenshot": {
+              "hash": "fb5e64522a6a892f37fde66272abfde07c7eb9cb597dae0c7d1cc334aaae5dd5",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/fb5e64522a6a892f37fde66272abfde07c7eb9cb597dae0c7d1cc334aaae5dd5",
+              "mime": "image/png",
+              "size": 8623
+            },
+            "selector": "relational-ui-pie-chart >>> svg",
+            "spaceId": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+            "tag": "svg",
+            "targetPointPct": {
+              "x": 50.65217225447945,
+              "y": 14.782607037088145
+            },
+            "viewport": {
+              "height": 818,
+              "width": 1219
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7a1709b4-f82e-4197-a0de-9f8cde732288.json"
+}

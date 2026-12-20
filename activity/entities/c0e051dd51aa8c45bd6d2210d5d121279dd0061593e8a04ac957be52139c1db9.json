@@ -1,0 +1,107 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/69574fa3-63ed-441c-88fc-97f0635786ff.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/69574fa3-63ed-441c-88fc-97f0635786ff.json#planning%3Aannotation",
+      "properties": {
+        "comment": "operation failed and yet i had no error message at the top. Meaning that operation failure are displayed in our info / warning / error notification area. I'd like them to.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 26.450000762939453,
+              "width": 349,
+              "x": 424.1875,
+              "y": 195.375
+            },
+            "classes": [
+              "dt-cell"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 405,
+              "x": 396,
+              "y": 173
+            },
+            "id": "01445509-38c6-429b-85b4-856b7ff7544f",
+            "kind": "html",
+            "label": "checks.run-applied-checks … Failed",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&area=feed&task=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F9384d4bf-0dd3-472f-8f10-e63ca4132fd3.json&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F739f053d-ef2d-4b02-8cb3-08182fa6d44c.json&entityView=entity",
+            "pointerPct": {
+              "x": 45.18518518518518,
+              "y": 43.61112382676866
+            },
+            "screenshot": {
+              "hash": "71af39f427cf936f090a256ec219fbdcdb123faf3952eedefc99c8105c20cd7d",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/71af39f427cf936f090a256ec219fbdcdb123faf3952eedefc99c8105c20cd7d",
+              "mime": "image/png",
+              "size": 6811
+            },
+            "selector": "div.dt-row:nth-of-type(4) > div.dt-band > div.dt-cell:nth-of-type(5)",
+            "siblingRange": {
+              "count": 2,
+              "endSelector": "div.dt-row:nth-of-type(4) > div.dt-band > div.dt-cell:nth-of-type(6)"
+            },
+            "spaceId": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+            "tag": "div",
+            "targetPointPct": {
+              "x": 44.358882521489974,
+              "y": 34.12101661607085
+            },
+            "textExcerpt": "checks.run-applied-checks · Failed",
+            "viewport": {
+              "height": 818,
+              "width": 1219
+            }
+          },
+          {
+            "ariaLabel": "Feed",
+            "bounds": {
+              "height": 30,
+              "width": 30,
+              "x": 1037.2000732421875,
+              "y": 2.6000001430511475
+            },
+            "classes": [
+              "channel-choice",
+              "shell-feed"
+            ],
+            "crop": {
+              "height": 74,
+              "width": 180,
+              "x": 962,
+              "y": 0
+            },
+            "id": "5b88510d-3cf9-46fb-8974-43dc781c93b2",
+            "kind": "html",
+            "label": "Feed",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&area=feed&task=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F9384d4bf-0dd3-472f-8f10-e63ca4132fd3.json&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F739f053d-ef2d-4b02-8cb3-08182fa6d44c.json&entityView=entity",
+            "pointerPct": {
+              "x": 50.77779134114583,
+              "y": 32.9729750349715
+            },
+            "screenshot": {
+              "hash": "6ede35be2e32a95b521e0d5b5adbb533eeebb02af5a0b5e31136b63a520d2f2d",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/6ede35be2e32a95b521e0d5b5adbb533eeebb02af5a0b5e31136b63a520d2f2d",
+              "mime": "image/png",
+              "size": 4380
+            },
+            "selector": "button.channel-choice.shell-feed:nth-of-type(1)",
+            "spaceId": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 53.999837239583336,
+              "y": 72.66667127609253
+            },
+            "viewport": {
+              "height": 818,
+              "width": 1219
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/69574fa3-63ed-441c-88fc-97f0635786ff.json"
+}

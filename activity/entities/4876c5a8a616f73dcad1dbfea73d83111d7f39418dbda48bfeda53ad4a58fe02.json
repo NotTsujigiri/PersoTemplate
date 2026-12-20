@@ -1,0 +1,102 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/20f3f776-3403-4729-8e66-44d2faeb4f5b.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/20f3f776-3403-4729-8e66-44d2faeb4f5b.json#planning%3Aannotation",
+      "properties": {
+        "comment": "instead of having a label at the bottom + lines in cells it would be better to have spinner in cells (or for the whole column if the whole column is fetched in one go) where information are fetching.\n\nMight be some value we can extra as capacity for our data table component there.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 38,
+              "width": 278,
+              "x": 1,
+              "y": 780.4000244140625
+            },
+            "classes": [
+              "status"
+            ],
+            "crop": {
+              "height": 82,
+              "width": 334,
+              "x": 0,
+              "y": 736
+            },
+            "id": "9b996323-1219-431e-9fff-82a52526e10e",
+            "kind": "html",
+            "label": "Inspecting repository components & models…",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&area=repositories&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F9384d4bf-0dd3-472f-8f10-e63ca4132fd3.json&entityView=entity",
+            "pointerPct": {
+              "x": 52.57486126380052,
+              "y": 90.2439024390244
+            },
+            "screenshot": {
+              "hash": "3521b2b8b52867fb040e48d3fc8811b0701358d11bb082a9cf220ef9527f07ae",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/3521b2b8b52867fb040e48d3fc8811b0701358d11bb082a9cf220ef9527f07ae",
+              "mime": "image/png",
+              "size": 2591
+            },
+            "selector": "p.status",
+            "spaceId": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+            "tag": "p",
+            "targetPointPct": {
+              "x": 62.80576856873876,
+              "y": 77.89467259457237
+            },
+            "textExcerpt": "Inspecting repository components & models…",
+            "viewport": {
+              "height": 818,
+              "width": 1038
+            }
+          },
+          {
+            "bounds": {
+              "height": 15,
+              "width": 12,
+              "x": 259.3999938964844,
+              "y": 103.30000305175781
+            },
+            "classes": [
+              "repo-col-muted"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 180,
+              "x": 175,
+              "y": 75
+            },
+            "id": "9a26b74f-ad01-4c2b-89ea-6b3879a7dbc1",
+            "kind": "html",
+            "label": "—",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&area=repositories&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F9384d4bf-0dd3-472f-8f10-e63ca4132fd3.json&entityView=entity",
+            "pointerPct": {
+              "x": 48.333333333333336,
+              "y": 51.94446775648329
+            },
+            "screenshot": {
+              "hash": "f43c23de4741e2f39da177f1ed79aa8d6c93a6e114213c47fe87cbfef40fdb67",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/f43c23de4741e2f39da177f1ed79aa8d6c93a6e114213c47fe87cbfef40fdb67",
+              "mime": "image/png",
+              "size": 933
+            },
+            "selector": "div.dt-row:nth-of-type(1) > div.dt-band > div.dt-cell:nth-of-type(2) > span.repo-col-cell.repo-col-checks > span.repo-col-muted",
+            "spaceId": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+            "tag": "span",
+            "targetPointPct": {
+              "x": 21.666717529296875,
+              "y": 60.66675821940104
+            },
+            "textExcerpt": "—",
+            "viewport": {
+              "height": 818,
+              "width": 1038
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/20f3f776-3403-4729-8e66-44d2faeb4f5b.json"
+}

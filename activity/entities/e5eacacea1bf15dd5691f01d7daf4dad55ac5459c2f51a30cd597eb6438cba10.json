@@ -1,0 +1,60 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b22f73c5-ca12-484e-b50f-d31f655b2cbb.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b22f73c5-ca12-484e-b50f-d31f655b2cbb.json#planning%3Aannotation",
+      "properties": {
+        "comment": "top right already tell us the number + most of the time we can just scroll down or sort by number descending  to see the total number of annotation. So just a waste of width overall.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 18.850000381469727,
+              "width": 128.33756065368652,
+              "x": 915.7374877929688,
+              "y": 44.57500076293945
+            },
+            "crop": {
+              "height": 72,
+              "width": 184,
+              "x": 888,
+              "y": 18
+            },
+            "id": "93225c21-e679-44d9-910f-506c5c06738e",
+            "kind": "html",
+            "label": "Annotation drafts … 8 drafts",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&area=repositories",
+            "pointerPct": {
+              "x": 81.19566544242527,
+              "y": 53.333351347181534
+            },
+            "screenshot": {
+              "hash": "a841200bb95386ed0a21ce7454db57c83cdbdcb13debc430e8d8b96773ce37eb",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/a841200bb95386ed0a21ce7454db57c83cdbdcb13debc430e8d8b96773ce37eb",
+              "mime": "image/png",
+              "size": 3080
+            },
+            "selector": "div.draft-workspace-title:nth-of-type(1) > span:nth-of-type(1)",
+            "siblingRange": {
+              "count": 2,
+              "endSelector": "span.count-badge:nth-of-type(2)"
+            },
+            "spaceId": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+            "tag": "span",
+            "targetPointPct": {
+              "x": 94.79885389858309,
+              "y": 62.732158979984376
+            },
+            "textExcerpt": "Annotation drafts · 8",
+            "viewport": {
+              "height": 818,
+              "width": 1219
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b22f73c5-ca12-484e-b50f-d31f655b2cbb.json"
+}

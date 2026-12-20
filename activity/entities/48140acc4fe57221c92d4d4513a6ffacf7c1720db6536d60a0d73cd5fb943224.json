@@ -1,0 +1,59 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a6ef4b31-818c-4ff4-8754-01877c1f10f2.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a6ef4b31-818c-4ff4-8754-01877c1f10f2.json#planning%3Aannotation",
+      "properties": {
+        "comment": "still not using the operation context menu (i can't the the second column nor the icon column) Also we have an icon for annotation we can reuse (the one used at the top right) and yet operation context menu doesn't use it.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 26.200000762939453,
+              "width": 80.05000305175781,
+              "x": 472.3500061035156,
+              "y": 208.8000030517578
+            },
+            "classes": [
+              "menu-item"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 180,
+              "x": 422,
+              "y": 186
+            },
+            "id": "1ebc44fd-0954-4292-a15d-1b9cce986bfd",
+            "kind": "html",
+            "label": "Annotate",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&area=timeline&task=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F9384d4bf-0dd3-472f-8f10-e63ca4132fd3.json&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F97eec8fc-9f5a-4976-b7ae-49e077ee8814.json&entityView=entity",
+            "pointerPct": {
+              "x": 45,
+              "y": 34.72222222222222
+            },
+            "screenshot": {
+              "hash": "60dbbffe27d8e8bea7cdfafac95a2a389652f76671465f3635671537ab58f6d5",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/60dbbffe27d8e8bea7cdfafac95a2a389652f76671465f3635671537ab58f6d5",
+              "mime": "image/png",
+              "size": 5968
+            },
+            "selector": "button.menu-item",
+            "spaceId": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 38.288560559663004,
+              "y": 8.396934672437634
+            },
+            "textExcerpt": "Annotate",
+            "viewport": {
+              "height": 818,
+              "width": 1219
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a6ef4b31-818c-4ff4-8754-01877c1f10f2.json"
+}

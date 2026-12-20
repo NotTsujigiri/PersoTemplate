@@ -1,0 +1,59 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b70748d7-e0a0-49bb-871a-69df7fe65495.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b70748d7-e0a0-49bb-871a-69df7fe65495.json#planning%3Aannotation",
+      "properties": {
+        "comment": "Duration is the sum of its children duration but considering we are running multiple checks in parralel it would be interesting to have both info. The current one and the duration a run took from start to finish and make them distinct and explicit. Right now runs duration can be lower than check duration which is confusing because its opaque.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 18,
+              "width": 45.75,
+              "x": 612.0875244140625,
+              "y": 241.1999969482422
+            },
+            "classes": [
+              "muted"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 180,
+              "x": 545,
+              "y": 214
+            },
+            "id": "f0ff105e-dace-4d6a-9586-d8cdaba978ae",
+            "kind": "html",
+            "label": "16m 0s",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&area=repositories&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F9384d4bf-0dd3-472f-8f10-e63ca4132fd3.json&entityView=entity",
+            "pointerPct": {
+              "x": 53.00001356336806,
+              "y": 50
+            },
+            "screenshot": {
+              "hash": "2933274a03d00c3c5eab4816cf3820b6f6fd2dac1fd9dc679b70ca58305ebde8",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/2933274a03d00c3c5eab4816cf3820b6f6fd2dac1fd9dc679b70ca58305ebde8",
+              "mime": "image/png",
+              "size": 1842
+            },
+            "selector": "div.checks-table-stage:nth-of-type(2) > relational-ui-data-table.dt-table > relational-ui-virtual-list > div.dt-row:nth-of-type(12) > div.dt-band > div.dt-cell:nth-of-type(5) > broccoli-result-duration.muted",
+            "spaceId": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+            "tag": "broccoli-result-duration",
+            "targetPointPct": {
+              "x": 61.885245901639344,
+              "y": 48.888905843098954
+            },
+            "textExcerpt": "16m 0s",
+            "viewport": {
+              "height": 818,
+              "width": 1098
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b70748d7-e0a0-49bb-871a-69df7fe65495.json"
+}

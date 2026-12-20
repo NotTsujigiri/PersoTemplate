@@ -1,0 +1,61 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6a8ef16b-e9d4-4f7c-8d8b-16195bdf7aa6.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6a8ef16b-e9d4-4f7c-8d8b-16195bdf7aa6.json#planning%3Aannotation",
+      "properties": {
+        "comment": "a non negligable number of table don't have persistence of configuration.\n\nI suspect a structural issue we could potentially solve at datatable level.\n\nWe might even be able to find more issue of that kind in other relationalEngineApplicationUi component and it would be nice not having me to highlight those issue repeatidly after each dev.\n\nAlso you can notice in the annotation picture that we can see the text underneath the context panel for some reasons ?\n\nLast thing is that i wanted to extend post element attachement the range of element but clicking the button closed the context menu. I think overall the action in the annotation panel should probably be opt out of this context panel closing mechanism. (might need more thinking for context panel in the annotation draft panel itself ?)",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 26.200000762939453,
+              "width": 142.3874969482422,
+              "x": 507.8000183105469,
+              "y": 493.3999938964844
+            },
+            "classes": [
+              "menu-item"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 198,
+              "x": 480,
+              "y": 470
+            },
+            "id": "3c20480d-6d35-49af-8a46-9f4a8ea76ee9",
+            "kind": "html",
+            "label": "Applied to",
+            "linkLabel": "Applied to",
+            "linkRef": "relational-engine:frontend%3Ab5dfae6f-2306-41c6-bd7a-a7b8d22e1a6d:operation-definition:relational-ui:relational-ui.table-column-visibility",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&area=repositories",
+            "pointerPct": {
+              "x": 72.22222222222221,
+              "y": 44.44444444444444
+            },
+            "screenshot": {
+              "hash": "06ae433edffb408e9dfc4e193f27a451471c6d8a4badddee160235dd349108d1",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/06ae433edffb408e9dfc4e193f27a451471c6d8a4badddee160235dd349108d1",
+              "mime": "image/png",
+              "size": 4892
+            },
+            "selector": "button.menu-item:nth-of-type(4)",
+            "spaceId": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 80.90596727838279,
+              "y": 32.824449820934916
+            },
+            "textExcerpt": "Applied to",
+            "viewport": {
+              "height": 818,
+              "width": 1219
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6a8ef16b-e9d4-4f7c-8d8b-16195bdf7aa6.json"
+}

@@ -1,0 +1,59 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cddee119-414b-45e8-9b31-dbc9144e2d2a.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cddee119-414b-45e8-9b31-dbc9144e2d2a.json#planning%3Aannotation",
+      "properties": {
+        "comment": "instead of fix better put the number of fix available over the total number of potential fix (probably sum of findings). \n\ntrue at the check type level / check level / findings in applied / check run / findings.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 17.637500762939453,
+              "width": 45.26250076293945,
+              "x": 618.8125,
+              "y": 137.77500915527344
+            },
+            "classes": [
+              "checks-row-fix-btn"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 180,
+              "x": 551,
+              "y": 111
+            },
+            "id": "2a709a8a-5745-47df-a5f5-d4e893dd6add",
+            "kind": "html",
+            "label": "Fix",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F0d5c50a8-6677-41c6-8988-ab2e8321435f.json&area=repositories&entityView=entity",
+            "pointerPct": {
+              "x": 52.00002034505208,
+              "y": 55.27778201633029
+            },
+            "screenshot": {
+              "hash": "48cd7971625c99f22b50eac8a42c9caca897de725cf169556965ff39d5cf9636",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/48cd7971625c99f22b50eac8a42c9caca897de725cf169556965ff39d5cf9636",
+              "mime": "image/png",
+              "size": 3062
+            },
+            "selector": "div.checks-table-stage:nth-of-type(2) > relational-ui-data-table.dt-table > relational-ui-virtual-list > div.dt-row:nth-of-type(11) > div.dt-band > div.dt-cell:nth-of-type(3) > button.checks-row-fix-btn",
+            "spaceId": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 56.97329176784762,
+              "y": 73.84829671476447
+            },
+            "textExcerpt": "Fix",
+            "viewport": {
+              "height": 818,
+              "width": 1219
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cddee119-414b-45e8-9b31-dbc9144e2d2a.json"
+}

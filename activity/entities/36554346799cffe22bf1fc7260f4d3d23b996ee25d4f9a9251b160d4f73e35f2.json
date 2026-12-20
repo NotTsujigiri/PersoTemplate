@@ -1,0 +1,66 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1f1752a7-ec95-45ee-8f18-262b0e325886.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1f1752a7-ec95-45ee-8f18-262b0e325886.json#planning%3Aannotation",
+      "properties": {
+        "comment": "those flag button are not clickable for some reason ? it is however desirable for them to be.\n\nAlso don't know how but since they are a subset of the column and activity board flag button for the same topic i think we need to have a logic in how we handle those local override to impact the \"parent\" flags visually ?",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 19,
+              "width": 83.86250305175781,
+              "x": 206.4250030517578,
+              "y": 543
+            },
+            "classes": [
+              "hdr-flag",
+              "flag-new",
+              "is-zero",
+              "is-active"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 180,
+              "x": 158,
+              "y": 517
+            },
+            "id": "137ee586-5aa6-4fa6-b400-c134355ac9ef",
+            "kind": "html",
+            "label": "●0 … ✓1",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&area=timeline",
+            "pointerPct": {
+              "x": 36.11111111111111,
+              "y": 58.05553860134549
+            },
+            "screenshot": {
+              "hash": "2796a28cb2aaafada39aba6eeb4e610ff306c77028de32c4e1ade163be3022fd",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/2796a28cb2aaafada39aba6eeb4e610ff306c77028de32c4e1ade163be3022fd",
+              "mime": "image/png",
+              "size": 2745
+            },
+            "selector": "#pane-21 > header.activity-section-heading > span.hdr-tail:nth-of-type(2) > span.hdr-flags > span.hdr-flag.flag-new.is-zero.is-active:nth-of-type(1)",
+            "siblingRange": {
+              "count": 3,
+              "endSelector": "#pane-21 > header.activity-section-heading > span.hdr-tail:nth-of-type(2) > span.hdr-flags > span.hdr-flag.flag-ack.is-active:nth-of-type(3)"
+            },
+            "spaceId": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+            "tag": "span",
+            "targetPointPct": {
+              "x": 19.764491095636057,
+              "y": 83.15783048930922
+            },
+            "textExcerpt": "●0 · ◷0 · ✓1",
+            "viewport": {
+              "height": 818,
+              "width": 1219
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1f1752a7-ec95-45ee-8f18-262b0e325886.json"
+}

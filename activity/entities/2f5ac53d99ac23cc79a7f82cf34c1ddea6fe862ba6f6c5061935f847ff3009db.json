@@ -1,0 +1,59 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bc30e407-7790-43ba-a908-9d0b3d5378d6.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bc30e407-7790-43ba-a908-9d0b3d5378d6.json#planning%3Aannotation",
+      "properties": {
+        "comment": "when selecting text near a text editing input field in enity editor the annotation is over the selected text instead of being below / on top.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 26.200000762939453,
+              "width": 80.05000305175781,
+              "x": 472.3500061035156,
+              "y": 176.1999969482422
+            },
+            "classes": [
+              "menu-item"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 180,
+              "x": 422,
+              "y": 153
+            },
+            "id": "74ab6652-9c8e-40f3-b97a-a823337078d4",
+            "kind": "html",
+            "label": "Annotate",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&area=timeline&task=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F9384d4bf-0dd3-472f-8f10-e63ca4132fd3.json&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F97eec8fc-9f5a-4976-b7ae-49e077ee8814.json&entityView=entity",
+            "pointerPct": {
+              "x": 51.11111111111111,
+              "y": 45.83333333333333
+            },
+            "screenshot": {
+              "hash": "7cc99ab9a06bcb12c46c2e29a0404919d65e3ae261be901aff7dd46d065682b6",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/7cc99ab9a06bcb12c46c2e29a0404919d65e3ae261be901aff7dd46d065682b6",
+              "mime": "image/png",
+              "size": 4147
+            },
+            "selector": "button.menu-item",
+            "spaceId": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 52.0299716535361,
+              "y": 37.40459071138715
+            },
+            "textExcerpt": "Annotate",
+            "viewport": {
+              "height": 818,
+              "width": 1219
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bc30e407-7790-43ba-a908-9d0b3d5378d6.json"
+}
