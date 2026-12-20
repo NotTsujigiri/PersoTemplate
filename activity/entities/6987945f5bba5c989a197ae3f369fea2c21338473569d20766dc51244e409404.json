@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b3666afe-cf42-403d-a7a8-9f074244ff2f.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b3666afe-cf42-403d-a7a8-9f074244ff2f.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459639,
+        "description": "Implement Step 1 of collaborative human-agent annotation drafts so both the user (in the browser) and agents (via MCP) can CRUD ordered, multi-context, navigable annotations with actor attribution and attention tracking.\n\n### 1. Extensible `0..n` Context Attachments (Clean Boundary — No Broccoli Domain Leakage in Generic Web Context)\n- Remove hardcoded Broccoli fields (`spaceId`, `taskId`, `sessionId`, `turnId`, `messageId`) from the generic Web/HTML attachment contract in `Systems/RelationalUi/Api/Annotation/draft-contract.ts`.\n- Model each annotation draft with `comment` + **`0..n` typed context attachments** contributed by their owning layers:\n  1. **Universal Web / HTML & Selection attachment (`html` / `selection`):** Domain-agnostic (`pageUrl`, `selector` and/or `quote`, optional captured `bounds`, `viewport`, `crop`, `screenshot`, `textExcerpt`) usable on **any** web page (external sites in an embedded browser, standalone pages, or Broccoli). Pixel `bounds`/`viewport` are optional capture metadata rather than required fields when authored programmatically.\n  2. **Broccoli contributor-owned semantic context attachments** (attachable standalone via MCP or alongside the HTML attachment when capturing inside Broccoli UI):\n     - **Code span (`code`):** `{ repository, filePath, startLine, startColumn?, endLine?, endColumn?, quote? }` -> opens `Repositories` / `TextEditor` and scrolls/highlights the exact line/character range.\n     - **Entity / property / relation (`entity`):** `{ spaceId?, entityId, componentTypeId?, propertyId?, relationId? }` -> navigates to the entity in `EntityEditorElement` and scrolls/highlights the target component, property, or relation.\n     - **Broccoli UI route / view / table cell / operation (`ui`):** `{ spaceId?, area?, viewId?, tableId?, rowId?, columnId?, operationTargetId? }` -> switches buildspace/area/view, reveals the virtualized `DataTableElement` row/cell or operation control, and highlights/pins it.\n- When capturing an annotation on Broccoli's own UI in the browser, attach the universal Web/HTML context **plus** any semantic context contributed by the Broccoli surface under the target.\n- Carry all attached contexts cleanly when submitting drafts into persisted Tasks/Inputs (`create-annotated` / `attach-annotation`).\n\n### 2. Runtime Service Persistence, Provenance, Attention & MCP CRUD (Clean Break from IndexedDB)\n- Replace the browser-only IndexedDB store (`relational-ui-annotation-drafts-v2` in `draft-store.ts` — delete obsolete IndexedDB store cleanly) with runtime-persisted service state under **`BROCCOLI_DATA`** (strictly outside git-tracked `.buildspace/graph` so draft CRUD never dirties git worktrees), synchronized live with open browser clients over the contribution bridge.\n- Track on every draft:\n  - **Explicit reading-order sequence `#` (`order`):** Dense `1..N` sequence number matching on-screen pin badges, preserved even when the table is filtered and reorderable via UI/MCP.\n  - **Actor attribution (`createdBy`, `updatedBy`, `createdAt`, `updatedAt`):** Distinguishing human user vs. MCP agent (`Antigravity`, etc.).\n  - **Per-actor attention tracking (`new` / `later` / `acknowledged`):** Creating or updating a draft marks it `new` for other actors (and acknowledged for the editing actor; self-edits preserve `later`), enabling multi-round proposal review where only changed/added items light up `New`.\n- Expose full **MCP CRUD** in the `broccoli` MCP server (e.g. `annotation_drafts` tool with clear schema): `list` / `read`, `create` (single or batch ordered sequence `#1..#k`), `update` (comment, contexts, mode/fields), `delete`, `reorder`, and `attention` (`later` / `acknowledged`). Refresh MCP registration if tool list changes.\n\n### 3. `Annotations` Workspace UI (`#`, `By`, `AttentionPill`) & Click-to-Navigate\n- In `AnnotationDraftsWorkspaceElement` (`DataTableElement`):\n  - **`#` column:** Displays the persisted reading-order `#` (matching on-screen pin number), sortable and preserved under filtering.\n  - **`By` column:** Renders actor attribution (`ActorAvatarElement` + filterable actor value facet in `DataTableElement` column header so filtering to `Antigravity` or `You` takes one header filter action).\n  - **`Attention` column:** Reuses `RelationalUiAttentionPillElement` (`30×17px` `◔ | ✓` split pill from `9fe2bb1b`) in dark and light themes for 1-click `Later` / `Acknowledge`.\n- **Click-to-Navigate (\"take me to what you point to\"):** Clicking an annotation row or any individual context attachment chip invokes the owning context navigator (driving Broccoli area/view/entity/`TextEditor` range/`DataTable` virtualized row reveal first when semantic context is present, and universal URL + DOM selector/quote scroll + pin pulse for HTML attachments).\n- Add deterministic unit + integration (MCP CRUD <-> live browser sync) + Playwright browser tests (including dark & light screenshot inspection of `#`, `By`, `AttentionPill`, filtering by actor, and click-to-navigate across UI, `EntityEditor`, and `TextEditor` code spans).",
+        "title": "Collaborative annotation drafts Step 1: MCP CRUD, By and AttentionPill columns, # reading order, and multi-context navigation"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b3666afe-cf42-403d-a7a8-9f074244ff2f.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b3666afe-cf42-403d-a7a8-9f074244ff2f.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-20T05:20:37.318Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-20T05:20:37.417Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b3666afe-cf42-403d-a7a8-9f074244ff2f.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b3666afe-cf42-403d-a7a8-9f074244ff2f.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "now"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b3666afe-cf42-403d-a7a8-9f074244ff2f.json"
+}
