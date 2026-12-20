@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bf064b66-9e78-41db-afdd-27e622fd408c.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bf064b66-9e78-41db-afdd-27e622fd408c.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459622,
+        "description": "Discuss the recurring architectural tension between pure Entity-Component shells (where an entity is only an ID container with arbitrary components attached) and an Object / Archetype model:\n\n1. Whether `RelationalEngine` / `RelationalEngineApplication` needs a first-class **Archetype** (or entity type/class) contract declaring required/optional components, creation defaults, title/identity projection, and visual identity.\n2. How entity-kind identity (including the `<= 3`-letter colored kind prefix before titles on Activity Board cards from `goals-and-activity-rework.html`, creation pickers, and table queries) derives cleanly from Archetypes rather than ad-hoc `kind` / `purpose` / `meaning` string switches.",
+        "title": "Discuss Entity Component vs. Object model: Archetypes and entity-kind visual prefixes"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bf064b66-9e78-41db-afdd-27e622fd408c.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bf064b66-9e78-41db-afdd-27e622fd408c.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-20T01:47:47.636Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-20T01:47:47.730Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bf064b66-9e78-41db-afdd-27e622fd408c.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bf064b66-9e78-41db-afdd-27e622fd408c.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "backlog",
+        "purpose": "discussion",
+        "stage": "need-analysis",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bf064b66-9e78-41db-afdd-27e622fd408c.json"
+}

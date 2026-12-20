@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6bccfba9-0cfd-40e7-8f84-c53367397e7c.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6bccfba9-0cfd-40e7-8f84-c53367397e7c.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459622,
+        "description": "Discuss the exact top-level card anatomy on the Activity Board once inline child indentation is removed (referencing `goals-and-activity-rework.html` vs. how parent/descendant counts and navigation work) and how tasks or open questions waiting on human user input (`a1708cfe`) stand out cleanly without noisy badges.",
+        "title": "Discuss flat top-level Activity Board cards and human-bottleneck visibility"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6bccfba9-0cfd-40e7-8f84-c53367397e7c.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6bccfba9-0cfd-40e7-8f84-c53367397e7c.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-20T01:47:47.667Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-20T01:47:47.731Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6bccfba9-0cfd-40e7-8f84-c53367397e7c.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6bccfba9-0cfd-40e7-8f84-c53367397e7c.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "medium",
+        "estimatedValue": "high",
+        "placement": "backlog",
+        "purpose": "discussion",
+        "stage": "need-analysis",
+        "urgency": "the-sooner-the-better"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6bccfba9-0cfd-40e7-8f84-c53367397e7c.json"
+}

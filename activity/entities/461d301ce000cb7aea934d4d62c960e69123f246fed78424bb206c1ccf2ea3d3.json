@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9fe2bb1b-928e-4fee-8343-1b56c501b6dc.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9fe2bb1b-928e-4fee-8343-1b56c501b6dc.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459622,
+        "description": "Implement the reusable per-card attention tracking UI component and flatten the Activity Board's nested `New / Later / Acknowledged` sub-panes, following the reference mock **`goals-and-activity-rework.html` (`C:/Users/vince/.gemini/antigravity/brain/3801ba85-6c55-45a2-af43-8007e65fe7ae/goals-and-activity-rework.html`, lines 490-513, 684-708, 748-855, 1006-1045, 3959-3990)** strictly and making the copied UI component production-ready.\n\n### 1. Reusable `RelationalUi` Attention Pill Component (copy faithfully from `goals-and-activity-rework.html` + production review)\n- Create a reusable custom element in `Systems/RelationalUi` (exported from `@broccoli/relational-ui-contributor` for use in Activity Board cards, Feed, and any attention-tracked entity surface) that faithfully reproduces `.att-pill` from `goals-and-activity-rework.html`:\n  - **Geometry & anatomy:** Compact `30×17px` split pill (`display: inline-flex; align-items: stretch; height: 17px; border-radius: 3px; overflow: hidden; flex: none`) divided into two `15px`-wide icon halves separated by a `1px` vertical border:\n    - Left half (`half-later`): clock-quarter / `◔` (`&#9719;`) icon — 1-click sets disposition to `later`.\n    - Right half (`half-ack`): checkmark / `✓` (`&#10003;`) icon — 1-click sets disposition to `acknowledged`.\n  - **3 visual states (emerald green and amber-orange reserved for attention state, adapted cleanly across dark and light `RelationalUi` palettes):**\n    - **`new`:** Emerald-green pill (`rgba(68, 198, 118, 0.28)` fill, `#55cf83` border, subtle green outer ring, green divider, `#dcffe7` icons in dark theme; legible high-contrast emerald equivalent in light theme). Both halves are interactive (`cursor: pointer`); hovering left previews amber-orange (`Later`), hovering right highlights `Acknowledge`.\n    - **`later`:** Amber-orange pill (`rgba(235, 154, 62, 0.22)` fill, `#df943d` border, amber divider). Left `Later` half shows active amber state (`cursor: default`, non-redundant click); right `Ack` half remains interactive (`cursor: pointer`) to acknowledge in 1 click.\n    - **`acknowledged`:** Calm neutral muted pill (`rgba(0, 0, 0, 0.22)` fill & subtle border in dark theme; subtle neutral surface/border in light theme). Right `Ack` half shows subtle active state (`cursor: default`); left `Later` half is muted (`cursor: pointer`) and previews amber-orange on hover to move back to `Later` in 1 click.\n  - **Production readiness:** Proper `<button>` semantics / keyboard accessibility, `setThemedTooltip` tooltips on each half (`Move to Later` / `Later`, `Acknowledge` / `Acknowledged`), disabled/pending guard during in-flight mutation, and strict click/pointer isolation so clicking the pill never selects or opens the parent card.\n  - Place the pill at the right tail of each Activity Board card's metadata row (after relative age).\n\n### 2. Remove Nested `New / Later / Acknowledged` Sub-Panes & Provide Low-Click Visibility Filtering\n- Remove the 3 nested `New`, `Later`, and `Acknowledged` sub-panes inside every Activity Board group (`Inputs`: `Unprocessed`, `Processing`, `Processed`, `Rejected`; Tasks: `Backlog`, `Waiting`, `In progress`, `Queued`, `Closed`) so each group renders a single flat card list (eliminating the `9 × 3` sub-pane header clutter).\n- Address the mock's click-count friction for reconfiguring visibility: provide a **board-level 1-click `● New` / `◔ Later` / `✓ Acknowledged` visibility filter control in the Activity Board toolbar** (so showing/hiding `New`, `Later`, or `Acknowledged` across the entire board takes 1 click instead of clicking every group separately), while showing compact per-state counts (`● <new>`, `◔ <later>`, `✓ <ack>`) in group headers.\n\n### 3. Clean Break & Verification\n- Delete obsolete nested attention sub-pane layout/splitter helpers in `activity-board.ts` and `Systems/RelationalUi/Api/ActivityGroups` with zero dead code.\n- Update unit & Playwright browser tests, and inspect recorded Playwright screenshots in both dark and light themes against `goals-and-activity-rework.html`.",
+        "title": "Activity Board attention pill component (from mock) and flat per-group lists without New / Later / Acknowledged sub-panes"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9fe2bb1b-928e-4fee-8343-1b56c501b6dc.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9fe2bb1b-928e-4fee-8343-1b56c501b6dc.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-20T01:47:47.634Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-20T01:47:47.730Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9fe2bb1b-928e-4fee-8343-1b56c501b6dc.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9fe2bb1b-928e-4fee-8343-1b56c501b6dc.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "now"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9fe2bb1b-928e-4fee-8343-1b56c501b6dc.json"
+}

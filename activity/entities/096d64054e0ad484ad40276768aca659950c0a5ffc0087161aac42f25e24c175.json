@@ -1,1 +1,40 @@
-{"components":[{"entityId":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/45fbed80-b628-4be2-a4a8-2af542c08538.json","id":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/45fbed80-b628-4be2-a4a8-2af542c08538.json#planning%3Aidentity","properties":{"context":"99a62c14-535f-4d9a-9ab2-642ed280b795","createdRevision":1929,"description":"User (2026-11-25), on the Activity board's Inputs column (Inputs 62, Unprocessed 33, New 16, …): \"we have an issue with inputs, when you display all the group you can't fully show one task by group when its the minimum height i am aiming for. Add a discussion task in backlog so we can think of a way to solve the issue.\"\n\nWhy it does not fit: the Inputs column nests four processing groups (Unprocessed, Processing, Processed, Rejected), each with three attention sections (New, Later, Acknowledged). With every group shown, that is the column header, 4 group headers and 12 section headers, about 17 headers of roughly 29 px, before a single entry card. One card per section adds 12 cards on top, more than a typical window's height.\n\nTo discuss with the user: what \"one entry per group\" means (per processing group or per attention section), and which levers to use. For example:\n- hide or fold empty sections;\n- merge a group's header with its only open section;\n- lighter, shorter headers for nested levels;\n- show attention as a filter or a badge instead of three nested sections;\n- let the column scroll as a whole beyond a minimum;\n- a compact card form at the minimum height.\nThe outcome is a chosen design, recorded before any implementation. Related: the splitter collapse work (9e78ab15) and the Activity board data rework (31c5757f).","title":"Discuss how the Inputs column can show at least one entry per group"},"typeId":"planning:identity"},{"entityId":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/45fbed80-b628-4be2-a4a8-2af542c08538.json","id":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/45fbed80-b628-4be2-a4a8-2af542c08538.json#provenance","properties":{"createdAt":"2026-11-25T16:41:05.688Z","createdBy":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json","updatedAt":"2026-11-25T18:50:46.288Z","updatedBy":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"},"typeId":"provenance"},{"entityId":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/45fbed80-b628-4be2-a4a8-2af542c08538.json","id":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/45fbed80-b628-4be2-a4a8-2af542c08538.json#planning%3Atask","properties":{"placement":"backlog","purpose":"development","stage":"need-analysis","urgency":"the-sooner-the-better","estimatedValue":"medium","estimatedLeverage":"low"},"typeId":"planning:task"}],"id":"graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/45fbed80-b628-4be2-a4a8-2af542c08538.json"}
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/45fbed80-b628-4be2-a4a8-2af542c08538.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/45fbed80-b628-4be2-a4a8-2af542c08538.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1929,
+        "description": "User (2026-11-25), on the Activity board's Inputs column (Inputs 62, Unprocessed 33, New 16, …): \"we have an issue with inputs, when you display all the group you can't fully show one task by group when its the minimum height i am aiming for. Add a discussion task in backlog so we can think of a way to solve the issue.\"\n\nWhy it does not fit: the Inputs column nests four processing groups (Unprocessed, Processing, Processed, Rejected), each with three attention sections (New, Later, Acknowledged). With every group shown, that is the column header, 4 group headers and 12 section headers, about 17 headers of roughly 29 px, before a single entry card. One card per section adds 12 cards on top, more than a typical window's height.\n\nTo discuss with the user: what \"one entry per group\" means (per processing group or per attention section), and which levers to use. For example:\n- hide or fold empty sections;\n- merge a group's header with its only open section;\n- lighter, shorter headers for nested levels;\n- show attention as a filter or a badge instead of three nested sections;\n- let the column scroll as a whole beyond a minimum;\n- a compact card form at the minimum height.\nThe outcome is a chosen design, recorded before any implementation. Related: the splitter collapse work (9e78ab15) and the Activity board data rework (31c5757f).",
+        "title": "Discuss how the Inputs column can show at least one entry per group"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/45fbed80-b628-4be2-a4a8-2af542c08538.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/45fbed80-b628-4be2-a4a8-2af542c08538.json#provenance",
+      "properties": {
+        "createdAt": "2026-11-25T16:41:05.688Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253Ad4ea3e89-cf09-4405-8513-e1aaf435c0f0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-20T01:47:47.729Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/45fbed80-b628-4be2-a4a8-2af542c08538.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/45fbed80-b628-4be2-a4a8-2af542c08538.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "low",
+        "estimatedValue": "medium",
+        "placement": "abandoned",
+        "purpose": "development",
+        "stage": "need-analysis",
+        "urgency": "the-sooner-the-better"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/45fbed80-b628-4be2-a4a8-2af542c08538.json"
+}

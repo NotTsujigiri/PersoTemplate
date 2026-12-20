@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1b77d83b-9010-4e32-aeef-8a62798ee031.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1b77d83b-9010-4e32-aeef-8a62798ee031.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459622,
+        "description": "Consolidate and design the target object model for Activity Board entries (coordinating closely with the Archetypes / ECS vs. Object model discussion):\n\n1. **Structured iteration / round history vs. `Description`:** Keep `Description` strictly for the current need & scope instead of overloading it with chronological implementation reports, review rounds, open questions, and prose follow-ups (`e92861df`).\n2. **Dedicated per-entry-kind schemas:** First-class structured properties for tasks, bugs/issues, user stories/needs, ideas, feedback, need-analysis/design items, and reviews (`bedd1e2e`, `bc99553d`).\n3. **Clean up overlapping, useless, and raw-ID properties:** Address the 9 `EntityEditor` remarks (`31c5757f` — `Saved in` buildspace repository dropdown replacing raw `context` UUID, removing `createdRevision` / `sessions` / duplicate `review` vs `reviews` / duplicate `createdBy`, expressing relations as edges rather than ID-array properties, unifying `purpose` & `stage`).\n4. **Domain vocabulary alignment:** Unify `planning_*` tools/routes/graph identifiers with `activity` product vocabulary in a clean break (`4693ac84`).",
+        "title": "Rework activity board entries object model"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1b77d83b-9010-4e32-aeef-8a62798ee031.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1b77d83b-9010-4e32-aeef-8a62798ee031.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-20T01:47:47.638Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-20T01:47:47.731Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1b77d83b-9010-4e32-aeef-8a62798ee031.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1b77d83b-9010-4e32-aeef-8a62798ee031.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "backlog",
+        "purpose": "discussion",
+        "stage": "need-analysis",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1b77d83b-9010-4e32-aeef-8a62798ee031.json"
+}

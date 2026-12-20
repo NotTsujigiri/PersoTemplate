@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c326dd28-ea40-4ae0-9d60-caa1a69125f5.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c326dd28-ea40-4ae0-9d60-caa1a69125f5.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459622,
+        "description": "Discuss evolving `DataTableElement` as the unified virtualized list, bush, and grid primitive across `RelationalUi` (ultimately replacing `PagedListElement` and `BushElement`, and powering Activity Board groups with uniform sort/filter):\n\n1. **Custom-element / card rows in list and bush modes:** Rendering arbitrary custom-element cells/cards (such as Activity Board entry cards) inside `DataTableElement` while keeping virtualization, sticky ancestor context, keyboard navigation, and column/field sort & filter.\n2. **On-demand windowed materialization with pushed-down sort & filter:** Supporting datasets that outgrow eager full-array front-end materialization by streaming visible windows from an engine/query data source while keeping sorting, filtering, and tree expansion working coherently.\n3. **Explicit `fit`-column invariant (already confirmed by user):** `fit` fits what is **currently loaded and expanded** — never a full-dataset scan. Expanding/collapsing nodes and loading/unloading virtualized windows trigger a refit to the currently loaded and expanded rows.",
+        "title": "Discuss DataTableElement custom-element list/bush rows and on-demand windowed materialization"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c326dd28-ea40-4ae0-9d60-caa1a69125f5.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c326dd28-ea40-4ae0-9d60-caa1a69125f5.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-20T01:47:47.637Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-20T01:47:47.731Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c326dd28-ea40-4ae0-9d60-caa1a69125f5.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c326dd28-ea40-4ae0-9d60-caa1a69125f5.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "backlog",
+        "purpose": "discussion",
+        "stage": "need-analysis",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c326dd28-ea40-4ae0-9d60-caa1a69125f5.json"
+}

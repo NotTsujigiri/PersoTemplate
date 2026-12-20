@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1b31dc7a-d7a3-4ac8-8a1c-1f831d5e6bc2.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1b31dc7a-d7a3-4ac8-8a1c-1f831d5e6bc2.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459622,
+        "description": "Discuss simplifying the Review workflow to PR-like clarity and making review comments work end-to-end across surfaces:\n\n1. **Board visibility & simple review lifecycle:** Reviews visible on the Activity Board; clear iteration/round representation without obscure placement blocks or awkward child nesting.\n2. **Changes scoped to `0..n` covered tasks:** Show changes associated with the `0..n` tasks covered by the review rather than arbitrary workspace diffs.\n3. **Scrap bespoke review-check definitions:** Use regular `Repositories`-accessible checks + per-reviewer verdicts (`118473b8`) + zero open comments left unresolved.\n4. **Cross-surface review comments:** Comment count/indicator column in `Repositories` bush, comment gutter in `TextEditorElement`, and comment visibility on `Preview` targets.",
+        "title": "Discuss PR-simple Review workflow and cross-surface review comments"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1b31dc7a-d7a3-4ac8-8a1c-1f831d5e6bc2.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1b31dc7a-d7a3-4ac8-8a1c-1f831d5e6bc2.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-20T01:47:47.674Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-20T01:47:47.732Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1b31dc7a-d7a3-4ac8-8a1c-1f831d5e6bc2.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1b31dc7a-d7a3-4ac8-8a1c-1f831d5e6bc2.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "backlog",
+        "purpose": "discussion",
+        "stage": "need-analysis",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1b31dc7a-d7a3-4ac8-8a1c-1f831d5e6bc2.json"
+}

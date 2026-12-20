@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9393d3c5-f0ff-4c61-9f92-0017ec8fbe8a.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9393d3c5-f0ff-4c61-9f92-0017ec8fbe8a.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459622,
+        "description": "Discuss reworking `EntityEditorElement` across the entire application so inspecting and editing entities is fast, transparent, and consistent:\n\n1. **Convert `EntityEditorElement` (`Components`/`Properties` and `Relations`) onto `DataTableElement`:** Columnar layout (e.g. Component / Property / Value / Type, and Relation / Direction / Target) leveraging `DataTableElement` sorting, filtering, sizing, and uniform `12px` typography.\n2. **Eliminate component expand/collapse completely:** Remove per-component disclosure toggles and `ExpansionRadioButtonElement` (`Collapsed / Smart / Expanded`) so properties are never buried behind manual folding clicks.\n3. **Exhaustive property & relation visibility:** Show every property and relation of the underlying entity in the table with zero hidden model properties, plus clean inline editing ergonomics.",
+        "title": "Discuss converting EntityEditorElement onto DataTableElement with exhaustive properties and no component folding"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9393d3c5-f0ff-4c61-9f92-0017ec8fbe8a.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9393d3c5-f0ff-4c61-9f92-0017ec8fbe8a.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-20T01:47:47.637Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-20T01:47:47.731Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9393d3c5-f0ff-4c61-9f92-0017ec8fbe8a.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9393d3c5-f0ff-4c61-9f92-0017ec8fbe8a.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "backlog",
+        "purpose": "discussion",
+        "stage": "need-analysis",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9393d3c5-f0ff-4c61-9f92-0017ec8fbe8a.json"
+}
