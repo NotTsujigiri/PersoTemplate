@@ -1,0 +1,82 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/fa19ab78-31ff-4fba-9f3f-ef615de58f43.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/fa19ab78-31ff-4fba-9f3f-ef615de58f43.json#planning%3Aannotation",
+      "properties": {
+        "comment": "navigation to annotation is done through double clicking the annotation in the data table but it ignore the fact that we can attach multiple context element group so it should probably be at the top level of the bush that in progress in  :\n\ngraph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d853af48-3526-4611-9df4-d876db48e365.json",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 16,
+              "width": 2151.47509765625,
+              "x": 770.6749877929688,
+              "y": 102.0999984741211
+            },
+            "classes": [
+              "draft-cell-text",
+              "draft-cell-comment"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 1110,
+              "x": 0,
+              "y": 74
+            },
+            "id": "f958c12d-7c28-4300-8c77-87a258a9632b",
+            "kind": "html",
+            "label": "Recommended #1 (Quick 10-min alignment -> immediate worker batch): Agree on a co",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F2cd34bb8-c30f-4e8e-8185-381f611e2bae.json&entityView=entity&community=private",
+            "pointerPct": {
+              "x": 72.52252252252252,
+              "y": 58.888912200927734
+            },
+            "screenshot": {
+              "hash": "da42ba8a3247b31477459dcc0d3e5d8f258eb8873745bbd4b84295f4e3a35592",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/da42ba8a3247b31477459dcc0d3e5d8f258eb8873745bbd4b84295f4e3a35592",
+              "mime": "image/png",
+              "size": 23466
+            },
+            "selector": "div.dt-row:nth-of-type(1) > div.dt-band > div.dt-cell:nth-of-type(2) > span.draft-cell-text.draft-cell-comment",
+            "tag": "span",
+            "targetPointPct": {
+              "x": 1.5954175925356444,
+              "y": 89.37511444091797
+            },
+            "textExcerpt": "Recommended #1 (Quick 10-min alignment -> immediate worker batch):\nAgree on a concise 3-part check description standard (1. concrete pattern flagged, 2. why it causes bugs/bloat, 3. what to write instead).\nWhy first: Low decision cost, imme",
+            "viewport": {
+              "height": 818,
+              "width": 1110
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "columnKey": "comment",
+            "contributionId": "annotation-drafts",
+            "id": "d03fabdb-3185-472c-98c7-0290d1cb3689",
+            "kind": "ui",
+            "label": "Recommended #1 (Quick 10-min alignment -> immediate worker batch):\nAgree on a co",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Fd853af48-3526-4611-9df4-d876db48e365.json&community=private&entityView=entity",
+            "rowId": "draft-418bb4b6-5641-4b1a-9494-411fc1d84922",
+            "selector": "",
+            "surface": "data-table",
+            "tableId": "annotation-drafts",
+            "tag": "data-table",
+            "viewport": {
+              "height": 818,
+              "width": 1110
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/fa19ab78-31ff-4fba-9f3f-ef615de58f43.json"
+}
