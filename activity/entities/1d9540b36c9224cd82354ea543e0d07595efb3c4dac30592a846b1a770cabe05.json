@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/620c769a-82bf-4539-a8a9-28020bda8f30.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/620c769a-82bf-4539-a8a9-28020bda8f30.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459658,
+        "description": "Annotations 02eece42, 609680f5:\n- 02eece42: Fix OperationContextMenu composition structurally so right-click context operations (including bush folding Expand / Collapse / Expand all / Collapse all + depth spinbox) are gathered dynamically from the graph/target ancestry for what was clicked instead of hardcoded per view (Repositories vs Checks).\n- 609680f5: Scope DataTableElement loading indicators strictly to what is actually pending (no header spinner on Depth when visible cells already have data; no duplicate spinner in both Checks header AND every cell). Replace both the outdated spinner icon and disliked operation border loading effect with one cohesive area-overlay loading animation across RelationalUi async cells, bound operations, and DisclosureButton folder expand buttons in Repositories when children load asynchronously.",
+        "title": "OperationContextMenu graph composition and unified RelationalUi loading overlay"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/620c769a-82bf-4539-a8a9-28020bda8f30.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/620c769a-82bf-4539-a8a9-28020bda8f30.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-20T08:57:20.373Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-20T08:57:20.444Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/620c769a-82bf-4539-a8a9-28020bda8f30.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/620c769a-82bf-4539-a8a9-28020bda8f30.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "running",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/620c769a-82bf-4539-a8a9-28020bda8f30.json"
+}

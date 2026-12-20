@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/992165ab-2a44-44c8-8529-7398f49fc55d.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/992165ab-2a44-44c8-8529-7398f49fc55d.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459658,
+        "description": "Annotation dd290581:\n- Make task complexity mandatory (non-optional) on planning:task.\n- Rename complexity to Estimated complexity (field key estimatedComplexity, label \"Estimated complexity\", symmetric with estimatedValue / estimatedLeverage).\n- Replace \"unknown\" enumerator with \"negligible\" on BOTH Estimated complexity and Estimated value.\n- Migrate persisted .buildspace/graph task records & embedded review.target.entities snapshots across TheBroccoli, BtrTemplate, PersoTemplate, and live state (preserving BROCCOLI_DATA annotation drafts).\n- Update MCP tool schema, validators, invariants, tests, and default values with zero legacy \"unknown\" or optional complexity aliases.",
+        "title": "Planning schema: mandatory Estimated complexity and negligible enum"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/992165ab-2a44-44c8-8529-7398f49fc55d.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/992165ab-2a44-44c8-8529-7398f49fc55d.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-20T08:57:20.371Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-20T08:57:20.443Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/992165ab-2a44-44c8-8529-7398f49fc55d.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/992165ab-2a44-44c8-8529-7398f49fc55d.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "medium",
+        "estimatedValue": "high",
+        "placement": "running",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/992165ab-2a44-44c8-8529-7398f49fc55d.json"
+}

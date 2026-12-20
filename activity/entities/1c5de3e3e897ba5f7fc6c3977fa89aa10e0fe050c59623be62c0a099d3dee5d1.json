@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3eec40b2-84d2-409d-bd96-23b7a5ae5382.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3eec40b2-84d2-409d-bd96-23b7a5ae5382.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459658,
+        "description": "Annotations 065aa22f, 2152e48c, 28812d03, 2fbe339f, 928a9be4:\n- 065aa22f: Replace hardcoded Activity type / Urgency / Est. value / Est. leverage inputs in AnnotationDraftsWorkspaceElement with schema-driven SchemaForm / EntityEditor fields supplied from the real entity schema so Estimated complexity (and any future field) stays synchronized automatically.\n- 2152e48c: Allow right-clicking annotation pins on screen to open Broccoli OperationContextMenu / annotate them (no native browser menu), and make text-selection annotation pins follow the selected text accurately during scrolling.\n- 28812d03: Replace bespoke button.context-chip-toggle chevron in AnnotationDraftsWorkspaceElement with the shared RelationalUiDisclosureButtonElement folding component.\n- 2fbe339f: Structure captured target attachments in AnnotationDraftsWorkspaceElement as a bush (tree) per captured target (parent = captured target, children = its enriched html/uri/ui context attachments) instead of a flat mixed list.\n- 928a9be4: Remove the redundant \"Annotation drafts\" label in div.draft-workspace-title (the view dropdown already identifies the view).",
+        "title": "Annotations workspace & pins: schema-synced form, right-click pins, scroll tracking, bush attachments"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3eec40b2-84d2-409d-bd96-23b7a5ae5382.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3eec40b2-84d2-409d-bd96-23b7a5ae5382.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-20T08:57:20.375Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-20T08:57:20.444Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3eec40b2-84d2-409d-bd96-23b7a5ae5382.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3eec40b2-84d2-409d-bd96-23b7a5ae5382.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "running",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3eec40b2-84d2-409d-bd96-23b7a5ae5382.json"
+}

@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/593019a3-3d45-4322-a6a4-81a326c4b9c1.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/593019a3-3d45-4322-a6a4-81a326c4b9c1.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459658,
+        "description": "Annotations bdae0ad8, 78ee37b0, 7bf79c16, 05167780:\n- bdae0ad8: Completely remove the Create fix task button/operation/helper/tests (redundant with Annotations).\n- 78ee37b0: Remove the extra outer Result tool panel below Checks when no finding is selected; Findings alone is shown, Configuration moves into the same view dropdown as Findings, and clicking a finding shows the TextEditor row directly without a redundant \"Result\" wrapper panel.\n- 7bf79c16: Extend explicit wall-clock vs cumulative duration display (from Check runs) to Applied and Findings (for Findings only when duration is present).\n- 05167780: Show n/y (<auto-fixable findings> / <total findings>) only on aggregate rows (check-type, check, and non-leaf bush parents in Findings); show only the Fix wrench icon (no \"1/1\") on leaf finding rows (and single-finding rows where n/y adds no value).",
+        "title": "Checks view cleanup: remove Create fix task, collapse Result panel, duration and n/y Fix"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/593019a3-3d45-4322-a6a4-81a326c4b9c1.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/593019a3-3d45-4322-a6a4-81a326c4b9c1.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-20T08:57:20.374Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-20T08:57:20.444Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/593019a3-3d45-4322-a6a4-81a326c4b9c1.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/593019a3-3d45-4322-a6a4-81a326c4b9c1.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "medium",
+        "estimatedValue": "high",
+        "placement": "running",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/593019a3-3d45-4322-a6a4-81a326c4b9c1.json"
+}
