@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/62f51fc4-52a0-4ce4-b207-5590c93d22a0.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/62f51fc4-52a0-4ce4-b207-5590c93d22a0.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459632,
+        "description": "i think we can improve the fix contract by allowing semi automatic fix.\n\nFor example duplicate code could allow to pick which you keep and which you remove. Doesn't mean the code need to be functional right after but just a way to give effective feedback when its needed.\n\nFeature is quite complex to do well though so i would prefer discussing and mocking it before doing anything there.",
+        "title": "i think we can improve the fix contract by allowing semi automatic fix."
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/62f51fc4-52a0-4ce4-b207-5590c93d22a0.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/62f51fc4-52a0-4ce4-b207-5590c93d22a0.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-20T02:54:45.597Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-human-user.json",
+        "updatedAt": "2026-12-20T02:54:45.644Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-human-user.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/62f51fc4-52a0-4ce4-b207-5590c93d22a0.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/62f51fc4-52a0-4ce4-b207-5590c93d22a0.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "none",
+        "estimatedValue": "low",
+        "placement": "backlog",
+        "purpose": "development",
+        "stage": "mocking",
+        "urgency": "when-bored"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/62f51fc4-52a0-4ce4-b207-5590c93d22a0.json"
+}

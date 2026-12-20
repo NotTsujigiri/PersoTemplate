@@ -1,0 +1,60 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d88b7e1a-d1df-41af-a59d-94d8a38e1037.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d88b7e1a-d1df-41af-a59d-94d8a38e1037.json#planning%3Aannotation",
+      "properties": {
+        "comment": "i think we can improve the fix contract by allowing semi automatic fix.\n\nFor example duplicate code could allow to pick which you keep and which you remove. Doesn't mean the code need to be functional right after but just a way to give effective feedback when its needed.\n\nFeature is quite complex to do well though so i would prefer discussing and mocking it before doing anything there.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "ariaLabel": "Sort by Fix",
+            "bounds": {
+              "height": 26.600000381469727,
+              "width": 46.20000076293945,
+              "x": 610.8125,
+              "y": 76.0999984741211
+            },
+            "classes": [
+              "dt-heading-label"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 180,
+              "x": 544,
+              "y": 53
+            },
+            "id": "5aca2637-9339-4697-9df8-ccce8c003293",
+            "kind": "html",
+            "label": "Sort by Fix",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F0d5c50a8-6677-41c6-8988-ab2e8321435f.json&area=repositories&entityView=entity",
+            "pointerPct": {
+              "x": 59.44444444444444,
+              "y": 39.16667302449544
+            },
+            "screenshot": {
+              "hash": "f8929966d8aae73b9c708cf85f551fa7dd622a98a9afdbcaff0a006e885b53d7",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/f8929966d8aae73b9c708cf85f551fa7dd622a98a9afdbcaff0a006e885b53d7",
+              "mime": "image/png",
+              "size": 2968
+            },
+            "selector": "div.checks-table-stage:nth-of-type(2) > relational-ui-data-table.dt-table > div.dt-headers:nth-of-type(1) > div.dt-band > relational-ui-column-heading.dt-heading:nth-of-type(3) > button.dt-heading-label:nth-of-type(1)",
+            "spaceId": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 86.98592929945893,
+              "y": 19.17295500141581
+            },
+            "textExcerpt": "Fix",
+            "viewport": {
+              "height": 818,
+              "width": 1219
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d88b7e1a-d1df-41af-a59d-94d8a38e1037.json"
+}
