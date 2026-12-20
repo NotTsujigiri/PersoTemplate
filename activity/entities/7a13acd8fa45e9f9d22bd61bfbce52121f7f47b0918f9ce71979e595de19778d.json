@@ -1,0 +1,59 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8f981a52-49f7-4d33-a74d-58ef242cab57.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8f981a52-49f7-4d33-a74d-58ef242cab57.json#planning%3Aannotation",
+      "properties": {
+        "comment": "since this is at the same time a composition and a view itself i think it become annoying and confusing.\n\nAnnoying because i have to have it visible to move between compositions\n\nConfusing because we mix view and composition.\n\nI'd like to discuss that.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "ariaLabel": "Work view: Repositories",
+            "bounds": {
+              "height": 28,
+              "width": 45.60000228881836,
+              "x": 5,
+              "y": 40
+            },
+            "classes": [
+              "dropdown-trigger"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 180,
+              "x": 0,
+              "y": 18
+            },
+            "id": "ff01cf92-5500-491d-8bc9-36443dd0cbb9",
+            "kind": "html",
+            "label": "Work view: Repositories",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&area=repositories&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F9384d4bf-0dd3-472f-8f10-e63ca4132fd3.json&entityView=entity",
+            "pointerPct": {
+              "x": 11.33332994249132,
+              "y": 46.666675143771705
+            },
+            "screenshot": {
+              "hash": "b80ef9e9bf68fe5e76ebefba7106539003b1a8bb4429fafe20cf75670e410387",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/b80ef9e9bf68fe5e76ebefba7106539003b1a8bb4429fafe20cf75670e410387",
+              "mime": "image/png",
+              "size": 3291
+            },
+            "selector": "#pane-3 > relational-ui-view-toolbar.view-toolbar > relational-ui-dropdown > button.dropdown-trigger",
+            "spaceId": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 33.771914744532,
+              "y": 41.42859322684152
+            },
+            "viewport": {
+              "height": 818,
+              "width": 1098
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8f981a52-49f7-4d33-a74d-58ef242cab57.json"
+}
