@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6ac35dae-461f-4ce5-9ab1-3940bd75ae3c.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6ac35dae-461f-4ce5-9ab1-3940bd75ae3c.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459629,
+        "description": "acknowledging multiple task is slow because each acknlowedge trigger save + commit. We need way to manually trigger at least commit / push / branching / fetching / Maybe save ? changes made in the state branch. It would also help being able to see the diff in entity editor (we already have a task on the diff subject for entity editor) and the activity board.",
+        "title": "acknowledging multiple task is slow because each acknlowedge trigger save + commit. We need way to manually tr"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6ac35dae-461f-4ce5-9ab1-3940bd75ae3c.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6ac35dae-461f-4ce5-9ab1-3940bd75ae3c.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-20T02:32:10.684Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-human-user.json",
+        "updatedAt": "2026-12-20T02:32:10.755Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-human-user.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6ac35dae-461f-4ce5-9ab1-3940bd75ae3c.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6ac35dae-461f-4ce5-9ab1-3940bd75ae3c.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "low",
+        "estimatedValue": "high",
+        "placement": "backlog",
+        "purpose": "development",
+        "stage": "mocking",
+        "urgency": "the-sooner-the-better"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6ac35dae-461f-4ce5-9ab1-3940bd75ae3c.json"
+}

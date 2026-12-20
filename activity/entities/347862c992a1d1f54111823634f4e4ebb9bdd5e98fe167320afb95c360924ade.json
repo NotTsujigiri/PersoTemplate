@@ -1,0 +1,60 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5ab24b72-39a3-4381-8bd5-210e7eda0d13.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5ab24b72-39a3-4381-8bd5-210e7eda0d13.json#planning%3Aannotation",
+      "properties": {
+        "comment": "acknowledging multiple task is slow because each acknlowedge trigger save + commit. We need way to manually trigger at least commit / push / branching / fetching / Maybe save ? changes made in the state branch. It would also help being able to see the diff in entity editor (we already have a task on the diff subject for entity editor) and the activity board.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "ariaLabel": "Backlog",
+            "bounds": {
+              "height": 716.6000366210938,
+              "width": 239.16250610351562,
+              "x": 1,
+              "y": 101.80000305175781
+            },
+            "classes": [
+              "activity-section-scroll"
+            ],
+            "crop": {
+              "height": 761,
+              "width": 295,
+              "x": 0,
+              "y": 57
+            },
+            "id": "75b84a74-0804-4504-81bb-4682fa302e0d",
+            "kind": "html",
+            "label": "Backlog",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Fc326dd28-ea40-4ae0-9d60-caa1a69125f5.json&area=timeline",
+            "pointerPct": {
+              "x": 78.57627222093485,
+              "y": 6.438896189224705
+            },
+            "screenshot": {
+              "hash": "6482c2c1fe9900150294e69787106f5d458c1fec9d74d22294489f5c9089fe9c",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/6482c2c1fe9900150294e69787106f5d458c1fec9d74d22294489f5c9089fe9c",
+              "mime": "image/png",
+              "size": 44671
+            },
+            "selector": "#pane-12 > div.activity-section-scroll",
+            "spaceId": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+            "tag": "div",
+            "targetPointPct": {
+              "x": 96.50342221780436,
+              "y": 0.5861005768358563
+            },
+            "textExcerpt": "Discuss converting EntityEditorElement onto DataTableElement with exhaustive properties and no component foldingNeed-analysisMockingPlanningDesignImplementationVerificationReviewBacklogQueuedIn progressWaitingCompletedAbandoned3.00 / 737mDi",
+            "viewport": {
+              "height": 818,
+              "width": 1219
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5ab24b72-39a3-4381-8bd5-210e7eda0d13.json"
+}
