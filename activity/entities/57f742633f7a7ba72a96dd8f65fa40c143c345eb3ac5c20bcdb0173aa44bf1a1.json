@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5cc600a2-0ce5-4d60-98f1-7e9d992b9fc6.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5cc600a2-0ce5-4d60-98f1-7e9d992b9fc6.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459637,
+        "description": "Fix the priority score math and badge presentation across `Systems/SystemEngineering` and `Systems/EngineeringHarness` (`planning-model.ts`, `priority-weights-toolbar.ts`, `activity-board.ts`, `annotations.ts`, and tests), coordinating cleanly with `Complexity` (`b9b5c75c` / `a8cc54dc`):\n\n### 1. Coherent `[0, 3]` Weighted Priority Math (`/ 3` max, clean break from `/ 7`)\n- Keep all weighted factors on the `[0, 3]` scale (`Urgency` for non-`now`: `asap=3, the-sooner-the-better=2, whenever=1, when-bored=0`; `Estimated value`: `high=3, medium=2, low=1, unknown=0`; `Estimated leverage`: `high=3, medium=2, low=1, none=0`; plus `Complexity` from `b9b5c75c` mapped onto `[0, 3]` inverted so higher complexity lowers the score) with weights summing to `1.0`.\n- Replace `MAX_THEORETICAL_PRIORITY = 7` cleanly (no aliases or dead constants) with the true weighted maximum `3`: every non-`now` task computes a convex combination strictly in `[0.00, 3.00]` and displays **`<score> / 3`** (e.g. `3.00 / 3`).\n\n### 2. Out-of-Band `Now` Preemption & Red `Now` Badge\n- Treat `urgency === \"now\"` as an out-of-band preemption tier rather than injecting an unweighted `4` into a `/ 7` denominator:\n  - **Sorting:** Any `now` task always outranks every non-`now` task regardless of weights. Among multiple `now` tasks, break ties by the normalized weighted average of the non-urgency factors (`Value`, `Leverage`, and `Complexity` normalized by the sum of their weights, falling back to equal weights when `urgencyCoef === 1`) so increasing `Urgency` weight never lowers or distorts `now` tie-breaking.\n  - **Badge UI:** When `task.urgency === \"now\"`, display **`Now`** instead of `<score> / 3`, styled as a prominent **red** badge (legible high-contrast alert/danger red styling in both dark and light `RelationalUi` themes so `Now` tasks immediately pop visually).\n  - **Tooltip:** Show `Urgency: Now` (preemptive tier) plus the non-urgency factor breakdown in the themed tooltip.\n- Update unit and Playwright tests and visually verify screenshots in both dark and light themes.",
+        "title": "Priority score math and badge: [0, 3] weighted scale (/ 3) and red Now preemption badge"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5cc600a2-0ce5-4d60-98f1-7e9d992b9fc6.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5cc600a2-0ce5-4d60-98f1-7e9d992b9fc6.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-20T04:56:17.270Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-20T04:56:17.341Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5cc600a2-0ce5-4d60-98f1-7e9d992b9fc6.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5cc600a2-0ce5-4d60-98f1-7e9d992b9fc6.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "medium",
+        "estimatedValue": "high",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "now"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5cc600a2-0ce5-4d60-98f1-7e9d992b9fc6.json"
+}
