@@ -1,0 +1,36 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2a173579-293e-4560-8eab-613ca845db76.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2a173579-293e-4560-8eab-613ca845db76.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459627,
+        "description": "Observed while running Activity Board UI specs during `9fe2bb1b`: `activity-board-reveal-ui.spec.ts` fails at `expectShiftHoverTooltip(page, buttonHost, \"Show in Activity board\")` returning `null` (likely related to the recent `Show` tooltip update). Verify whether the button tooltip or the spec expectation is stale and fix deterministically.",
+        "title": "activity-board-reveal-ui.spec.ts fails on Shift-hover tooltip \"Show in Activity board\""
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2a173579-293e-4560-8eab-613ca845db76.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2a173579-293e-4560-8eab-613ca845db76.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-20T02:21:43.380Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-20T02:21:43.419Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2a173579-293e-4560-8eab-613ca845db76.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2a173579-293e-4560-8eab-613ca845db76.json#planning%3Ainput",
+      "properties": {
+        "meaning": "issue",
+        "processing": "unprocessed"
+      },
+      "typeId": "planning:input"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2a173579-293e-4560-8eab-613ca845db76.json"
+}
