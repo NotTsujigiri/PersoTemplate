@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d6500a37-146c-45e5-b789-d8a1d3741088.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d6500a37-146c-45e5-b789-d8a1d3741088.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459636,
+        "description": "Covers DataTableElement & PieChartElement core capabilities:\n- 0073af3c (from 3c675362): Native bush folding context-menu operations + collapse-all top-level bush items inside DataTableElement everywhere.\n- 20f3f776 (from b9b5c75c): Cell / column fetching spinner capability in DataTableElement replacing bottom status label + dash placeholders.\n- 6a8ef16b part 1 (from b9b5c75c): Structural DataTableElement configuration persistence across all tables + audit of sibling stateful RelationalUi components.\n- 7a1709b4 (from b9b5c75c): PieChartElement radial non-overlapping gapless colored dots from outer rim inward along shared collapsed-slice edge rays (and ensure N>=3 / 4 slices work cleanly).",
+        "title": "RelationalUi core: DataTable folding/spinners/persistence & PieChart collapsed dots"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d6500a37-146c-45e5-b789-d8a1d3741088.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d6500a37-146c-45e5-b789-d8a1d3741088.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-20T04:33:57.917Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-20T04:33:57.964Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d6500a37-146c-45e5-b789-d8a1d3741088.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d6500a37-146c-45e5-b789-d8a1d3741088.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "running",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "now"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d6500a37-146c-45e5-b789-d8a1d3741088.json"
+}

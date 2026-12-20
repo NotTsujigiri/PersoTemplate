@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0a670775-65bd-48fa-a458-cc64c9a82ecf.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0a670775-65bd-48fa-a458-cc64c9a82ecf.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459636,
+        "description": "Covers Checks & Repositories views:\n- 172d207e (from 3c675362): Create planning task for agent to fix fresh non-outdated checks without auto-fix from Applied / Check runs / Findings.\n- 39ae2d83 (from 3c675362): Show human-readable buildspace name instead of raw buildspace UUID across Checks & sibling surfaces.\n- de1da735 (from 3c675362): Clicking Defined in opens TextEditor in bottom row inside Checks view instead of exiting Checks.\n- ab79784e (from 3c675362): Clicking Check column opens ViewPicker in bottom row.\n- 3b9693f6 (from 3c675362): Clicking Result badge shows Findings table first; clicking a finding opens TextEditor or ViewPicker if multi-view.\n- 83ecf87c (from 3c675362): Fix Buildspace row disappearing in Repositories without an active filter.\n- 09e67185 (from 3c675362): Clicking Configured in cell opens config editor view in bottom row.\n- b70748d7 (from b9b5c75c): Show both wall-clock run duration and cumulative check duration distinctly.\n- cddee119 (from b9b5c75c): Show <fixable>/<total> ratio instead of plain \"Fix\" across check-type, check, and findings levels in Applied / Check runs / Findings.",
+        "title": "Checks & Repositories: inline viewers, fix ratio/task creation, buildspace name, dual duration, disappearing row"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0a670775-65bd-48fa-a458-cc64c9a82ecf.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0a670775-65bd-48fa-a458-cc64c9a82ecf.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-20T04:33:57.919Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-20T04:33:57.965Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0a670775-65bd-48fa-a458-cc64c9a82ecf.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0a670775-65bd-48fa-a458-cc64c9a82ecf.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "medium",
+        "estimatedValue": "high",
+        "placement": "running",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "now"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0a670775-65bd-48fa-a458-cc64c9a82ecf.json"
+}

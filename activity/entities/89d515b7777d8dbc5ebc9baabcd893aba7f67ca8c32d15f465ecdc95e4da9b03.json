@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f76224ab-604b-44e0-aff4-9e8074a4c52e.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f76224ab-604b-44e0-aff4-9e8074a4c52e.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459636,
+        "description": "Covers Activity Board & Complexity priority factor:\n- dbdd2111 (from 3c675362): Live periodic update of visible relative time.activity-age labels on Activity Board cards without manual refresh.\n- 1f1752a7 (from b9b5c75c): Make per-group header attention flag buttons clickable local group overrides and visually reflect overrides on parent column & board-level flags.\n- a8cc54dc (from b9b5c75c): Add Complexity priority factor matching estimatedValue enum count where higher complexity lowers priority score, wired across planning model/MCP schema, priorityWeights, card badge/tooltip, and EntityEditor.",
+        "title": "Activity Board & Complexity: live relative ages, clickable group attention flags, Complexity priority factor"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f76224ab-604b-44e0-aff4-9e8074a4c52e.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f76224ab-604b-44e0-aff4-9e8074a4c52e.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-20T04:33:57.922Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-20T04:33:57.965Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f76224ab-604b-44e0-aff4-9e8074a4c52e.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f76224ab-604b-44e0-aff4-9e8074a4c52e.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "running",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f76224ab-604b-44e0-aff4-9e8074a4c52e.json"
+}

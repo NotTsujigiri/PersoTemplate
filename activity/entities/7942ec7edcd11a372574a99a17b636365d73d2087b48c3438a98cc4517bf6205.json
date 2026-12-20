@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3cd9dda3-ed99-4f9e-9b97-ba7fa37b55c7.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3cd9dda3-ed99-4f9e-9b97-ba7fa37b55c7.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459636,
+        "description": "Covers Annotations, context panel, and operation failure notifications:\n- a6ef4b31 (from b9b5c75c): Text-selection Annotate popup uses actual OperationContextMenu 2-column + icon-column layout with the annotations icon.\n- bc30e407 (from b9b5c75c): Position selection Annotate popup above/below selection near EntityEditor text inputs so it never covers selected text.\n- b22f73c5 (from b9b5c75c): Remove redundant draft count badge/text (\"Annotation drafts · 8\") from annotation drafts workspace header.\n- 6a8ef16b parts 2 & 3 (from b9b5c75c): Fix text bleeding through underneath context panel/menu; opt annotation panel actions (e.g. post-attachment range extension) out of premature context-panel auto-closing.\n- 69574fa3 (from b9b5c75c): Surface failed UI operations in the top-bar info/warning/error notification area (NoticeBar).",
+        "title": "Annotations & notifications: OperationContextMenu selection popup, header count cleanup, panel opacity/auto-close, failure notices"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3cd9dda3-ed99-4f9e-9b97-ba7fa37b55c7.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3cd9dda3-ed99-4f9e-9b97-ba7fa37b55c7.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-20T04:33:57.920Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-20T04:33:57.965Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3cd9dda3-ed99-4f9e-9b97-ba7fa37b55c7.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3cd9dda3-ed99-4f9e-9b97-ba7fa37b55c7.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "medium",
+        "estimatedValue": "high",
+        "placement": "running",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3cd9dda3-ed99-4f9e-9b97-ba7fa37b55c7.json"
+}
