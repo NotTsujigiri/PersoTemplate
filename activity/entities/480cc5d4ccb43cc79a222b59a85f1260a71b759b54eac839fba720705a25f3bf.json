@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3588ecbb-652a-4d17-98c6-174cab5d2dc6.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3588ecbb-652a-4d17-98c6-174cab5d2dc6.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1797797606091,
+        "description": "Start from master -> merge to master -> push origin/master -> merge into prep/first-user-onboarding. Move attachments onto AnnotationDraftMessage (removing flat thread-root pool; keep stagedAttachments only for 0-message initial picks), support attachments on reply and ownership-guarded edit-message, update ANNOTATION_DRAFTS_AGENT_REQUEST_SCHEMA with typed attachment schemas, render per-message attachment bushes inside each message card and stage new attachments inside the composer, aggregate across messages for pins/counts/transfers, and convert live BROCCOLI_DATA drafts before restarting :43130.",
+        "title": "Scope annotation draft context attachments per message instead of thread-wide"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3588ecbb-652a-4d17-98c6-174cab5d2dc6.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3588ecbb-652a-4d17-98c6-174cab5d2dc6.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-20T20:13:27.470Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-20T20:13:27.513Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3588ecbb-652a-4d17-98c6-174cab5d2dc6.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3588ecbb-652a-4d17-98c6-174cab5d2dc6.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3588ecbb-652a-4d17-98c6-174cab5d2dc6.json"
+}
