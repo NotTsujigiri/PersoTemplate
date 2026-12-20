@@ -1,0 +1,144 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/609680f5-e1a7-4097-a260-12dcb50b98a1.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/609680f5-e1a7-4097-a260-12dcb50b98a1.json#planning%3Aannotation",
+      "properties": {
+        "comment": "for depth we already have the info for the visible element but we still have the spinner in the header. For check we have the splinner in the header + in all cells.\n\nIn both case its confusing.\n\nFor depth if i have the info for what visible then i shoudn't have the spinner.\n\nFor check having it everywhere is confusing. I would pick either by cell / by cell range / in the header but everywhere doesn't feel right.\n\nIn both case we use a spinner icon when we have already a loading effect / animation with borders.\n\nHonestly i don't like our border effect for operation right now.\n\nSpinner feel outdated in term of styling but in term of layout (it being an overlay over an area) feel better.\n\nalso some relational ui component still are missing the \"spinner\" animation. For example folding icon button in repositories does not display any spinning info and yet there is noticiable delay betweeen click and display of children of a folder.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 177.60000610351562,
+              "width": 756.4000244140625,
+              "x": 330,
+              "y": 388.20001220703125
+            },
+            "classes": [
+              "schema-control",
+              "schema-multiline"
+            ],
+            "id": "494a4cde-97a7-443b-8bc3-6156b58d165b",
+            "kind": "html",
+            "label": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/20f3f776-3403-4729",
+            "linkLabel": "UI adjustments (11 items): Inspecting repository components & models…, 16m 0s…",
+            "linkRef": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Fb9b5c75c-336f-4477-8852-65b2be96f13b.json",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Fb9b5c75c-336f-4477-8852-65b2be96f13b.json&entityView=entity",
+            "property": "description",
+            "quote": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/20f3f776-3403-4729-8e66-44d2faeb4f5b.json\ninstead of having a label at the bottom + lines in cells it would be better to have spinner in cells (or for the whole column if the whole column is fetched in one go) where information are fetching.",
+            "ranges": [
+              {
+                "coordinateSpace": "property-text",
+                "end": 303,
+                "property": "description",
+                "reference": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Fb9b5c75c-336f-4477-8852-65b2be96f13b.json",
+                "start": 0,
+                "text": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/20f3f776-3403-4729-8e66-44d2faeb4f5b.json\ninstead of having a label at the bottom + lines in cells it would be better to have spinner in cells (or for the whole column if the whole column is fetched in one go) where information are fetching."
+              }
+            ],
+            "selector": "div.schema-structured-value > textarea.schema-control.schema-multiline",
+            "tag": "textarea",
+            "viewport": {
+              "height": 818,
+              "width": 1110
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "field": "description",
+            "id": "c2d15db1-ad3e-4336-b375-8cd504282cc6",
+            "kind": "ui",
+            "label": "Description",
+            "pageUrl": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b9b5c75c-336f-4477-8852-65b2be96f13b.json",
+            "selector": "",
+            "surface": "entity-editor",
+            "tag": "entity-editor",
+            "uri": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b9b5c75c-336f-4477-8852-65b2be96f13b.json",
+            "viewport": {
+              "height": 818,
+              "width": 1110
+            }
+          },
+          {
+            "anchor": {
+              "end": 0,
+              "kind": "property",
+              "property": "description",
+              "start": 0
+            },
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "8d2e810c-a020-4163-8b3f-77800e9b7211",
+            "kind": "uri",
+            "label": "Description",
+            "pageUrl": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b9b5c75c-336f-4477-8852-65b2be96f13b.json",
+            "selector": "",
+            "tag": "uri",
+            "uri": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b9b5c75c-336f-4477-8852-65b2be96f13b.json",
+            "viewport": {
+              "height": 818,
+              "width": 1110
+            }
+          },
+          {
+            "bounds": {
+              "height": 122,
+              "width": 299,
+              "x": 1,
+              "y": 72.80000305175781
+            },
+            "classes": [
+              "dt-headers"
+            ],
+            "crop": {
+              "height": 166,
+              "width": 355,
+              "x": 0,
+              "y": 51
+            },
+            "id": "514ee515-90eb-49cc-aba0-a7d373fa4642",
+            "kind": "html",
+            "label": "Depth↑▾Item▾Checks▾ … Buildspace5132/302950Broccoli5068/299811BtrTemplate19/872P",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&area=repositories&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Fb9b5c75c-336f-4477-8852-65b2be96f13b.json&entityView=entity",
+            "pointerPct": {
+              "x": 15.154934735365316,
+              "y": 26.385544007083016
+            },
+            "screenshot": {
+              "hash": "feb5d328fa9b92c2c24d73d5c12a0adba914bb44043f1fc404795565d45a02df",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/feb5d328fa9b92c2c24d73d5c12a0adba914bb44043f1fc404795565d45a02df",
+              "mime": "image/png",
+              "size": 13600
+            },
+            "selector": "div.view-content.checks-tree > relational-ui-data-table.dt-table > div.dt-headers:nth-of-type(1)",
+            "siblingRange": {
+              "count": 3,
+              "endSelector": "div.view-content.checks-tree > relational-ui-data-table.dt-table > relational-ui-virtual-list"
+            },
+            "tag": "div",
+            "targetPointPct": {
+              "x": 17.6588690001829,
+              "y": 18.0327868852459
+            },
+            "textExcerpt": "Depth↑▾Item▾Checks▾ · Buildspace5132/302950Broccoli5068/299811BtrTemplate19/872PersoTemplate45/222",
+            "viewport": {
+              "height": 818,
+              "width": 1110
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/609680f5-e1a7-4097-a260-12dcb50b98a1.json"
+}

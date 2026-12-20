@@ -1,0 +1,78 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/28812d03-d5cb-45d6-9d03-c39ceb314833.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/28812d03-d5cb-45d6-9d03-c39ceb314833.json#planning%3Aannotation",
+      "properties": {
+        "comment": "its folding but we don't use our folding component so we don't have what it offer.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 17.399999618530273,
+              "width": 425.5249938964844,
+              "x": 628.2750244140625,
+              "y": 390.8500061035156
+            },
+            "classes": [
+              "context-chip-toggle"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 482,
+              "x": 600,
+              "y": 364
+            },
+            "id": "c43a32db-cf3a-43ee-a4d6-04f59ff97943",
+            "kind": "html",
+            "label": "▾ html Expand all",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&area=repositories&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F3c675362-5557-4f45-8a7b-26f2fc3735c4.json&entityView=entity",
+            "pointerPct": {
+              "x": 7.5104013023534755,
+              "y": 52.77777777777778
+            },
+            "screenshot": {
+              "hash": "12aaeb5bae416632523893aedbcbca0698543006e733a82d0c0b24cce5b4a8b8",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/12aaeb5bae416632523893aedbcbca0698543006e733a82d0c0b24cce5b4a8b8",
+              "mime": "image/png",
+              "size": 4925
+            },
+            "selector": "div.context-chip.active-target:nth-of-type(1) > div.context-chip-head:nth-of-type(1) > button.context-chip-toggle",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 1.8624311090899532,
+              "y": 64.0804260973092
+            },
+            "textExcerpt": "▾\n            html\n            Expand all",
+            "viewport": {
+              "height": 818,
+              "width": 1110
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "8c4b0bcc-a814-4f6e-8efe-25793efe50a5",
+            "kind": "ui",
+            "label": "Collapse Expand all",
+            "operationId": "relational-ui.annotation-draft-edit",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F72de09c1-3889-478d-a5c9-107e3f669599.json&entityView=entity",
+            "selector": "",
+            "surface": "operation",
+            "tag": "operation",
+            "viewport": {
+              "height": 818,
+              "width": 1110
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/28812d03-d5cb-45d6-9d03-c39ceb314833.json"
+}

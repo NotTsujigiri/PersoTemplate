@@ -1,0 +1,108 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bdae0ad8-fb9d-49fc-b758-58b26de452fd.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bdae0ad8-fb9d-49fc-b758-58b26de452fd.json#planning%3Aannotation",
+      "properties": {
+        "comment": "tried that with duplicated code, did not find the created task afterward.\n\nAfter giving it some though i find that redundant with the annotation system anyway. Get ride of it.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "ariaLabel": "Description",
+            "bounds": {
+              "height": 177.60000610351562,
+              "width": 657.0499877929688,
+              "x": 429.75,
+              "y": 388.20001220703125
+            },
+            "classes": [
+              "schema-control",
+              "schema-multiline"
+            ],
+            "crop": {
+              "height": 222,
+              "width": 713,
+              "x": 397,
+              "y": 366
+            },
+            "id": "6797bbb3-70ef-4c2c-8f5b-c65cba0ee7e7",
+            "kind": "html",
+            "label": "Description",
+            "linkLabel": "UI adjustments (9 items): Expand KO, KONo duplicated codea0208743-615e-436b-b650-4295c2b58001typescript9s…",
+            "linkRef": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F3c675362-5557-4f45-8a7b-26f2fc3735c4.json",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F3c675362-5557-4f45-8a7b-26f2fc3735c4.json&entityView=entity",
+            "pointerPct": {
+              "x": 35.62412342215989,
+              "y": 37.83783783783784
+            },
+            "property": "description",
+            "screenshot": {
+              "hash": "97124ab548a145c2cf093b78e7f5da4b3e9c4eb1bcff079199b68df8f3c4df14",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/97124ab548a145c2cf093b78e7f5da4b3e9c4eb1bcff079199b68df8f3c4df14",
+              "mime": "image/png",
+              "size": 25238
+            },
+            "selector": "div.schema-structured-value > textarea.schema-control.schema-multiline",
+            "tag": "textarea",
+            "targetPointPct": {
+              "x": 33.673237061182945,
+              "y": 34.797289228102905
+            },
+            "viewport": {
+              "height": 818,
+              "width": 1110
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "field": "description",
+            "id": "7db3c81f-cbd5-4e6b-8936-90ee5cbc4a9c",
+            "kind": "ui",
+            "label": "Description",
+            "pageUrl": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3c675362-5557-4f45-8a7b-26f2fc3735c4.json",
+            "selector": "",
+            "surface": "entity-editor",
+            "tag": "entity-editor",
+            "uri": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3c675362-5557-4f45-8a7b-26f2fc3735c4.json",
+            "viewport": {
+              "height": 818,
+              "width": 1110
+            }
+          },
+          {
+            "anchor": {
+              "end": 0,
+              "kind": "property",
+              "property": "description",
+              "start": 0
+            },
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "31c72a66-71a1-416d-97c6-61a78a1d8474",
+            "kind": "uri",
+            "label": "Description",
+            "pageUrl": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3c675362-5557-4f45-8a7b-26f2fc3735c4.json",
+            "selector": "",
+            "tag": "uri",
+            "uri": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3c675362-5557-4f45-8a7b-26f2fc3735c4.json",
+            "viewport": {
+              "height": 818,
+              "width": 1110
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bdae0ad8-fb9d-49fc-b758-58b26de452fd.json"
+}

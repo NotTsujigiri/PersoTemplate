@@ -1,0 +1,186 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/05167780-c6f7-44c9-b134-0c2e86fc40c2.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/05167780-c6f7-44c9-b134-0c2e86fc40c2.json#planning%3Aannotation",
+      "properties": {
+        "comment": "little value to show 1/1 there. What we want to see is n/y\n\nfindings with auto fix / total findings.\n\nFor findings showing 1/1 for a leaf has no value aswell. Just the icon is enough.\n\nn/y in findings has value when you have a bush and the fix apply on leaf of it and you want to show an aggregate.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "ariaLabel": "1 auto-fix available of 1 finding for PersoTemplate/package.json",
+            "bounds": {
+              "height": 17.637500762939453,
+              "width": 48.0625,
+              "x": 531,
+              "y": 141.375
+            },
+            "classes": [
+              "checks-row-fix-btn"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 180,
+              "x": 465,
+              "y": 114
+            },
+            "id": "90fb0d7b-34f0-4c2b-8960-4944a56fd8b5",
+            "kind": "html",
+            "label": "1 auto-fix available of 1 finding for PersoTemplate/package.json",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&area=repositories&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Fb9b5c75c-336f-4477-8852-65b2be96f13b.json&entityView=entity",
+            "pointerPct": {
+              "x": 48.333333333333336,
+              "y": 50
+            },
+            "screenshot": {
+              "hash": "776693e46ca9b911fc911297ac5103a4300578c5fb520eddb0f991a2b8fd9594",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/776693e46ca9b911fc911297ac5103a4300578c5fb520eddb0f991a2b8fd9594",
+              "mime": "image/png",
+              "size": 2939
+            },
+            "selector": "div.checks-table-stage:nth-of-type(2) > relational-ui-data-table.dt-table > relational-ui-virtual-list > div.dt-row:nth-of-type(2) > div.dt-band > div.dt-cell:nth-of-type(3) > button.checks-row-fix-btn",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 43.69310793237972,
+              "y": 48.90148619085057
+            },
+            "textExcerpt": "1/1",
+            "viewport": {
+              "height": 818,
+              "width": 1110
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "35fdb0d4-bd2f-4620-8459-cf0d290219c4",
+            "kind": "ui",
+            "label": "Fix",
+            "operationId": "checks.fix-checks",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F72de09c1-3889-478d-a5c9-107e3f669599.json&entityView=entity",
+            "selector": "",
+            "surface": "operation",
+            "tag": "operation",
+            "viewport": {
+              "height": 818,
+              "width": 1110
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "columnKey": "fix",
+            "id": "49a581d5-2d2f-4509-921a-648b67dc908b",
+            "kind": "ui",
+            "label": "1/1",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F72de09c1-3889-478d-a5c9-107e3f669599.json&entityView=entity",
+            "rowId": "typescript::no-unused-code::file:PersoTemplate:package.json",
+            "selector": "",
+            "surface": "data-table",
+            "tableId": "Applied checks",
+            "tag": "data-table",
+            "viewport": {
+              "height": 818,
+              "width": 1110
+            }
+          },
+          {
+            "ariaLabel": "1 auto-fix available of 1 finding for unused-dependency · @perso/template",
+            "bounds": {
+              "height": 17.637500762939453,
+              "width": 48.0625,
+              "x": 468,
+              "y": 481
+            },
+            "classes": [
+              "checks-row-fix-btn"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 180,
+              "x": 402,
+              "y": 454
+            },
+            "id": "22232a51-d404-41a7-b724-ab2181a15865",
+            "kind": "html",
+            "label": "1 auto-fix available of 1 finding for unused-dependency · @perso/template",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&area=repositories&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Fb9b5c75c-336f-4477-8852-65b2be96f13b.json&entityView=entity",
+            "pointerPct": {
+              "x": 51.000010172526046,
+              "y": 55.55555555555556
+            },
+            "screenshot": {
+              "hash": "cd02d37d290266a1d23c07ef113e80b104e66640a49420d80fc376402e3038ac",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/cd02d37d290266a1d23c07ef113e80b104e66640a49420d80fc376402e3038ac",
+              "mime": "image/png",
+              "size": 2380
+            },
+            "selector": "div.view-content > relational-ui-data-table.dt-table > relational-ui-virtual-list > div.dt-row:nth-of-type(1) > div.dt-band > div.dt-cell:nth-of-type(3) > button.checks-row-fix-btn",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 53.68014212857607,
+              "y": 73.70658788186172
+            },
+            "textExcerpt": "1/1",
+            "viewport": {
+              "height": 818,
+              "width": 1110
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "48cea2c2-4a84-4114-967b-10344eed2db3",
+            "kind": "ui",
+            "label": "Fix",
+            "operationId": "checks.fix-checks",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F72de09c1-3889-478d-a5c9-107e3f669599.json&entityView=entity",
+            "selector": "",
+            "surface": "operation",
+            "tag": "operation",
+            "viewport": {
+              "height": 818,
+              "width": 1110
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "columnKey": "fix",
+            "id": "5508971b-ebb1-48f1-907e-fc8a9edffc68",
+            "kind": "ui",
+            "label": "1/1",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F72de09c1-3889-478d-a5c9-107e3f669599.json&entityView=entity",
+            "rowId": "0.0",
+            "selector": "",
+            "surface": "data-table",
+            "tableId": "Results inside this result",
+            "tag": "data-table",
+            "viewport": {
+              "height": 818,
+              "width": 1110
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/05167780-c6f7-44c9-b134-0c2e86fc40c2.json"
+}

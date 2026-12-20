@@ -1,0 +1,55 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/928a9be4-0d23-4653-95b9-0e5d34a345a0.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/928a9be4-0d23-4653-95b9-0e5d34a345a0.json#planning%3Aannotation",
+      "properties": {
+        "comment": "you removed the number of annotations but not the label telling the view when we already have the dropdown to tell us that. Remove the label aswell.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 18.850000381469727,
+              "width": 104.625,
+              "x": 757.875,
+              "y": 44.57500076293945
+            },
+            "crop": {
+              "height": 72,
+              "width": 180,
+              "x": 720,
+              "y": 18
+            },
+            "id": "2b9fc59c-554a-4c88-b2ff-7276a6620eae",
+            "kind": "html",
+            "label": "Annotation drafts",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&area=repositories&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F3c675362-5557-4f45-8a7b-26f2fc3735c4.json&entityView=entity",
+            "pointerPct": {
+              "x": 66.33334689670139,
+              "y": 52.222230699327255
+            },
+            "screenshot": {
+              "hash": "14344e515b51023f54fd996c43de97aa0e7163a4cc810bd9998174532990573c",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/14344e515b51023f54fd996c43de97aa0e7163a4cc810bd9998174532990573c",
+              "mime": "image/png",
+              "size": 2928
+            },
+            "selector": "div.draft-workspace-title:nth-of-type(1) > span",
+            "tag": "span",
+            "targetPointPct": {
+              "x": 77.92117028823178,
+              "y": 58.488090808815976
+            },
+            "textExcerpt": "Annotation drafts",
+            "viewport": {
+              "height": 818,
+              "width": 1110
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/928a9be4-0d23-4653-95b9-0e5d34a345a0.json"
+}

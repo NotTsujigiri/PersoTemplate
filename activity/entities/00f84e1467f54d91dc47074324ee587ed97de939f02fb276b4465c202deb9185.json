@@ -1,0 +1,104 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/02eece42-c78b-4b52-b4ab-dd8061d98f2f.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/02eece42-c78b-4b52-b4ab-dd8061d98f2f.json#planning%3Aannotation",
+      "properties": {
+        "comment": "i still don't have the same operation context menu between both.\n\nThe fundamental issue i think is that the context menu composition is hardcoded instead of being gathered through the graph based on whats clicked.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "ariaLabel": "Expand all",
+            "bounds": {
+              "height": 22,
+              "width": 24,
+              "x": 303.0249938964844,
+              "y": 276.3999938964844
+            },
+            "classes": [
+              "menu-icon"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 180,
+              "x": 225,
+              "y": 251
+            },
+            "id": "93c48ef8-ce29-4fb2-a975-a0ea6d1c96a7",
+            "kind": "html",
+            "label": "Expand all",
+            "linkLabel": "Expand all",
+            "linkRef": "relational-engine:frontend%3A23aa9bcb-cac6-45b8-9845-f0588c50b985:operation-definition:relational-ui:relational-ui.table-expand-subtrees",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&area=repositories&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F3c675362-5557-4f45-8a7b-26f2fc3735c4.json&entityView=entity",
+            "pointerPct": {
+              "x": 43.888888888888886,
+              "y": 48.61111111111111
+            },
+            "screenshot": {
+              "hash": "c94120f47c39ace92585355b14e2ce427df15b776abb35a8b8d6b40833d313de",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/c94120f47c39ace92585355b14e2ce427df15b776abb35a8b8d6b40833d313de",
+              "mime": "image/png",
+              "size": 3173
+            },
+            "selector": "span.menu-row-actions:nth-of-type(5) > button.menu-icon:nth-of-type(1)",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 4.062525431315104,
+              "y": 43.63639137961648
+            },
+            "viewport": {
+              "height": 818,
+              "width": 1110
+            }
+          },
+          {
+            "ariaLabel": "Expand all",
+            "bounds": {
+              "height": 22,
+              "width": 24,
+              "x": 562.0250244140625,
+              "y": 426
+            },
+            "classes": [
+              "menu-icon"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 180,
+              "x": 484,
+              "y": 401
+            },
+            "id": "581dff2b-af64-43ac-bfc9-b53f14c5345a",
+            "kind": "html",
+            "label": "Expand all",
+            "linkLabel": "Expand all",
+            "linkRef": "relational-engine:frontend%3A23aa9bcb-cac6-45b8-9845-f0588c50b985:operation-definition:relational-ui:relational-ui.table-expand-subtrees",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&area=repositories&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F3c675362-5557-4f45-8a7b-26f2fc3735c4.json&entityView=entity",
+            "pointerPct": {
+              "x": 49.44444444444444,
+              "y": 45.83333333333333
+            },
+            "screenshot": {
+              "hash": "c73506983084c22927f82ec09ea80450725011b543cc9d6436ceb20152a48f23",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/c73506983084c22927f82ec09ea80450725011b543cc9d6436ceb20152a48f23",
+              "mime": "image/png",
+              "size": 2095
+            },
+            "selector": "button.menu-icon:nth-of-type(1)",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 45.72906494140625,
+              "y": 36.36363636363637
+            },
+            "viewport": {
+              "height": 818,
+              "width": 1110
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/02eece42-c78b-4b52-b4ab-dd8061d98f2f.json"
+}

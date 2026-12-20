@@ -1,0 +1,107 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/dd290581-a8c8-4cef-823a-5de52dad94c0.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/dd290581-a8c8-4cef-823a-5de52dad94c0.json#planning%3Aannotation",
+      "properties": {
+        "comment": "complexity is not optional. and unknown is not a good enumerator.\n\nYou can use negligable for complexity and i just noticied value has the same unknown issue so i would replace it by negligable for value.\n\nAlso rename complexity to Estimated complexity.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 16,
+              "width": 146.4375,
+              "x": 440.4375,
+              "y": 399.8000183105469
+            },
+            "classes": [
+              "schema-field-type"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 202,
+              "x": 412,
+              "y": 372
+            },
+            "id": "d7a04a2b-8fbc-494c-b9d4-bae01f6fac0e",
+            "kind": "html",
+            "label": "Type: Optional complexity",
+            "linkLabel": "UI adjustments (11 items): Inspecting repository components & models…, 16m 0s…",
+            "linkRef": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Fb9b5c75c-336f-4477-8852-65b2be96f13b.json",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Fb9b5c75c-336f-4477-8852-65b2be96f13b.json&entityView=entity",
+            "pointerPct": {
+              "x": 46.83171640528311,
+              "y": 50.55554707845052
+            },
+            "property": "complexity",
+            "screenshot": {
+              "hash": "ece21a60f33d455dbfab7f6d3676e2a16a040a2b15779d2c8e65bcb7da514324",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/ece21a60f33d455dbfab7f6d3676e2a16a040a2b15779d2c8e65bcb7da514324",
+              "mime": "image/png",
+              "size": 2456
+            },
+            "selector": "relational-ui-schema-field:nth-of-type(12) > span.schema-field-heading > small.schema-field-type",
+            "tag": "small",
+            "targetPointPct": {
+              "x": 45.18143722657918,
+              "y": 53.749847412109375
+            },
+            "textExcerpt": "Type: Optional complexity",
+            "viewport": {
+              "height": 818,
+              "width": 1110
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "field": "complexity",
+            "id": "9cc2490e-462b-496d-b430-e9d48230044c",
+            "kind": "ui",
+            "label": "Complexity",
+            "pageUrl": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b9b5c75c-336f-4477-8852-65b2be96f13b.json",
+            "selector": "",
+            "surface": "entity-editor",
+            "tag": "entity-editor",
+            "uri": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b9b5c75c-336f-4477-8852-65b2be96f13b.json",
+            "viewport": {
+              "height": 818,
+              "width": 1110
+            }
+          },
+          {
+            "anchor": {
+              "end": 0,
+              "kind": "property",
+              "property": "complexity",
+              "start": 0
+            },
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "773f880d-6459-4547-ad84-c210cf5ba1bd",
+            "kind": "uri",
+            "label": "Complexity",
+            "pageUrl": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b9b5c75c-336f-4477-8852-65b2be96f13b.json",
+            "selector": "",
+            "tag": "uri",
+            "uri": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b9b5c75c-336f-4477-8852-65b2be96f13b.json",
+            "viewport": {
+              "height": 818,
+              "width": 1110
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/dd290581-a8c8-4cef-823a-5de52dad94c0.json"
+}

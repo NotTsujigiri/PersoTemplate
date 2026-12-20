@@ -1,0 +1,144 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/78ee37b0-c7b6-44af-a2bf-41d4460b8e60.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/78ee37b0-c7b6-44af-a2bf-41d4460b8e60.json#planning%3Aannotation",
+      "properties": {
+        "comment": "we don't need the result view tool panel when no finding is selected. The finding one is enough and once you click a finding it show the text editor row for the finding selected (a result named view doesn't make much sense anymore so just show the text editor and get ride of the result view).\n\nMove configuration in the same view dropdown than findins.\n\nResult in the same view drop down than findings can stay though. i am talking about the \"result\" which in the end is text editor now.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 287,
+              "width": 773.6000366210938,
+              "x": 312.8000183105469,
+              "y": 215.40000915527344
+            },
+            "classes": [
+              "schema-control",
+              "schema-multiline"
+            ],
+            "id": "af9cac71-d8db-41f6-974b-a41a2a4eba2c",
+            "kind": "html",
+            "label": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3b9693f6-994e-40b0",
+            "linkLabel": "UI adjustments (9 items): Expand KO, KONo duplicated codea0208743-615e-436b-b650-4295c2b58001typescript9s…",
+            "linkRef": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F3c675362-5557-4f45-8a7b-26f2fc3735c4.json",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F3c675362-5557-4f45-8a7b-26f2fc3735c4.json&entityView=entity",
+            "property": "description",
+            "quote": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3b9693f6-994e-40b0-a750-b6aaff3d0a6c.json\nclicking this column should show the findings table. Only once a finding is clicked should the text editor or whatever viewer(s) is avaible to see the finding. If multiple view are available for a finding then show the view picker.",
+            "ranges": [
+              {
+                "coordinateSpace": "property-text",
+                "end": 1907,
+                "property": "description",
+                "reference": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F3c675362-5557-4f45-8a7b-26f2fc3735c4.json",
+                "start": 1572,
+                "text": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3b9693f6-994e-40b0-a750-b6aaff3d0a6c.json\nclicking this column should show the findings table. Only once a finding is clicked should the text editor or whatever viewer(s) is avaible to see the finding. If multiple view are available for a finding then show the view picker."
+              }
+            ],
+            "selector": "div.schema-structured-value > textarea.schema-control.schema-multiline",
+            "tag": "textarea",
+            "viewport": {
+              "height": 818,
+              "width": 1110
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "field": "description",
+            "id": "7134430f-fa6f-441e-9c59-3c5a8232cb16",
+            "kind": "ui",
+            "label": "Description",
+            "pageUrl": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3c675362-5557-4f45-8a7b-26f2fc3735c4.json",
+            "selector": "",
+            "surface": "entity-editor",
+            "tag": "entity-editor",
+            "uri": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3c675362-5557-4f45-8a7b-26f2fc3735c4.json",
+            "viewport": {
+              "height": 818,
+              "width": 1110
+            }
+          },
+          {
+            "anchor": {
+              "end": 0,
+              "kind": "property",
+              "property": "description",
+              "start": 0
+            },
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "1e962aa0-a583-4e36-8209-6eb97c848e30",
+            "kind": "uri",
+            "label": "Description",
+            "pageUrl": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3c675362-5557-4f45-8a7b-26f2fc3735c4.json",
+            "selector": "",
+            "tag": "uri",
+            "uri": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3c675362-5557-4f45-8a7b-26f2fc3735c4.json",
+            "viewport": {
+              "height": 818,
+              "width": 1110
+            }
+          },
+          {
+            "bounds": {
+              "height": 336.1999816894531,
+              "width": 536.2750244140625,
+              "x": 209,
+              "y": 482.20001220703125
+            },
+            "classes": [
+              "view-toolbar"
+            ],
+            "crop": {
+              "height": 380,
+              "width": 592,
+              "x": 181,
+              "y": 438
+            },
+            "id": "8fc60655-6e02-4504-b09d-ae7d5ccc0bbe",
+            "kind": "html",
+            "label": "Result: Inspect the recorded output, diagnostics, and source for this check. … F",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&area=repositories&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F3c675362-5557-4f45-8a7b-26f2fc3735c4.json&entityView=entity",
+            "pointerPct": {
+              "x": 39.45947080045133,
+              "y": 12.421055843955592
+            },
+            "screenshot": {
+              "hash": "5a434fff4d9e4800a62d513a947679e6b78b237320be6b547d8e42f8d0d268ce",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/5a434fff4d9e4800a62d513a947679e6b78b237320be6b547d8e42f8d0d268ce",
+              "mime": "image/png",
+              "size": 31652
+            },
+            "selector": "relational-ui-view-panel.checks-bottom-pane.view-panel > relational-ui-view-toolbar.view-toolbar",
+            "siblingRange": {
+              "count": 2,
+              "endSelector": "div.view-content.checks-bottom-content"
+            },
+            "tag": "relational-ui-view-toolbar",
+            "targetPointPct": {
+              "x": 38.33854976992669,
+              "y": 0.8923260450296783
+            },
+            "textExcerpt": "Result: Inspect the recorded output, diagnostics, and source for this check. · Findings: What the check found, each where it found it. Select a finding to see it in the code above; double-click it to open its own result.\n      Result▾Findin",
+            "viewport": {
+              "height": 818,
+              "width": 1110
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/78ee37b0-c7b6-44af-a2bf-41d4460b8e60.json"
+}

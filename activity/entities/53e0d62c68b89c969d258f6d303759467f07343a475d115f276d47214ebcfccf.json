@@ -1,0 +1,62 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/065aa22f-b270-4f3d-8510-70c9769918a0.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/065aa22f-b270-4f3d-8510-70c9769918a0.json#planning%3Aannotation",
+      "properties": {
+        "comment": "thats why you want to use entity editor. You know it will be synchronized. there we use a custom editor to create input / task and as such we are missing complexity.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 76.69998741149902,
+              "width": 322.52500915527344,
+              "x": 759.0750122070312,
+              "y": 691.4500122070312
+            },
+            "classes": [
+              "schema-label"
+            ],
+            "crop": {
+              "height": 121,
+              "width": 379,
+              "x": 731,
+              "y": 669
+            },
+            "id": "4f4fee5b-dae4-4659-a946-71f68e3342f5",
+            "kind": "html",
+            "label": "Urgency … Est. leverage",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Fb9b5c75c-336f-4477-8852-65b2be96f13b.json&entityView=entity",
+            "pointerPct": {
+              "x": 23.113466126937666,
+              "y": 29.256218524018596
+            },
+            "screenshot": {
+              "hash": "19dcd54ce9e807113cc6c41420e86a3429298f64254655b2a0e334dbbb4a2456",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/19dcd54ce9e807113cc6c41420e86a3429298f64254655b2a0e334dbbb4a2456",
+              "mime": "image/png",
+              "size": 5617
+            },
+            "selector": "span.schema-label:nth-of-type(6)",
+            "siblingRange": {
+              "count": 5,
+              "endSelector": "span.schema-label:nth-of-type(8)"
+            },
+            "tag": "span",
+            "targetPointPct": {
+              "x": 18.455940694324678,
+              "y": 16.88398218053652
+            },
+            "textExcerpt": "Urgency · Whenever · Est. value · Medium · Est. leverage",
+            "viewport": {
+              "height": 818,
+              "width": 1110
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/065aa22f-b270-4f3d-8510-70c9769918a0.json"
+}

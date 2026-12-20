@@ -1,0 +1,63 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2fbe339f-4be3-4860-8e3f-917a85c34038.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2fbe339f-4be3-4860-8e3f-917a85c34038.json#planning%3Aannotation",
+      "properties": {
+        "comment": "annoting add multiple context element but all of them are in a flat list meaning if i add an additional context element what could be a bush is now mixed in a flat list.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 54.20000648498535,
+              "width": 480.125,
+              "x": 623.4750366210938,
+              "y": 386.75
+            },
+            "classes": [
+              "context-chip",
+              "active-target"
+            ],
+            "crop": {
+              "height": 100,
+              "width": 536,
+              "x": 574,
+              "y": 363
+            },
+            "id": "41bfaffa-be7f-4c16-b6b0-702a9570a893",
+            "kind": "html",
+            "label": "▸ html Expand all … ▸ html Expand all",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&area=repositories&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F3c675362-5557-4f45-8a7b-26f2fc3735c4.json&entityView=entity",
+            "pointerPct": {
+              "x": 46.9776096628673,
+              "y": 23.800018310546875
+            },
+            "screenshot": {
+              "hash": "847c2a94878d8e6458bee81cd2c03862f16f039e9c62d865080dd70c746a8c79",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/847c2a94878d8e6458bee81cd2c03862f16f039e9c62d865080dd70c746a8c79",
+              "mime": "image/png",
+              "size": 6667
+            },
+            "selector": "div.context-chip.active-target:nth-of-type(1)",
+            "siblingRange": {
+              "count": 2,
+              "endSelector": "div.context-chip:nth-of-type(2)"
+            },
+            "tag": "div",
+            "targetPointPct": {
+              "x": 42.14005752082791,
+              "y": 0.09228469476425473
+            },
+            "textExcerpt": "▸\n            html\n            Expand all\n          \n\n          \n            \n                  \n                    ↗\n                  \n                \n            \n            \n              × · ▸\n            html\n            Expand all",
+            "viewport": {
+              "height": 818,
+              "width": 1110
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2fbe339f-4be3-4860-8e3f-917a85c34038.json"
+}

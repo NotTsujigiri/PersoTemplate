@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d853af48-3526-4611-9df4-d876db48e365.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d853af48-3526-4611-9df4-d876db48e365.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459657,
+        "description": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/02eece42-c78b-4b52-b4ab-dd8061d98f2f.json\ni still don't have the same operation context menu between both.\n\nThe fundamental issue i think is that the context menu composition is hardcoded instead of being gathered through the graph based on whats clicked.\n\ngraph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bdae0ad8-fb9d-49fc-b758-58b26de452fd.json\ntried that with duplicated code, did not find the created task afterward.\n\nAfter giving it some though i find that redundant with the annotation system anyway. Get ride of it.\n\ngraph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2152e48c-7c5b-427a-89c4-309d8cbd8dfa.json\ni can't annotate annotations pins with right click. It shows the native browser context menu.\n\nAlso text selection annotation pins don't follow the selected text when scrolling.\n\ngraph://planning-26535745-4644-4770-af7c-1980c773377b/entries/28812d03-d5cb-45d6-9d03-c39ceb314833.json\nits folding but we don't use our folding component so we don't have what it offer.\n\ngraph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2fbe339f-4be3-4860-8e3f-917a85c34038.json\nannoting add multiple context element but all of them are in a flat list meaning if i add an additional context element what could be a bush is now mixed in a flat list.\n\ngraph://planning-26535745-4644-4770-af7c-1980c773377b/entries/928a9be4-0d23-4653-95b9-0e5d34a345a0.json\nyou removed the number of annotations but not the label telling the view when we already have the dropdown to tell us that. Remove the label aswell.\n\ngraph://planning-26535745-4644-4770-af7c-1980c773377b/entries/78ee37b0-c7b6-44af-a2bf-41d4460b8e60.json\nwe don't need the result view tool panel when no finding is selected. The finding one is enough and once you click a finding it show the text editor row for the finding selected (a result named view doesn't make much sense anymore so just show the text editor and get ride of the result view).\n\nMove configuration in the same view dropdown than findins.\n\nResult in the same view drop down than findings can stay though. i am talking about the \"result\" which in the end is text editor now.\n\ngraph://planning-26535745-4644-4770-af7c-1980c773377b/entries/609680f5-e1a7-4097-a260-12dcb50b98a1.json\nfor depth we already have the info for the visible element but we still have the spinner in the header. For check we have the splinner in the header + in all cells.\n\nIn both case its confusing.\n\nFor depth if i have the info for what visible then i shoudn't have the spinner.\n\nFor check having it everywhere is confusing. I would pick either by cell / by cell range / in the header but everywhere doesn't feel right.\n\nIn both case we use a spinner icon when we have already a loading effect / animation with borders.\n\nHonestly i don't like our border effect for operation right now.\n\nSpinner feel outdated in term of styling but in term of layout (it being an overlay over an area) feel better.\n\nalso some relational ui component still are missing the \"spinner\" animation. For example folding icon button in repositories does not display any spinning info and yet there is noticiable delay betweeen click and display of children of a folder.\n\ngraph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7bf79c16-e47b-462f-82e1-3f3fa0718f19.json\nhappy with what you did in check run but i would like you to do it in applied and findings ideally aswell (for findings only when duration is provided in the first place).\n\ngraph://planning-26535745-4644-4770-af7c-1980c773377b/entries/05167780-c6f7-44c9-b134-0c2e86fc40c2.json\nlittle value to show 1/1 there. What we want to see is n/y\n\nfindings with auto fix / total findings.\n\nFor findings showing 1/1 for a leaf has no value aswell. Just the icon is enough.\n\nn/y in findings has value when you have a bush and the fix apply on leaf of it and you want to show an aggregate.\n\ngraph://planning-26535745-4644-4770-af7c-1980c773377b/entries/065aa22f-b270-4f3d-8510-70c9769918a0.json\nthats why you want to use entity editor. You know it will be synchronized. there we use a custom editor to create input / task and as such we are missing complexity.\n\ngraph://planning-26535745-4644-4770-af7c-1980c773377b/entries/dd290581-a8c8-4cef-823a-5de52dad94c0.json\ncomplexity is not optional. and unknown is not a good enumerator.\n\nYou can use negligable for complexity and i just noticied value has the same unknown issue so i would replace it by negligable for value.\n\nAlso rename complexity to Estimated complexity.",
+        "title": "UI adjustments (12 items): Expand all, Description…"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d853af48-3526-4611-9df4-d876db48e365.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d853af48-3526-4611-9df4-d876db48e365.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-20T08:51:03.160Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-human-user.json",
+        "updatedAt": "2026-12-20T08:51:03.202Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-human-user.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d853af48-3526-4611-9df4-d876db48e365.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d853af48-3526-4611-9df4-d876db48e365.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "low",
+        "estimatedValue": "high",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d853af48-3526-4611-9df4-d876db48e365.json"
+}

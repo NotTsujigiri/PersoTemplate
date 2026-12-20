@@ -1,0 +1,98 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7bf79c16-e47b-462f-82e1-3f3fa0718f19.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7bf79c16-e47b-462f-82e1-3f3fa0718f19.json#planning%3Aannotation",
+      "properties": {
+        "comment": "happy with what you did in check run but i would like you to do it in applied and findings ideally aswell (for findings only when duration is provided in the first place).",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 220,
+              "width": 756.7999877929688,
+              "x": 330,
+              "y": 388.20001220703125
+            },
+            "classes": [
+              "schema-control",
+              "schema-multiline"
+            ],
+            "id": "b97e1776-b433-4540-8317-df125262b2cc",
+            "kind": "html",
+            "label": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b70748d7-e0a0-49bb",
+            "linkLabel": "UI adjustments (11 items): Inspecting repository components & models…, 16m 0s…",
+            "linkRef": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Fb9b5c75c-336f-4477-8852-65b2be96f13b.json",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Fb9b5c75c-336f-4477-8852-65b2be96f13b.json&entityView=entity",
+            "property": "description",
+            "quote": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b70748d7-e0a0-49bb-871a-69df7fe65495.json\nDuration is the sum of its children duration but considering we are running multiple checks in parralel it would be interesting to have both info. The current one and the duration a run took from start to finish and make them distinct and explicit. Right now runs duration can be lower than check duration which is confusing because its opaque.",
+            "ranges": [
+              {
+                "coordinateSpace": "property-text",
+                "end": 835,
+                "property": "description",
+                "reference": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Fb9b5c75c-336f-4477-8852-65b2be96f13b.json",
+                "start": 387,
+                "text": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b70748d7-e0a0-49bb-871a-69df7fe65495.json\nDuration is the sum of its children duration but considering we are running multiple checks in parralel it would be interesting to have both info. The current one and the duration a run took from start to finish and make them distinct and explicit. Right now runs duration can be lower than check duration which is confusing because its opaque."
+              }
+            ],
+            "selector": "div.schema-structured-value > textarea.schema-control.schema-multiline",
+            "tag": "textarea",
+            "viewport": {
+              "height": 818,
+              "width": 1110
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "field": "description",
+            "id": "c6c256eb-f424-45e0-9dbc-f39cafe66b1e",
+            "kind": "ui",
+            "label": "Description",
+            "pageUrl": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b9b5c75c-336f-4477-8852-65b2be96f13b.json",
+            "selector": "",
+            "surface": "entity-editor",
+            "tag": "entity-editor",
+            "uri": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b9b5c75c-336f-4477-8852-65b2be96f13b.json",
+            "viewport": {
+              "height": 818,
+              "width": 1110
+            }
+          },
+          {
+            "anchor": {
+              "end": 0,
+              "kind": "property",
+              "property": "description",
+              "start": 0
+            },
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "022276e0-b316-4547-a2f5-792662208f30",
+            "kind": "uri",
+            "label": "Description",
+            "pageUrl": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b9b5c75c-336f-4477-8852-65b2be96f13b.json",
+            "selector": "",
+            "tag": "uri",
+            "uri": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b9b5c75c-336f-4477-8852-65b2be96f13b.json",
+            "viewport": {
+              "height": 818,
+              "width": 1110
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7bf79c16-e47b-462f-82e1-3f3fa0718f19.json"
+}
