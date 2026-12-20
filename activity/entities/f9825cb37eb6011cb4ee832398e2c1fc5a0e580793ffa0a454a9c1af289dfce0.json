@@ -1,0 +1,61 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/84018cdf-7610-4e19-92c8-989dfa550481.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/84018cdf-7610-4e19-92c8-989dfa550481.json#planning%3Aannotation",
+      "properties": {
+        "comment": "i dislike how opaque the fact that activity board entry are persisted by the dencentralized graph system. I don't know how it should be materialized however.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 48.79999923706055,
+              "width": 220.8249969482422,
+              "x": 567.875,
+              "y": 101.80000305175781
+            },
+            "classes": [
+              "entity-component-heading"
+            ],
+            "crop": {
+              "height": 93,
+              "width": 277,
+              "x": 540,
+              "y": 80
+            },
+            "id": "686f413e-0e91-4214-863a-a693730d26cd",
+            "kind": "html",
+            "label": "Activity board entry",
+            "linkLabel": "Discuss DataTableElement custom-element list/bush rows and on-demand windowed materialization",
+            "linkRef": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Fc326dd28-ea40-4ae0-9d60-caa1a69125f5.json",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Fc326dd28-ea40-4ae0-9d60-caa1a69125f5.json&area=timeline&entityView=entity",
+            "pointerPct": {
+              "x": 81.44405654191111,
+              "y": 68.38710333711357
+            },
+            "screenshot": {
+              "hash": "b637cfa78bb294b77071083402d83921976d754ea492fc3fdda9541a90d77187",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/b637cfa78bb294b77071083402d83921976d754ea492fc3fdda9541a90d77187",
+              "mime": "image/png",
+              "size": 5756
+            },
+            "selector": "section.entity-component-section:nth-of-type(1) > header.entity-component-heading",
+            "spaceId": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+            "tag": "header",
+            "targetPointPct": {
+              "x": 89.53924571656954,
+              "y": 85.65574529766248
+            },
+            "textExcerpt": "Activity board entry",
+            "viewport": {
+              "height": 818,
+              "width": 1116
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/84018cdf-7610-4e19-92c8-989dfa550481.json"
+}

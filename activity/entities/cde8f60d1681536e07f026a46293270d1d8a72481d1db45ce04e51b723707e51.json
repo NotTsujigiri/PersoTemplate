@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e0e3bd9b-2ee2-421b-b147-9895b7979c3c.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e0e3bd9b-2ee2-421b-b147-9895b7979c3c.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459630,
+        "description": "i dislike how opaque the fact that activity board entry are persisted by the dencentralized graph system. I don't know how it should be materialized however.",
+        "title": "i dislike how opaque the fact that activity board entry are persisted by the dencentralized graph system. I do"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e0e3bd9b-2ee2-421b-b147-9895b7979c3c.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e0e3bd9b-2ee2-421b-b147-9895b7979c3c.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-20T02:35:05.344Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-human-user.json",
+        "updatedAt": "2026-12-20T02:35:05.402Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-human-user.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e0e3bd9b-2ee2-421b-b147-9895b7979c3c.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e0e3bd9b-2ee2-421b-b147-9895b7979c3c.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "medium",
+        "estimatedValue": "medium",
+        "placement": "backlog",
+        "purpose": "development",
+        "stage": "mocking",
+        "urgency": "the-sooner-the-better"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e0e3bd9b-2ee2-421b-b147-9895b7979c3c.json"
+}
