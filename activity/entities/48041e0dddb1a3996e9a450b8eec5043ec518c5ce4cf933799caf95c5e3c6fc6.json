@@ -74,7 +74,8 @@
                       "placement": "blocked",
                       "purpose": "development",
                       "stage": "implementation",
-                      "urgency": "the-sooner-the-better"
+                      "urgency": "the-sooner-the-better",
+                      "estimatedComplexity": "negligible"
                     },
                     "typeId": "planning:task"
                   }
@@ -89,7 +90,8 @@
         },
         "sessionIds": [],
         "stage": "review",
-        "urgency": "asap"
+        "urgency": "asap",
+        "estimatedComplexity": "negligible"
       },
       "typeId": "planning:task"
     }

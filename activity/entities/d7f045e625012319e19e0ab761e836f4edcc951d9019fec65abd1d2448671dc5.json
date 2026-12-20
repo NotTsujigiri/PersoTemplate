@@ -75,7 +75,8 @@
                       "placement": "completed",
                       "purpose": "development",
                       "stage": "implementation",
-                      "urgency": "asap"
+                      "urgency": "asap",
+                      "estimatedComplexity": "negligible"
                     },
                     "typeId": "planning:task"
                   }
@@ -90,7 +91,8 @@
         },
         "sessionIds": [],
         "stage": "review",
-        "urgency": "asap"
+        "urgency": "asap",
+        "estimatedComplexity": "negligible"
       },
       "typeId": "planning:task"
     }
