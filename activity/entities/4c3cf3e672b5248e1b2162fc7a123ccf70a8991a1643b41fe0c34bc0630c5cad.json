@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b5a7128b-772c-44d5-baa6-61d6881d3ae8.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b5a7128b-772c-44d5-baa6-61d6881d3ae8.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459624,
+        "description": "placement of the folding icon button doesn't feel right but i don't know what to replace it with and i think there might be an underlying reflexion to have considering it feel right for repositories's item column.",
+        "title": "placement of the folding icon button doesn't feel right but i don't know what to replace it with and i think t"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b5a7128b-772c-44d5-baa6-61d6881d3ae8.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b5a7128b-772c-44d5-baa6-61d6881d3ae8.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-20T01:50:17.198Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-human-user.json",
+        "updatedAt": "2026-12-20T01:50:17.248Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-human-user.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b5a7128b-772c-44d5-baa6-61d6881d3ae8.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b5a7128b-772c-44d5-baa6-61d6881d3ae8.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "medium",
+        "estimatedValue": "medium",
+        "placement": "backlog",
+        "purpose": "development",
+        "stage": "mocking",
+        "urgency": "whenever"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b5a7128b-772c-44d5-baa6-61d6881d3ae8.json"
+}

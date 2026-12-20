@@ -1,0 +1,56 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9f5fb696-1475-4e69-ba64-d081a7464642.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9f5fb696-1475-4e69-ba64-d081a7464642.json#planning%3Aannotation",
+      "properties": {
+        "comment": "placement of the folding icon button doesn't feel right but i don't know what to replace it with and i think there might be an underlying reflexion to have considering it feel right for repositories's item column.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "ariaLabel": "Expand KO",
+            "bounds": {
+              "height": 22,
+              "width": 24,
+              "x": 293,
+              "y": 109.20000457763672
+            },
+            "crop": {
+              "height": 72,
+              "width": 180,
+              "x": 215,
+              "y": 84
+            },
+            "id": "89637a4e-a9c7-4e56-b5ed-7235800581d4",
+            "kind": "html",
+            "label": "Expand KO",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&area=repositories&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F9384d4bf-0dd3-472f-8f10-e63ca4132fd3.json&entityView=entity",
+            "pointerPct": {
+              "x": 50.11111789279514,
+              "y": 51.666673024495445
+            },
+            "screenshot": {
+              "hash": "3156b4d477cde018b33d251a8a55106464811bdb3454fff4726ab528ee6f9107",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/3156b4d477cde018b33d251a8a55106464811bdb3454fff4726ab528ee6f9107",
+              "mime": "image/png",
+              "size": 5625
+            },
+            "selector": "div.dt-row:nth-of-type(1) > div.dt-band > div.dt-cell.dt-tree-cell:nth-of-type(1) > relational-ui-disclosure-button.dt-expander >>> relational-ui-icon-button >>> button",
+            "spaceId": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 50.83338419596354,
+              "y": 54.54545454545454
+            },
+            "viewport": {
+              "height": 818,
+              "width": 1038
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9f5fb696-1475-4e69-ba64-d081a7464642.json"
+}
