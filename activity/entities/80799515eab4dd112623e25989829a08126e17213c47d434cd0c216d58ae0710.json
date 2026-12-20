@@ -1,0 +1,59 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/73977f27-f0ae-4513-89aa-115f7c36608b.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/73977f27-f0ae-4513-89aa-115f7c36608b.json#planning%3Aannotation",
+      "properties": {
+        "comment": "looking at context info i can see many thing that would be valuable like which commit hash of the deployed broccoli it was taken and there is probably more. It not part of pure html context info but clearly there is a notion of composability and extensibility missing for annotation context.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 73,
+              "width": 443.4624938964844,
+              "x": 763.9375,
+              "y": 494.95001220703125
+            },
+            "classes": [
+              "dom-meta-grid"
+            ],
+            "crop": {
+              "height": 117,
+              "width": 499,
+              "x": 720,
+              "y": 473
+            },
+            "id": "6358e2f2-36f3-4cd9-857d-48bcf33b5bdf",
+            "kind": "html",
+            "label": "Selector div.draft-workspace-title:nth-of-type(1) > span:nth-of-type(1) Range 2 ",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&area=repositories",
+            "pointerPct": {
+              "x": 97.11422356431613,
+              "y": 42.56409213074252
+            },
+            "screenshot": {
+              "hash": "69bc219e983de2fb4aef75e01449e3c1c796bfe6dc9527ab259cc3fae858a45f",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/69bc219e983de2fb4aef75e01449e3c1c796bfe6dc9527ab259cc3fae858a45f",
+              "mime": "image/png",
+              "size": 8587
+            },
+            "selector": "div.dom-meta-grid",
+            "spaceId": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+            "tag": "div",
+            "targetPointPct": {
+              "x": 99.36860087401203,
+              "y": 38.15065148758562
+            },
+            "textExcerpt": "Selector\n                \n                  div.draft-workspace-title:nth-of-type(1) > span:nth-of-type(1)\n                \n              \n          \n                Range\n                \n                  2 siblings → span.count-badge:nth",
+            "viewport": {
+              "height": 818,
+              "width": 1219
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/73977f27-f0ae-4513-89aa-115f7c36608b.json"
+}

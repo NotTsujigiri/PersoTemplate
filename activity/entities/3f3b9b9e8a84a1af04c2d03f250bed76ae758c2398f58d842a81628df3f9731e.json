@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5ca96abf-b31b-413a-9b61-21ce26900897.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5ca96abf-b31b-413a-9b61-21ce26900897.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459634,
+        "description": "looking at context info i can see many thing that would be valuable like which commit hash of the deployed broccoli it was taken and there is probably more. It not part of pure html context info but clearly there is a notion of composability and extensibility missing for annotation context.",
+        "title": "looking at context info i can see many thing that would be valuable like which commit hash of the deployed bro"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5ca96abf-b31b-413a-9b61-21ce26900897.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5ca96abf-b31b-413a-9b61-21ce26900897.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-20T04:04:33.162Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-human-user.json",
+        "updatedAt": "2026-12-20T04:04:33.235Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-human-user.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5ca96abf-b31b-413a-9b61-21ce26900897.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5ca96abf-b31b-413a-9b61-21ce26900897.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "medium",
+        "estimatedValue": "medium",
+        "placement": "backlog",
+        "purpose": "development",
+        "stage": "design",
+        "urgency": "the-sooner-the-better"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5ca96abf-b31b-413a-9b61-21ce26900897.json"
+}
