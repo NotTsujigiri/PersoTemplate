@@ -1,0 +1,59 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/916961d0-5f1c-411a-8081-db8b67e7f630.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/916961d0-5f1c-411a-8081-db8b67e7f630.json#planning%3Aannotation",
+      "properties": {
+        "comment": "there is this weird message at the bottom right for some reason ?",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 34.79999923706055,
+              "width": 386.0874938964844,
+              "x": 621.9125366210938,
+              "y": 783.6000366210938
+            },
+            "classes": [
+              "editor-footer"
+            ],
+            "crop": {
+              "height": 79,
+              "width": 442,
+              "x": 566,
+              "y": 739
+            },
+            "id": "46cc7c30-4015-454e-9779-22cb45911768",
+            "kind": "html",
+            "label": "Cancel Stack",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&area=timeline",
+            "pointerPct": {
+              "x": 80.27149045089791,
+              "y": 94.9367088607595
+            },
+            "screenshot": {
+              "hash": "713ff2cfc102b6c1d841b3910a9cfeb67ca4fe755ce6165bcd18f4a586e5fceb",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/713ff2cfc102b6c1d841b3910a9cfeb67ca4fe755ce6165bcd18f4a586e5fceb",
+              "mime": "image/png",
+              "size": 6093
+            },
+            "selector": "div.editor-footer:nth-of-type(2)",
+            "spaceId": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+            "tag": "div",
+            "targetPointPct": {
+              "x": 77.41443478405209,
+              "y": 87.35621852121065
+            },
+            "textExcerpt": "Cancel\n        \n\n        \n          \n                \n                  Stack",
+            "viewport": {
+              "height": 818,
+              "width": 1008
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/916961d0-5f1c-411a-8081-db8b67e7f630.json"
+}

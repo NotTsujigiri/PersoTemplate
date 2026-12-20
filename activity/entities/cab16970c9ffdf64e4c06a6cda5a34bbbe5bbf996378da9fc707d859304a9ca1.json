@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/72de09c1-3889-478d-a5c9-107e3f669599.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/72de09c1-3889-478d-a5c9-107e3f669599.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459642,
+        "description": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6d395756-ac34-413b-8e50-3bb9b5d12e7d.json\nwould be nice to have a button to reset value to equal weight. would probably put it on the left.\n\ngraph://planning-26535745-4644-4770-af7c-1980c773377b/entries/916961d0-5f1c-411a-8081-db8b67e7f630.json\nthere is this weird message at the bottom right for some reason ?",
+        "title": "UI adjustments (2 items): div, Cancel Stack"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/72de09c1-3889-478d-a5c9-107e3f669599.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/72de09c1-3889-478d-a5c9-107e3f669599.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-20T06:56:19.188Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-human-user.json",
+        "updatedAt": "2026-12-20T06:56:19.232Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-human-user.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/72de09c1-3889-478d-a5c9-107e3f669599.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/72de09c1-3889-478d-a5c9-107e3f669599.json#planning%3Atask",
+      "properties": {
+        "estimatedLeverage": "low",
+        "estimatedValue": "medium",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "the-sooner-the-better"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/72de09c1-3889-478d-a5c9-107e3f669599.json"
+}

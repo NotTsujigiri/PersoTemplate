@@ -1,0 +1,58 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6d395756-ac34-413b-8e50-3bb9b5d12e7d.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6d395756-ac34-413b-8e50-3bb9b5d12e7d.json#planning%3Aannotation",
+      "properties": {
+        "comment": "would be nice to have a button to reset value to equal weight. would probably put it on the left.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 34.79999923706055,
+              "width": 184,
+              "x": 106.80000305175781,
+              "y": 341.6000061035156
+            },
+            "classes": [
+              "activity-weights-actions"
+            ],
+            "crop": {
+              "height": 79,
+              "width": 240,
+              "x": 79,
+              "y": 320
+            },
+            "id": "13346ff7-cc60-4083-8502-fdaf570ac397",
+            "kind": "html",
+            "label": "div",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&uiSource=BtrTemplate%3A%3A.buildspace%2Fgraph%2Fentities%2F7c6fae0fdd3f797af4eb204ff6061670b13c99227a5fcb8b50cd7c905d7fb69f.json&area=timeline",
+            "pointerPct": {
+              "x": 31.666666666666664,
+              "y": 53.16455696202531
+            },
+            "screenshot": {
+              "hash": "02ea23d9a0b6123c3af24ab496e66a8b156c73c5941fc530cb595385d8bc4188",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/02ea23d9a0b6123c3af24ab496e66a8b156c73c5941fc530cb595385d8bc4188",
+              "mime": "image/png",
+              "size": 2230
+            },
+            "selector": "div.activity-weights-actions",
+            "spaceId": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+            "tag": "div",
+            "targetPointPct": {
+              "x": 26.195650515349016,
+              "y": 58.62067340150753
+            },
+            "viewport": {
+              "height": 818,
+              "width": 1219
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6d395756-ac34-413b-8e50-3bb9b5d12e7d.json"
+}
