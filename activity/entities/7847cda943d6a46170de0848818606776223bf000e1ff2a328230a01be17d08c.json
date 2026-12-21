@@ -1,0 +1,91 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c84c65c3-1333-4293-bc9f-a30b57c49532.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c84c65c3-1333-4293-bc9f-a30b57c49532.json#planning%3Aannotation",
+      "properties": {
+        "comment": "Antigravity:\n[2/6 · Pillar B — Clean-Break Retire Duplicate WebUiEditorElement] Right now we carry two disconnected UI editors: UiEditorElement + ComponentAuthoringSession (which discovers real buildspace custom elements via TypeScript AST) and an older WebUiEditorElement in RelationalUi limited to 3 toy wrapper controls (CompositionButton / CompositionInput / CompositionDataList) and raw inline CSS text fields. In Iteration 1 we should remove WebUiEditorElement and CompositionControls completely and consolidate onto one real Lit/WebComponent UI Editor so mocks always compose our genuine production components (DataTable, MultiPaneSplitter, ViewToolbar, EntityEditor, etc.) rather than throwaway mock widgets.\n\nYou (human:user):\nok with that you can queue it or tell me to do so as a reply to this annotation if you can't create task from annotation through the MCP.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "anchor": {
+              "endLine": 64,
+              "kind": "line",
+              "line": 27
+            },
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "excerpt": "WebUiEditorElement duplicate HTML-template composition editor with raw inline CSS inputs",
+            "id": "8455bb15-4efa-4b18-842c-9cef4b669722",
+            "kind": "uri",
+            "label": "Broccoli · WebUiEditor/editor.ts:27-64 (duplicate WebUiEditorElement)",
+            "pageUrl": "repo://Broccoli/Systems/RelationalUi/Impl/WebUiEditor/editor.ts#L27-L64",
+            "selector": "",
+            "tag": "uri",
+            "uri": "repo://Broccoli/Systems/RelationalUi/Impl/WebUiEditor/editor.ts#L27-L64",
+            "viewport": {
+              "height": 880,
+              "width": 1408
+            }
+          },
+          {
+            "anchor": {
+              "endLine": 8,
+              "kind": "line",
+              "line": 1
+            },
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "excerpt": "Hardcoded 3-widget palette: CompositionButton, CompositionInput, CompositionDataList",
+            "id": "6e3683a3-0f81-49f3-9014-43cfcbb745ef",
+            "kind": "uri",
+            "label": "Broccoli · CompositionControls/index.ts:1-8 (3 toy wrapper controls)",
+            "pageUrl": "repo://Broccoli/Systems/RelationalUi/Api/CompositionControls/index.ts#L1-L8",
+            "selector": "",
+            "tag": "uri",
+            "uri": "repo://Broccoli/Systems/RelationalUi/Api/CompositionControls/index.ts#L1-L8",
+            "viewport": {
+              "height": 880,
+              "width": 1408
+            }
+          },
+          {
+            "anchor": {
+              "endLine": 106,
+              "kind": "line",
+              "line": 29
+            },
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "excerpt": "ComponentAuthoringSession AST-discovered catalog of real buildspace custom elements",
+            "id": "d2524790-a04f-4ba2-b4e0-4feff25b6fc0",
+            "kind": "uri",
+            "label": "Broccoli · component-authoring.ts:29-106 (real buildspace catalog authoring)",
+            "pageUrl": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/component-authoring.ts#L29-L106",
+            "selector": "",
+            "tag": "uri",
+            "uri": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/component-authoring.ts#L29-L106",
+            "viewport": {
+              "height": 880,
+              "width": 1408
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c84c65c3-1333-4293-bc9f-a30b57c49532.json"
+}
