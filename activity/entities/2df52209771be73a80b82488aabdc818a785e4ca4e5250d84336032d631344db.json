@@ -1,0 +1,76 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d05d0d58-2a39-442c-b28d-5df1f16d0c20.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d05d0d58-2a39-442c-b28d-5df1f16d0c20.json#planning%3Aannotation",
+      "properties": {
+        "comment": "[Antigravity]: [4/6 · Pillar D — Live Broccoli Theme Token Sync (Dark / Light) Inside Preview] In component-preview.ts:93, the sandboxed preview iframe renders inside a bare body{font:14px system-ui} document without injecting Broccoli's active --relational-ui-* CSS custom properties, icon sprite tokens, or canonical table typography.\n\n[You]: yep, might be an opportunity to do some cleanup for our theme system in relational ui and find some deviance of it and why they were there to possibly identify weakness in our theme system ?\n\n[Antigravity]: Yes — three recurring deviance patterns point to gaps in our theme system: (1) invented non-existent --relational-ui-* variables, (2) raw hardcoded hex/rgba colors, (3) per-surface font-size overrides.\n\n[You]: yep not a bad idea to put a deterministic check to avoid future occurence there. In which contributor do you plan to put it ? Is it a configurable generic or purpose built for broccoli and its template ?\n\n[Antigravity]: Found that @broccoli/relational-ui-contributor already had css-token-ownership (lines 1538-1571 & 2207-2229), which missed consumer packages, .css files, invented --relational-ui-* typos, and raw colors/font-sizes.\n\n[You]: which contributor provide it ? and i like the idea of composing a opt out check for broccoli convention but i wonder if having a dedicated contributor for all the broccoli + template check to impose convention would not be a better idea over spreading them everywhere ? Or maybe we could have in the broccoli .buildspace a folder for this purpose so if other project have the same need they don't need an additional contributor for this explicit purpose.\n\n[Antigravity]: Recommended technology-owned generic check contributor + TheBroccoli/.buildspace/ with propagate: true (matching .buildspace/html-element-replacements.check.ts) and clean-break removing css-token-ownership from relational-ui.\n\n[You]: i am not against a css contributor honestly, clearly its the direction we are going for tech stacks, having a contributor by technology seems like a sane way to approach contribution and maybe its an opportunity to move some things around while we do prep work for the ui editor. Second part is okay for me. .buildspace it is.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "excerpt": "Existing css-token-ownership check blind spots in RelationalUi CheckContributor",
+            "id": "ffb646b1-613d-4776-97d0-3d4831d24f84",
+            "kind": "uri",
+            "label": "Broccoli · RelationalUi/Impl/CheckContributor/index.ts:1538-1571",
+            "pageUrl": "repo://Broccoli/Systems/RelationalUi/Impl/CheckContributor/index.ts#L1538-L1571",
+            "selector": "",
+            "tag": "uri",
+            "uri": "repo://Broccoli/Systems/RelationalUi/Impl/CheckContributor/index.ts#L1538-L1571",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "excerpt": "Existing precedent: generic check configured with propagate: true in TheBroccoli/.buildspace/",
+            "id": "065ffeff-8696-4e3a-a7a4-d7ef3c816db9",
+            "kind": "uri",
+            "label": "Broccoli · .buildspace/html-element-replacements.check.ts:1-13",
+            "pageUrl": "repo://Broccoli/.buildspace/html-element-replacements.check.ts#L1-L13",
+            "selector": "",
+            "tag": "uri",
+            "uri": "repo://Broccoli/.buildspace/html-element-replacements.check.ts#L1-L13",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "excerpt": "discoverCheckConfigFiles glob (.buildspace/*.check.ts -> widen to .buildspace/**/*.check.ts)",
+            "id": "af129389-c6aa-4b8f-930f-1c3db7c4d74d",
+            "kind": "uri",
+            "label": "Broccoli · buildspace-check-config.ts:206-213",
+            "pageUrl": "repo://Broccoli/Systems/SystemEngineering/Impl/buildspace-check-config.ts#L206-L213",
+            "selector": "",
+            "tag": "uri",
+            "uri": "repo://Broccoli/Systems/SystemEngineering/Impl/buildspace-check-config.ts#L206-L213",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d05d0d58-2a39-442c-b28d-5df1f16d0c20.json"
+}

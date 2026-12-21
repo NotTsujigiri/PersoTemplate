@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/67dddf83-000e-4ca4-bbb8-162ee2fd1f80.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/67dddf83-000e-4ca4-bbb8-162ee2fd1f80.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459696,
+        "description": "Decouple UiEditorElement and component-preview.ts from repository-only files by introducing first-class uncommitted Mock buffers (mock://) stored outside Git working trees:\n\n1. Uncommitted UI Mock Store & Canonical mock:// URI Addressing:\n   - Persist mock buffers in Broccoli's working data store (<BROCCOLI_DATA>/ui-mocks/, scoped by buildspace/context, with revisioned metadata, title, Lit/TypeScript source, and timestamps) strictly outside buildspace repository working trees so creating/editing/deleting mocks never dirties git status.\n   - Register canonical mock://<context>/<mockId> URIs in Broccoli's URI resolution & hosted URL routing (uri.resolve / uri.destinations / workbench URL parameters) so mocks open directly in UI Editor from links, annotations (↗), or toolbar selectors.\n   - Extend component-preview.ts and ui-editor-workspace.ts so mock:// buffers compile in memory via esbuild against the active buildspace's workspace package exports (@broccoli/relational-ui-contributor/*, synthetic builders from [3/6], lit, etc.) with full Visual (bounded AST splices + EntityEditor inspection), Code (LspTextEditor), and Preview support, Scenario switcher ([3/6]), and Dark/Light theme toggle ([2/6]).\n\n2. UI Editor Mock Lifecycle & Navigation UX:\n   - Make UI Editor accessible directly for mocks as well as repository components: add operation-bound toolbar controls (using RelationalUi DropdownElement / IconButton / OperationContextMenu / NoticeBar, zero ad-hoc HTML buttons or inline error banners) to:\n     a) Create a New Mock (seeded with a clean, valid Lit + RelationalUi starter composition & synthetic Scenarios),\n     b) Fork any open repository component or existing mock into a new uncommitted mock:// buffer in 1 click,\n     c) Switch between uncommitted mocks and repository components, rename, save/reset edits, or delete a mock.\n   - Verify with unit tests and Playwright browser tests + screenshots (Dark & Light) proving full create → fork → visual/code edit → scenario switch → reload persistence → delete lifecycle while git status --porcelain stays empty.",
+        "title": "[4/6] Uncommitted Mock Buffers (mock://) & UI Editor Mock Lifecycle without dirtying Git working trees"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/67dddf83-000e-4ca4-bbb8-162ee2fd1f80.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/67dddf83-000e-4ca4-bbb8-162ee2fd1f80.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-21T04:55:13.087Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-21T04:55:13.147Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/67dddf83-000e-4ca4-bbb8-162ee2fd1f80.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/67dddf83-000e-4ca4-bbb8-162ee2fd1f80.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "backlog",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "now"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/67dddf83-000e-4ca4-bbb8-162ee2fd1f80.json"
+}

@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/501f27b2-42a6-4078-bed7-6d7c4347ae39.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/501f27b2-42a6-4078-bed7-6d7c4347ae39.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459696,
+        "description": "Enable native Annotations (✎) element picking, right-click Annotate context-menu operations, live numbered pin overlays, and ↗ deep-linking inside UiEditorElement's Visual and Preview canvas:\n\n1. Structural Sandboxed-Frame Annotation Bridge (RelationalUi + SystemEngineering):\n   - Place the reusable cross-frame annotation capture/pin-overlay contract in Systems/RelationalUi (AnnotationCapture / AnnotationCaptureContract) and wire Systems/SystemEngineering/Impl/WebComponents/browser-authoring.ts + Api/Browser/ui-editor.ts to it so Annotations (✎) never stops at the outer <iframe> border.\n   - Support +⌖ Element picking (single element and sibling range) and right-click OperationContextMenu Annotate actions (New, Select range -> new, Add to current, Add range to current) on inner elements inside the Visual and Preview stage using data-preview-<uuid>='element:<offset>' markers, inner selectors/labels/excerpts, iframe-to-host viewport coordinate mapping, and cropped screenshot capture.\n\n2. Rich ui-editor Attachment Context & Agent MCP Compatibility:\n   - Record paired html + structural ui (surface: 'ui-editor') attachment metadata capturing targetUri (repo:// component or mock:// buffer URI), viewer ('visual' | 'preview'), scenarioId, theme ('dark' | 'light'), elementId ('element:<offset>'), and inner selector — allowing both human UI picks and agent annotation_drafts MCP calls to pin exact elements inside any mock or component scenario.\n\n3. Live Pin Badges & ↗ Deep-Link Restoration:\n   - Render numbered Annotations (✎) pin badges aligned to inner target elements inside the Visual / Preview stage (tracking scroll, resize, splitter drag, and active target + scenario filtering).\n   - Wire ↗ navigation (and hold-left-click + wheel cycling across multiple attachments) so jumping to a ui-editor attachment opens UiEditorElement on that exact repo:// component or mock:// buffer, activates the recorded Scenario (and preview theme), and highlights/scrolls to the pinned inner element.\n   - Verify end-to-end with deterministic Playwright browser tests and inspected screenshots.",
+        "title": "[6/6] Native Annotations (✎) Pinning, Right-Click Annotate & ↗ Deep-Linking Inside UI Editor Canvas"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/501f27b2-42a6-4078-bed7-6d7c4347ae39.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/501f27b2-42a6-4078-bed7-6d7c4347ae39.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-21T04:55:13.089Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-21T04:55:13.148Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/501f27b2-42a6-4078-bed7-6d7c4347ae39.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/501f27b2-42a6-4078-bed7-6d7c4347ae39.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "backlog",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "now"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/501f27b2-42a6-4078-bed7-6d7c4347ae39.json"
+}

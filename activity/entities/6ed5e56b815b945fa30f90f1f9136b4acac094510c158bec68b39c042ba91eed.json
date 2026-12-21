@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cfd32cb1-394a-48ec-afbf-94fc110bb59b.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cfd32cb1-394a-48ec-afbf-94fc110bb59b.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459696,
+        "description": "Establish pure deterministic, composable synthetic data builders at owning contract/UI layers (shared between automated tests and UI Editor) and wire a toolbar Scenario switcher in UiEditorElement supporting structured data:\n\n1. Typed UI Scenario & Composable Synthetic Builder Contract:\n   - Define a clean browser-safe UiScenario<TElement> contract ({ id, label, description?, props?: Partial<TElement>, configure?: (element: TElement) => void }) and composable preset builder conventions (empty, nominal, crowded, edgeCase + typed partial overrides; 100% pure synthetic data, zero live-store snapshot recording).\n   - Provide composable typed synthetic builders at the owning packages (@broccoli/relational-ui-contributor for core UI components including DataTableElement, BushElement, EntityEditorElement, MultiPaneSplitterElement, ViewToolbarElement, ActorAvatarElement, AttentionPillElement, DropdownElement, NoticeBarElement; plus domain synthetic entity/activity/check builders at their owning contracts) so higher-level screen compositions combine lower-level builders in a few lines.\n   - Migrate representative unit and Playwright component tests to consume these shared synthetic builders directly instead of duplicating ad-hoc inline fixtures.\n\n2. UI Editor Scenario Switcher & Structured Input Support:\n   - Remove the string | number | boolean scalar-only drop in Systems/SystemEngineering/Api/Browser/ui-editor.ts:230-240 and support structured scenario application inside Systems/SystemEngineering/Impl/component-preview.ts / browser-runtime.ts / browser-authoring.ts (applying scenario props and configure(element) inside the sandboxed preview iframe while keeping scalar & structured property inspection/overrides working in component-authoring.ts).\n   - Discover exported component/mock scenarios (and default presets for core RelationalUi components) and expose a Scenario dropdown (<relational-ui-dropdown>) in UiEditorElement's ViewToolbarElement across Visual and Preview modes.\n   - Verify with unit tests and Playwright browser tests + inspected screenshots rendering populated DataTableElement and BushElement scenarios (Empty, Nominal, Crowded) inside UiEditorElement.",
+        "title": "[3/6] Composable Synthetic Data Builders at owning contract layers & UI Editor Scenario Switcher"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cfd32cb1-394a-48ec-afbf-94fc110bb59b.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cfd32cb1-394a-48ec-afbf-94fc110bb59b.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-21T04:55:13.086Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-21T04:55:13.146Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cfd32cb1-394a-48ec-afbf-94fc110bb59b.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cfd32cb1-394a-48ec-afbf-94fc110bb59b.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "backlog",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "now"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cfd32cb1-394a-48ec-afbf-94fc110bb59b.json"
+}

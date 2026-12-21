@@ -1,0 +1,94 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d0deb16a-9494-4440-a4e7-6d9ac2776d43.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d0deb16a-9494-4440-a4e7-6d9ac2776d43.json#planning%3Aannotation",
+      "properties": {
+        "comment": "[Antigravity]: [1/6 · Pillar A — First-Class Mocks Target Without Editing Production Source] UI editor currently only mounts on repository files (repository-composition.ts:101-106), even though component-preview.ts:44-48 already compiles an in-memory request.source string via esbuild.\n\n[You]: If i try to reframe with my own words: Ui editor work directly on a file instead of working on something in RAM which mean: 1. We can only use it on files. 2. Those files need to be commited and build to be editable by the ui editor ?\n\n[Antigravity]: Confirmed nuances: Repositories only mounts UI editor on repo files (dirtying git status if used for mocks), while edits already bundle in RAM via esbuild (only sibling cross-package imports use built dist/). Decoupling the buffer lets uncommitted Mock drafts reuse the exact same RAM esbuild pipeline without polluting repo working trees, while laying clean prerequisites for future live-app Lit hot-patching.\n\n[You]: ok good to know we are in the adequate direction for long term goals. Ok for me for this one.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 600,
+              "width": 900,
+              "x": 0,
+              "y": 0
+            },
+            "id": "4571e933-0903-496f-b02d-dc96048231f3",
+            "kind": "html",
+            "label": "Open live UI editor (Visual) on ActorAvatarElement",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&file=Broccoli%3A%3ASystems%2FRelationalUi%2FApi%2FActorAvatar%2Factor-avatar.ts&viewer=visual",
+            "selector": "broccoli-ui-editor",
+            "tag": "broccoli-ui-editor",
+            "viewport": {
+              "height": 818,
+              "width": 1122
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "excerpt": "UiEditorElement Visual / Code / Preview shell and iframe preview stage",
+            "id": "508509f1-5d35-4ff6-bcda-5ae9341320fe",
+            "kind": "uri",
+            "label": "Broccoli · ui-editor.ts:47-98",
+            "pageUrl": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/ui-editor.ts#L47-L98",
+            "selector": "",
+            "tag": "uri",
+            "uri": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/ui-editor.ts#L47-L98",
+            "viewport": {
+              "height": 818,
+              "width": 1122
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "excerpt": "uiComponentFor gates UI editor strictly to existing production component files in Repositories",
+            "id": "c0ca4129-36ef-4e0e-a79f-2a3938db49ea",
+            "kind": "uri",
+            "label": "Broccoli · repository-composition.ts:101-106",
+            "pageUrl": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/repository-composition.ts#L101-L106",
+            "selector": "",
+            "tag": "uri",
+            "uri": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/repository-composition.ts#L101-L106",
+            "viewport": {
+              "height": 818,
+              "width": 1122
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "excerpt": "onLoad feeds in-memory request.source straight to esbuild without writing to disk",
+            "id": "2bddeaf8-0f35-46c3-8b44-479eb87a651f",
+            "kind": "uri",
+            "label": "Broccoli · component-preview.ts:44-48",
+            "pageUrl": "repo://Broccoli/Systems/SystemEngineering/Impl/component-preview.ts#L44-L48",
+            "selector": "",
+            "tag": "uri",
+            "uri": "repo://Broccoli/Systems/SystemEngineering/Impl/component-preview.ts#L44-L48",
+            "viewport": {
+              "height": 818,
+              "width": 1122
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d0deb16a-9494-4440-a4e7-6d9ac2776d43.json"
+}

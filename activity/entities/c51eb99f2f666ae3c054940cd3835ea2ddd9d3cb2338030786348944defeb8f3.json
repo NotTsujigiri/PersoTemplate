@@ -1,0 +1,56 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/12c6a102-5104-4391-8189-525d5c4371b0.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/12c6a102-5104-4391-8189-525d5c4371b0.json#planning%3Aannotation",
+      "properties": {
+        "comment": "[Antigravity]: [5/6 · Pillar E — Native Annotations (✎) Pins & ↗ Deep-Links Inside the UI Editor Canvas] Because the preview runs in an opaque iframe, right-clicking or picking +⌖ Element with Annotations (✎) currently stops at the outer iframe border instead of pinning inner elements inside the mock. Bridge Annotations (✎) across browser-authoring.ts's postMessage channel so inner buttons/columns/headers/panes can be pinned and ↗ restores the exact component/mock, active Scenario, and highlighted inner element.\n\n[You]: Did not understood every details but clearly being able to comment the component / component composition with the annotation system would be highly valuable aswell if i understood the overall subject of your annotation ?\n\n[Antigravity]: Yes — when a component or mock is open on the UI Editor canvas (Visual or Preview), you or an agent can place numbered Annotations (✎) pins and right-click → Annotate on individual buttons, columns, headers, or panes inside that component/mock, and clicking ↗ opens UI Editor to that exact component/mock, selects the active synthetic data scenario, and highlights that inner element.\n\n[You]: good ok for me.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "excerpt": "In-iframe data-preview-<uuid>='element:<offset>' hit-testing and top-layer selection boxes",
+            "id": "cb71df93-413d-4e12-9340-6d90110fbc24",
+            "kind": "uri",
+            "label": "Broccoli · browser-authoring.ts:40-67",
+            "pageUrl": "repo://Broccoli/Systems/SystemEngineering/Impl/WebComponents/browser-authoring.ts#L40-L67",
+            "selector": "",
+            "tag": "uri",
+            "uri": "repo://Broccoli/Systems/SystemEngineering/Impl/WebComponents/browser-authoring.ts#L40-L67",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "excerpt": "AnnotationUiAttachment structural surface anchor contract",
+            "id": "d4fc9a8a-995a-4bc9-b377-8e22508bfbb6",
+            "kind": "uri",
+            "label": "Broccoli · annotation-drafts.ts:113-130",
+            "pageUrl": "repo://Broccoli/Systems/RelationalEngineApplication/Api/Contracts/annotation-drafts.ts#L113-L130",
+            "selector": "",
+            "tag": "uri",
+            "uri": "repo://Broccoli/Systems/RelationalEngineApplication/Api/Contracts/annotation-drafts.ts#L113-L130",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/12c6a102-5104-4391-8189-525d5c4371b0.json"
+}

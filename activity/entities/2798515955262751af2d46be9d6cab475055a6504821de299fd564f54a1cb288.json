@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f2c521f1-af76-4d8a-b775-5436d2a1297d.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f2c521f1-af76-4d8a-b775-5436d2a1297d.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459696,
+        "description": "Expose a hybrid structured ui_editor engine operation and Broccoli MCP tool over canonical Lit/TypeScript components and mock:// buffers (following the unified { request: { command, ... } } MCP input contract with actionable argument & compiler diagnostics):\n\n1. command: 'catalog' (Structured Component, Builder & Mock Discovery):\n   - Return structured inventory of reusable custom elements across @broccoli/relational-ui-contributor and the active buildspace (tag name, package export specifier, typed properties/attributes, events, JSDoc description), available composable synthetic data builders/presets ([3/6]), and existing uncommitted mock:// buffers ([4/6]).\n\n2. command: 'inspect' (Structured Composition Tree, Static Diagnostics & Visual Evidence):\n   - Given a mock://... or repo://... component URI, return:\n     a) Parsed Lit composition tree (templates, element:<offset> markers, custom/HTML tags, attributes, .prop bindings, text content),\n     b) Available synthetic scenarios,\n     c) Immediate static verification diagnostics (TypeScript typecheck + esbuild bundle check + css-design-tokens [1/6] + web-components + lit check rules),\n     d) Optional deterministic headless Playwright rendered screenshots (base64/evidence + dimensions) across requested scenarioIds and themes ('dark' | 'light'), plus the hosted browser deep-link URL.\n\n3. command: 'mutate' (Typed Structural Edits & Validated Lit Mock Authoring):\n   - Support atomic mutations on mock:// buffers (and explicit opt-in edits on repo:// component buffers when requested):\n     a) create-mock / fork-mock / delete-mock / rename-mock,\n     b) apply-edits: typed structural CompositionEdit operations (insert, move, remove, attribute, remove-attribute, text, property binding & scenario additions/updates extending Systems/WebComponents/Api/Contract/authoring.ts via bounded lit-authoring.ts AST splices),\n     c) update-source: full Lit/TypeScript module update for rich compositions.\n   - Validate every write through TypeScript + esbuild (and surface any css-design-tokens / web-components diagnostics in the response), rejecting uncompilable writes atomically with exact line/column diagnostics, and broadcast reactive store updates so any open UiEditorElement in the browser refreshes live.",
+        "title": "[5/6] Hybrid Structured ui_editor MCP Tool (catalog, inspect, mutate) over canonical Lit/TypeScript"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f2c521f1-af76-4d8a-b775-5436d2a1297d.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f2c521f1-af76-4d8a-b775-5436d2a1297d.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-21T04:55:13.088Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-21T04:55:13.147Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f2c521f1-af76-4d8a-b775-5436d2a1297d.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f2c521f1-af76-4d8a-b775-5436d2a1297d.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "backlog",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "now"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f2c521f1-af76-4d8a-b775-5436d2a1297d.json"
+}

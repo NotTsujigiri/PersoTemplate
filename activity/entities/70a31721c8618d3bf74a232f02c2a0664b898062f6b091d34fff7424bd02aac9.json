@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/69cb330f-4596-4e34-a72d-ef6467fbfe20.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/69cb330f-4596-4e34-a72d-ef6467fbfe20.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459696,
+        "description": "Bring Broccoli's online UI Editor + Mock prototyping workflow online so humans and agents can author, inspect, theme-check, and annotate real Lit + RelationalUi mocks in-app without escaping to standalone HTML files or polluting repository Git working trees.\n\nExecution DAG across 6 granular child tasks (with duplicate WebUiEditorElement cleanup b99a542f and MCP schema unification 4beff12b already queued separately):\n- [1/6] Extract Systems/Css (@broccoli/css-contributor) owning CSS file-type metadata + configurable generic css-design-tokens check contributor, clean-break remove css-token-ownership from Systems/RelationalUi, widen .buildspace/**/*.check.ts discovery, and configure TheBroccoli/.buildspace/css-design-tokens.check.ts (propagate: true).\n- [3/6] Composable typed synthetic data builders (empty, nominal, crowded, edgeCase + partial overrides) at owning contract layers shared across unit/Playwright tests and UI Editor + toolbar Scenario switcher in UiEditorElement (Visual & Preview) supporting structured objects/arrays (runs in parallel with [1/6]).\n- [2/6] RelationalUi Theme Audit across TheBroccoli + BtrTemplate + PersoTemplate (adding missing semantic tokens at Api/Theme and eliminating all invented --relational-ui-* tokens, raw hex/rgb colors, and rogue font-size overrides until css-design-tokens passes cleanly) + live Dark/Light --relational-ui-* theme sync and 1-click theme toggle in UiEditorElement / component-preview.ts (depends on [1/6] and [3/6] to avoid ui-editor.ts races and validate [3/6] styles).\n- [4/6] Uncommitted Mock buffers (mock://) stored in <BROCCOLI_DATA>/ui-mocks/ decoupled from buildspace repository files + full UI Editor Mock lifecycle (New, Fork, Switch, Save, Reset, Delete) with zero Git working-tree pollution (depends on [2/6] and [3/6]).\n- [5/6] Hybrid structured ui_editor engine operation & Broccoli MCP tool (catalog, inspect, mutate) over canonical Lit/TypeScript validated by TypeScript + esbuild + css-design-tokens/web-components/lit diagnostics and deterministic Playwright scenario screenshots (depends on [4/6]; runs in parallel with [6/6]).\n- [6/6] Native Annotations (✎) pinning, right-click Annotate, live pin badges, and ↗ deep-linking (targetUri + scenario + theme + element:<offset>) inside UiEditorElement's Visual & Preview canvas (depends on [4/6]; runs in parallel with [5/6]).",
+        "title": "UI Editor & Online Mock Prototyping Workflow — Iteration 1"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/69cb330f-4596-4e34-a72d-ef6467fbfe20.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/69cb330f-4596-4e34-a72d-ef6467fbfe20.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-21T04:55:13.083Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-21T04:55:13.145Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/69cb330f-4596-4e34-a72d-ef6467fbfe20.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/69cb330f-4596-4e34-a72d-ef6467fbfe20.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "backlog",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "now"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/69cb330f-4596-4e34-a72d-ef6467fbfe20.json"
+}

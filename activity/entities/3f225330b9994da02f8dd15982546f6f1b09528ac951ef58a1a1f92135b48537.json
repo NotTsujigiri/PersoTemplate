@@ -1,0 +1,94 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b3647cf8-f51d-4fab-9364-57dee511aaa0.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b3647cf8-f51d-4fab-9364-57dee511aaa0.json#planning%3Aannotation",
+      "properties": {
+        "comment": "[Theme Audit & Preview Theme Sync — Thread #3]: Pair live Dark / Light --relational-ui-* theme sync inside UiEditorElement's sandboxed preview iframe (component-preview.ts:88-95) with a full RelationalUi Theme Audit across Broccoli and templates, adding missing semantic tokens to Api/Theme and eliminating every deviance uncovered by css-design-tokens.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "excerpt": "Preview HTML boots with bare body{font:14px system-ui} and zero --relational-ui-* theme tokens",
+            "id": "dc965313-8673-4d8f-badd-730572c97faf",
+            "kind": "uri",
+            "label": "Broccoli · component-preview.ts:88-95 (bare preview HTML)",
+            "pageUrl": "repo://Broccoli/Systems/SystemEngineering/Impl/component-preview.ts#L88-L95",
+            "selector": "",
+            "tag": "uri",
+            "uri": "repo://Broccoli/Systems/SystemEngineering/Impl/component-preview.ts#L88-L95",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "excerpt": "Canonical RelationalUi theme tokens contract",
+            "id": "ddc981aa-92ed-427e-9690-b7798b36b632",
+            "kind": "uri",
+            "label": "Broccoli · RelationalUi/Api/Theme/tokens.ts:1-60",
+            "pageUrl": "repo://Broccoli/Systems/RelationalUi/Api/Theme/tokens.ts#L1-L60",
+            "selector": "",
+            "tag": "uri",
+            "uri": "repo://Broccoli/Systems/RelationalUi/Api/Theme/tokens.ts#L1-L60",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "excerpt": "Example deviance: hardcoded hex colors #4ea1ff / #ffbd59 in preview authoring overlay",
+            "id": "1365ba50-5060-41ee-9e03-7512393e7cec",
+            "kind": "uri",
+            "label": "Broccoli · browser-authoring.ts:49-53",
+            "pageUrl": "repo://Broccoli/Systems/SystemEngineering/Impl/WebComponents/browser-authoring.ts#L49-L53",
+            "selector": "",
+            "tag": "uri",
+            "uri": "repo://Broccoli/Systems/SystemEngineering/Impl/WebComponents/browser-authoring.ts#L49-L53",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "bounds": {
+              "height": 600,
+              "width": 900,
+              "x": 0,
+              "y": 0
+            },
+            "id": "35127e22-dc8b-40c5-9329-ee119b6143da",
+            "kind": "html",
+            "label": "Open live UI editor (Visual) on UiEditorElement",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&file=Broccoli%3A%3ASystems%2FSystemEngineering%2FApi%2FBrowser%2Fui-editor.ts&viewer=visual",
+            "selector": "broccoli-ui-editor",
+            "tag": "broccoli-ui-editor",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b3647cf8-f51d-4fab-9364-57dee511aaa0.json"
+}

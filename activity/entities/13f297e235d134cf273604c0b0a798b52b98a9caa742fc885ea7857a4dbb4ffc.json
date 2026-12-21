@@ -1,0 +1,76 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c31d7ee7-d1ab-4300-835b-35e03c5e761f.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c31d7ee7-d1ab-4300-835b-35e03c5e761f.json#planning%3Aannotation",
+      "properties": {
+        "comment": "[Antigravity]: [3/6 · Pillar C — Named Data Scenarios] ui-editor.ts:235 drops every non-scalar input (string | number | boolean only), causing complex views (DataTableElement, EntityEditorElement, MultiPaneSplitter, Bush) to render as empty shells.\n\n[You]: Two reflection i had on the subject. Recording scenario could be interesting but i think the difficulty we might have is that we might not want to record real scenario at all and work with pure synthetic data. Agent can generate some but thinking about it instead of generating some for the ui editor only, I wonder if we could leverage synthetic data from test and make them composable as well so we don't have to create synthetic data each time we have a different composition ?\n\n[Antigravity]: 100% agree — pure deterministic composable synthetic data builders at the owning contract layer, shared 4 ways (unit tests, Playwright specs, single-component UI Editor scenarios, and multi-component screen mocks), scheduled right before Mock buffers so composed mocks can immediately feed structured data into DataTable / EntityEditor / Bush.\n\n[You]: ok rational hold up from my opinion. Good for me.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "excerpt": "Scalar-only property guard dropping arrays, records, entities, and callbacks",
+            "id": "6eab23df-d920-43d2-a310-a3c4314ac829",
+            "kind": "uri",
+            "label": "Broccoli · ui-editor.ts:230-240 (scalar-only guard)",
+            "pageUrl": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/ui-editor.ts#L230-L240",
+            "selector": "",
+            "tag": "uri",
+            "uri": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/ui-editor.ts#L230-L240",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "excerpt": "Authoring inspector skips structured json fields on components",
+            "id": "53bb01c0-289f-4336-924c-cf1f3c4f6d31",
+            "kind": "uri",
+            "label": "Broccoli · component-authoring.ts:209-212",
+            "pageUrl": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/component-authoring.ts#L209-L212",
+            "selector": "",
+            "tag": "uri",
+            "uri": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/component-authoring.ts#L209-L212",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "excerpt": "Existing test fixture helpers that can evolve into shared composable synthetic builders",
+            "id": "7627f375-0280-40c9-a91f-c3b53360e809",
+            "kind": "uri",
+            "label": "Broccoli · fixture-values.test-support.ts:1-47",
+            "pageUrl": "repo://Broccoli/Systems/ApplicationTests/fixture-values.test-support.ts#L1-L47",
+            "selector": "",
+            "tag": "uri",
+            "uri": "repo://Broccoli/Systems/ApplicationTests/fixture-values.test-support.ts#L1-L47",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c31d7ee7-d1ab-4300-835b-35e03c5e761f.json"
+}

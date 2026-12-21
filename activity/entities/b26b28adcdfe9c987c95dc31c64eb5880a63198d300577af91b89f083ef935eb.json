@@ -1,0 +1,56 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a62fb3d3-d690-411a-a7d4-fd1fd2e725fe.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a62fb3d3-d690-411a-a7d4-fd1fd2e725fe.json#planning%3Aannotation",
+      "properties": {
+        "comment": "[Antigravity]: [6/6 · Hybrid Structured MCP Schema Over Canonical Lit/TypeScript] Canonical storage stays real Lit/TypeScript (never a separate JSON UI DSL like the retired WebUiEditorElement, and never blind raw-code-only strings), wrapped by a structured MCP tool:\n1. catalog: structured discovery of reusable RelationalUi / template components + composable synthetic data builders.\n2. inspect: parsed Lit composition tree (templates, element IDs, tags, props), scenarios, TypeScript + theme/check diagnostics, and rendered scenario screenshots.\n3. mutate: typed structural CompositionEdit operations (insert, move, remove, attribute, property/scenario edits extending authoring.ts:49-68) AND full Lit mock module create/fork/update/delete validated immediately by TypeScript + esbuild.\n\n[You]: ok i don't think i have much value there yet and at my current understanding your proposal seems convincing. Following your call on this one.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "excerpt": "Bounded Lit AST splices that edit markup without regenerating surrounding TypeScript",
+            "id": "333f8234-8123-4d22-8068-ec663e9d0525",
+            "kind": "uri",
+            "label": "Broccoli · lit-authoring.ts:85-123",
+            "pageUrl": "repo://Broccoli/Systems/SystemEngineering/Impl/WebComponents/lit-authoring.ts#L85-L123",
+            "selector": "",
+            "tag": "uri",
+            "uri": "repo://Broccoli/Systems/SystemEngineering/Impl/WebComponents/lit-authoring.ts#L85-L123",
+            "viewport": {
+              "height": 880,
+              "width": 1408
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "excerpt": "Existing typed CompositionEdit union (insert, attribute, remove-attribute, text, remove, move) over Lit AST",
+            "id": "79e86706-3306-41e7-9e75-616f4d213549",
+            "kind": "uri",
+            "label": "Broccoli · WebComponents/Api/Contract/authoring.ts:49-68",
+            "pageUrl": "repo://Broccoli/Systems/WebComponents/Api/Contract/authoring.ts#L49-L68",
+            "selector": "",
+            "tag": "uri",
+            "uri": "repo://Broccoli/Systems/WebComponents/Api/Contract/authoring.ts#L49-L68",
+            "viewport": {
+              "height": 880,
+              "width": 1408
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a62fb3d3-d690-411a-a7d4-fd1fd2e725fe.json"
+}

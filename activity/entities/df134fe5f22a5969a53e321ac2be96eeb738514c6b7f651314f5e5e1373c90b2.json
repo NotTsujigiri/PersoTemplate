@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b5285356-e2f1-4cc3-8844-ef6e4f4b584a.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b5285356-e2f1-4cc3-8844-ef6e4f4b584a.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459696,
+        "description": "Audit and clean up theme deviances across Broccoli + templates using [1/6]'s css-design-tokens check, and sync canonical Dark / Light RelationalUi theme tokens into the UI Editor preview stage:\n\n1. RelationalUi Theme Audit & Deviance Cleanup (TheBroccoli, BtrTemplate, PersoTemplate):\n   - Run css-design-tokens (forbidRawColors + forbidRawTypography + --relational-ui-* token ownership) across TheBroccoli, BtrTemplate, and PersoTemplate.\n   - Where consumers invented missing variables (e.g. --relational-ui-accent-text, --relational-ui-canvas) or resorted to raw hex/rgba literals (e.g. #4ea1ff / #ffbd59 selection/hover overlays in Systems/SystemEngineering/Impl/WebComponents/browser-authoring.ts, chart/graph accents, editor surfaces), add well-named semantic tokens once in Systems/RelationalUi/Api/Theme/{palettes,tokens,index}.ts for both Dark and Light themes.\n   - Replace every invented --relational-ui-* variable, raw color literal, and rogue per-surface font-size override across all UI packages and templates with canonical Api/Theme tokens so css-design-tokens passes 100% green across TheBroccoli, BtrTemplate, and PersoTemplate without weakening any rule.\n\n2. Live Dark / Light Theme Sync & Toolbar Toggle in UI Editor Preview:\n   - Replace the bare body{font:14px system-ui} document in Systems/SystemEngineering/Impl/component-preview.ts:88-95 with canonical --relational-ui-* theme CSS custom properties, typography defaults, color-scheme, and icon sprite availability on #component-preview-root inside the connect-src 'none' preview iframe.\n   - Sync the preview theme reactively with the host application's active Dark / Light theme by default, AND add an operation-bound 1-click Dark / Light preview theme toggle in UiEditorElement's ViewToolbarElement (active in Visual and Preview modes) that updates the preview stage instantaneously via postMessage without requiring a full esbuild re-bundle.\n   - Verify with unit tests and recorded Playwright screenshots in both Dark and Light modes (visually inspecting contrast, borders, typography, and icons).",
+        "title": "[2/6] RelationalUi Theme Audit, deviance cleanup across Broccoli + templates & UI Editor Dark/Light preview theme sync"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b5285356-e2f1-4cc3-8844-ef6e4f4b584a.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b5285356-e2f1-4cc3-8844-ef6e4f4b584a.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-21T04:55:13.085Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-21T04:55:13.146Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b5285356-e2f1-4cc3-8844-ef6e4f4b584a.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b5285356-e2f1-4cc3-8844-ef6e4f4b584a.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "backlog",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "now"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b5285356-e2f1-4cc3-8844-ef6e4f4b584a.json"
+}

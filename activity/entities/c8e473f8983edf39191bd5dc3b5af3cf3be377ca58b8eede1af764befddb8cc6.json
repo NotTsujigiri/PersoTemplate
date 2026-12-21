@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b209b00c-e243-479e-ae7d-40d7ec13852e.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b209b00c-e243-479e-ae7d-40d7ec13852e.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459696,
+        "description": "Create the standalone technology package Systems/Css (@broccoli/css-contributor) and move CSS ownership and generic design-token verification there:\n\n1. Extract CSS technology contributor to Systems/Css (@broccoli/css-contributor):\n   - Declare Systems/Css in root package.json#workspaces, TSConfig project references, and TheBroccoli/.buildspace/restricted-host-capabilities.check.ts (Api/ browser-safe, Impl/ Node check worker).\n   - Move createCssContributor (id: 'css', CSS_EXTENSIONS = ['.css']) out of Systems/RelationalUi/Api/CssContributor/index.ts into Systems/Css (passing or owning the CSS file-type glyph cleanly without reverse dependency on RelationalUi). Update all imports across application.ts, Systems/DefaultTemplate, BtrTemplate, PersoTemplate, and tests, and delete Systems/RelationalUi/Api/CssContributor + its export in Systems/RelationalUi/package.json (clean break, zero re-exports).\n\n2. Implement configurable generic 'css' check contributor (contributorId: 'css', checkId: 'css-design-tokens'):\n   - Export typed rule helper cssDesignTokens(options) for *.check.ts files supporting propagate: boolean, target?: CheckTargetMatcher, tokenPrefixes?: readonly string[], tokenSources?: readonly string[] (extracting declared --* custom properties and @cssToken tags from specified theme source files), declaredTokens?: readonly string[], tokenOwnerPaths?: readonly string[] (files allowed to declare/bind raw palette tokens), forbidRawColors?: boolean, forbidRawTypography?: boolean, and scoped documented exceptions.\n   - Scan production .css stylesheets, .html <style> / style='...', and .ts Lit css`...` tagged templates / CSS stylesheet strings / html`... style='...'` for:\n     a) Undeclared var(--<prefix>*) references not present in tokenSources ∪ declaredTokens (catching invented/typo tokens like --relational-ui-accent-text or --relational-ui-canvas), plus direct var(--*) bypassing Api/Theme inside token-owner packages when configured.\n     b) Hardcoded color literals (#hex, rgb/rgba, hsl/hsla, oklch, raw color-mix literals, named CSS colors outside transparent / currentColor / inherit / initial / unset / none) outside tokenOwnerPaths when forbidRawColors is enabled.\n     c) Hardcoded font-size declarations (px, rem, em, pt, keywords) not referencing a declared typography token var(--*) or inherit / 100% outside tokenOwnerPaths when forbidRawTypography is enabled.\n   - Run via check worker client with content/config fingerprinting and deterministic unit tests.\n\n3. Clean-break remove css-token-ownership & wire .buildspace convention propagation:\n   - Remove css-token-ownership and unboundCssTokenReferences from Systems/RelationalUi/Api/check-contributor.ts, Systems/RelationalUi/Impl/CheckContributor/index.ts, and its old tests.\n   - Widen .buildspace/*.check.ts discovery globs to .buildspace/**/*.check.ts in Systems/SystemEngineering/Impl/buildspace-check-config.ts, Systems/WebComponents/Impl/check-rules-loader.ts, and shared rule loading so .buildspace convention subfolders work cleanly; add ../Systems/Css to TheBroccoli/.buildspace/tsconfig.json.\n   - Author TheBroccoli/.buildspace/css-design-tokens.check.ts (with propagate: true) configuring tokenPrefixes: ['--relational-ui-'] and tokenSources pointing to Systems/RelationalUi/Api/Theme/{tokens,palettes}.ts across Broccoli and downstream templates.",
+        "title": "[1/6] Extract Systems/Css (@broccoli/css-contributor), generic css-design-tokens check & .buildspace propagation"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b209b00c-e243-479e-ae7d-40d7ec13852e.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b209b00c-e243-479e-ae7d-40d7ec13852e.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-21T04:55:13.084Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-21T04:55:13.145Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b209b00c-e243-479e-ae7d-40d7ec13852e.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b209b00c-e243-479e-ae7d-40d7ec13852e.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "backlog",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "now"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b209b00c-e243-479e-ae7d-40d7ec13852e.json"
+}

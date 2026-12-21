@@ -1,0 +1,34 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cd8dc08f-3421-46bf-ac2b-2b3a2a41721c.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cd8dc08f-3421-46bf-ac2b-2b3a2a41721c.json#planning%3Aannotation",
+      "properties": {
+        "comment": "[You]: overall plan for a first iteration seems solid, clearly doing some fundation work before and cleanup before trying to build on shacky ground.\n\n[Antigravity]: Awesome. With #2 (WebUiEditorElement retirement) and the MCP schema cleanup already queued and sent to the Reviewer, here is the clean 4-step sequence for the rest of Iteration 1 whenever you want me to queue them:\n1. RelationalUi Theme Audit, Check & UI Editor Theme Sync (#4)\n2. Composable Synthetic Data Builders Shared Across Tests & UI Editor (#3)\n3. In-RAM / Uncommitted Mock Buffers & Structured ui_editor MCP Tool (#1, #6)\n4. In-Canvas Annotations (✎) Pinning & ↗ Scenario/Element Deep-Linking (#5)\n\n[You]: another round with my answer and i think we will be able to converge on an updated plan.\n\n[Antigravity]: Here is the converged Iteration 1 Plan (with WebUiEditorElement removal b99a542f and MCP schema unification 4beff12b already queued):\n1. Step 1 — Theme System Audit, CSS Contributor & .buildspace Check, and Preview Theme Sync (#3)\n2. Step 2 — Composable Synthetic Data Builders Shared by Tests & UI Editor Scenario Switcher (#2)\n3. Step 3 — Uncommitted Mock Buffers & Structured ui_editor MCP Tool (#1, #5)\n4. Step 4 — In-Canvas Annotations (✎) Pinning & ↗ Deep-Linking (#4)\n\n[You]: will tell you when everything is ok in this annotation. You don't need to update the plan each time until then.\n\n[You]: you can put your plan here if you feel like i have any valuable input to give but honestly i think we are pretty square and you are able better than i would of doing a parent task + child task to plan the whole thing.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 144,
+              "width": 448.66668701171875,
+              "x": 959.3333129882812,
+              "y": 98.73333740234375
+            },
+            "id": "c23355e4-51b2-433f-8f47-045111c4aa25",
+            "kind": "html",
+            "label": "Annotations (#1–#6) — UI Editor & Online Mock Prototyping Workflow Iteration 1",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&file=Broccoli%3A%3ASystems%2FSystemEngineering%2FApi%2FBrowser%2Frepository-composition.ts&viewer=code&line=101#L101-L106",
+            "selector": "div.draft-stack-table-pane:nth-of-type(1) > relational-ui-data-table.dt-table > relational-ui-virtual-list > div.dt-row:nth-of-type(1)",
+            "tag": "div",
+            "viewport": {
+              "height": 880,
+              "width": 1408
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cd8dc08f-3421-46bf-ac2b-2b3a2a41721c.json"
+}
