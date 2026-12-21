@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b6504e62-2f66-434c-89c2-fd8ac2d158e6.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b6504e62-2f66-434c-89c2-fd8ac2d158e6.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459712,
+        "description": "Fix four concrete defects in collaborative annotation pin rendering, intra-area `↗` (\"goto\") navigation, and per-pin visibility control:\n\n1. **Render every resolved pin badge per draft (`Systems/RelationalUi/Api/Annotation/overlay.ts:305-344` & `draft-controller.ts:318-391`):**\n   - `AnnotationOverlayController.#render()` currently picks only one `primary` target per draft (`draft.targets[0]`) and draws a single live teardrop pin with `draft.number` (`firstPinNumber`), silently dropping every additional pin (`#13`, `#14`, `#15`, ...) on multi-target / multi-message drafts.\n   - Carry each target group's assigned pin `number`, `pinKey` (`groupKey`), and per-pin `pinVisible` flag onto `OverlayHighlightTarget`, and render a live numbered pin badge for **every** visible resolved target group whose pin visibility is enabled.\n\n2. **Do not reject live pins when `currentHref` has extra sub-pane query parameters (`Systems/RelationalUi/Api/Annotation/draft-controller.ts:137-172`):**\n   - `defaultSamePage(attachment.pageUrl, currentHref)` currently demands exact equality across all 12 `SAME_PAGE_QUERY_KEYS`, so an attachment captured/authored for `area=repositories` (without `entity=...`) hides its live pin whenever the user also has an entity inspector open (`&entity=...&entityView=entity`) on `area=repositories`.\n   - Require exact match on route-identity keys (`template`, `space`, `channel`, `area`, `page`, `topic`), while sub-selection keys (`entity`, `entityView`, `file`, `viewer`, `line`) only constrain `samePage` **when explicitly present in `attachment.pageUrl`**.\n\n3. **Make intra-area deep-link `↗` (\"goto\") navigation reachable (`Systems/EngineeringHarness/Api/Browser/url-navigation.ts:99-121` & `hub.ts`):**\n   - Clicking `↗` on an attachment like `area=repositories&file=PersoTemplate%3A%3A&viewer=git` while already on `area=repositories` currently hits `targetArea === deps.getTab()` in `applyBrowserUrlNavigation`, skipping `replaceUrl(targetUrl)` and skipping `renderWork(true)` / deep-link hydration altogether.\n   - When `targetUrl.href !== deps.getLocationHref()` within the same active `area`/`space`/`template`, update the URL (`replaceUrl(targetUrl)`) and trigger in-place work/detail deep-link hydration so `file=...&viewer=git` (and `entity=...`, `line=...`, etc.) opens and reveals the target element immediately.\n\n4. **Per-pin visibility toggle (`Systems/RelationalUi/Api/Annotation/{draft-contract.ts,draft-workspace.ts,draft-controller.ts,overlay.ts}`):**\n   - Add per-pin (per target-group) visibility state alongside draft-level and global pin toggles: each numbered pin row in the draft workspace bush gets its own pin-visibility toggle button to show/hide that individual pin & highlight box on the live overlay.\n   - Keep the draft-level pin toggle and global header pin toggle consistent with per-pin state (draft button appears active when any pin in that draft is visible, and clicking it toggles all pins of that draft; global toggle shows/hides all pins).\n\nVerify with deterministic unit tests and Playwright browser tests covering multi-pin live rendering on one draft, intra-area `↗` navigation (`area=repositories` -> `area=repositories&file=...&viewer=git`), sub-pane URL tolerance, and per-pin visibility toggling in Dark and Light themes.",
+        "title": "Fix multi-pin live overlay rendering, intra-area goto (↗) deep-links, and add per-pin visibility toggle"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b6504e62-2f66-434c-89c2-fd8ac2d158e6.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b6504e62-2f66-434c-89c2-fd8ac2d158e6.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-21T06:50:47.378Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-21T06:50:47.417Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b6504e62-2f66-434c-89c2-fd8ac2d158e6.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b6504e62-2f66-434c-89c2-fd8ac2d158e6.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "low",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b6504e62-2f66-434c-89c2-fd8ac2d158e6.json"
+}
