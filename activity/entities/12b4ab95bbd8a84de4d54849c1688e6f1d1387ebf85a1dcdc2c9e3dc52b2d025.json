@@ -1,0 +1,58 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cd165267-9f92-4408-9071-62e648474b45.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cd165267-9f92-4408-9071-62e648474b45.json#planning%3Aannotation",
+      "properties": {
+        "comment": "more than a timestamp there, a since with time since the operation was triggered would be more readable and worth it.\n\nRequire to stay updated in the ui so a bit more expensive when viewed but i assume we are virtualizing anyway so shouldn't be to hard.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 26.600000381469727,
+              "width": 111,
+              "x": 0,
+              "y": 74.5
+            },
+            "classes": [
+              "dt-heading"
+            ],
+            "crop": {
+              "height": 73,
+              "width": 180,
+              "x": 0,
+              "y": 51
+            },
+            "id": "e303a17a-c3ac-4f11-9817-9e9e1513b384",
+            "kind": "html",
+            "label": "Time↓▾",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=feed#L101-L106",
+            "pointerPct": {
+              "x": 46.888885498046875,
+              "y": 32.19178082191781
+            },
+            "screenshot": {
+              "hash": "a143d4732f681eaeb54d8e3fa023825f6509cf988409073e0b2977b6a3b4b980",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/a143d4732f681eaeb54d8e3fa023825f6509cf988409073e0b2977b6a3b4b980",
+              "mime": "image/png",
+              "size": 3655
+            },
+            "selector": "#pane-52 > div.view-content > relational-ui-data-table.dt-table > div.dt-headers:nth-of-type(1) > div.dt-band > relational-ui-column-heading.dt-heading:nth-of-type(1)",
+            "tag": "relational-ui-column-heading",
+            "targetPointPct": {
+              "x": 76.0360305373733,
+              "y": 0
+            },
+            "textExcerpt": "Time↓▾",
+            "viewport": {
+              "height": 818,
+              "width": 1122
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cd165267-9f92-4408-9071-62e648474b45.json"
+}
