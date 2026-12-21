@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4beff12b-0645-4b51-8a71-fc6d977b018d.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4beff12b-0645-4b51-8a71-fc6d977b018d.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459694,
+        "description": "Fix concrete MCP schema and ergonomics gaps uncovered while driving `uri_resolve`, `annotation_drafts`, `planning_mutate`, and `planning_transfer` from an external MCP client without reading Broccoli TypeScript implementation files:\n\n1. **Consistent MCP Tool Input Convention & Actionable `-32602` Argument Diagnostics (`Systems/Harness/Impl/mcp.ts` & agent operation bindings):**\n   - Today half of Broccoli's MCP tools wrap all arguments inside `{ request: { ... } }` (`planning_*`, `query_*`, `annotation_drafts`) while the other half expect flat top-level arguments (`uri_resolve`, `uri_destinations`, `checks_*`, `chat_read`), causing preventable `-32602` failures. Unify the MCP tool argument convention cleanly across all Broccoli MCP tools (or accept flat/canonical top-level schemas consistently at the MCP discovery/call boundary without legacy dual drift).\n   - Replace the opaque `\"Unknown or invalid tool arguments.\"` error in `Systems/Harness/Impl/mcp.ts` with an actionable diagnostic naming the unexpected key(s) and the tool's declared top-level input names/types.\n2. **Complete `planning_transfer` MCP Schema & Description (`Systems/SystemEngineering/Impl/planning-requests.ts` & `planning-operations.ts`):**\n   - Update `planningOperations.transfer.description` to document `create-annotated` alongside `attach-evidence`, `detach-evidence`, `attach-annotation`, and `detach-annotation`.\n   - Complete `requestSchemas.transfer`: add `\"uri\"` and `\"ui\"` target kinds (and their typed fields `uri`, `excerpt`, `anchor`, `surface`, `contributionId`, `tableId`, `rowId`, `columnKey`, `field`, `relation`, `operationId`) to `targets.items`, and replace the bare untyped `items[].annotations[].targets: { type: \"array\" }` hole with the full typed target item schema so MCP clients see every valid target field.\n3. **First-Class Server-Side Draft-to-Task/Input Promotion by `draftIds`:**\n   - Support promoting `1..N` existing `annotation_drafts` records into Task(s) or Input(s) directly by `draftIds` through MCP (resolving each draft's persisted thread messages, context attachments, and screenshot evidence server-side without forcing MCP agents to manually download base64 blobs via `evidence-read` and re-upload them into `create-annotated`, with an explicit flag for whether to consume/delete the promoted drafts).\n4. **Deterministic MCP Schema Contract Test:**\n   - Add an automated test inspecting every tool returned by `discoverAgentOperations` to guarantee zero untyped `{ type: \"array\" }` / `{ type: \"object\" }` holes without `items` / `properties` (unless explicitly typed arbitrary JSON), up-to-date enum/required descriptions (including `estimatedComplexity`), and round-trip invocation parity.",
+        "title": "Unify Broccoli MCP tool input schemas, complete planning_transfer & draft-ID promotion, and return actionable MCP argument diagnostics"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4beff12b-0645-4b51-8a71-fc6d977b018d.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4beff12b-0645-4b51-8a71-fc6d977b018d.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-21T04:12:22.216Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-21T04:12:22.259Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4beff12b-0645-4b51-8a71-fc6d977b018d.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4beff12b-0645-4b51-8a71-fc6d977b018d.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4beff12b-0645-4b51-8a71-fc6d977b018d.json"
+}
