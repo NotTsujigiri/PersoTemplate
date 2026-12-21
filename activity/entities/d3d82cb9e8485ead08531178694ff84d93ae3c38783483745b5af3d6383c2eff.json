@@ -1,0 +1,78 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4fe42952-2de9-4c81-8a7b-59b19b4d8dfb.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4fe42952-2de9-4c81-8a7b-59b19b4d8dfb.json#planning%3Aannotation",
+      "properties": {
+        "comment": "not solved, view dropdown icon is still replaced by the spinner instead of having it be a translucent overlay over the view icon.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "ariaLabel": "for the view dropdown its not an overlay it replace the views icon. I like the spinner though.",
+            "bounds": {
+              "height": 20,
+              "width": 579.6000366210938,
+              "x": 16.600000381469727,
+              "y": 384.6000061035156
+            },
+            "crop": {
+              "height": 72,
+              "width": 636,
+              "x": 0,
+              "y": 359
+            },
+            "id": "cb9ec1ec-40a5-462d-b413-d0cedd65d228",
+            "kind": "html",
+            "label": "for the view dropdown its not an overlay it replace the views icon. I like the s",
+            "linkLabel": "for the view dropdown its not an overlay it replace the views icon. I like the spinner though.",
+            "linkRef": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ba0d55a0-0695-4abc-9f02-7c3de31417ff.json",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline&mock=mock%3A%2F%2F99a62c14-535f-4d9a-9ab2-642ed280b795%2Fui-editor-v2&scenario=authoring-split&uiTheme=dark&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Fba0d55a0-0695-4abc-9f02-7c3de31417ff.json",
+            "pointerPct": {
+              "x": 77.35849056603774,
+              "y": 55.55555555555556
+            },
+            "screenshot": {
+              "hash": "8c2494804556b896fba2503e1bbe4b5c45815da520c0e20b9a6956c9afe5c9ec",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/8c2494804556b896fba2503e1bbe4b5c45815da520c0e20b9a6956c9afe5c9ec",
+              "mime": "image/png",
+              "size": 8011
+            },
+            "selector": "article.activity-card.selected > div.activity-card-title:nth-of-type(1) > button",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 82.02207894774808,
+              "y": 71.99996948242188
+            },
+            "textExcerpt": "for the view dropdown its not an overlay it replace the views icon. I like the spinner though.",
+            "viewport": {
+              "height": 818,
+              "width": 1206
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "0489dcea-4e5a-4d67-aabd-4615bc91a276",
+            "kind": "ui",
+            "label": "Select entry",
+            "operationId": "planning.select-entry",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline&mock=mock%3A%2F%2F99a62c14-535f-4d9a-9ab2-642ed280b795%2Fui-editor-v2&scenario=authoring-split&uiTheme=dark&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Fb7a99e2c-cc59-4aca-aaac-7a92dbd7c65b.json&entityView=graph",
+            "selector": "",
+            "surface": "operation",
+            "tag": "operation",
+            "viewport": {
+              "height": 818,
+              "width": 1206
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4fe42952-2de9-4c81-8a7b-59b19b4d8dfb.json"
+}
