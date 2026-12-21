@@ -1,0 +1,164 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b219d074-e3c6-4ddb-9ea7-93fc2aa2e32b.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b219d074-e3c6-4ddb-9ea7-93fc2aa2e32b.json#planning%3Aannotation",
+      "properties": {
+        "comment": "User (human:user):\ni get a error message there instead of the area reserved for them next to the top right feed icon.\n[Attachments: Failed to execute 'fetch' on 'Window': Failed to read the 'headers' property fro, Feed, Feed]\n\nUser (human:user):\nadd the error message when clicking around there for another image modal. Also modal should use the image editor view with its top panel so it would allow us once we improve it to put drawing on top point to things and so on.\n[Attachments: #4 · Feed]",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 26.200000762939453,
+              "width": 863.3875122070312,
+              "x": 651.0125122070312,
+              "y": 728.6000366210938
+            },
+            "classes": [
+              "editor-error"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 919,
+              "x": 595,
+              "y": 706
+            },
+            "id": "9fb7ff31-cef6-4529-ba72-3856d9501cae",
+            "kind": "html",
+            "label": "Failed to execute 'fetch' on 'Window': Failed to read the 'headers' property fro",
+            "pageUrl": "http://localhost:43130/?template=personal&community=private&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Fd853af48-3526-4611-9df4-d876db48e365.json&entityView=entity",
+            "pointerPct": {
+              "x": 49.075081610446134,
+              "y": 50
+            },
+            "screenshot": {
+              "hash": "6fe2d71439c6612975296c6c7839f8dffc43ed45aec394b80076349e557b657d",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/6fe2d71439c6612975296c6c7839f8dffc43ed45aec394b80076349e557b657d",
+              "mime": "image/png",
+              "size": 6692
+            },
+            "selector": "p.editor-error",
+            "tag": "p",
+            "targetPointPct": {
+              "x": 45.748575489965496,
+              "y": 51.14489690344143
+            },
+            "textExcerpt": "Failed to execute 'fetch' on 'Window': Failed to read the 'headers' property from 'RequestInit': String contains non ISO-8859-1 code point.",
+            "viewport": {
+              "height": 790,
+              "width": 1514
+            }
+          },
+          {
+            "ariaLabel": "Feed",
+            "bounds": {
+              "height": 30,
+              "width": 30,
+              "x": 1332.4000244140625,
+              "y": 2.6000001430511475
+            },
+            "classes": [
+              "channel-choice",
+              "shell-feed"
+            ],
+            "crop": {
+              "height": 74,
+              "width": 180,
+              "x": 1257,
+              "y": 0
+            },
+            "id": "f2602565-a539-4067-960d-492be9d06622",
+            "kind": "html",
+            "label": "Feed",
+            "pageUrl": "http://localhost:43130/?template=personal&community=private&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Fd853af48-3526-4611-9df4-d876db48e365.json&entityView=entity",
+            "pointerPct": {
+              "x": 50,
+              "y": 27.027027027027028
+            },
+            "screenshot": {
+              "hash": "d9bc1ca5120b6159a4fc386136ded137b7863074119f2f025a16db2593c15b6f",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/d9bc1ca5120b6159a4fc386136ded137b7863074119f2f025a16db2593c15b6f",
+              "mime": "image/png",
+              "size": 2235
+            },
+            "selector": "button.channel-choice.shell-feed:nth-of-type(1)",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 48.666585286458336,
+              "y": 57.999999523162835
+            },
+            "viewport": {
+              "height": 790,
+              "width": 1514
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "9de2c2ce-dccc-470f-8f48-42c1cddb1c35",
+            "kind": "ui",
+            "label": "Feed",
+            "operationId": "default-template.open-feed",
+            "pageUrl": "http://localhost:43130/?template=personal&community=private&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Fd853af48-3526-4611-9df4-d876db48e365.json&entityView=entity",
+            "selector": "",
+            "surface": "operation",
+            "tag": "operation",
+            "viewport": {
+              "height": 790,
+              "width": 1119
+            }
+          },
+          {
+            "bounds": {
+              "height": 20,
+              "width": 466.3999938964844,
+              "x": 510,
+              "y": 338.6000061035156
+            },
+            "classes": [
+              "modal-title"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 522,
+              "x": 482,
+              "y": 312
+            },
+            "elementId": "modal-11",
+            "id": "8bbcd67a-da2d-4cf0-a96e-9e609466db50",
+            "kind": "html",
+            "label": "#4 · Feed",
+            "pageUrl": "http://localhost:43130/?template=personal&community=private&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Fd853af48-3526-4611-9df4-d876db48e365.json&entityView=entity",
+            "pointerPct": {
+              "x": 36.59003831417624,
+              "y": 38.88888888888889
+            },
+            "screenshot": {
+              "hash": "1c078f6f46cab48b867c549976f31b982431d4c041cd639f69e8302b6a9455c0",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/1c078f6f46cab48b867c549976f31b982431d4c041cd639f69e8302b6a9455c0",
+              "mime": "image/png",
+              "size": 6990
+            },
+            "selector": "#modal-11",
+            "tag": "h2",
+            "targetPointPct": {
+              "x": 34.94854248136573,
+              "y": 6.999969482421875
+            },
+            "textExcerpt": "#4 · Feed",
+            "viewport": {
+              "height": 790,
+              "width": 1514
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b219d074-e3c6-4ddb-9ea7-93fc2aa2e32b.json"
+}

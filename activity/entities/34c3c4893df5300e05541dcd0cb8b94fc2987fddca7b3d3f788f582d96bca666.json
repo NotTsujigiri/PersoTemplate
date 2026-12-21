@@ -1,0 +1,79 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9c69a753-2aa2-4938-bf11-33befa1742a8.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9c69a753-2aa2-4938-bf11-33befa1742a8.json#planning%3Aannotation",
+      "properties": {
+        "comment": "i don't think wall is the logical place for those buttons.\n\nI suggest you make an operationss columns where you can put usefull operations for each rows.\n\nOperations available in that column should be available among the listed operation in the operation context menu when right clicking a row.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 36,
+              "width": 82,
+              "x": 842.1875,
+              "y": 105.20000457763672
+            },
+            "classes": [
+              "dt-cell"
+            ],
+            "crop": {
+              "height": 80,
+              "width": 180,
+              "x": 793,
+              "y": 83
+            },
+            "id": "661ac55b-26bc-482d-916a-92dd31c782cf",
+            "kind": "html",
+            "label": "div",
+            "pageUrl": "http://localhost:43130/?template=personal&community=private&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Fd853af48-3526-4611-9df4-d876db48e365.json&entityView=entity",
+            "pointerPct": {
+              "x": 66.22222900390625,
+              "y": 31.999998092651367
+            },
+            "screenshot": {
+              "hash": "3e04d705f1cbbd7574bac4eaa43fc1d28de0a2dd1971928d3b2e5ab80c66260c",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/3e04d705f1cbbd7574bac4eaa43fc1d28de0a2dd1971928d3b2e5ab80c66260c",
+              "mime": "image/png",
+              "size": 1966
+            },
+            "selector": "div.check-runs > relational-ui-data-table.dt-table > relational-ui-virtual-list > div.dt-row > div.dt-band > div.dt-cell:nth-of-type(6)",
+            "tag": "div",
+            "targetPointPct": {
+              "x": 85.38111244759908,
+              "y": 9.444427490234375
+            },
+            "viewport": {
+              "height": 790,
+              "width": 1514
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "columnKey": "duration",
+            "id": "fc7bea4b-c013-4f73-b675-aed82c6950b8",
+            "kind": "ui",
+            "label": "pending",
+            "pageUrl": "http://localhost:43130/?template=personal&community=private&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Fd853af48-3526-4611-9df4-d876db48e365.json&entityView=entity",
+            "rowId": "pending",
+            "selector": "",
+            "surface": "data-table",
+            "tableId": "Runs",
+            "tag": "data-table",
+            "viewport": {
+              "height": 790,
+              "width": 1119
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9c69a753-2aa2-4938-bf11-33befa1742a8.json"
+}

@@ -1,0 +1,62 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7c29c472-1b14-4210-b31c-ebc9417133ec.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7c29c472-1b14-4210-b31c-ebc9417133ec.json#planning%3Aannotation",
+      "properties": {
+        "comment": "I feel like the panel need some polish in term of layout and styling. I am happy overall with the thing but it doesn't feel finished or fully coherent.\n\nFirst the top bar. I would probably put a view tool panel there.\n\nI would get ride of the number + arrows and add a collapse all folding icon button.\n\nI think i would get ride of draft / input / task and instead add icon button to create input / task (one each for now). Clicking them open a modal that show the list of entity and relation thats going to be created in a left column and clicking each of them allow you to adjust in the right column with the node editor their property.\n\nI expect this modal tu be reusable in other circunstance so i would make it generic and part of relationalUi.\n\nTask / input creation for multi annotation selection become triggerable through the annotation draft view above with two icon buttons and use the same entity cluster creation modal. Multi annotation task creation creation offer a way to create one task per annotation. Group them or not under a parent task or like right now.\n\nStyle changes that would feel great i think are :\n1. increase margin around annotations so we have a bit more space between them and the border. (obviously don't use margin or inter annotation spacing won't be equal to top / bottom spacing). For left right == top bottom inter i don't know if its desirable over two distinct values so your call.\n\n2.dotted line splitting comment area from annotation does feel right, maybe a line isn't the right call or having it be a bit more space from the text area. Right now the boundaries feel a bit blurry between the different areas of an annotations.\n\nOnly thing left that doesn't feel right but i don't know what to do of are the bottom row with discard / reply / .... If you can come up with something clever there to make it feel more natural it would be great.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 563.7999839782715,
+              "width": 863.3875122070312,
+              "x": 651.0125122070312,
+              "y": 225.8000030517578
+            },
+            "classes": [
+              "stack-inspector-body"
+            ],
+            "crop": {
+              "height": 608,
+              "width": 919,
+              "x": 595,
+              "y": 182
+            },
+            "id": "4e37fc09-4f84-4862-ae18-c4bb511b8d6b",
+            "kind": "html",
+            "label": "#1 ↑ ↓ … Discard Reply",
+            "pageUrl": "http://localhost:43130/?template=personal&community=private&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Fd853af48-3526-4611-9df4-d876db48e365.json&entityView=entity",
+            "pointerPct": {
+              "x": 80.65289153886698,
+              "y": 7.927631077013518
+            },
+            "screenshot": {
+              "hash": "7445f661e3ccef06974cfda3035a3964a0cd76c0cae45b5b570b5012cbef129b",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/7445f661e3ccef06974cfda3035a3964a0cd76c0cae45b5b570b5012cbef129b",
+              "mime": "image/png",
+              "size": 39757
+            },
+            "selector": "div.stack-inspector-body:nth-of-type(1)",
+            "siblingRange": {
+              "count": 2,
+              "endSelector": "div.editor-footer:nth-of-type(2)"
+            },
+            "tag": "div",
+            "targetPointPct": {
+              "x": 79.36037426388621,
+              "y": 0.7804175277617511
+            },
+            "textExcerpt": "#1\n          \n            ↑\n          \n          \n            ↓\n          \n        \n      \n    \n\n        \n      \n        \n            \n              \n                \n                You\n                19m ago\n                \n            ",
+            "viewport": {
+              "height": 790,
+              "width": 1514
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7c29c472-1b14-4210-b31c-ebc9417133ec.json"
+}

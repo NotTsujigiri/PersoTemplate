@@ -1,0 +1,156 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ce92c9d0-6478-46c7-912b-1e047aebbfc6.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ce92c9d0-6478-46c7-912b-1e047aebbfc6.json#planning%3Aannotation",
+      "properties": {
+        "comment": "User (human:user):\nnothing selected in findings and yet we have a panel where text editor is displayed when something is selected showing us whatever the fuck this is.\n\nI don't want that.\n[Attachments: Check code … Result details]\n\nUser (human:user):\nit was already requested there and yet it still isn't fixed.\n[Attachments: Description, Description, Description]",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "ariaLabel": "Check code",
+            "bounds": {
+              "height": 428.5249938964844,
+              "width": 804.4125366210938,
+              "x": 228,
+              "y": 361.07501220703125
+            },
+            "classes": [
+              "check-result-code"
+            ],
+            "crop": {
+              "height": 473,
+              "width": 860,
+              "x": 200,
+              "y": 317
+            },
+            "elementId": "pane-23",
+            "id": "ad6548ff-e308-423e-a927-808bf6f528a7",
+            "kind": "html",
+            "label": "Check code … Result details",
+            "pageUrl": "http://localhost:43130/?template=personal&community=private&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Fd853af48-3526-4611-9df4-d876db48e365.json&entityView=entity",
+            "pointerPct": {
+              "x": 79.65116279069767,
+              "y": 27.14587608805166
+            },
+            "screenshot": {
+              "hash": "2dad462b42c3206f82c1d6e41928ff4210ff7a636f6d90fb01c8718ab96442f3",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/2dad462b42c3206f82c1d6e41928ff4210ff7a636f6d90fb01c8718ab96442f3",
+              "mime": "image/png",
+              "size": 53047
+            },
+            "selector": "#pane-23",
+            "siblingRange": {
+              "count": 2,
+              "endSelector": "#pane-24"
+            },
+            "tag": "div",
+            "targetPointPct": {
+              "x": 81.67451029041705,
+              "y": 19.677961120238155
+            },
+            "textExcerpt": "ENOENT: no such file or directory, lstat 'C:\\Users\\vince\\.Broccoli\\PersoTemplate\\buildspaces\\PersoTemplate\\worktree\\master\\PersoTemplate\\Systems\\TypeScript\\Impl\\check-contributor.ts' · Findings: What the check found, each where it found it.",
+            "viewport": {
+              "height": 790,
+              "width": 1514
+            }
+          },
+          {
+            "ariaLabel": "Description",
+            "bounds": {
+              "height": 177.60000610351562,
+              "width": 534.9750366210938,
+              "x": 483.0375061035156,
+              "y": 276.20001220703125
+            },
+            "classes": [
+              "schema-control",
+              "schema-multiline"
+            ],
+            "crop": {
+              "height": 222,
+              "width": 591,
+              "x": 455,
+              "y": 254
+            },
+            "id": "cb0f0922-42f6-47a1-93d6-f068b39a6bf4",
+            "kind": "html",
+            "label": "Description",
+            "linkLabel": "UI adjustments (12 items): Expand all, Description…",
+            "linkRef": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Fd853af48-3526-4611-9df4-d876db48e365.json",
+            "pageUrl": "http://localhost:43130/?template=personal&community=private&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Fd853af48-3526-4611-9df4-d876db48e365.json&entityView=entity",
+            "pointerPct": {
+              "x": 26.903553299492383,
+              "y": 61.261261261261254
+            },
+            "property": "description",
+            "screenshot": {
+              "hash": "6e8a537ba5e22bdb7a293b69290672a42d268b8e2cbab0edeaafb5219d391523",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/6e8a537ba5e22bdb7a293b69290672a42d268b8e2cbab0edeaafb5219d391523",
+              "mime": "image/png",
+              "size": 23312
+            },
+            "selector": "div.schema-structured-value > textarea.schema-control.schema-multiline",
+            "tag": "textarea",
+            "targetPointPct": {
+              "x": 24.48011307661091,
+              "y": 64.07656750115171
+            },
+            "viewport": {
+              "height": 790,
+              "width": 1514
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "field": "description",
+            "id": "27c2f559-0842-43ea-a931-5110bab1cf25",
+            "kind": "ui",
+            "label": "Description",
+            "pageUrl": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d853af48-3526-4611-9df4-d876db48e365.json",
+            "selector": "",
+            "surface": "entity-editor",
+            "tag": "entity-editor",
+            "uri": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d853af48-3526-4611-9df4-d876db48e365.json",
+            "viewport": {
+              "height": 790,
+              "width": 1119
+            }
+          },
+          {
+            "anchor": {
+              "end": 0,
+              "kind": "property",
+              "property": "description",
+              "start": 0
+            },
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "05636912-a48c-4406-9fd3-174ea5369dab",
+            "kind": "uri",
+            "label": "Description",
+            "pageUrl": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d853af48-3526-4611-9df4-d876db48e365.json",
+            "selector": "",
+            "tag": "uri",
+            "uri": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d853af48-3526-4611-9df4-d876db48e365.json",
+            "viewport": {
+              "height": 790,
+              "width": 1119
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ce92c9d0-6478-46c7-912b-1e047aebbfc6.json"
+}

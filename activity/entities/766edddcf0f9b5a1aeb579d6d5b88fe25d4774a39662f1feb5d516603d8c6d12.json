@@ -1,0 +1,129 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6bf9c406-cfca-4b4b-b152-083674746430.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6bf9c406-cfca-4b4b-b152-083674746430.json#planning%3Aannotation",
+      "properties": {
+        "comment": "i don't understand why html isn't at the same nesting level than other attachements ? I would say there isn't any good one unless proven otherwise and would prever having them under a numbered pin parent.\n\nI would say also that the # column is misleading considering we can have multiple attachement. The number doesn't match the pin numbers.\n\nWe have two option there :\nWe list the pin numbers.\n\nwe make it an optional value so agent can use it to order comment for reading order.\n\nUser created annotation are taking the next available number so its basicaly creation order for them.\n\nI would say i like both so i suggest we add a pin column and update # tooltips for its new role.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 304.1874885559082,
+              "width": 361.38751220703125,
+              "x": 1124.0125732421875,
+              "y": 451
+            },
+            "classes": [
+              "context-chip",
+              "active-target"
+            ],
+            "crop": {
+              "height": 348,
+              "width": 417,
+              "x": 1096,
+              "y": 429
+            },
+            "id": "0154e627-f285-46f0-a248-0e7d49353b7d",
+            "kind": "html",
+            "label": "html Description +2 … entity-editor Description",
+            "pageUrl": "http://localhost:43130/?template=personal&community=private&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Fd853af48-3526-4611-9df4-d876db48e365.json&entityView=entity",
+            "pointerPct": {
+              "x": 41.29498159285072,
+              "y": 7.011492498989763
+            },
+            "screenshot": {
+              "hash": "fc6f470c62ab2bbc141f3ac0a4fc0dea834cfb032b1362592c89279b02108645",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/fc6f470c62ab2bbc141f3ac0a4fc0dea834cfb032b1362592c89279b02108645",
+              "mime": "image/png",
+              "size": 38511
+            },
+            "selector": "div.context-chip.active-target:nth-of-type(1)",
+            "siblingRange": {
+              "count": 2,
+              "endSelector": "div.context-bush-children:nth-of-type(2)"
+            },
+            "tag": "div",
+            "targetPointPct": {
+              "x": 39.89830725456779,
+              "y": 0.7889850788663413
+            },
+            "textExcerpt": "html\n            Description\n            +2\n          \n\n          \n            \n                  \n                    ↗\n                  \n                \n            \n            \n            \n          \n        \n\n        \n      \n       ",
+            "viewport": {
+              "height": 790,
+              "width": 1514
+            }
+          },
+          {
+            "bounds": {
+              "height": 21.399999618530273,
+              "width": 32,
+              "x": 945.4125366210938,
+              "y": 100.0999984741211
+            },
+            "classes": [
+              "dt-cell",
+              "draft-num-cell"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 180,
+              "x": 871,
+              "y": 75
+            },
+            "id": "a12073de-8299-41e0-81c3-effa1ff72039",
+            "kind": "html",
+            "label": "2",
+            "pageUrl": "http://localhost:43130/?template=personal&community=private&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Fd853af48-3526-4611-9df4-d876db48e365.json&entityView=entity",
+            "pointerPct": {
+              "x": 47.77777777777778,
+              "y": 52.77777777777778
+            },
+            "screenshot": {
+              "hash": "59bd00698e7e5273fbe93e2e5e665e2dc087b171e414460a78cbd814cee84284",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/59bd00698e7e5273fbe93e2e5e665e2dc087b171e414460a78cbd814cee84284",
+              "mime": "image/png",
+              "size": 2489
+            },
+            "selector": "div.dt-row.preparing-row:nth-of-type(1) > div.dt-band > div.dt-cell.draft-num-cell:nth-of-type(1)",
+            "tag": "div",
+            "targetPointPct": {
+              "x": 36.21082305908203,
+              "y": 60.280382036590254
+            },
+            "textExcerpt": "2",
+            "viewport": {
+              "height": 790,
+              "width": 1514
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "columnKey": "num",
+            "contributionId": "annotation-drafts",
+            "id": "25240fdf-21c9-4331-8e08-dc9964a6e926",
+            "kind": "ui",
+            "label": "2",
+            "pageUrl": "http://localhost:43130/?template=personal&community=private&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Fd853af48-3526-4611-9df4-d876db48e365.json&entityView=entity",
+            "rowId": "draft-51b21ac5-cb3b-4782-a898-bc41f105ef30",
+            "selector": "",
+            "surface": "data-table",
+            "tableId": "annotation-drafts",
+            "tag": "data-table",
+            "viewport": {
+              "height": 790,
+              "width": 1119
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6bf9c406-cfca-4b4b-b152-083674746430.json"
+}

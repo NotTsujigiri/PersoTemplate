@@ -1,0 +1,58 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f74b5d5c-b3d0-4836-b3c6-f2217d4109e2.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f74b5d5c-b3d0-4836-b3c6-f2217d4109e2.json#planning%3Aannotation",
+      "properties": {
+        "comment": "read only display of the comment show full heigh at all time while read / write show a cramped height of it with an awkard resize handle. Overall it doesn't feel great but dont have a clear idea of what i want there so give it an honest shot.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 420,
+              "width": 819.7875366210938,
+              "x": 665.6124877929688,
+              "y": 286.6000061035156
+            },
+            "classes": [
+              "draft-message-body"
+            ],
+            "crop": {
+              "height": 464,
+              "width": 876,
+              "x": 638,
+              "y": 265
+            },
+            "id": "0db83991-155e-4937-a8b8-9c47576e4bb3",
+            "kind": "html",
+            "label": "I feel like the panel need some polish in term of layout and styling. I am happy",
+            "pageUrl": "http://localhost:43130/?template=personal&community=private&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Fd853af48-3526-4611-9df4-d876db48e365.json&entityView=entity",
+            "pointerPct": {
+              "x": 72.85388963951912,
+              "y": 31.982757305276806
+            },
+            "screenshot": {
+              "hash": "6dd0a9230c0b309e2e5ed25fe3ea2aea77db0acaf0b4a0c29b7caae56364c17f",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/6dd0a9230c0b309e2e5ed25fe3ea2aea77db0acaf0b4a0c29b7caae56364c17f",
+              "mime": "image/png",
+              "size": 53144
+            },
+            "selector": "p.draft-message-body",
+            "tag": "p",
+            "targetPointPct": {
+              "x": 74.48119886841273,
+              "y": 30.19047328404018
+            },
+            "textExcerpt": "I feel like the panel need some polish in term of layout and styling. I am happy overall with the thing but it doesn't feel finished or fully coherent.\n\nFirst the top bar. I would probably put a view tool panel there.\n\nI would get ride of t",
+            "viewport": {
+              "height": 790,
+              "width": 1514
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f74b5d5c-b3d0-4836-b3c6-f2217d4109e2.json"
+}

@@ -1,0 +1,84 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7b1585d1-20d0-48d3-aa4d-395b22cde00d.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7b1585d1-20d0-48d3-aa4d-395b22cde00d.json#planning%3Aannotation",
+      "properties": {
+        "comment": "wall value is suspicious.\n\nHaving start / end date in its tooltip would be interesting. Also considering we might not run all applied checks in one run i don't think we can provide a logical value to wall in applied. Lets keep wall limited to check runs.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 2159.999954223633,
+              "width": 789.2125244140625,
+              "x": 228,
+              "y": 165.1999969482422
+            },
+            "classes": [
+              "dt-row"
+            ],
+            "crop": {
+              "height": 790,
+              "width": 845,
+              "x": 200,
+              "y": 0
+            },
+            "id": "90cbf6b1-0b92-466e-830b-413129648680",
+            "kind": "html",
+            "label": "0/71TypeScript buildtypescript6h 18m 9s4m 37s … Out of dateTypeScript buildtypes",
+            "pageUrl": "http://localhost:43130/?template=personal&community=private&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Fd853af48-3526-4611-9df4-d876db48e365.json&entityView=entity",
+            "pointerPct": {
+              "x": 84.37869822485207,
+              "y": 76.12658536886867
+            },
+            "screenshot": {
+              "hash": "96681cc81fe2118ba01745cbcaf3db59dd2db10cde1bf7b9e27128c997dd176e",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/96681cc81fe2118ba01745cbcaf3db59dd2db10cde1bf7b9e27128c997dd176e",
+              "mime": "image/png",
+              "size": 80579
+            },
+            "selector": "div.checks-table-stage:nth-of-type(2) > relational-ui-data-table.dt-table > relational-ui-virtual-list > div.dt-row:nth-of-type(3)",
+            "siblingRange": {
+              "count": 72,
+              "endSelector": "div.dt-row:nth-of-type(74)"
+            },
+            "tag": "div",
+            "targetPointPct": {
+              "x": 86.79537878704683,
+              "y": 20.1944461439863
+            },
+            "textExcerpt": "0/71TypeScript buildtypescript6h 18m 9s4m 37s · Out of dateTypeScript buildtypescript929 ms · Out of dateTypeScript buildtypescript1s · Out of dateTypeScript buildtypescript1s · Out of dateTypeScript buildtypescript5s · Out of dateTypeScrip",
+            "viewport": {
+              "height": 790,
+              "width": 1514
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "3252e34a-3763-44a8-a0ca-f1b01cf5fcc6",
+            "kind": "ui",
+            "label": "Out of date",
+            "pageUrl": "type:applied:typescript::build",
+            "rowId": "type:applied:typescript::build",
+            "selector": "",
+            "surface": "data-table",
+            "tableId": "Applied checks",
+            "tag": "data-table",
+            "uri": "type:applied:typescript::build",
+            "viewport": {
+              "height": 790,
+              "width": 1119
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7b1585d1-20d0-48d3-aa4d-395b22cde00d.json"
+}

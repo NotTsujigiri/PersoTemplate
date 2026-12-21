@@ -1,0 +1,62 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6fce3330-aab9-4307-9712-08b6e1b5c749.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6fce3330-aab9-4307-9712-08b6e1b5c749.json#planning%3Aannotation",
+      "properties": {
+        "comment": "first show of repositories doesn't show it fully collapsed. I want that after each refresh of the page. I **don't** want expend / collapse state to be persisted.\n\nIf I switch between activity board and repositories without refreshing though i still expect folding state to stay the same.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 753.5999908447266,
+              "width": 361.3000183105469,
+              "x": 1,
+              "y": 36
+            },
+            "classes": [
+              "view-toolbar"
+            ],
+            "crop": {
+              "height": 790,
+              "width": 417,
+              "x": 0,
+              "y": 0
+            },
+            "id": "e00e92e1-c621-44ac-a36d-d2318ea79cb3",
+            "kind": "html",
+            "label": "ApplySaveDeleteworktree/masterIterationsRepositories: Browse repository files, c",
+            "pageUrl": "http://localhost:43130/?template=personal&community=private&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Fd853af48-3526-4611-9df4-d876db48e365.json&entityView=entity",
+            "pointerPct": {
+              "x": 14.244604682464965,
+              "y": 4.7341783740852454
+            },
+            "screenshot": {
+              "hash": "4478910aad1bbedb352601981d234b8659643462aa621b4e812f68fd559acd7c",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/4478910aad1bbedb352601981d234b8659643462aa621b4e812f68fd559acd7c",
+              "mime": "image/png",
+              "size": 39514
+            },
+            "selector": "#pane-16 > relational-ui-view-toolbar.view-toolbar",
+            "siblingRange": {
+              "count": 2,
+              "endSelector": "div.view-content.checks-tree"
+            },
+            "tag": "relational-ui-view-toolbar",
+            "targetPointPct": {
+              "x": 16.16385235709636,
+              "y": 0.1857761640501265
+            },
+            "textExcerpt": "ApplySaveDeleteworktree/masterIterationsRepositories: Browse repository files, components and declared checks. Filter the tree, edit source or inspect check results. · Item▾Checks▾Buildspace4988/30369Broccoli4924/30055BtrTemplate19/87PersoT",
+            "viewport": {
+              "height": 790,
+              "width": 1514
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6fce3330-aab9-4307-9712-08b6e1b5c749.json"
+}

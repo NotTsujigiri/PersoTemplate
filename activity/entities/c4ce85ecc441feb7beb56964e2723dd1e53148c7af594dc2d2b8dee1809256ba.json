@@ -1,0 +1,185 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/46e76fa7-cdc1-4c48-a53b-c9d709ce57ff.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/46e76fa7-cdc1-4c48-a53b-c9d709ce57ff.json#planning%3Aannotation",
+      "properties": {
+        "comment": "repositories and annotation draft tables don't use the same font size than the check table.\n\nI want **every** table to use the same font size than the check table.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "ariaLabel": "Applied checks",
+            "bounds": {
+              "height": 715,
+              "width": 813.2125244140625,
+              "x": 228,
+              "y": 74.4000015258789
+            },
+            "classes": [
+              "dt-table"
+            ],
+            "crop": {
+              "height": 759,
+              "width": 869,
+              "x": 200,
+              "y": 31
+            },
+            "id": "cfbaad3a-e655-4d4f-92a1-ef5478994762",
+            "kind": "html",
+            "label": "Applied checks",
+            "pageUrl": "http://localhost:43130/?template=personal&community=private&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Fd853af48-3526-4611-9df4-d876db48e365.json&entityView=entity",
+            "pointerPct": {
+              "x": 87.20368098883415,
+              "y": 96.3372875108078
+            },
+            "screenshot": {
+              "hash": "02768f87e9fcb29f0c48d252de7cf1a5c7ba0e836d73858f39143e09598f8c1c",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/02768f87e9fcb29f0c48d252de7cf1a5c7ba0e836d73858f39143e09598f8c1c",
+              "mime": "image/png",
+              "size": 67913
+            },
+            "selector": "div.checks-table-stage:nth-of-type(2) > relational-ui-data-table.dt-table",
+            "tag": "relational-ui-data-table",
+            "targetPointPct": {
+              "x": 89.7428366980459,
+              "y": 96.19580568967166
+            },
+            "textExcerpt": "Result↑▾Check▾Fix▾Contributor▾Wall▾Cumulative▾○0/71TypeScript buildtypescript○0/71TypeScript configurationtypescript○0/459No javascripttypescript○0/2422No orphan TypeScript filestypescript○0/2422No compiler suppressionstypescript○0/2422No u",
+            "viewport": {
+              "height": 790,
+              "width": 1514
+            }
+          },
+          {
+            "ariaLabel": "Sort by #",
+            "bounds": {
+              "height": 25,
+              "width": 15.199999809265137,
+              "x": 1042.2125244140625,
+              "y": 72.80000305175781
+            },
+            "classes": [
+              "dt-heading-label"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 180,
+              "x": 960,
+              "y": 49
+            },
+            "id": "995af5cf-a48f-4948-8d7a-4661d6a2aa5a",
+            "kind": "html",
+            "label": "Sort by #",
+            "pageUrl": "http://localhost:43130/?template=personal&community=private&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Fd853af48-3526-4611-9df4-d876db48e365.json&entityView=entity",
+            "pointerPct": {
+              "x": 50.33331976996528,
+              "y": 42.7777820163303
+            },
+            "screenshot": {
+              "hash": "3526ce5e9f78c92edf0ab5cc114256a759f2c1a744dc2e72f345f16448e821ff",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/3526ce5e9f78c92edf0ab5cc114256a759f2c1a744dc2e72f345f16448e821ff",
+              "mime": "image/png",
+              "size": 2546
+            },
+            "selector": "div.draft-stack-table-pane:nth-of-type(1) > relational-ui-data-table.dt-table > div.dt-headers:nth-of-type(1) > div.dt-band > relational-ui-column-heading.dt-heading:nth-of-type(1) > button.dt-heading-label:nth-of-type(1)",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 55.180600507392384,
+              "y": 28.000000000000004
+            },
+            "textExcerpt": "#",
+            "viewport": {
+              "height": 790,
+              "width": 1514
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "18799352-e88c-4692-b2e2-549df48d3754",
+            "kind": "ui",
+            "label": "Sort by #",
+            "operationId": "relational-ui.table-sort",
+            "pageUrl": "http://localhost:43130/?template=personal&community=private&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Fd853af48-3526-4611-9df4-d876db48e365.json&entityView=entity",
+            "selector": "",
+            "surface": "operation",
+            "tag": "operation",
+            "viewport": {
+              "height": 790,
+              "width": 1119
+            }
+          },
+          {
+            "ariaLabel": "Sort by Item",
+            "bounds": {
+              "height": 20.600000381469727,
+              "width": 117.20000457763672,
+              "x": 1,
+              "y": 74.5
+            },
+            "classes": [
+              "dt-heading-label"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 180,
+              "x": 0,
+              "y": 49
+            },
+            "id": "94465fca-e3c3-4586-91f9-61bf7f3f2606",
+            "kind": "html",
+            "label": "Sort by Item",
+            "pageUrl": "http://localhost:43130/?template=personal&community=private&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Fd853af48-3526-4611-9df4-d876db48e365.json&entityView=entity",
+            "pointerPct": {
+              "x": 15.222222010294598,
+              "y": 52.77777777777778
+            },
+            "screenshot": {
+              "hash": "e3d5f87ff1867b36c7a6eac288ea9f2b683b14e92c49868b7fe851998b21a84b",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/e3d5f87ff1867b36c7a6eac288ea9f2b683b14e92c49868b7fe851998b21a84b",
+              "mime": "image/png",
+              "size": 3784
+            },
+            "selector": "div.view-content.checks-tree > relational-ui-data-table.dt-table > div.dt-headers:nth-of-type(1) > div.dt-band > relational-ui-column-heading.dt-heading:nth-of-type(1) > button.dt-heading-label:nth-of-type(1)",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 22.52559606432621,
+              "y": 60.679610526823566
+            },
+            "textExcerpt": "Item",
+            "viewport": {
+              "height": 790,
+              "width": 1514
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "eeb85b0c-6482-4c42-83fe-17028eb088eb",
+            "kind": "ui",
+            "label": "Sort by Item",
+            "operationId": "relational-ui.table-sort",
+            "pageUrl": "http://localhost:43130/?template=personal&community=private&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Fd853af48-3526-4611-9df4-d876db48e365.json&entityView=entity",
+            "selector": "",
+            "surface": "operation",
+            "tag": "operation",
+            "viewport": {
+              "height": 790,
+              "width": 1119
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/46e76fa7-cdc1-4c48-a53b-c9d709ce57ff.json"
+}

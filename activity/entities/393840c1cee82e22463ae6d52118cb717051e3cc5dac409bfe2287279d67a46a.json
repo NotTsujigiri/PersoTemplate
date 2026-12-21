@@ -1,0 +1,84 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/58570ad7-9e0b-4e05-aba1-8b2b7f66d701.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/58570ad7-9e0b-4e05-aba1-8b2b7f66d701.json#planning%3Aannotation",
+      "properties": {
+        "comment": "add a third column to trigger a minimal scroll horizontally of the table to make the header fully visible (if the header width take more than the full width available then left border of the header should be horizontally aligned with the left border of the table)\n\nAlso when i was resizing i didn't have the highlight effect on header menu i usually have otherwise.\n\nFinally on the annotate operation of the context menu you should add icon for the different available option (add to current annotation / add range to current annotation / select range new annotation / new annotation).\n\nRight now we have two row for nothing and we have no way to directly do a range one.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 288.2000160217285,
+              "width": 142.3874969482422,
+              "x": 813.7999877929688,
+              "y": 95.80000305175781
+            },
+            "classes": [
+              "menu-item"
+            ],
+            "crop": {
+              "height": 332,
+              "width": 198,
+              "x": 786,
+              "y": 74
+            },
+            "id": "21331492-84af-4d66-bb19-cf092abde4c4",
+            "kind": "html",
+            "label": "✓Result … ✓Column headers",
+            "linkLabel": "✓Result",
+            "linkRef": "relational-engine:frontend%3Aa955d4d3-bf1d-4f78-b6e1-b889031b3b3e:operation-definition:relational-ui:relational-ui.table-column-visibility",
+            "pageUrl": "http://localhost:43130/?template=personal&community=private&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Fd853af48-3526-4611-9df4-d876db48e365.json&entityView=entity",
+            "pointerPct": {
+              "x": 61.717177882339016,
+              "y": 11.144578313253012
+            },
+            "screenshot": {
+              "hash": "69408af45f6ee138d4e443f8380ca067a3d48d84982e3926cdb8f9950d61906d",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/69408af45f6ee138d4e443f8380ca067a3d48d84982e3926cdb8f9950d61906d",
+              "mime": "image/png",
+              "size": 10542
+            },
+            "selector": "button.menu-item:nth-of-type(1)",
+            "siblingRange": {
+              "count": 11,
+              "endSelector": "button.menu-item:nth-of-type(11)"
+            },
+            "tag": "button",
+            "targetPointPct": {
+              "x": 66.29797309266338,
+              "y": 5.274113845675914
+            },
+            "textExcerpt": "✓Result · ✓Check · ✓Fix · ✓Applied to · ✓Defined in · ✓Configured in · ✓Contributor · ✓Wall · ✓Cumulative · Last run · ✓Column headers",
+            "viewport": {
+              "height": 790,
+              "width": 1514
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "386fb4d6-0690-4d3c-aaf1-3c6f8df1b0f8",
+            "kind": "ui",
+            "label": "Result",
+            "operationId": "relational-ui.table-column-visibility",
+            "pageUrl": "http://localhost:43130/?template=personal&community=private&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Fd853af48-3526-4611-9df4-d876db48e365.json&entityView=entity",
+            "selector": "",
+            "surface": "operation",
+            "tag": "operation",
+            "viewport": {
+              "height": 790,
+              "width": 1119
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/58570ad7-9e0b-4e05-aba1-8b2b7f66d701.json"
+}

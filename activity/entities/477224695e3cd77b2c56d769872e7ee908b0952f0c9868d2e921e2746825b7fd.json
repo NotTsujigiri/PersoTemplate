@@ -1,0 +1,76 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/dc102142-023c-405e-b19e-609633ed55dd.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/dc102142-023c-405e-b19e-609633ed55dd.json#planning%3Aannotation",
+      "properties": {
+        "comment": "deleting 0..n check runs take ages. No reason for it to be so slow.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "ariaLabel": "Delete the selected runs and checks",
+            "bounds": {
+              "height": 28,
+              "width": 28,
+              "x": 689.0625,
+              "y": 40.79999923706055
+            },
+            "crop": {
+              "height": 72,
+              "width": 180,
+              "x": 613,
+              "y": 19
+            },
+            "disabled": true,
+            "id": "e626a408-e4c6-49ba-8c0a-262006625086",
+            "kind": "html",
+            "label": "Delete the selected runs and checks",
+            "pageUrl": "http://localhost:43130/?template=personal&community=private&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Feff9b521-1508-4bd2-a556-a9b7080c20be.json&entityView=entity",
+            "pointerPct": {
+              "x": 42.77777777777778,
+              "y": 53.333351347181534
+            },
+            "screenshot": {
+              "hash": "5c646e52ded249a17d368a3d9f7a928e1e72237b0b2c29625d69b6b403cc8541",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/5c646e52ded249a17d368a3d9f7a928e1e72237b0b2c29625d69b6b403cc8541",
+              "mime": "image/png",
+              "size": 2609
+            },
+            "selector": "div.checks-runs-tools > relational-ui-icon-button:nth-of-type(3) >>> button",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 3.3482142857142856,
+              "y": 59.28576333182198
+            },
+            "viewport": {
+              "height": 790,
+              "width": 1119
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "e52fab11-8b4e-43ba-b926-aa195e0b973d",
+            "kind": "ui",
+            "label": "Delete the selected runs and checks",
+            "operationId": "checks.delete-selected-runs",
+            "pageUrl": "http://localhost:43130/?template=personal&community=private&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Fd853af48-3526-4611-9df4-d876db48e365.json&entityView=entity",
+            "selector": "",
+            "surface": "operation",
+            "tag": "operation",
+            "viewport": {
+              "height": 790,
+              "width": 1119
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/dc102142-023c-405e-b19e-609633ed55dd.json"
+}

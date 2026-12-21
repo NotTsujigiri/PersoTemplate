@@ -1,0 +1,100 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c93edc5c-9508-4034-a84a-aa0f3f1dcbe3.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c93edc5c-9508-4034-a84a-aa0f3f1dcbe3.json#planning%3Aannotation",
+      "properties": {
+        "comment": "its hard to parse rapidly. I would advise replacing it with by icons. Also its not available for table column since we don't use the splitter system when clearly we should so i want you to have datatable use the splitter system aswell that way any improvement we do with the splitter system benefit data tables. You can handle the impact in the header context menu as you want for the width settings.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 112,
+              "width": 217.1999969482422,
+              "x": 225.8000030517578,
+              "y": 346.8000183105469
+            },
+            "classes": [
+              "splitter-context-choice"
+            ],
+            "crop": {
+              "height": 156,
+              "width": 273,
+              "x": 198,
+              "y": 325
+            },
+            "id": "b8ee42ed-85f9-4d88-80dd-840b8a1540d1",
+            "kind": "html",
+            "label": "Set Repositories to Min (fit Details) … Collapse Details (expand Repositories)",
+            "pageUrl": "http://localhost:43130/?template=personal&community=private&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Fd853af48-3526-4611-9df4-d876db48e365.json&entityView=entity",
+            "pointerPct": {
+              "x": 75.23809300237522,
+              "y": 19.74360148111979
+            },
+            "screenshot": {
+              "hash": "ae51a8617e33facbf277c504e4936bbdb7ce43ba629f0e31d98fafb9fa8a98f0",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/ae51a8617e33facbf277c504e4936bbdb7ce43ba629f0e31d98fafb9fa8a98f0",
+              "mime": "image/png",
+              "size": 10345
+            },
+            "selector": "broccoli-repositories.repositories-workspace.source-layout > relational-ui-multi-pane-splitter >>> button.splitter-context-choice:nth-of-type(1)",
+            "siblingRange": {
+              "count": 4,
+              "endSelector": "broccoli-repositories.repositories-workspace.source-layout > relational-ui-multi-pane-splitter >>> button.splitter-context-choice:nth-of-type(4)"
+            },
+            "tag": "button",
+            "targetPointPct": {
+              "x": 81.76795273484643,
+              "y": 8.035714285714286
+            },
+            "textExcerpt": "Set Repositories to Min (fit Details) · Set Details to Min (fit Repositories) · Collapse Repositories (expand Details) · Collapse Details (expand Repositories)",
+            "viewport": {
+              "height": 790,
+              "width": 1514
+            }
+          },
+          {
+            "bounds": {
+              "height": 26.600000381469727,
+              "width": 256.8000183105469,
+              "x": 326.8000183105469,
+              "y": 119.80000305175781
+            },
+            "classes": [
+              "dt-option-row"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 313,
+              "x": 299,
+              "y": 97
+            },
+            "id": "9756fb6b-431a-462b-afef-4ebd1255612f",
+            "kind": "html",
+            "label": "WidthFitExpandFixed",
+            "pageUrl": "http://localhost:43130/?template=personal&community=private&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Fd853af48-3526-4611-9df4-d876db48e365.json&entityView=entity",
+            "pointerPct": {
+              "x": 90.28755163613219,
+              "y": 34.44444868299696
+            },
+            "screenshot": {
+              "hash": "f2376ad3d86a191d7f0c772d9eb79899abe37e8df5ac50b5211f953a80372640",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/f2376ad3d86a191d7f0c772d9eb79899abe37e8df5ac50b5211f953a80372640",
+              "mime": "image/png",
+              "size": 2442
+            },
+            "selector": "div.dt-option-row:nth-of-type(1)",
+            "tag": "div",
+            "textExcerpt": "WidthFitExpandFixed",
+            "viewport": {
+              "height": 790,
+              "width": 1514
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c93edc5c-9508-4034-a84a-aa0f3f1dcbe3.json"
+}

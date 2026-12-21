@@ -1,0 +1,59 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9095cbb4-3be3-4cbc-85ff-89dad018bbf3.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9095cbb4-3be3-4cbc-85ff-89dad018bbf3.json#planning%3Aannotation",
+      "properties": {
+        "comment": "new is not visible in the screenshot and right clicking it doesn't open the operation context menu.\n\nIn addition i'd like in this same view panel to be able to create annotation without attachements from an additional button.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "ariaLabel": "Annotation drafts tools",
+            "bounds": {
+              "height": 28,
+              "width": 426.8000183105469,
+              "x": 688.4000244140625,
+              "y": 40
+            },
+            "classes": [
+              "view-tools"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 483,
+              "x": 636,
+              "y": 18
+            },
+            "id": "959dfef7-7f19-432f-a5be-f401bc76074c",
+            "kind": "html",
+            "label": "Annotation drafts tools",
+            "pageUrl": "http://localhost:43130/?template=personal&community=private&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Fd853af48-3526-4611-9df4-d876db48e365.json&entityView=entity",
+            "pointerPct": {
+              "x": 59.544521039563925,
+              "y": 51.388888888888886
+            },
+            "screenshot": {
+              "hash": "569bc9788fba1024b77b1f6c1b62be959f03ca54b224b1c92e4e98667d97acd5",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/569bc9788fba1024b77b1f6c1b62be959f03ca54b224b1c92e4e98667d97acd5",
+              "mime": "image/png",
+              "size": 4217
+            },
+            "selector": "relational-ui-annotation-drafts-workspace > relational-ui-view-toolbar.view-toolbar > div.view-tools",
+            "tag": "div",
+            "targetPointPct": {
+              "x": 55.107779315017694,
+              "y": 53.57142857142857
+            },
+            "textExcerpt": "+ New\n        \n\n        \n          ⌖ Pins",
+            "viewport": {
+              "height": 790,
+              "width": 1119
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9095cbb4-3be3-4cbc-85ff-89dad018bbf3.json"
+}

@@ -1,0 +1,98 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/17305c72-833a-4874-89d2-a7b7801d8b46.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/17305c72-833a-4874-89d2-a7b7801d8b46.json#planning%3Aannotation",
+      "properties": {
+        "comment": "not fixed",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 41.600006103515625,
+              "width": 499.1500120162964,
+              "x": 491.8375062942505,
+              "y": 344.20001220703125
+            },
+            "classes": [
+              "schema-control",
+              "schema-multiline"
+            ],
+            "id": "2a203ec8-b1d2-40d7-9413-f85b3eb3cc25",
+            "kind": "html",
+            "label": "Also text selection annotation pins don't follow the selected text when scrollin",
+            "linkLabel": "UI adjustments (12 items): Expand all, Description…",
+            "linkRef": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Fd853af48-3526-4611-9df4-d876db48e365.json",
+            "pageUrl": "http://localhost:43130/?template=personal&community=private&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Fd853af48-3526-4611-9df4-d876db48e365.json&entityView=entity",
+            "property": "description",
+            "quote": "Also text selection annotation pins don't follow the selected text when scrolling.",
+            "ranges": [
+              {
+                "coordinateSpace": "property-text",
+                "end": 881,
+                "property": "description",
+                "reference": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Fd853af48-3526-4611-9df4-d876db48e365.json",
+                "start": 799,
+                "text": "Also text selection annotation pins don't follow the selected text when scrolling."
+              }
+            ],
+            "selector": "div.schema-structured-value > textarea.schema-control.schema-multiline",
+            "tag": "textarea",
+            "viewport": {
+              "height": 790,
+              "width": 1514
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "field": "description",
+            "id": "a648243a-4fef-48ff-ba33-5e96dab0b688",
+            "kind": "ui",
+            "label": "Description",
+            "pageUrl": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d853af48-3526-4611-9df4-d876db48e365.json",
+            "selector": "",
+            "surface": "entity-editor",
+            "tag": "entity-editor",
+            "uri": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d853af48-3526-4611-9df4-d876db48e365.json",
+            "viewport": {
+              "height": 790,
+              "width": 1119
+            }
+          },
+          {
+            "anchor": {
+              "end": 0,
+              "kind": "property",
+              "property": "description",
+              "start": 0
+            },
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "98369d76-4268-4f85-a043-c37cfe1b6706",
+            "kind": "uri",
+            "label": "Description",
+            "pageUrl": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d853af48-3526-4611-9df4-d876db48e365.json",
+            "selector": "",
+            "tag": "uri",
+            "uri": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d853af48-3526-4611-9df4-d876db48e365.json",
+            "viewport": {
+              "height": 790,
+              "width": 1119
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/17305c72-833a-4874-89d2-a7b7801d8b46.json"
+}
