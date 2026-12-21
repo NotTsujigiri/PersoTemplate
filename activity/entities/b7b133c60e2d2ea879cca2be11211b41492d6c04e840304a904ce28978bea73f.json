@@ -1,0 +1,58 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/92a6bdc3-7c2f-4957-ab98-236d369beeb9.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/92a6bdc3-7c2f-4957-ab98-236d369beeb9.json#planning%3Aannotation",
+      "properties": {
+        "comment": "for some reason we lost our antigravity actor",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 16.67500114440918,
+              "width": 238.58750915527344,
+              "x": 962.2000122070312,
+              "y": 435.25
+            },
+            "classes": [
+              "draft-message-author"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 295,
+              "x": 934,
+              "y": 408
+            },
+            "id": "58ee0f96-649f-4abb-9801-3f7261586627",
+            "kind": "html",
+            "label": "Uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=ui-editor&mock=mock%3A%2F%2F99a62c14-535f-4d9a-9ab2-642ed280b795%2Fui-editor-v2&viewer=preview&scenario=authoring-split",
+            "pointerPct": {
+              "x": 31.59324516684322,
+              "y": 41.66666666666667
+            },
+            "screenshot": {
+              "hash": "aaa66197d7a7193b9aa0ed1281c2f2941eda094fa2794600840aa759c8b94cb2",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/aaa66197d7a7193b9aa0ed1281c2f2941eda094fa2794600840aa759c8b94cb2",
+              "mime": "image/png",
+              "size": 5362
+            },
+            "selector": "article.draft-message:nth-of-type(1) > div.draft-message-head:nth-of-type(1) > span.draft-message-author:nth-of-type(1)",
+            "tag": "span",
+            "targetPointPct": {
+              "x": 27.243698241073478,
+              "y": 16.49175299110564
+            },
+            "textExcerpt": "Uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0",
+            "viewport": {
+              "height": 866,
+              "width": 1520
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/92a6bdc3-7c2f-4957-ab98-236d369beeb9.json"
+}
