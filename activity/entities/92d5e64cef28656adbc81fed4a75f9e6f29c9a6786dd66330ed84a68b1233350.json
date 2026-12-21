@@ -1,0 +1,1663 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/81dd5750-a519-48f4-a33f-4b75d57275e1.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/81dd5750-a519-48f4-a33f-4b75d57275e1.json#planning%3Aannotation",
+      "properties": {
+        "comment": "human:user:\nis there a relation between the property table at the botom and scenarios ? or moving it there make less sense that were its at right now ?\n[Attachments: Scenario, Scenario]\n\nhuman:user:\nis that the replacement of visual / preview ? If it is don't you think a toggle icon button would be enough or do you see a potential for the list of option to grow further ?\n[Attachments: Canvas mode, Canvas mode]\n\nhuman:user:\nthose two buttons i don't understand what they are for ?\n[Attachments: Previous revision in DAG (r5 → r4), Previous revision in DAG (r5 → r4), Next revision in DAG, Next revision in DAG]\n\nhuman:user:\na few example of control we lost (or at least i don't see them) in the redisign.\n[Attachments: Viewport width … Viewport height, Viewport width, relational-ui-zoom-control, Reset]\n\nhuman:user:\nfeel vague, like we don't have the type, i don't know what default and binding are. Maybe its because of my lack of knowledge though.\n[Attachments: Sort by Kind, Sort by Kind]\n\nhuman:user:\nshould it not be name or identifier ?\n[Attachments: Property, Property]\n\nhuman:user:\nwhat that ?\n[Attachments: Background highlight, Background highlight]\n\nhuman:user:\nlocation feel a bit random why this view over one of the other ?\n[Attachments: Revisions (r5), Revisions (r5)]\n\nhuman:user:\nwhats binding ?\n[Attachments: Binding, Binding]\n\nhuman:user:\nisn't selection linked to interactive view selection ?\n[Attachments: relational-ui-data-table, relational-ui-data-table]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nUpdated `ui-editor-v2` to **`rev 10`** (reload tab or click the two `↗` attachments above to inspect Scenario 1 & Scenario 2 in `Preview` mode). Point-by-point answers to all 10 pins:\n\n1. **`Scenario` vs `Properties` table:** There *is* a direct relationship when the **root component** (`render()`) is selected — a `Scenario` is a named preset of root component input values + synthetic data setup. Keep the `Scenario` dropdown in the **`Render` toolbar** (because it drives the entire stage even while a child element is selected in `Composition` and `Properties` is showing that child's fields), and reflect the link explicitly in `Properties` when `render()` is selected (`Source = Scenario: Popover open` + `Save overrides to Scenario` button — try clicking `render()` in `Composition` or opening Attachment 2!).\n2. **`Canvas mode` dropdown → 1-click `Inspect` toggle icon button:** Agreed — now that `Code` lives in the bottom row, only two pointer behaviors exist on `Render`: click-to-select elements (`Inspect` pressed) vs live UI interaction (`Inspect` unpressed). Replaced the 2-item dropdown with a single 1-click `IconToggleButtonElement` (`inspect` icon).\n3 & 8. **Mystery `↑`/`↓` arrows & random `Revisions` placement:** Good catch on both — removed the `↑`/`↓` arrows from `Render` and moved **`Revisions (r5)`** out of bottom-left `Properties` into the **bottom-right `Code / Revisions (r5)` view switcher** (splitting DAG + unified diff side-by-side, just like `Repositories` pairs `Code` and `Git`). Bottom-left stays 100% dedicated to `Properties` of the selected node.\n4. **Lost controls (`Viewport W×H`, `Zoom`, `Save/Reset/Rename/Delete`):** Restored every one on its owning pane toolbar — target lifecycle (`+`, `Fork`, `Rename`, `Save`, `Reset`, `Delete`) on top-left `Composition`, and stage controls (`Inspect` toggle, `Scenario`, `800 × 600` `SpinboxElement`s, `100%` `ZoomControlElement`, `Fit`, `Theme`) on top-right `Render`.\n5, 6 & 9. **`Property` / `Kind` / `Binding` vocabulary & missing `Type`:**\n   - Mental model in general software terms: a child widget field in a Lit template gets its value from one of 4 sources — **Default** (class field initializer, not passed at call site), **Literal** (hardcoded constant like `compact = true`, directly editable), **Scenario** (supplied by the active scenario preset on the root component), or **Code expression** (what web frameworks call a *\"binding\"*, e.g. `widget.options = this.repos` wired to a TypeScript variable/getter instead of a constant). My previous `attribute` vs `property` split leaked low-level HTML serialization plumbing that didn't help, and `Type` was missing.\n   - Changed `Properties` columns to **`Name` | `Type` | `Value` | `Source`**, and changed `Composition` columns to **`Element` | `Identifier`** (e.g. `#git · \"Buildspace Git status\"`, dropping raw `${...}` syntax).\n7. **`None ▾` (`Background highlight`) in the `Code` toolbar:** That comes from `TextEditorElement`'s built-in line-tint dropdown (used in `Repositories` to tint lines by Coverage / Git blame). Without an attached coverage/blame provider on a `mock://` buffer (and without a `\"Highlight:\"` prefix), `\"None ▾\"` is meaningless clutter — stripped it in `rev 10` and we should hide `Background highlight` in `TextEditorElement` whenever zero highlight providers are registered.\n10. **1-to-1 selection sync between `Composition` and `Render`:** Yes — selection is bidirectionally linked. Wired it live in `rev 10`: in `Preview` mode, click any row in `Composition` (or click elements inside `Render` while the `Inspect` toggle button is pressed) and both the green selection outline on `Render` and the `Properties` table update together; unpress `Inspect` to click/open the mocked dropdowns and table directly.\n[Attachments: UI Editor v2 (rev 10) · 1-click Inspect + Name/Type/Value/Source + Viewport/Zoom, Scenario 1 · Inspect + Properties + Selection Sync, UI Editor v2 (rev 10) · Scenario 2: Bottom-Right Revisions DAG + Diff & Root Scenario Props, Scenario 2 · Unified Revisions DAG + Diff & Root Scenario Props]\n\nhuman:user:\ni noticied that you don't synchronize element selection with code selection ? Any reason not to ?\n[Attachments: render(), render()]\n\nhuman:user:\ni have a hard time understanding the column identifier ?\n[Attachments: Identifier, Identifier]\n\nhuman:user:\nRight click doesn't work correctly in preview mode of the current ui editor. Don't know if its cause by the mock or by the current ui editor though.\n\nhuman:user:\nI don't understand what that ?\n[Attachments: Target mock or component, Target mock or component]\n\nhuman:user:\nNot confident i fully understand source and its values.\n[Attachments: Sort by Source, Sort by Source]\n\nhuman:user:\nname over identifier contrary to the element table ?\n[Attachments: Sort by Name, Sort by Name]\n\nhuman:user:\nwhat gap do we have between code and our current ui mock. What can be done only through code ? Is there anything among those things doable only through code worth making doable through ui ?\n\nI have styling and animation in mind but i am sure i am forgetting things there.\n[Attachments: Mock TypeScript source, Mock TypeScript source]\n\nhuman:user:\nthis component is underwhelming in term of ergonomy. In addition it take to much width.\n\nI would probably make it an icon button that open a context menu with two slider + a dropdown of preset width x height (potentially in the future we could allow to save more preset there once we get better reign on persistance).\n[Attachments: ×, ×]\n\nhuman:user:\ni think we might have a blind split conerning mixing new element (ram only) with editing existing one in term of final persistance.\n\nConsidering we usually do one element per file it would make sense to me to leverage this bush for persistance  with a column. What do you think of it ?\n[Attachments: Template composition bush, Template composition bush]\n\nhuman:user:\nstill feel a bit underwhelmed with history.\n\ni think the direction is corect in emulating our git view but view panel doesn't have his own operation and we don't use text editor for the right panel.\n\nAlso its a bit unclear how we interact with it and how it affect the rest of the ui of the ui editor.\n[Attachments: Code and revisions: Revisions (r5), Code and revisions: Revisions (r5)]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nRead all 10 follow-up notes (Messages 12–21). Before I update `ui-editor-v2` to `rev 12` (since one item needs explicit approval for a new `RelationalUi` component per `ui-antipatterns`), here is my take on each point and the 3 decisions to confirm:\n\n### 1. Element ↔ Code selection sync (Msg 12)\nZero reason not to — `lit-authoring.ts` already parses exact `[start, end]` source offsets for every template element, so selection should sync **3-way** (`Composition` bush ↔ `Render` stage ↔ `Code` editor range/scroll).\n\n### 2. Multi-component `Composition` bush + `Persistence` column (Msg 13, 15, 17, 20)\n- **Why `Mock: Buildspace Git ▾` (Msg 15) felt off + why Msg 20 is a major breakthrough:** Partly double-toolbar nesting (mocking UI Editor inside UI Editor), and partly the exact blind spot you caught in Msg 20. When prototyping a feature, you almost always mix an **existing repo host view** (e.g. `ActivityBoardElement`) with **new RAM/mock-only custom elements** (`<broccoli-buildspace-git-popover>`) and **untouched shared components** (`<relational-ui-data-table>`).\n- Since Broccoli follows **`1 custom element = 1 file`**, letting `Composition` expand across composed custom-element boundaries with a **`Persistence`** column solves this cleanly:\n  - **Custom-element roots** show `Mock (new)`, `Repo (modified)`, or `Repo (clean)` (inner HTML tags like `<div>` leave that cell blank since their persistence belongs to their enclosing custom element).\n  - Bonus safety: if you expand `<relational-ui-data-table>` and edit inside *its* template, its row flips from `Repo (clean)` → `Repo (modified)`, immediately warning you that you're modifying a shared component rather than passing props to it.\n  - Right-click operations on custom-element rows handle persistence per file (`Promote mock to repository file…`, `Save draft to repository`, `Revert to repository`), eliminating the clutter of 6 lifecycle icon buttons in the top-left toolbar (top-left toolbar only needs the **Root stage entry** picker + `+ New root mock`).\n- **Fixes Msg 13 & 17 too:** Dropping the grab-bag `Identifier` column from `Composition` makes `Composition` columns **`Element` | `Persistence`**, and `Properties` uses **`Name` | `Type` | `Value` | `Defined by`** with no naming conflict.\n\n### 3. Clearer `Defined by` column in `Properties` (Msg 16)\nRenaming `Source` → **`Defined by`** with 4 literal locations removes the compiler jargon:\n- **`Default`** — uses the component class's built-in default value.\n- **`Template`** — constant set on this element in `render()` (editable inline).\n- **`Scenario`** — value supplied by the active scenario preset.\n- **`Code`** — computed dynamically by a TypeScript expression (e.g. `this.repos`; clicking jumps to that expression in `Code`).\n\n### 4. Right-click broken in current `Preview` mode (Msg 14)\nConfirmed bug in the current UI Editor, not the mock: `installPreviewAnnotations` (`browser-authoring.ts:667`) intercepts *every* right-click inside the iframe in capture phase (unless `Shift` is held) and swallows it for host `Annotate`. Fix for Iteration 2: when **`Inspect` is ON**, right-click opens UI Editor Authoring + `Annotate`; when **`Inspect` is OFF** (interactive mode), right-click reaches the component's own `OperationContextMenu` naturally (Note: right now `Shift + Right-Click` bypasses the capture hook).\n\n### 5. `Code` vs UI gap — what's worth surfacing in UI vs keeping in `Code` (Msg 18)\n- **Worth surfacing in UI (high visual leverage, structured):**\n  1. **Styles & Layout inspector** for the selected element: flex/grid layout controls (`display`, `direction`, `gap`, `padding`, `align`) + searchable `--relational-ui-*` design-token picker (prevents raw hex/px violations).\n  2. **Forced visual states & transition/animation controls:** force `:hover`, `:focus-visible`, `:active`, `disabled`, and `AsyncOperationSurface` `running`/`error` states (like DevTools `:hov` so you can style and annotate hover/loading states), plus pause / `0.25×` scrub controls for CSS transitions & animations.\n  3. **Scenario CRUD & component contract declaration:** `+ Save overrides as Scenario` and `+ Add @property input / <slot>` on custom-element roots.\n- **Keep in `Code`:** Data transformations, loops/conditionals (`.map`, ternaries), and async event/service handlers — visual low-code builders for general logic become slower to read/edit than 5 lines of TypeScript right below `Render`.\n\n### 6. Viewport size control → compact icon button + popover with Preset dropdown & 2 Sliders (Msg 19)\n100% agreed — `800 × 600` inline spinboxes eat ~150px of toolbar width and step awkwardly. An icon button (`Viewport size`, tooltip showing current `800 × 600`) opening an `AnchoredSurfaceElement` popover with a **Preset dropdown** + **Width & Height sliders** (with numeric readout) is much faster.\n- **Component approval needed (`ui-antipatterns`):** `RelationalUi` does **not** have a reusable **`SliderElement` (`<relational-ui-slider>`)** yet. Do you approve adding a reusable `SliderElement` to `RelationalUi`?\n\n### 7. `Revisions` emulating `Repositories` `Git` view + editor interaction rules (Msg 21)\nAgreed — we should reuse `repository-git.ts`'s real components instead of fake toolbar buttons and raw `---/+++` text:\n- **Left:** `DataTableElement` rendering the real **SVG lane graph** (`renderCommitGraphCell`, with `Working buffer` at top, `Rev`, `Summary`, `Lines +/−`, `By`, `Date`) and all actions (`Branch from here`, `Restore as HEAD`) in the right-click `OperationContextMenu`.\n- **Right:** Real **`changeEditor` + `changeDisplaySwitch`** (`No diff` | `Inline diff` | `Side-by-side diff`), including multi-revision range diffs when selecting `r3..r5`.\n- **How selecting a revision affects the rest of UI Editor:**\n  - Clicking any past revision (`r3` or sibling branch `r4b`) **time-travels the whole editor live**: `Render`, `Composition`, and `Properties` immediately display `r3`'s state while the right pane shows `r3`'s diff.\n  - If you edit anything while viewing `r3`, it **auto-branches a new child revision (`r3b`)** in the DAG (so `r4`/`r5` are never lost), or you click `r5 · HEAD` to jump back.\n\n---\n**3 quick confirmations before I update the mock to `rev 12`:**\n1. Approve adding a reusable **`SliderElement`** (`<relational-ui-slider>`) in `RelationalUi` for the Viewport W×H popover?\n2. Does the **`Composition` `Persistence` column** (`Mock (new)` / `Repo (modified)` / `Repo (clean)` on custom-element roots, with per-component promote/save in right-click menu) match what you had in mind for Msg 20?\n3. For the **Styles / Forced States / Animation** UI gap (Msg 18), should we keep Iteration 2 focused on the core layout + `Composition`/`Persistence` + `Properties` + `Revisions` + right-click authoring first and queue Styles/States/Animations as **Iteration 3**, or pull any piece of it (e.g. forced `:hover`/`busy` states) into Iteration 2?\n\nhuman:user:\nyep\n[Attachments: Do you approve adding a reusable `SliderElement` to `RelationalUi`?]\n\nhuman:user:\nit look close enough that i can give feedback on at least.\n[Attachments: 2. Does the **`Composition` `Persistence` column** (`Mock (new)` / `Repo (modifi]\n\nhuman:user:\nOn the fence there :\n\nIn favor of defering, we already have a lot going on and doing too much might be counterproductive to converging on an already noticiable improvement.\n\nIn favor of doing it now, we might have to rework what we did there again because handling animation and styling would invalidate our current desing.\n\nI am more for defering but you can argue against.\n\nIf not and you have no question left you can update the ui editor mock.\n\nAlso swap the two column. I feel like with repositories + current left column of ui editor it will feel crowded / dense.\n[Attachments: Read all 10 follow-up notes (Messages 12–21). Before I update `ui-editor-v2` to]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\n**Verdict on Styles / Forced States / Animations — defer to Iteration 3 (safe, zero rework risk):**\nI agree with deferring. Handling styling, forced states, and animations later **will not invalidate** either the swapped 2-column layout or Iteration 2's authoring/persistence model:\n1. **Styles & tokens (`--relational-ui-*` picker + flex/grid layout):** shares the exact same subject as `Properties` (the selected element) and slots into the bottom-right `ViewPanelElement`'s existing view dropdown (`Properties | Styles`).\n2. **Forced states (`:hover`, `:focus-visible`, `:active`, `disabled`, `busy`):** slots into `Render`'s toolbar as a compact `:hov` popover next to `Inspect` (toggling forced state classes/attributes in the preview runtime).\n3. **Animations / transitions timeline:** needs horizontal width directly under the stage and slots into the bottom-left `ViewPanelElement`'s view dropdown (`Code | Revisions | Animations`), driving `document.getAnimations()` inside the preview iframe.\n4. **Model orthogonality:** Iteration 2's core machinery (multi-component `Composition` + per-file `Persistence` state, non-Git multi-component `Revisions` DAG store, 3-way `Render <-> Composition <-> Code` sync, `Defined by` provenance, and `ui-mocks:state` live reload) is completely orthogonal to CSS rule authoring and Web Animations scrubbing. Shipping Iteration 2 first gets real multi-component mocking online faster without risking a half-baked mega-batch.\n\n---\n\n**Updated `ui-editor-v2` (`rev 13`) — reload once (`Ctrl+R` / `F5`) and use the 3 scenario `↗` links above:**\n- **Swapped columns:** Left (`62%`) = `Render` (top) + `Code / Revisions` (bottom); Right (`38%`) = `Composition` (top) + `Properties` (bottom).\n- **Compact `Viewport` slider popover (Scenario 3):** `Viewport size` icon button in `Render` opens an `AnchoredSurface` popover with `Preset` dropdown + `Width` & `Height` slider prototypes (`<relational-ui-slider>`) that resize the stage surface live as you drag.\n- **Multi-component `Composition` + `Persistence` column (Scenario 1):** `Element | Persistence` (`Repo · modified`, `Repo · clean`, `Mock · new`, blank on inner HTML tags) + right-click `Promote mock to repository file…` / `Write draft to repository file` / `Revert draft to repository HEAD`.\n- **`Repositories`-style `Revisions` view (Scenarios 2 & 3):** no custom toolbar buttons (only `Reload`, `Clear selection`, and `[No diff | Inline | Side-by-side]` when a component diff is open); TortoiseGit SVG lane graph, branch pills, `+added −removed` deltas, commit message pane, and `Changed components` sub-panel. Click `r3` / `r4b` / `r5` to time-travel `Render` live, or click a row in `Changed components` to inspect its inline/split diff.\n\nIf `rev 13` looks good to you, say the word and I will promote `#6`–`#10` into granular **UI Editor — Iteration 2** tasks (plus a backlog task for **Iteration 3: Styles, Forced States & Animations**) and dispatch Iteration 2 to the Reviewer.\n[Attachments: rev 13 · Scenario 1: Swapped columns (Render + Code | Composition/Persistence + Properties), rev 13 · Scenario 2: Git-style Revisions (SVG lanes + Changed components + live Render time-travel), rev 13 · Scenario 3: Viewport Slider Popover open + Inline Changed-Component Diff]",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "ariaLabel": "Scenario",
+            "bounds": {
+              "height": 28,
+              "width": 213.1374969482422,
+              "x": 353.2375183105469,
+              "y": 88.4000015258789
+            },
+            "classes": [
+              "dropdown-trigger"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 269,
+              "x": 316,
+              "y": 0
+            },
+            "elementId": "element:11812",
+            "id": "f46fd528-9cbb-4e1a-9fab-157ba4979fba",
+            "kind": "html",
+            "label": "Scenario",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=ui-editor&mock=mock%3A%2F%2F99a62c14-535f-4d9a-9ab2-642ed280b795%2Fui-editor-v2&scenario=authoring-split&viewer=preview&uiTheme=dark",
+            "pointerPct": {
+              "x": 84.9814262531947,
+              "y": 21.666684415605335
+            },
+            "screenshot": {
+              "hash": "66dcc5320b09de6eb0b6c0a92d4520e05a43dc5ef18d4875f4d4d9e2f819e2fc",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/66dcc5320b09de6eb0b6c0a92d4520e05a43dc5ef18d4875f4d4d9e2f819e2fc",
+              "mime": "image/png",
+              "size": 3478
+            },
+            "selector": "broccoli-mock-ui-editor-v2 >>> relational-ui-multi-pane-splitter:nth-of-type(2) > relational-ui-view-panel.view-panel:nth-of-type(1) > relational-ui-view-toolbar.view-toolbar > div.view-tools > relational-ui-dropdown:nth-of-type(1) > button.dropdown-trigger",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 94.00622658114561,
+              "y": 41.42861706869943
+            },
+            "textExcerpt": "Scenario: Popover open (2 dirty)",
+            "viewport": {
+              "height": 818,
+              "width": 1219
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "elementId": "element:11812",
+            "excerpt": "Scenario: Popover open (2 dirty)",
+            "id": "0d5cbe41-3733-416f-98e0-7d352a41909a",
+            "kind": "ui",
+            "label": "Scenario",
+            "pageUrl": "mock://99a62c14-535f-4d9a-9ab2-642ed280b795/ui-editor-v2",
+            "scenarioId": "authoring-split",
+            "selector": "broccoli-mock-ui-editor-v2 >>> relational-ui-multi-pane-splitter:nth-of-type(2) > relational-ui-view-panel.view-panel:nth-of-type(1) > relational-ui-view-toolbar.view-toolbar > div.view-tools > relational-ui-dropdown:nth-of-type(1) > button.dropdown-trigger",
+            "surface": "ui-editor",
+            "tag": "ui-editor",
+            "targetUri": "mock://99a62c14-535f-4d9a-9ab2-642ed280b795/ui-editor-v2",
+            "theme": "dark",
+            "viewer": "preview",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "ariaLabel": "Canvas mode",
+            "bounds": {
+              "height": 28,
+              "width": 63.462501525878906,
+              "x": 572.375,
+              "y": 88.4000015258789
+            },
+            "classes": [
+              "dropdown-trigger"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 180,
+              "x": 505,
+              "y": 0
+            },
+            "elementId": "element:11812",
+            "id": "0c466fdb-0610-456b-992d-bfabf9411e72",
+            "kind": "html",
+            "label": "Canvas mode",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=ui-editor&mock=mock%3A%2F%2F99a62c14-535f-4d9a-9ab2-642ed280b795%2Fui-editor-v2&scenario=authoring-split&viewer=preview&uiTheme=dark",
+            "pointerPct": {
+              "x": 59.33336046006944,
+              "y": 23.888889948527016
+            },
+            "screenshot": {
+              "hash": "5fa84d59ee97b114094783ae4afc83e439ef46f016b62a967b2c0b54d2726145",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/5fa84d59ee97b114094783ae4afc83e439ef46f016b62a967b2c0b54d2726145",
+              "mime": "image/png",
+              "size": 1984
+            },
+            "selector": "broccoli-mock-ui-editor-v2 >>> relational-ui-dropdown:nth-of-type(2) > button.dropdown-trigger",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 76.30497957660573,
+              "y": 47.1428598676409
+            },
+            "textExcerpt": "Visual",
+            "viewport": {
+              "height": 818,
+              "width": 1219
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "elementId": "element:11812",
+            "excerpt": "Visual",
+            "id": "b093aa90-84a0-4597-94e6-7ca7077b84a4",
+            "kind": "ui",
+            "label": "Canvas mode",
+            "pageUrl": "mock://99a62c14-535f-4d9a-9ab2-642ed280b795/ui-editor-v2",
+            "scenarioId": "authoring-split",
+            "selector": "broccoli-mock-ui-editor-v2 >>> relational-ui-dropdown:nth-of-type(2) > button.dropdown-trigger",
+            "surface": "ui-editor",
+            "tag": "ui-editor",
+            "targetUri": "mock://99a62c14-535f-4d9a-9ab2-642ed280b795/ui-editor-v2",
+            "theme": "dark",
+            "viewer": "preview",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "ariaLabel": "Previous revision in DAG (r5 → r4)",
+            "bounds": {
+              "height": 28,
+              "width": 28,
+              "x": 641.8375244140625,
+              "y": 88.4000015258789
+            },
+            "crop": {
+              "height": 72,
+              "width": 180,
+              "x": 557,
+              "y": 0
+            },
+            "elementId": "element:11812",
+            "id": "952d2f6a-e919-4303-8a3d-f6a9fe4cca34",
+            "kind": "html",
+            "label": "Previous revision in DAG (r5 → r4)",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=ui-editor&mock=mock%3A%2F%2F99a62c14-535f-4d9a-9ab2-642ed280b795%2Fui-editor-v2&scenario=authoring-split&viewer=preview&uiTheme=dark",
+            "pointerPct": {
+              "x": 52.22222222222223,
+              "y": 31.66666825612386
+            },
+            "screenshot": {
+              "hash": "aeae392905b2b0bc47ba54b5a6df17d59f8c28d4196ea1840c6318a623e64425",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/aeae392905b2b0bc47ba54b5a6df17d59f8c28d4196ea1840c6318a623e64425",
+              "mime": "image/png",
+              "size": 1688
+            },
+            "selector": "broccoli-mock-ui-editor-v2 >>> relational-ui-multi-pane-splitter:nth-of-type(2) > relational-ui-view-panel.view-panel:nth-of-type(1) > relational-ui-view-toolbar.view-toolbar > div.view-tools > relational-ui-icon-button:nth-of-type(1) >>> button",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 64.86598423549107,
+              "y": 67.14286123003278
+            },
+            "viewport": {
+              "height": 818,
+              "width": 1219
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "elementId": "element:11812",
+            "id": "6146cb6b-497a-4f91-9c52-8c3ff738a496",
+            "kind": "ui",
+            "label": "Previous revision in DAG (r5 → r4)",
+            "pageUrl": "mock://99a62c14-535f-4d9a-9ab2-642ed280b795/ui-editor-v2",
+            "scenarioId": "authoring-split",
+            "selector": "broccoli-mock-ui-editor-v2 >>> relational-ui-multi-pane-splitter:nth-of-type(2) > relational-ui-view-panel.view-panel:nth-of-type(1) > relational-ui-view-toolbar.view-toolbar > div.view-tools > relational-ui-icon-button:nth-of-type(1) >>> button",
+            "surface": "ui-editor",
+            "tag": "ui-editor",
+            "targetUri": "mock://99a62c14-535f-4d9a-9ab2-642ed280b795/ui-editor-v2",
+            "theme": "dark",
+            "viewer": "preview",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "ariaLabel": "Next revision in DAG",
+            "bounds": {
+              "height": 28,
+              "width": 28,
+              "x": 675.8375244140625,
+              "y": 88.4000015258789
+            },
+            "crop": {
+              "height": 72,
+              "width": 180,
+              "x": 591,
+              "y": 0
+            },
+            "elementId": "element:11812",
+            "id": "2ee52ee2-7157-4639-a574-6f16c33e9c14",
+            "kind": "html",
+            "label": "Next revision in DAG",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=ui-editor&mock=mock%3A%2F%2F99a62c14-535f-4d9a-9ab2-642ed280b795%2Fui-editor-v2&scenario=authoring-split&viewer=preview&uiTheme=dark",
+            "pointerPct": {
+              "x": 52.00002034505208,
+              "y": 15.000008212195503
+            },
+            "screenshot": {
+              "hash": "cdd4c06ec56990bfb345b0c964710e13a682081b825a8a220f82dfe3186b4ccf",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/cdd4c06ec56990bfb345b0c964710e13a682081b825a8a220f82dfe3186b4ccf",
+              "mime": "image/png",
+              "size": 1858
+            },
+            "selector": "broccoli-mock-ui-editor-v2 >>> relational-ui-multi-pane-splitter:nth-of-type(2) > relational-ui-view-panel.view-panel:nth-of-type(1) > relational-ui-view-toolbar.view-toolbar > div.view-tools > relational-ui-icon-button:nth-of-type(2) >>> button",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 63.43754359654018,
+              "y": 24.285735402788436
+            },
+            "viewport": {
+              "height": 818,
+              "width": 1219
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "elementId": "element:11812",
+            "id": "76563ce7-0a18-4886-9db6-2db829dfe7e4",
+            "kind": "ui",
+            "label": "Next revision in DAG",
+            "pageUrl": "mock://99a62c14-535f-4d9a-9ab2-642ed280b795/ui-editor-v2",
+            "scenarioId": "authoring-split",
+            "selector": "broccoli-mock-ui-editor-v2 >>> relational-ui-multi-pane-splitter:nth-of-type(2) > relational-ui-view-panel.view-panel:nth-of-type(1) > relational-ui-view-toolbar.view-toolbar > div.view-tools > relational-ui-icon-button:nth-of-type(2) >>> button",
+            "surface": "ui-editor",
+            "tag": "ui-editor",
+            "targetUri": "mock://99a62c14-535f-4d9a-9ab2-642ed280b795/ui-editor-v2",
+            "theme": "dark",
+            "viewer": "preview",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "ariaLabel": "Viewport width",
+            "bounds": {
+              "height": 31.600000381469727,
+              "width": 154.95001220703125,
+              "x": 583.5750122070312,
+              "y": 40
+            },
+            "crop": {
+              "height": 76,
+              "width": 211,
+              "x": 556,
+              "y": 18
+            },
+            "id": "bba27ea9-d663-400a-9e47-1b296e83e9c0",
+            "kind": "html",
+            "label": "Viewport width … Viewport height",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=ui-editor&mock=mock%3A%2F%2F99a62c14-535f-4d9a-9ab2-642ed280b795%2Fui-editor-v2&scenario=authoring-split",
+            "pointerPct": {
+              "x": 23.50712636070794,
+              "y": 34.73685415167558
+            },
+            "screenshot": {
+              "hash": "6cd1f5bc24f2a277ce8bc3bd19d83aaf33c64270d3a0e9696a91f6948543449a",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/6cd1f5bc24f2a277ce8bc3bd19d83aaf33c64270d3a0e9696a91f6948543449a",
+              "mime": "image/png",
+              "size": 2168
+            },
+            "selector": "div.ui-preview-dimensions > input:nth-of-type(1)",
+            "siblingRange": {
+              "count": 2,
+              "endSelector": "input:nth-of-type(2)"
+            },
+            "tag": "input",
+            "targetPointPct": {
+              "x": 14.214277301659392,
+              "y": 13.924079437206613
+            },
+            "viewport": {
+              "height": 866,
+              "width": 1520
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "693e689a-89bc-4eff-9d9a-b77be7a5dacc",
+            "kind": "ui",
+            "label": "Viewport width",
+            "operationId": "system-engineering.set-preview-viewport-size",
+            "pageUrl": "",
+            "selector": "",
+            "surface": "operation",
+            "tag": "operation",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "bounds": {
+              "height": 28,
+              "width": 130,
+              "x": 778.5250244140625,
+              "y": 41.79999923706055
+            },
+            "classes": [
+              "zoom-control"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 186,
+              "x": 751,
+              "y": 20
+            },
+            "id": "4df36492-72e9-472e-8c73-8a6f97e4c3b6",
+            "kind": "html",
+            "label": "relational-ui-zoom-control",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=ui-editor&mock=mock%3A%2F%2F99a62c14-535f-4d9a-9ab2-642ed280b795%2Fui-editor-v2&scenario=authoring-split",
+            "pointerPct": {
+              "x": 83.61560452368951,
+              "y": 33.05555449591743
+            },
+            "screenshot": {
+              "hash": "6f242b7a192491c21553b9b862f038ccb4c2c0f24c2fd3849baa9ed62ddaf77f",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/6f242b7a192491c21553b9b862f038ccb4c2c0f24c2fd3849baa9ed62ddaf77f",
+              "mime": "image/png",
+              "size": 2571
+            },
+            "selector": "relational-ui-zoom-control.zoom-control",
+            "tag": "relational-ui-zoom-control",
+            "viewport": {
+              "height": 866,
+              "width": 1520
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "ea804232-d442-40e3-8858-2f1985679be3",
+            "kind": "ui",
+            "label": "Reset",
+            "operationId": "system-engineering.reset-zoom",
+            "pageUrl": "",
+            "selector": "",
+            "surface": "operation",
+            "tag": "operation",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "ariaLabel": "Sort by Kind",
+            "bounds": {
+              "height": 27.600000381469727,
+              "width": 66,
+              "x": 358.0249938964844,
+              "y": 485.6749954223633
+            },
+            "classes": [
+              "dt-heading-label"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 180,
+              "x": 292,
+              "y": 379
+            },
+            "elementId": "element:11812",
+            "id": "d3722d68-fc7a-4ae0-a567-c11d8dc53323",
+            "kind": "html",
+            "label": "Sort by Kind",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=ui-editor&mock=mock%3A%2F%2F99a62c14-535f-4d9a-9ab2-642ed280b795%2Fui-editor-v2&viewer=preview&scenario=authoring-split&uiTheme=dark",
+            "pointerPct": {
+              "x": 59.00000678168402,
+              "y": 42.500008477105034
+            },
+            "screenshot": {
+              "hash": "13b0842dc33ad04a7cccae2376812afe6fece29dd12107db3b10915a2180a6fb",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/13b0842dc33ad04a7cccae2376812afe6fece29dd12107db3b10915a2180a6fb",
+              "mime": "image/png",
+              "size": 1174
+            },
+            "selector": "broccoli-mock-ui-editor-v2 >>> relational-ui-view-panel.view-panel:nth-of-type(2) > div.view-content > relational-ui-data-table.dt-table > div.dt-headers:nth-of-type(1) > div.dt-band > relational-ui-column-heading.dt-heading:nth-of-type(3) > button.dt-heading-label:nth-of-type(1)",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 74.5076035008286,
+              "y": 30.163087289739863
+            },
+            "textExcerpt": "Kind",
+            "viewport": {
+              "height": 866,
+              "width": 1520
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "elementId": "element:11812",
+            "excerpt": "Kind",
+            "id": "ac0d113c-6398-44c8-beae-8cc3e5f2bbf1",
+            "kind": "ui",
+            "label": "Sort by Kind",
+            "pageUrl": "mock://99a62c14-535f-4d9a-9ab2-642ed280b795/ui-editor-v2",
+            "scenarioId": "authoring-split",
+            "selector": "broccoli-mock-ui-editor-v2 >>> relational-ui-view-panel.view-panel:nth-of-type(2) > div.view-content > relational-ui-data-table.dt-table > div.dt-headers:nth-of-type(1) > div.dt-band > relational-ui-column-heading.dt-heading:nth-of-type(3) > button.dt-heading-label:nth-of-type(1)",
+            "surface": "ui-editor",
+            "tag": "ui-editor",
+            "targetUri": "mock://99a62c14-535f-4d9a-9ab2-642ed280b795/ui-editor-v2",
+            "theme": "dark",
+            "viewer": "preview",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "bounds": {
+              "height": 20,
+              "width": 45.29999923706055,
+              "x": 15.800000190734863,
+              "y": 489.47501373291016
+            },
+            "classes": [
+              "dt-heading-text"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 180,
+              "x": 0,
+              "y": 379
+            },
+            "elementId": "element:11812",
+            "id": "39f429c9-1bd5-442f-8db6-71dc06842809",
+            "kind": "html",
+            "label": "Property",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=ui-editor&mock=mock%3A%2F%2F99a62c14-535f-4d9a-9ab2-642ed280b795%2Fui-editor-v2&viewer=preview&scenario=authoring-split&uiTheme=dark",
+            "pointerPct": {
+              "x": 20.77777862548828,
+              "y": 52.5000254313151
+            },
+            "screenshot": {
+              "hash": "f4cbeef24e392adce2cd58eb74100c4e1839ca10afafc2873eb0d4ea61af496c",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/f4cbeef24e392adce2cd58eb74100c4e1839ca10afafc2873eb0d4ea61af496c",
+              "mime": "image/png",
+              "size": 2375
+            },
+            "selector": "broccoli-mock-ui-editor-v2 >>> relational-ui-view-panel.view-panel:nth-of-type(2) > div.view-content > relational-ui-data-table.dt-table > div.dt-headers:nth-of-type(1) > div.dt-band > relational-ui-column-heading.dt-heading:nth-of-type(1) > button.dt-heading-label:nth-of-type(1) > span.dt-heading-text:nth-of-type(1)",
+            "tag": "span",
+            "targetPointPct": {
+              "x": 67.54967295917693,
+              "y": 58.625030517578125
+            },
+            "textExcerpt": "Property",
+            "viewport": {
+              "height": 866,
+              "width": 1520
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "elementId": "element:11812",
+            "excerpt": "Property",
+            "id": "04420fb8-c593-4a32-be9b-e63229b22528",
+            "kind": "ui",
+            "label": "Property",
+            "pageUrl": "mock://99a62c14-535f-4d9a-9ab2-642ed280b795/ui-editor-v2",
+            "scenarioId": "authoring-split",
+            "selector": "broccoli-mock-ui-editor-v2 >>> relational-ui-view-panel.view-panel:nth-of-type(2) > div.view-content > relational-ui-data-table.dt-table > div.dt-headers:nth-of-type(1) > div.dt-band > relational-ui-column-heading.dt-heading:nth-of-type(1) > button.dt-heading-label:nth-of-type(1) > span.dt-heading-text:nth-of-type(1)",
+            "surface": "ui-editor",
+            "tag": "ui-editor",
+            "targetUri": "mock://99a62c14-535f-4d9a-9ab2-642ed280b795/ui-editor-v2",
+            "theme": "dark",
+            "viewer": "preview",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "ariaLabel": "Background highlight",
+            "bounds": {
+              "height": 28,
+              "width": 61.10000228881836,
+              "x": 887.3125,
+              "y": 459.22501373291016
+            },
+            "classes": [
+              "dropdown-trigger"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 180,
+              "x": 819,
+              "y": 353
+            },
+            "elementId": "element:11812",
+            "id": "d0bc86a8-d59f-4183-b737-bdf3844cd269",
+            "kind": "html",
+            "label": "Background highlight",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=ui-editor&mock=mock%3A%2F%2F99a62c14-535f-4d9a-9ab2-642ed280b795%2Fui-editor-v2&viewer=preview&scenario=authoring-split&uiTheme=dark",
+            "pointerPct": {
+              "x": 56.44446478949653,
+              "y": 57.499991522894966
+            },
+            "screenshot": {
+              "hash": "d5a9c5f896a09eefa10a2dda63f95bf6ceb9b7491fb9463b903e73909a40de81",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/d5a9c5f896a09eefa10a2dda63f95bf6ceb9b7491fb9463b903e73909a40de81",
+              "mime": "image/png",
+              "size": 1453
+            },
+            "selector": "broccoli-mock-ui-editor-v2 >>> relational-ui-view-panel.view-panel:nth-of-type(2) > relational-ui-view-toolbar.view-toolbar > div.view-tools > relational-ui-dropdown > button.dropdown-trigger",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 69.21036830931936,
+              "y": 69.91064889090401
+            },
+            "textExcerpt": "None",
+            "viewport": {
+              "height": 866,
+              "width": 1520
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "elementId": "element:11812",
+            "excerpt": "None",
+            "id": "3c233d08-a418-40c2-9723-6e84406434e2",
+            "kind": "ui",
+            "label": "Background highlight",
+            "pageUrl": "mock://99a62c14-535f-4d9a-9ab2-642ed280b795/ui-editor-v2",
+            "scenarioId": "authoring-split",
+            "selector": "broccoli-mock-ui-editor-v2 >>> relational-ui-view-panel.view-panel:nth-of-type(2) > relational-ui-view-toolbar.view-toolbar > div.view-tools > relational-ui-dropdown > button.dropdown-trigger",
+            "surface": "ui-editor",
+            "tag": "ui-editor",
+            "targetUri": "mock://99a62c14-535f-4d9a-9ab2-642ed280b795/ui-editor-v2",
+            "theme": "dark",
+            "viewer": "preview",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "bounds": {
+              "height": 18.850000381469727,
+              "width": 75.6624984741211,
+              "x": 50.75,
+              "y": 520.0499954223633
+            },
+            "crop": {
+              "height": 72,
+              "width": 180,
+              "x": 0,
+              "y": 409
+            },
+            "elementId": "element:11812",
+            "id": "51e0fa00-602f-4562-ade4-0023dba7a36c",
+            "kind": "html",
+            "label": "Revisions (r5)",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=ui-editor&mock=mock%3A%2F%2F99a62c14-535f-4d9a-9ab2-642ed280b795%2Fui-editor-v2&viewer=preview&scenario=authoring-split&uiTheme=dark",
+            "pointerPct": {
+              "x": 32.77777777777778,
+              "y": 59.72222222222222
+            },
+            "screenshot": {
+              "hash": "ac502aa259ce52f280929e8c58a76404640c0f1f3eff91c64325be39a3a65172",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/ac502aa259ce52f280929e8c58a76404640c0f1f3eff91c64325be39a3a65172",
+              "mime": "image/png",
+              "size": 2443
+            },
+            "selector": "broccoli-mock-ui-editor-v2 >>> button.menu-item:nth-of-type(2) > span.menu-label:nth-of-type(3) > span",
+            "tag": "span",
+            "targetPointPct": {
+              "x": 22.798612718161866,
+              "y": 86.73743115458134
+            },
+            "textExcerpt": "Revisions (r5)",
+            "viewport": {
+              "height": 866,
+              "width": 1520
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "elementId": "element:11812",
+            "excerpt": "Revisions (r5)",
+            "id": "b0f2e5eb-a21e-4d14-84cd-0d0c90f0f895",
+            "kind": "ui",
+            "label": "Revisions (r5)",
+            "pageUrl": "mock://99a62c14-535f-4d9a-9ab2-642ed280b795/ui-editor-v2",
+            "scenarioId": "authoring-split",
+            "selector": "broccoli-mock-ui-editor-v2 >>> button.menu-item:nth-of-type(2) > span.menu-label:nth-of-type(3) > span",
+            "surface": "ui-editor",
+            "tag": "ui-editor",
+            "targetUri": "mock://99a62c14-535f-4d9a-9ab2-642ed280b795/ui-editor-v2",
+            "theme": "dark",
+            "viewer": "preview",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "bounds": {
+              "height": 27.600000381469727,
+              "width": 102,
+              "x": 365.4375,
+              "y": 121.20000076293945
+            },
+            "classes": [
+              "dt-heading-label"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 180,
+              "x": 317,
+              "y": 15
+            },
+            "elementId": "element:11812",
+            "id": "6f5db9e7-48d5-4308-b69c-ab96b714fd50",
+            "kind": "html",
+            "label": "Binding",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=ui-editor&mock=mock%3A%2F%2F99a62c14-535f-4d9a-9ab2-642ed280b795%2Fui-editor-v2&viewer=preview&scenario=authoring-split&uiTheme=dark",
+            "pointerPct": {
+              "x": 69.55556233723958,
+              "y": 44.72222328186035
+            },
+            "screenshot": {
+              "hash": "d0a11f06c195c9e151637dce31536717b4d83cf3847c600610b35777c011aeae",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/d0a11f06c195c9e151637dce31536717b4d83cf3847c600610b35777c011aeae",
+              "mime": "image/png",
+              "size": 1198
+            },
+            "selector": "broccoli-mock-ui-editor-v2 >>> relational-ui-column-heading.dt-heading:nth-of-type(2) > span.dt-heading-label",
+            "tag": "span",
+            "targetPointPct": {
+              "x": 84.08089432061887,
+              "y": 37.681164428031416
+            },
+            "textExcerpt": "Binding",
+            "viewport": {
+              "height": 866,
+              "width": 1520
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "elementId": "element:11812",
+            "excerpt": "Binding",
+            "id": "63a7ba4b-51bd-46cc-a4de-77281353ef2e",
+            "kind": "ui",
+            "label": "Binding",
+            "pageUrl": "mock://99a62c14-535f-4d9a-9ab2-642ed280b795/ui-editor-v2",
+            "scenarioId": "authoring-split",
+            "selector": "broccoli-mock-ui-editor-v2 >>> relational-ui-column-heading.dt-heading:nth-of-type(2) > span.dt-heading-label",
+            "surface": "ui-editor",
+            "tag": "ui-editor",
+            "targetUri": "mock://99a62c14-535f-4d9a-9ab2-642ed280b795/ui-editor-v2",
+            "theme": "dark",
+            "viewer": "preview",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "bounds": {
+              "height": 24,
+              "width": 284.4375,
+              "x": 9,
+              "y": 245.5999984741211
+            },
+            "classes": [
+              "dt-cell",
+              "dt-tree-cell"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 340,
+              "x": 0,
+              "y": 137
+            },
+            "elementId": "element:11812",
+            "id": "bee77a0f-52f6-4665-b590-2f5e02462027",
+            "kind": "html",
+            "label": "relational-ui-data-table",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=ui-editor&mock=mock%3A%2F%2F99a62c14-535f-4d9a-9ab2-642ed280b795%2Fui-editor-v2&viewer=preview&scenario=authoring-split&uiTheme=dark",
+            "pointerPct": {
+              "x": 65.11764975155101,
+              "y": 35.277790493435326
+            },
+            "screenshot": {
+              "hash": "4ee799c207885e760a52cfb2f446d3cc7098dc22c0d2adaa8d825e7ef66b65bd",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/4ee799c207885e760a52cfb2f446d3cc7098dc22c0d2adaa8d825e7ef66b65bd",
+              "mime": "image/png",
+              "size": 2937
+            },
+            "selector": "broccoli-mock-ui-editor-v2 >>> div.dt-row:nth-of-type(5) > div.dt-band > div.dt-cell.dt-tree-cell:nth-of-type(1)",
+            "tag": "div",
+            "targetPointPct": {
+              "x": 77.83784105656724,
+              "y": 5.000050862630209
+            },
+            "textExcerpt": "relational-ui-data-table",
+            "viewport": {
+              "height": 866,
+              "width": 1520
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "elementId": "element:11812",
+            "excerpt": "relational-ui-data-table",
+            "id": "76a1993b-992e-4acc-a988-167f72e5ee0a",
+            "kind": "ui",
+            "label": "relational-ui-data-table",
+            "pageUrl": "mock://99a62c14-535f-4d9a-9ab2-642ed280b795/ui-editor-v2",
+            "scenarioId": "authoring-split",
+            "selector": "broccoli-mock-ui-editor-v2 >>> div.dt-row:nth-of-type(5) > div.dt-band > div.dt-cell.dt-tree-cell:nth-of-type(1)",
+            "surface": "ui-editor",
+            "tag": "ui-editor",
+            "targetUri": "mock://99a62c14-535f-4d9a-9ab2-642ed280b795/ui-editor-v2",
+            "theme": "dark",
+            "viewer": "preview",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "att-rev10-authoring-html",
+            "kind": "html",
+            "label": "UI Editor v2 (rev 10) · 1-click Inspect + Name/Type/Value/Source + Viewport/Zoom",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=ui-editor&mock=mock%3A%2F%2F99a62c14-535f-4d9a-9ab2-642ed280b795%2Fui-editor-v2&scenario=authoring-split&viewer=preview&uiTheme=dark",
+            "selector": "broccoli-mock-ui-editor-v2 >>> #outer-split",
+            "tag": "element",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "att-rev10-authoring-ui",
+            "kind": "ui",
+            "label": "Scenario 1 · Inspect + Properties + Selection Sync",
+            "pageUrl": "mock://99a62c14-535f-4d9a-9ab2-642ed280b795/ui-editor-v2",
+            "scenarioId": "authoring-split",
+            "selector": "broccoli-mock-ui-editor-v2 >>> #outer-split",
+            "surface": "ui-editor",
+            "tag": "ui-editor",
+            "targetUri": "mock://99a62c14-535f-4d9a-9ab2-642ed280b795/ui-editor-v2",
+            "theme": "dark",
+            "viewer": "preview",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "att-rev10-revisions-html",
+            "kind": "html",
+            "label": "UI Editor v2 (rev 10) · Scenario 2: Bottom-Right Revisions DAG + Diff & Root Scenario Props",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=ui-editor&mock=mock%3A%2F%2F99a62c14-535f-4d9a-9ab2-642ed280b795%2Fui-editor-v2&scenario=agent-revision-diff&viewer=preview&uiTheme=dark",
+            "selector": "broccoli-mock-ui-editor-v2 >>> #outer-split",
+            "tag": "element",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "att-rev10-revisions-ui",
+            "kind": "ui",
+            "label": "Scenario 2 · Unified Revisions DAG + Diff & Root Scenario Props",
+            "pageUrl": "mock://99a62c14-535f-4d9a-9ab2-642ed280b795/ui-editor-v2",
+            "scenarioId": "agent-revision-diff",
+            "selector": "broccoli-mock-ui-editor-v2 >>> #outer-split",
+            "surface": "ui-editor",
+            "tag": "ui-editor",
+            "targetUri": "mock://99a62c14-535f-4d9a-9ab2-642ed280b795/ui-editor-v2",
+            "theme": "dark",
+            "viewer": "preview",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "bounds": {
+              "height": 12.600000000000001,
+              "width": 114.1415546461738,
+              "x": 9,
+              "y": 117.3700011253357
+            },
+            "classes": [
+              "dt-cell",
+              "dt-tree-cell"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 273,
+              "x": 0,
+              "y": 39
+            },
+            "elementId": "element:11772",
+            "id": "fb83018c-960e-4603-a10b-271a316628b1",
+            "kind": "html",
+            "label": "render()",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=ui-editor&mock=mock%3A%2F%2F99a62c14-535f-4d9a-9ab2-642ed280b795%2Fui-editor-v2&scenario=authoring-split&uiTheme=dark&viewer=preview",
+            "pointerPct": {
+              "x": 61.398935841990046,
+              "y": 63.293679555257164
+            },
+            "screenshot": {
+              "hash": "37fecf35f4125c2c7f32ba470ee4e8e5870ffee059bf769e128ba5dc1bd68380",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/37fecf35f4125c2c7f32ba470ee4e8e5870ffee059bf769e128ba5dc1bd68380",
+              "mime": "image/png",
+              "size": 3205
+            },
+            "selector": "broccoli-mock-ui-editor-v2 >>> div.dt-row:nth-of-type(1) > div.dt-band > div.dt-cell.dt-tree-cell:nth-of-type(1)",
+            "tag": "div",
+            "targetPointPct": {
+              "x": 77.097264482488,
+              "y": 90.7143751780192
+            },
+            "textExcerpt": "render()",
+            "viewport": {
+              "height": 866,
+              "width": 1124
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "elementId": "element:11772",
+            "excerpt": "render()",
+            "id": "9abd83a4-3a1d-4584-8841-aeccd6805fc8",
+            "kind": "ui",
+            "label": "render()",
+            "pageUrl": "mock://99a62c14-535f-4d9a-9ab2-642ed280b795/ui-editor-v2",
+            "scenarioId": "authoring-split",
+            "selector": "broccoli-mock-ui-editor-v2 >>> div.dt-row:nth-of-type(1) > div.dt-band > div.dt-cell.dt-tree-cell:nth-of-type(1)",
+            "surface": "ui-editor",
+            "tag": "ui-editor",
+            "targetUri": "mock://99a62c14-535f-4d9a-9ab2-642ed280b795/ui-editor-v2",
+            "theme": "dark",
+            "viewer": "preview",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "bounds": {
+              "height": 22.83333396911621,
+              "width": 176.27333333333334,
+              "x": 207.5700889078776,
+              "y": 118.01066843159991
+            },
+            "classes": [
+              "dt-heading-label"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 249,
+              "x": 189,
+              "y": 13
+            },
+            "elementId": "element:11772",
+            "id": "19f80b2d-b7db-4bbf-aa60-b443ddab7e5e",
+            "kind": "html",
+            "label": "Identifier",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=ui-editor&mock=mock%3A%2F%2F99a62c14-535f-4d9a-9ab2-642ed280b795%2Fui-editor-v2&scenario=authoring-split&uiTheme=dark&viewer=preview",
+            "pointerPct": {
+              "x": 63.046362696881275,
+              "y": 48.246166441175674
+            },
+            "screenshot": {
+              "hash": "d113ffb7227e34ee04e55854866d618be23d11acb9cd729580263e99e2fdc4f2",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/d113ffb7227e34ee04e55854866d618be23d11acb9cd729580263e99e2fdc4f2",
+              "mime": "image/png",
+              "size": 3381
+            },
+            "selector": "broccoli-mock-ui-editor-v2 >>> relational-ui-column-heading.dt-heading:nth-of-type(2) > span.dt-heading-label",
+            "tag": "span",
+            "targetPointPct": {
+              "x": 66.61810207861075,
+              "y": 43.74896240234375
+            },
+            "textExcerpt": "Identifier",
+            "viewport": {
+              "height": 866,
+              "width": 1520
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "elementId": "element:11772",
+            "excerpt": "Identifier",
+            "id": "584af54f-85f7-45d1-8df1-a7a980570141",
+            "kind": "ui",
+            "label": "Identifier",
+            "pageUrl": "mock://99a62c14-535f-4d9a-9ab2-642ed280b795/ui-editor-v2",
+            "scenarioId": "authoring-split",
+            "selector": "broccoli-mock-ui-editor-v2 >>> relational-ui-column-heading.dt-heading:nth-of-type(2) > span.dt-heading-label",
+            "surface": "ui-editor",
+            "tag": "ui-editor",
+            "targetUri": "mock://99a62c14-535f-4d9a-9ab2-642ed280b795/ui-editor-v2",
+            "theme": "dark",
+            "viewer": "preview",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "ariaLabel": "Target mock or component",
+            "bounds": {
+              "height": 25.573334045410157,
+              "width": 132.71875,
+              "x": 59.78133542378743,
+              "y": 88.0533349609375
+            },
+            "classes": [
+              "dropdown-trigger"
+            ],
+            "crop": {
+              "height": 74,
+              "width": 201,
+              "x": 28,
+              "y": 0
+            },
+            "elementId": "element:11772",
+            "id": "814a7397-df34-459c-8d3b-5d9741f66c5c",
+            "kind": "html",
+            "label": "Target mock or component",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=ui-editor&mock=mock%3A%2F%2F99a62c14-535f-4d9a-9ab2-642ed280b795%2Fui-editor-v2&scenario=authoring-split&uiTheme=dark&viewer=preview",
+            "pointerPct": {
+              "x": 74.53245096538791,
+              "y": 5.405405405405405
+            },
+            "screenshot": {
+              "hash": "cbfd6d3775ee54c4a5b3abceca214aa269428c2bf2d826caeac8da70cf30510d",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/cbfd6d3775ee54c4a5b3abceca214aa269428c2bf2d826caeac8da70cf30510d",
+              "mime": "image/png",
+              "size": 2291
+            },
+            "selector": "broccoli-mock-ui-editor-v2 >>> relational-ui-multi-pane-splitter:nth-of-type(1) > relational-ui-view-panel.view-panel:nth-of-type(1) > relational-ui-view-toolbar.view-toolbar > div.view-tools > relational-ui-dropdown > button.dropdown-trigger",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 84.10165963121639,
+              "y": 0
+            },
+            "textExcerpt": "Mock: Buildspace Git (r5)",
+            "viewport": {
+              "height": 866,
+              "width": 1520
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "elementId": "element:11772",
+            "excerpt": "Mock: Buildspace Git (r5)",
+            "id": "97a705bb-447c-43b0-923e-1e1468e1f5c7",
+            "kind": "ui",
+            "label": "Target mock or component",
+            "pageUrl": "mock://99a62c14-535f-4d9a-9ab2-642ed280b795/ui-editor-v2",
+            "scenarioId": "authoring-split",
+            "selector": "broccoli-mock-ui-editor-v2 >>> relational-ui-multi-pane-splitter:nth-of-type(1) > relational-ui-view-panel.view-panel:nth-of-type(1) > relational-ui-view-toolbar.view-toolbar > div.view-tools > relational-ui-dropdown > button.dropdown-trigger",
+            "surface": "ui-editor",
+            "tag": "ui-editor",
+            "targetUri": "mock://99a62c14-535f-4d9a-9ab2-642ed280b795/ui-editor-v2",
+            "theme": "dark",
+            "viewer": "preview",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "ariaLabel": "Sort by Source",
+            "bounds": {
+              "height": 22.83333396911621,
+              "width": 65.76,
+              "x": 318.08342224121094,
+              "y": 516.6121858018241
+            },
+            "classes": [
+              "dt-heading-label"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 180,
+              "x": 284,
+              "y": 449
+            },
+            "elementId": "element:11772",
+            "id": "6a5bdf7d-aea6-4f87-956c-cbf1921a0b4a",
+            "kind": "html",
+            "label": "Sort by Source",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=ui-editor&mock=mock%3A%2F%2F99a62c14-535f-4d9a-9ab2-642ed280b795%2Fui-editor-v2&scenario=authoring-split&uiTheme=dark&viewer=preview",
+            "pointerPct": {
+              "x": 63.63342285156251,
+              "y": 33.93143547905816
+            },
+            "screenshot": {
+              "hash": "d831ccd37fcb685b1f82a86c1d4733b2be840538ab77425ddd879edcf0d9cc3f",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/d831ccd37fcb685b1f82a86c1d4733b2be840538ab77425ddd879edcf0d9cc3f",
+              "mime": "image/png",
+              "size": 1273
+            },
+            "selector": "broccoli-mock-ui-editor-v2 >>> relational-ui-view-panel.view-panel:nth-of-type(2) > div.view-content > relational-ui-data-table.dt-table > div.dt-headers:nth-of-type(1) > div.dt-band > relational-ui-column-heading.dt-heading:nth-of-type(4) > button.dt-heading-label:nth-of-type(1)",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 83.51063198513455,
+              "y": 0.822509765625
+            },
+            "textExcerpt": "Source",
+            "viewport": {
+              "height": 866,
+              "width": 1520
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "elementId": "element:11772",
+            "excerpt": "Source",
+            "id": "3284f8c5-f540-45cf-a676-5d17099a9148",
+            "kind": "ui",
+            "label": "Sort by Source",
+            "pageUrl": "mock://99a62c14-535f-4d9a-9ab2-642ed280b795/ui-editor-v2",
+            "scenarioId": "authoring-split",
+            "selector": "broccoli-mock-ui-editor-v2 >>> relational-ui-view-panel.view-panel:nth-of-type(2) > div.view-content > relational-ui-data-table.dt-table > div.dt-headers:nth-of-type(1) > div.dt-band > relational-ui-column-heading.dt-heading:nth-of-type(4) > button.dt-heading-label:nth-of-type(1)",
+            "surface": "ui-editor",
+            "tag": "ui-editor",
+            "targetUri": "mock://99a62c14-535f-4d9a-9ab2-642ed280b795/ui-editor-v2",
+            "theme": "dark",
+            "viewer": "preview",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "ariaLabel": "Sort by Name",
+            "bounds": {
+              "height": 22.83333396911621,
+              "width": 56.80933403015137,
+              "x": 9,
+              "y": 516.6121858018241
+            },
+            "classes": [
+              "dt-heading-label"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 180,
+              "x": 0,
+              "y": 450
+            },
+            "elementId": "element:11772",
+            "id": "0b0d6411-2369-445f-b6e8-ce7bcf94784d",
+            "kind": "html",
+            "label": "Sort by Name",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=ui-editor&mock=mock%3A%2F%2F99a62c14-535f-4d9a-9ab2-642ed280b795%2Fui-editor-v2&scenario=authoring-split&uiTheme=dark&viewer=preview",
+            "pointerPct": {
+              "x": 22.384429507785374,
+              "y": 36.192237006293404
+            },
+            "screenshot": {
+              "hash": "74c8d4d9d3221ceadf2ca067dc949baee7acb55f0df019df9f4bcbf9d9661658",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/74c8d4d9d3221ceadf2ca067dc949baee7acb55f0df019df9f4bcbf9d9661658",
+              "mime": "image/png",
+              "size": 2287
+            },
+            "selector": "broccoli-mock-ui-editor-v2 >>> relational-ui-view-panel.view-panel:nth-of-type(2) > div.view-content > relational-ui-data-table.dt-table > div.dt-headers:nth-of-type(1) > div.dt-band > relational-ui-column-heading.dt-heading:nth-of-type(1) > button.dt-heading-label:nth-of-type(1)",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 64.77809102861103,
+              "y": 11.3336181640625
+            },
+            "textExcerpt": "Name",
+            "viewport": {
+              "height": 866,
+              "width": 1520
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "elementId": "element:11772",
+            "excerpt": "Name",
+            "id": "44e352e5-c72e-4a2d-9493-24de522f7a93",
+            "kind": "ui",
+            "label": "Sort by Name",
+            "pageUrl": "mock://99a62c14-535f-4d9a-9ab2-642ed280b795/ui-editor-v2",
+            "scenarioId": "authoring-split",
+            "selector": "broccoli-mock-ui-editor-v2 >>> relational-ui-view-panel.view-panel:nth-of-type(2) > div.view-content > relational-ui-data-table.dt-table > div.dt-headers:nth-of-type(1) > div.dt-band > relational-ui-column-heading.dt-heading:nth-of-type(1) > button.dt-heading-label:nth-of-type(1)",
+            "surface": "ui-editor",
+            "tag": "ui-editor",
+            "targetUri": "mock://99a62c14-535f-4d9a-9ab2-642ed280b795/ui-editor-v2",
+            "theme": "dark",
+            "viewer": "preview",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "ariaLabel": "Mock TypeScript source",
+            "bounds": {
+              "height": 298.5686694056191,
+              "width": 657.1547611490886,
+              "x": 447.8452667236328,
+              "y": 516.4980191319785
+            },
+            "classes": [
+              "file-editor"
+            ],
+            "crop": {
+              "height": 371,
+              "width": 776,
+              "x": 424,
+              "y": 429
+            },
+            "elementId": "element:11772",
+            "id": "99f1bd78-d5e3-43bb-87b5-7cea22062d2e",
+            "kind": "html",
+            "label": "Mock TypeScript source",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=ui-editor&mock=mock%3A%2F%2F99a62c14-535f-4d9a-9ab2-642ed280b795%2Fui-editor-v2&scenario=authoring-split&uiTheme=dark&viewer=preview",
+            "pointerPct": {
+              "x": 46.60996899162371,
+              "y": 42.668262903259766
+            },
+            "screenshot": {
+              "hash": "7692b90702cda02371082a156cda3a3f9b278e56a9370c67e8a31efe3336ea6d",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/7692b90702cda02371082a156cda3a3f9b278e56a9370c67e8a31efe3336ea6d",
+              "mime": "image/png",
+              "size": 7793
+            },
+            "selector": "broccoli-mock-ui-editor-v2 >>> div.bottom-view-host:nth-of-type(1) > relational-ui-text-editor.text-editor > div.text-editor-pane.text-editor-source:nth-of-type(2) > div.text-editor-input-stack:nth-of-type(2) > textarea.file-editor",
+            "tag": "textarea",
+            "targetPointPct": {
+              "x": 42.4184202340367,
+              "y": 34.93400165181412
+            },
+            "viewport": {
+              "height": 866,
+              "width": 1520
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "elementId": "element:11772",
+            "id": "29750446-0ae5-46e4-95c2-92cd3132b7d3",
+            "kind": "ui",
+            "label": "Mock TypeScript source",
+            "pageUrl": "mock://99a62c14-535f-4d9a-9ab2-642ed280b795/ui-editor-v2",
+            "scenarioId": "authoring-split",
+            "selector": "broccoli-mock-ui-editor-v2 >>> div.bottom-view-host:nth-of-type(1) > relational-ui-text-editor.text-editor > div.text-editor-pane.text-editor-source:nth-of-type(2) > div.text-editor-input-stack:nth-of-type(2) > textarea.file-editor",
+            "surface": "ui-editor",
+            "tag": "ui-editor",
+            "targetUri": "mock://99a62c14-535f-4d9a-9ab2-642ed280b795/ui-editor-v2",
+            "theme": "dark",
+            "viewer": "preview",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "bounds": {
+              "height": 22.58666809082031,
+              "width": 89.98366912841797,
+              "x": 598.6128234863281,
+              "y": 87.62666839599609
+            },
+            "classes": [
+              "viewport-dims"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 180,
+              "x": 697,
+              "y": 0
+            },
+            "elementId": "element:11772",
+            "id": "e2a7d4cf-cd0c-4670-a23a-aac1feac008f",
+            "kind": "html",
+            "label": "×",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=ui-editor&mock=mock%3A%2F%2F99a62c14-535f-4d9a-9ab2-642ed280b795%2Fui-editor-v2&scenario=authoring-split&uiTheme=dark&viewer=preview",
+            "pointerPct": {
+              "x": 49.14143880208333,
+              "y": 11.707984076605902
+            },
+            "screenshot": {
+              "hash": "47c637afb4da4810cabb63488a17a3a9a75ee96fad8da4e03a4a745a0dc00cfb",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/47c637afb4da4810cabb63488a17a3a9a75ee96fad8da4e03a4a745a0dc00cfb",
+              "mime": "image/png",
+              "size": 1269
+            },
+            "selector": "broccoli-mock-ui-editor-v2 >>> div.viewport-dims",
+            "tag": "div",
+            "targetPointPct": {
+              "x": 48.88355047868551,
+              "y": 15.820530482700892
+            },
+            "textExcerpt": "×",
+            "viewport": {
+              "height": 866,
+              "width": 1520
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "elementId": "element:11772",
+            "excerpt": "×",
+            "id": "b14d73a6-7672-46f5-8332-0e76b6aa8309",
+            "kind": "ui",
+            "label": "×",
+            "pageUrl": "mock://99a62c14-535f-4d9a-9ab2-642ed280b795/ui-editor-v2",
+            "scenarioId": "authoring-split",
+            "selector": "broccoli-mock-ui-editor-v2 >>> div.viewport-dims",
+            "surface": "ui-editor",
+            "tag": "ui-editor",
+            "targetUri": "mock://99a62c14-535f-4d9a-9ab2-642ed280b795/ui-editor-v2",
+            "theme": "dark",
+            "viewer": "preview",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "ariaLabel": "Template composition bush",
+            "bounds": {
+              "height": 236.75668159484863,
+              "width": 367.53749999999997,
+              "x": 9,
+              "y": 114.08533611551917
+            },
+            "classes": [
+              "dt-table"
+            ],
+            "crop": {
+              "height": 338,
+              "width": 512,
+              "x": 0,
+              "y": 15
+            },
+            "elementId": "element:11772",
+            "id": "a6a95c25-291e-474f-9d3a-ce85c5f5817d",
+            "kind": "html",
+            "label": "Template composition bush",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=ui-editor&mock=mock%3A%2F%2F99a62c14-535f-4d9a-9ab2-642ed280b795%2Fui-editor-v2&scenario=authoring-split&uiTheme=dark&viewer=preview",
+            "pointerPct": {
+              "x": 61.208683252334595,
+              "y": 73.46325033515163
+            },
+            "screenshot": {
+              "hash": "66f06c257311e7d470c5d2b187749233bdcce51e921b52edaa7a3906952c5cdd",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/66f06c257311e7d470c5d2b187749233bdcce51e921b52edaa7a3906952c5cdd",
+              "mime": "image/png",
+              "size": 16150
+            },
+            "selector": "broccoli-mock-ui-editor-v2 >>> relational-ui-multi-pane-splitter:nth-of-type(1) > relational-ui-view-panel.view-panel:nth-of-type(1) > div.view-content > relational-ui-data-table.dt-table",
+            "tag": "relational-ui-data-table",
+            "targetPointPct": {
+              "x": 68.78210332004458,
+              "y": 77.17403301388482
+            },
+            "textExcerpt": "Element▾Identifier▾render()BuildspacePopoverMockElementrelational-ui-view-toolbar\"Activity board\"relational-ui-dropdown#git · \"Buildspace Git status\"relational-ui-view-panel#git-popover · \"Buildspace repositories\"relational-ui-data-table\"Bu",
+            "viewport": {
+              "height": 866,
+              "width": 1520
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "elementId": "element:11772",
+            "excerpt": "Element▾Identifier▾render()BuildspacePopoverMockElementrelational-ui-view-toolbar\"Activity board\"relational-ui-dropdown#git · \"Buildspace Git status\"relational-ui-view-panel#git-popover · \"Buildspace repositories\"relational-ui-data-table\"Bu",
+            "id": "b8141616-334c-4cd3-a3f3-40f7f67f1aaf",
+            "kind": "ui",
+            "label": "Template composition bush",
+            "pageUrl": "mock://99a62c14-535f-4d9a-9ab2-642ed280b795/ui-editor-v2",
+            "scenarioId": "authoring-split",
+            "selector": "broccoli-mock-ui-editor-v2 >>> relational-ui-multi-pane-splitter:nth-of-type(1) > relational-ui-view-panel.view-panel:nth-of-type(1) > div.view-content > relational-ui-data-table.dt-table",
+            "surface": "ui-editor",
+            "tag": "ui-editor",
+            "targetUri": "mock://99a62c14-535f-4d9a-9ab2-642ed280b795/ui-editor-v2",
+            "theme": "dark",
+            "viewer": "preview",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "ariaLabel": "Code and revisions: Revisions (r5)",
+            "bounds": {
+              "height": 22.58666809082031,
+              "width": 36.78400184631347,
+              "x": 380.5708333333333,
+              "y": 355.57110688082406
+            },
+            "classes": [
+              "dropdown-trigger"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 180,
+              "x": 393,
+              "y": 314
+            },
+            "elementId": "element:11772",
+            "id": "e3a0f876-15dd-4c79-84d5-87527e760526",
+            "kind": "html",
+            "label": "Code and revisions: Revisions (r5)",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=ui-editor&mock=mock%3A%2F%2F99a62c14-535f-4d9a-9ab2-642ed280b795%2Fui-editor-v2&scenario=authoring-split&uiTheme=dark&viewer=preview",
+            "pointerPct": {
+              "x": 50.537194146050346,
+              "y": 54.935709635416664
+            },
+            "screenshot": {
+              "hash": "f5c8074a3c44c0f1aae19b5d8fdf3877232ca565a5d4d49affc7e0799c5cda53",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/f5c8074a3c44c0f1aae19b5d8fdf3877232ca565a5d4d49affc7e0799c5cda53",
+              "mime": "image/png",
+              "size": 2245
+            },
+            "selector": "broccoli-mock-ui-editor-v2 >>> relational-ui-multi-pane-splitter:nth-of-type(2) > relational-ui-view-panel.view-panel:nth-of-type(2) > relational-ui-view-toolbar.view-toolbar > relational-ui-dropdown > button.dropdown-trigger",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 51.18848309491059,
+              "y": 62.111445835658486
+            },
+            "viewport": {
+              "height": 866,
+              "width": 1520
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "elementId": "element:11772",
+            "id": "d9a11dbe-8188-4999-be98-464142b54d5c",
+            "kind": "ui",
+            "label": "Code and revisions: Revisions (r5)",
+            "pageUrl": "mock://99a62c14-535f-4d9a-9ab2-642ed280b795/ui-editor-v2",
+            "scenarioId": "authoring-split",
+            "selector": "broccoli-mock-ui-editor-v2 >>> relational-ui-multi-pane-splitter:nth-of-type(2) > relational-ui-view-panel.view-panel:nth-of-type(2) > relational-ui-view-toolbar.view-toolbar > relational-ui-dropdown > button.dropdown-trigger",
+            "surface": "ui-editor",
+            "tag": "ui-editor",
+            "targetUri": "mock://99a62c14-535f-4d9a-9ab2-642ed280b795/ui-editor-v2",
+            "theme": "dark",
+            "viewer": "preview",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "bounds": {
+              "height": 34.92498779296875,
+              "width": 312.887451171875,
+              "x": 774.9000244140625,
+              "y": 648.9625244140625
+            },
+            "classes": [
+              "draft-message-body"
+            ],
+            "id": "3e0106fb-37ee-4be6-91e7-b614806a273a",
+            "kind": "html",
+            "label": "Do you approve adding a reusable `SliderElement` to `RelationalUi`?",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=ui-editor&mock=mock%3A%2F%2F99a62c14-535f-4d9a-9ab2-642ed280b795%2Fui-editor-v2&scenario=authoring-split&uiTheme=dark&viewer=preview",
+            "quote": "Do you approve adding a reusable `SliderElement` to `RelationalUi`?",
+            "ranges": [
+              {
+                "coordinateSpace": "rendered-text",
+                "end": 5064,
+                "start": 4997,
+                "text": "Do you approve adding a reusable `SliderElement` to `RelationalUi`?"
+              }
+            ],
+            "selector": "article.draft-message:nth-of-type(22) > p.draft-message-body",
+            "tag": "p",
+            "viewport": {
+              "height": 866,
+              "width": 1156
+            }
+          },
+          {
+            "bounds": {
+              "height": 71.17501831054688,
+              "width": 342.2874755859375,
+              "x": 774.9000244140625,
+              "y": 490.0375061035156
+            },
+            "classes": [
+              "draft-message-body"
+            ],
+            "id": "e89647cd-c33b-4043-8caa-a1491ef09e40",
+            "kind": "html",
+            "label": "2. Does the **`Composition` `Persistence` column** (`Mock (new)` / `Repo (modifi",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=ui-editor&mock=mock%3A%2F%2F99a62c14-535f-4d9a-9ab2-642ed280b795%2Fui-editor-v2&scenario=authoring-split&uiTheme=dark&viewer=preview",
+            "quote": "2. Does the **`Composition` `Persistence` column** (`Mock (new)` / `Repo (modified)` / `Repo (clean)` on custom-element roots, with per-component promote/save in right-click menu) match what you had in mind for Msg 20?",
+            "ranges": [
+              {
+                "coordinateSpace": "rendered-text",
+                "end": 6585,
+                "start": 6367,
+                "text": "2. Does the **`Composition` `Persistence` column** (`Mock (new)` / `Repo (modified)` / `Repo (clean)` on custom-element roots, with per-component promote/save in right-click menu) match what you had in mind for Msg 20?"
+              }
+            ],
+            "selector": "article.draft-message:nth-of-type(22) > p.draft-message-body",
+            "tag": "p",
+            "viewport": {
+              "height": 866,
+              "width": 1156
+            }
+          },
+          {
+            "bounds": {
+              "height": 2591.875,
+              "width": 341.1000061035156,
+              "x": 774.9000244140625,
+              "y": -1931.7874755859375
+            },
+            "classes": [
+              "draft-message-body"
+            ],
+            "crop": {
+              "height": 866,
+              "width": 397,
+              "x": 747,
+              "y": 0
+            },
+            "id": "2b0d4af9-3b4f-47ec-92b6-72c0279bc0fd",
+            "kind": "html",
+            "label": "Read all 10 follow-up notes (Messages 12–21). Before I update `ui-editor-v2` to",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=ui-editor&mock=mock%3A%2F%2F99a62c14-535f-4d9a-9ab2-642ed280b795%2Fui-editor-v2&scenario=authoring-split&uiTheme=dark&viewer=preview",
+            "pointerPct": {
+              "x": 55.91939546599496,
+              "y": 70.90069284064666
+            },
+            "screenshot": {
+              "hash": "a6b23ecfaa2e813df99daa59f0ae39f3382974115bd53d299299c398fdfbb0ca",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/a6b23ecfaa2e813df99daa59f0ae39f3382974115bd53d299299c398fdfbb0ca",
+              "mime": "image/png",
+              "size": 48971
+            },
+            "selector": "article.draft-message:nth-of-type(22) > p.draft-message-body",
+            "tag": "p",
+            "targetPointPct": {
+              "x": 56.904125509465054,
+              "y": 98.22184617645286
+            },
+            "textExcerpt": "Read all 10 follow-up notes (Messages 12–21). Before I update `ui-editor-v2` to `rev 12` (since one item needs explicit approval for a new `RelationalUi` component per `ui-antipatterns`), here is my take on each point and the 3 decisions to",
+            "viewport": {
+              "height": 866,
+              "width": 1156
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "a9bf4751-d93e-4841-bcb1-4bfa3631a39d",
+            "kind": "html",
+            "label": "rev 13 · Scenario 1: Swapped columns (Render + Code | Composition/Persistence + Properties)",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=ui-editor&mock=mock%3A%2F%2F99a62c14-535f-4d9a-9ab2-642ed280b795%2Fui-editor-v2&scenario=authoring-split&viewer=preview&uiTheme=dark",
+            "selector": "broccoli-mock-ui-editor-v2",
+            "tag": "broccoli-mock-ui-editor-v2",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "9e9307a3-f241-4c38-b6bf-bbfcff66f6e5",
+            "kind": "html",
+            "label": "rev 13 · Scenario 2: Git-style Revisions (SVG lanes + Changed components + live Render time-travel)",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=ui-editor&mock=mock%3A%2F%2F99a62c14-535f-4d9a-9ab2-642ed280b795%2Fui-editor-v2&scenario=agent-revision-diff&viewer=preview&uiTheme=dark",
+            "selector": "broccoli-mock-ui-editor-v2",
+            "tag": "broccoli-mock-ui-editor-v2",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "a9073e49-3d33-4780-b981-3b170c094c62",
+            "kind": "html",
+            "label": "rev 13 · Scenario 3: Viewport Slider Popover open + Inline Changed-Component Diff",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=ui-editor&mock=mock%3A%2F%2F99a62c14-535f-4d9a-9ab2-642ed280b795%2Fui-editor-v2&scenario=viewport-and-inline-diff&viewer=preview&uiTheme=dark",
+            "selector": "broccoli-mock-ui-editor-v2",
+            "tag": "broccoli-mock-ui-editor-v2",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/81dd5750-a519-48f4-a33f-4b75d57275e1.json"
+}

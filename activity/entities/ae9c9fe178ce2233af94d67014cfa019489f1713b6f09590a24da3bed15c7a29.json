@@ -1,0 +1,154 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/80515cb0-9270-49c7-8c7f-02e232b4bf74.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/80515cb0-9270-49c7-8c7f-02e232b4bf74.json#planning%3Aannotation",
+      "properties": {
+        "comment": "urn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\n[UI Editor 2 · 1/4 — Built-In Left Target & Composition Outline Bush Pane] Checked why standalone `area=ui-editor` (where every `mock://` deep-link lands) feels blind for structural authoring:\n1. **`hub.ts:2057` passes `outline: () => {}`:** Inside `Repositories`, `UiEditorElement` delegates its Lit `render()` template → element tree to the left file tree, so standalone `area=ui-editor` **throws the entire composition tree away**! Without it, you can't see element nesting, can't select a `<template>` root or zero-size container to insert into an empty mock, and can't navigate complex layouts.\n2. **Unsearchable flat target menu (`ui-editor.ts:548-604`):** Mixing `mock://` buffers and 80+ repository components in a single flat `DropdownElement` menu without filtering won't scale.\n\n### Proposal\nAdd a collapsible left `MultiPaneSplitter` pane inside `UiEditorElement` (mounted whenever no external host claims `outline`) using `DataTableElement` bushes with query filtering:\n- **Targets section (`Mocks` & `Components`):** Searchable bush grouping uncommitted `mock://` buffers first and repository components by repo/system below (with `+ New mock` + right-click `Fork to mock` / `Rename` / `Delete`).\n- **Composition Outline section (`Templates` & `Elements`):** Live Lit template → element hierarchy synced bidirectionally with canvas hover/selection and the right-hand `EntityEditor` inspector.\n\nDoes giving standalone `UI editor` this collapsible left `[Targets + Composition Outline]` bush pane (`[Navigator | Canvas | Inspector]`) match how you want to navigate mocks?\n[Attachments: UI Editor standalone view (area=ui-editor) — missing left Composition & Target navigator pane, Broccoli · EngineeringHarness/Api/Browser/hub.ts:2044-2060 (outline dropped to no-op), Broccoli · SystemEngineering/Api/Browser/ui-editor.ts:498-615 (flat target dropdown)]\n\nhuman:user:\ni don't understand the proposal there.\n[Attachments: [UI Editor 2 · 1/4 — Built-In Left Target & Composition Outline Bush Pane] Check]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nBuilt a **live interactive mock** of the whole UI Editor v2 layout so you don't have to parse prose — click **`↗`** on this reply!\n\n`#6` is literally the **top-left `Composition` bush `DataTable`** you suggested in `#9` (showing the live element tree of the active mock/component, which standalone `UI editor` currently hides completely).\n[Attachments: Open live UI Editor v2 mock — Scenario 1 (Left Composition Bush)]",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "ariaLabel": "UI editor",
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "edafe2db-cdc6-4fef-bd93-65d8301cc846",
+            "kind": "html",
+            "label": "UI Editor standalone view (area=ui-editor) — missing left Composition & Target navigator pane",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=ui-editor",
+            "selector": "broccoli-ui-editor",
+            "tag": "broccoli-ui-editor",
+            "targetPointPct": {
+              "x": 8,
+              "y": 20
+            },
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "anchor": {
+              "endLine": 2060,
+              "kind": "line",
+              "line": 2044
+            },
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "excerpt": "hub.ts mounts standalone area=ui-editor with outline: () => {}, discarding the entire Lit template & element composition outline tree",
+            "id": "eab57e3b-ba11-4af4-b2b7-9f42e8f52f6d",
+            "kind": "uri",
+            "label": "Broccoli · EngineeringHarness/Api/Browser/hub.ts:2044-2060 (outline dropped to no-op)",
+            "pageUrl": "repo://Broccoli/Systems/EngineeringHarness/Api/Browser/hub.ts#L2044-L2060",
+            "selector": "",
+            "tag": "uri",
+            "uri": "repo://Broccoli/Systems/EngineeringHarness/Api/Browser/hub.ts#L2044-L2060",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "anchor": {
+              "endLine": 615,
+              "kind": "line",
+              "line": 498
+            },
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "excerpt": "targetDropdown flattens all mocks + all repository components into one unsearchable DropdownElement menu",
+            "id": "0cffb71f-b39e-42d4-922a-5e867b70d6bc",
+            "kind": "uri",
+            "label": "Broccoli · SystemEngineering/Api/Browser/ui-editor.ts:498-615 (flat target dropdown)",
+            "pageUrl": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/ui-editor.ts#L498-L615",
+            "selector": "",
+            "tag": "uri",
+            "uri": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/ui-editor.ts#L498-L615",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "bounds": {
+              "height": 344.375,
+              "width": 683.6749877929688,
+              "x": 796.3250122070312,
+              "y": 349.5500183105469
+            },
+            "classes": [
+              "draft-message-body"
+            ],
+            "crop": {
+              "height": 388,
+              "width": 740,
+              "x": 768,
+              "y": 328
+            },
+            "id": "dee813b3-5689-44dc-8cc2-9b1839d28a18",
+            "kind": "html",
+            "label": "[UI Editor 2 · 1/4 — Built-In Left Target & Composition Outline Bush Pane] Check",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=ui-editor",
+            "pointerPct": {
+              "x": 15.675675675675677,
+              "y": 65.4639175257732
+            },
+            "screenshot": {
+              "hash": "e54da38d0de91f8ab9afeebf8f4dab3cd6c49dd0e816264bb7a85820493911e2",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/e54da38d0de91f8ab9afeebf8f4dab3cd6c49dd0e816264bb7a85820493911e2",
+              "mime": "image/png",
+              "size": 35047
+            },
+            "selector": "p.draft-message-body",
+            "tag": "p",
+            "targetPointPct": {
+              "x": 12.824074210466597,
+              "y": 67.49908724194647
+            },
+            "textExcerpt": "[UI Editor 2 · 1/4 — Built-In Left Target & Composition Outline Bush Pane] Checked why standalone `area=ui-editor` (where every `mock://` deep-link lands) feels blind for structural authoring:\n1. **`hub.ts:2057` passes `outline: () => {}`:*",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "ariaLabel": "UI editor",
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "35b9b1b6-74b5-4ee5-ac41-7a0e9c5bf868",
+            "kind": "html",
+            "label": "Open live UI Editor v2 mock — Scenario 1 (Left Composition Bush)",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=ui-editor&mock=mock%3A%2F%2F99a62c14-535f-4d9a-9ab2-642ed280b795%2Fui-editor-v2&viewer=preview&scenario=authoring-split",
+            "selector": "broccoli-ui-editor",
+            "tag": "broccoli-ui-editor",
+            "targetPointPct": {
+              "x": 18,
+              "y": 24
+            },
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/80515cb0-9270-49c7-8c7f-02e232b4bf74.json"
+}

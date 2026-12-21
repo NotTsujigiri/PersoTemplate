@@ -1,0 +1,173 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/70d94936-6ec2-455e-bdcf-44e24ae4555f.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/70d94936-6ec2-455e-bdcf-44e24ae4555f.json#planning%3Aannotation",
+      "properties": {
+        "comment": "urn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\n[UI Editor 2 · 2/4 — Live MCP <-> Browser Hot-Reload (`ui-mocks:state`) & Rich Interactive Scenarios (Open Popovers / Structured Data)] Two gaps directly block our real-time collaborative mocking loop (for `#3`'s `Activity board` Git popover, `#1`'s `EntityEditor` on `DataTable`, Resource Manager, etc.):\n\n1. **No live browser refresh when an agent edits a `mock://` buffer via `ui_editor` MCP:**\n   - Today `UiEditorElement` only reads `mocks-list` / `mock.source` on mount or manual switch. When you pin feedback on a mock and I update `mock://...` via MCP, your open `UI editor` tab stays stale until you manually reload.\n   - **Fix:** Contribute a lightweight `ui-mocks:state` revision entity (mirroring `annotation-drafts:state`) so any MCP `create-mock` / `fork-mock` / `apply-edits` / `update-source` / `rename` / `delete` updates open `UI editor` tabs automatically (`<100ms` hot-reload when your buffer is clean; non-destructive `Reload / Keep local edits` prompt if dirty).\n\n2. **Scenarios currently only accept scalar `props` (`string | number | boolean | null`):**\n   - Real mocks (`DataTableElement` rows/columns/state, `MenuElement` items, or **an open `AnchoredSurface` popover / `ModalElement`** like `#3`!) need structured data AND open UI state in exported `scenarios` (`{ id, label, apply(el) }` / structured `props` + optional `play(el)` setup hook) so switching `?scenario=popover-open` (or clicking `↗` on an annotation pinned inside an open popover!) opens that exact state deterministically on every hot-reload and headless screenshot!\n\nBoth feel high-leverage for mocking `#3` and `#1` — good to include?\n[Attachments: Broccoli · SystemEngineering/Api/Browser/ui-editor.ts:1532-1645 (no live MCP -> browser mock sync), Broccoli · SystemEngineering/Impl/ui-editor-mcp.ts:142-168 (scalar-only scenario-upsert)]\n\nhuman:user:\nokay with that but i feel a challenge we left a bit aside his undo history / branching history and all that good stuff.\n\nMaybe its the occasion / opportunity of intruducing that system ? That way i can see what agent changed without git versionning ?\n[Attachments: [UI Editor 2 · 2/4 — Live MCP <-> Browser Hot-Reload (`ui-mocks:state`) & Rich I]\n\nhuman:user:\nthat part i agree we have an issue but i don't have a clear idea of what i want in term of ui. Leaving you in charge of picking what you feel is the correct form to be flexible / generic / readable.\n[Attachments: [UI Editor 2 · 2/4 — Live MCP <-> Browser Hot-Reload (`ui-mocks:state`) & Rich I]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nAwesome call on **non-Git undo & branching history** — mocked it live in **Scenario 2** (click **`↗`** on this reply!):\n\n1. **In-store Mock Revision DAG (zero Git):** Each `mock://` stores an append-only revision tree (`revId`, `parentRevId`, `actor`, `summary`, `source`) in `<BROCCOLI_DATA>/ui-mocks/` with live `ui-mocks:state` push:\n   - **Bottom-left `Revisions` view:** Shows the branching DAG (`r5 ● Antigravity`, `r4b ○ You`, `r3 ● You`). Click any node to preview it on the canvas; editing from an older revision branches automatically.\n   - **Bottom-right `Revision diff` view:** Shows the exact code diff of what the agent (or branch) changed (`r3 → r5`), without touching Git.\n2. **Scenarios (owning the technical form):** We'll standardize on plain TypeScript `export const scenarios: readonly UiScenario<T>[]` (`{ id, label, props, configure(el) }` — already in `@broccoli/relational-ui-contributor/scenario`, readable directly in the bottom `Code` pane, supporting structured props + opening popovers/modals). *(Also caught 2 bugs while creating this mock that I'll fold in: `tsconfig.browser.json` lookup on blank `create-mock` and Playwright `blob:` routing on `captureScreenshots`.)*\n[Attachments: Open live UI Editor v2 mock — Scenario 2 (Non-Git Revision DAG & Agent Diff)]",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "anchor": {
+              "endLine": 1645,
+              "kind": "line",
+              "line": 1532
+            },
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "excerpt": "UiEditorElement only loads availableMocks and mock source on manual selection, with no live subscription when ui_editor MCP mutates mock:// buffers",
+            "id": "ecf2fbb2-fc84-4785-993f-e6f93654f3b0",
+            "kind": "uri",
+            "label": "Broccoli · SystemEngineering/Api/Browser/ui-editor.ts:1532-1645 (no live MCP -> browser mock sync)",
+            "pageUrl": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/ui-editor.ts#L1532-L1645",
+            "selector": "",
+            "tag": "uri",
+            "uri": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/ui-editor.ts#L1532-L1645",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "anchor": {
+              "endLine": 168,
+              "kind": "line",
+              "line": 142
+            },
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "excerpt": "Static scenarios currently only pass scalar props, so open popovers/menus/modals (like #3's AnchoredSurface DataTable popover) cannot be represented as deep-linkable scenarios",
+            "id": "f5ee323d-7029-4d24-9e05-965ff174924e",
+            "kind": "uri",
+            "label": "Broccoli · SystemEngineering/Impl/ui-editor-mcp.ts:142-168 (scalar-only scenario-upsert)",
+            "pageUrl": "repo://Broccoli/Systems/SystemEngineering/Impl/ui-editor-mcp.ts#L142-L168",
+            "selector": "",
+            "tag": "uri",
+            "uri": "repo://Broccoli/Systems/SystemEngineering/Impl/ui-editor-mcp.ts#L142-L168",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "bounds": {
+              "height": 326.25,
+              "width": 683.6749877929688,
+              "x": 796.3250122070312,
+              "y": 449.5500183105469
+            },
+            "classes": [
+              "draft-message-body"
+            ],
+            "crop": {
+              "height": 370,
+              "width": 740,
+              "x": 768,
+              "y": 428
+            },
+            "id": "00b3b55c-3570-4a70-8845-6f8351e783d0",
+            "kind": "html",
+            "label": "[UI Editor 2 · 2/4 — Live MCP <-> Browser Hot-Reload (`ui-mocks:state`) & Rich I",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=ui-editor",
+            "pointerPct": {
+              "x": 33.37837837837838,
+              "y": 31.351351351351354
+            },
+            "screenshot": {
+              "hash": "ee710bde3f170bccbee46e62a2dfe488b40c91c922411b912b8b125050097104",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/ee710bde3f170bccbee46e62a2dfe488b40c91c922411b912b8b125050097104",
+              "mime": "image/png",
+              "size": 42818
+            },
+            "selector": "p.draft-message-body",
+            "tag": "p",
+            "targetPointPct": {
+              "x": 31.985225684340545,
+              "y": 28.95018595845307
+            },
+            "textExcerpt": "[UI Editor 2 · 2/4 — Live MCP <-> Browser Hot-Reload (`ui-mocks:state`) & Rich Interactive Scenarios (Open Popovers / Structured Data)] Two gaps directly block our real-time collaborative mocking loop (for `#3`'s `Activity board` Git popove",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "bounds": {
+              "height": 326.25,
+              "width": 683.6749877929688,
+              "x": 796.3250122070312,
+              "y": 349.5500183105469
+            },
+            "classes": [
+              "draft-message-body"
+            ],
+            "crop": {
+              "height": 370,
+              "width": 740,
+              "x": 768,
+              "y": 328
+            },
+            "id": "6f2fb99b-69ab-4793-8985-27894f2ba753",
+            "kind": "html",
+            "label": "[UI Editor 2 · 2/4 — Live MCP <-> Browser Hot-Reload (`ui-mocks:state`) & Rich I",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&file=Broccoli%3A%3ASystems%2FSystemEngineering%2FImpl%2Fui-editor-mcp.ts&viewer=code&line=142#L142-L168",
+            "pointerPct": {
+              "x": 21.08108108108108,
+              "y": 68.10810810810811
+            },
+            "screenshot": {
+              "hash": "3053cc19776228f186fb08f7d54a6710e7147b45c0724c9bb1a6a44a22d1ec4a",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/3053cc19776228f186fb08f7d54a6710e7147b45c0724c9bb1a6a44a22d1ec4a",
+              "mime": "image/png",
+              "size": 34622
+            },
+            "selector": "article.draft-message:nth-of-type(1) > p.draft-message-body",
+            "tag": "p",
+            "targetPointPct": {
+              "x": 18.674807484931925,
+              "y": 70.63600971324234
+            },
+            "textExcerpt": "[UI Editor 2 · 2/4 — Live MCP <-> Browser Hot-Reload (`ui-mocks:state`) & Rich Interactive Scenarios (Open Popovers / Structured Data)] Two gaps directly block our real-time collaborative mocking loop (for `#3`'s `Activity board` Git popove",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "ariaLabel": "UI editor",
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "de0db41b-94bf-4709-b099-9b1ba1277543",
+            "kind": "html",
+            "label": "Open live UI Editor v2 mock — Scenario 2 (Non-Git Revision DAG & Agent Diff)",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=ui-editor&mock=mock%3A%2F%2F99a62c14-535f-4d9a-9ab2-642ed280b795%2Fui-editor-v2&viewer=preview&scenario=agent-revision-diff",
+            "selector": "broccoli-ui-editor",
+            "tag": "broccoli-ui-editor",
+            "targetPointPct": {
+              "x": 22,
+              "y": 72
+            },
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/70d94936-6ec2-455e-bdcf-44e24ae4555f.json"
+}

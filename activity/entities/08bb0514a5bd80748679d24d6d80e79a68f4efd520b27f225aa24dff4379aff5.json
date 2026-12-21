@@ -1,0 +1,64 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/93c0aa60-e5e0-4e38-bf60-271dbd44eded.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/93c0aa60-e5e0-4e38-bf60-271dbd44eded.json#planning%3Aannotation",
+      "properties": {
+        "comment": "urn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\n[UI Editor 2 · 4/4 — Side-by-Side `Canvas + Code` Split Toggle & Direct `Visual <-> Interactive` Mode Switch] Today `Visual`, `Code`, and `Preview` are 3 mutually exclusive tabs (`ui-editor.ts:637-658`), which creates unnecessary tab-thrashing:\n- Whenever you inspect or tweak TypeScript/CSS/scenarios in `Code`, the rendered canvas disappears completely until you switch back.\n\n### Proposal\nReplace the 3 mutually exclusive tabs with two orthogonal controls in the `UI editor` toolbar:\n1. **Canvas interaction mode (`IconRadioButtonElement`: `[Visual select | Interactive preview]`):** Switches in place between clicking elements to inspect/author them vs. interacting normally with dropdowns, splitters, tables, and hover tooltips on the exact same mounted stage.\n2. **Collapsible `Code` pane (`IconToggleButton` + `MultiPaneSplitter`):** Toggles the LSP-backed `TextEditorElement` alongside (or below) the live canvas — collapsed by default for pure visual review, or open side-by-side for live-rebuilding code + visual prototyping (with `Alt` splitter overlay working naturally across `[Navigator | Canvas | Code | Inspector]`).\n\nDoes separating `[Visual | Interactive]` mode from a toggleable `Code` split pane feel cleaner than the 3-tab switcher?\n[Attachments: Broccoli · SystemEngineering/Api/Browser/ui-editor.ts:637-658 (mutually exclusive Visual / Code / Preview tabs)]\n\nhuman:user:\ni agree layout is suboptimal. I think a two column one for a component bush / tree data table + one  for the render and a row below for the code might be the right pick there ? Does this match what you propose (i must admit i did not read everything there).\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\n**Yes — 100% aligned, and actually cleaner than 3 columns!** Click **`↗`** on this reply to try your exact 2-column + bottom-code layout live (`Scenario` dropdown switches between **1 · Authoring + Code**, **2 · Revision DAG & Agent Diff**, and **3 · Code Row Collapsed**):\n\n- **Left column:** `Composition` bush `DataTable` (top) + `Properties / Revisions` view panel (bottom — keeps it 2 columns total instead of 3!).\n- **Right column:** `Render` stage (top, with `[Visual select | Interactive]` switch) + collapsible `Code / Revision diff` row (bottom).\n\nIf this layout + the non-Git `Revisions` DAG in Scenario 2 look right to you, say the word and I'll promote & split `#6`–`#9` into UI Editor Iteration 2!\n[Attachments: Open live UI Editor v2 mock — 2-Column Bush + Render + Bottom Code Row]",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "anchor": {
+              "endLine": 658,
+              "kind": "line",
+              "line": 637
+            },
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "excerpt": "Visual, Code, and Preview are mutually exclusive tabs, hiding the live canvas whenever viewing or editing TypeScript/CSS source",
+            "id": "a63b3cbe-d4f0-4b1b-b890-55580bbb756b",
+            "kind": "uri",
+            "label": "Broccoli · SystemEngineering/Api/Browser/ui-editor.ts:637-658 (mutually exclusive Visual / Code / Preview tabs)",
+            "pageUrl": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/ui-editor.ts#L637-L658",
+            "selector": "",
+            "tag": "uri",
+            "uri": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/ui-editor.ts#L637-L658",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "ariaLabel": "UI editor",
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "9abb8617-0f81-4d7d-81cd-78c5e6d8baac",
+            "kind": "html",
+            "label": "Open live UI Editor v2 mock — 2-Column Bush + Render + Bottom Code Row",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=ui-editor&mock=mock%3A%2F%2F99a62c14-535f-4d9a-9ab2-642ed280b795%2Fui-editor-v2&viewer=preview&scenario=authoring-split",
+            "selector": "broccoli-ui-editor",
+            "tag": "broccoli-ui-editor",
+            "targetPointPct": {
+              "x": 62,
+              "y": 72
+            },
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/93c0aa60-e5e0-4e38-bf60-271dbd44eded.json"
+}

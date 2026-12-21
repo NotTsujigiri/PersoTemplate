@@ -1,0 +1,106 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0ef537af-8c09-4254-8708-df2d5aa20930.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0ef537af-8c09-4254-8708-df2d5aa20930.json#planning%3Aannotation",
+      "properties": {
+        "comment": "urn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\n[UI Editor 2 · 3/4 — Replace Raw HTML Authoring Bar With `OperationContextMenu` Actions, Searchable Catalog Picker & Auto-Import] Verified three concrete rough edges in `ComponentAuthoringSession` (`component-authoring.ts:88-151`):\n1. **Raw HTML `<select>` & unstyled browser `<button>`s:** Still renders `<select aria-label=\"Element to insert\">` + raw text buttons (`Add inside`, `Add before`, `Add after`, `Move up`, `Move down`, `Remove`, `Undo`, `Redo`) above the canvas instead of `RelationalUi` components.\n2. **Missing auto-import on visual custom-element insert (`line 115`):** Visually inserting `<relational-ui-data-table>` emits `{ kind: 'insert', tag }` without passing the catalog component's package `specifier`, leaving the custom element un-imported until you hand-edit `Code`.\n3. **Actions aren't in right-click `OperationContextMenu`:** Right-clicking an element on the canvas (or in the Composition Outline) should offer `Insert inside / before / after…` (opening a searchable `RelationalUi` component/HTML picker), `Move up / down`, and `Remove` right alongside `Annotate`, leaving only compact `RelationalUiIconButtonElement` `Undo` / `Redo` (+ quick `+ Insert`) in the toolbar.\n\nClean break on the raw `<select>` bar in favor of `OperationContextMenu` + compact toolbar icons + auto-import?\n[Attachments: Broccoli · SystemEngineering/Api/Browser/component-authoring.ts:88-151 (raw <select>/<button> bar & missing auto-import)]\n\nhuman:user:\ntoo detailled i must admit i have a hard time parsing your proposal serve.\n[Attachments: [UI Editor 2 · 3/4 — Replace Raw HTML Authoring Bar With `OperationContextMenu`]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nShort version (see **`↗`** live mock):\n- **Delete** the raw HTML `<select>` + 7 text buttons currently sitting above the canvas (`Add inside`, `Add before`, `Move up`, `Remove`…).\n- Put `Insert…`, `Move`, and `Remove` into our standard **right-click context menu** on both the left `Composition` bush and the `Render` canvas (auto-adding the TypeScript `import` when you insert a component).\n[Attachments: Open live UI Editor v2 mock — Right-click authoring instead of raw <select> bar]",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "anchor": {
+              "endLine": 151,
+              "kind": "line",
+              "line": 88
+            },
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "excerpt": "ComponentAuthoringSession still renders raw <select aria-label='Element to insert'> + unstyled browser <button>s and omits module specifier on custom-element insert",
+            "id": "bb80a0f1-58b3-43ff-b0a2-885ba0bb2a81",
+            "kind": "uri",
+            "label": "Broccoli · SystemEngineering/Api/Browser/component-authoring.ts:88-151 (raw <select>/<button> bar & missing auto-import)",
+            "pageUrl": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/component-authoring.ts#L88-L151",
+            "selector": "",
+            "tag": "uri",
+            "uri": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/component-authoring.ts#L88-L151",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "bounds": {
+              "height": 253.75,
+              "width": 683.6749877929688,
+              "x": 796.3250122070312,
+              "y": 449.5500183105469
+            },
+            "classes": [
+              "draft-message-body"
+            ],
+            "crop": {
+              "height": 298,
+              "width": 740,
+              "x": 768,
+              "y": 428
+            },
+            "id": "0c8cfcc5-8f4a-4cbc-b49d-954ad6fcd95b",
+            "kind": "html",
+            "label": "[UI Editor 2 · 3/4 — Replace Raw HTML Authoring Bar With `OperationContextMenu`",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&file=Broccoli%3A%3ASystems%2FSystemEngineering%2FImpl%2Fui-editor-mcp.ts&viewer=code&line=142#L142-L168",
+            "pointerPct": {
+              "x": 20,
+              "y": 51.34228187919463
+            },
+            "screenshot": {
+              "hash": "9586708d84ac8b2f65e597b4cb3a74adaef2a6a4a198f7c643c897db706e4f03",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/9586708d84ac8b2f65e597b4cb3a74adaef2a6a4a198f7c643c897db706e4f03",
+              "mime": "image/png",
+              "size": 35008
+            },
+            "selector": "p.draft-message-body",
+            "tag": "p",
+            "targetPointPct": {
+              "x": 17.50466083003886,
+              "y": 51.80294844904557
+            },
+            "textExcerpt": "[UI Editor 2 · 3/4 — Replace Raw HTML Authoring Bar With `OperationContextMenu` Actions, Searchable Catalog Picker & Auto-Import] Verified three concrete rough edges in `ComponentAuthoringSession` (`component-authoring.ts:88-151`):\n1. **Raw",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "ariaLabel": "UI editor",
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "c5bd64d0-4d71-430d-901c-16f1fb6e75f6",
+            "kind": "html",
+            "label": "Open live UI Editor v2 mock — Right-click authoring instead of raw <select> bar",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=ui-editor&mock=mock%3A%2F%2F99a62c14-535f-4d9a-9ab2-642ed280b795%2Fui-editor-v2&viewer=preview&scenario=authoring-split",
+            "selector": "broccoli-ui-editor",
+            "tag": "broccoli-ui-editor",
+            "targetPointPct": {
+              "x": 62,
+              "y": 30
+            },
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0ef537af-8c09-4254-8708-df2d5aa20930.json"
+}
