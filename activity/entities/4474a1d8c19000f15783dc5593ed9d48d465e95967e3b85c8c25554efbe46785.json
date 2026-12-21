@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3247c2d5-4b16-4ba0-80cf-105e2fe26542.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3247c2d5-4b16-4ba0-80cf-105e2fe26542.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459707,
+        "description": "Add an explicit non-committing `Alt` preview session contract to `PaneAllocation` (`Systems/RelationalUi/Api/SplitterContract/index.ts`) and implement it on both `MultiPaneSplitter` (`Systems/RelationalUi/Api/MultiPaneSplitter/index.ts`) and `DataTableElement` (`Systems/RelationalUi/Api/DataTable/index.ts`):\n\n1. **Non-committing preview uncollapse (`PaneAllocation`):**\n   - Temporarily render `hidden` siblings at `min` (falling back to proportional share if the sum of `min` sizes exceeds container extent) **without** emitting `splitterchange` or persisting to `localStorage`.\n   - Keep `getPaneState(pane)` reporting each sibling's true committed `PaneState` (`\"hidden\"`, `\"min\"`, `\"max\"`, `\"weight\"`) throughout preview, and **never** convert manual `\"weight\"` siblings into `\"max\"` unless the user explicitly commits a policy choice via `setPaneMode(..., \"menu\")`.\n2. **Auto-collapsed container reveal:**\n   - When an enclosing splitter pane auto-collapsed only because `keepEmptyPanes === false` and all nested child panes were `hidden`, temporarily preview-reveal a nested branch (reusing `captureReveal`-style snapshot restoration) so the uncollapsed container pane displays real content underneath and restores cleanly on cancel/zoom-out.\n3. **Verification:**\n   - Add deterministic unit tests for `MultiPaneSplitter` and `DataTableElement` covering: `hidden` preview uncollapse + exact `restore()` on cancel, `getPaneState()` preserving committed `\"hidden\"` and manual `\"weight\"` states during preview, `commit(\"menu\")` on explicit selection, and proportional fallback when `min` sums overflow container extent.",
+        "title": "[1/2] · Non-committing Alt preview session contract on PaneAllocation, MultiPaneSplitter & DataTableElement"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3247c2d5-4b16-4ba0-80cf-105e2fe26542.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3247c2d5-4b16-4ba0-80cf-105e2fe26542.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-21T06:28:37.924Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-21T06:28:37.973Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3247c2d5-4b16-4ba0-80cf-105e2fe26542.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3247c2d5-4b16-4ba0-80cf-105e2fe26542.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "low",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3247c2d5-4b16-4ba0-80cf-105e2fe26542.json"
+}
