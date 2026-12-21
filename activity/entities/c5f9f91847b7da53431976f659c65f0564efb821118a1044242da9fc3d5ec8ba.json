@@ -1,0 +1,62 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ec255282-16e0-4873-a450-1da32c17511f.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ec255282-16e0-4873-a450-1da32c17511f.json#planning%3Aannotation",
+      "properties": {
+        "comment": "i don't like the transparency when at 0, it make it hard to see if its disabled or enabled. get ride of it.\n\nAlso make it behave as a multi selection instead of having to select each flag like right now.\n\nshift + left click for range.\n\nclick clear others.\n\nctrl + click for multi selection or deselect.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "ariaLabel": "Later entries in Active: 0",
+            "bounds": {
+              "height": 19,
+              "width": 28.325000762939453,
+              "x": 172.6125030517578,
+              "y": 77.4000015258789
+            },
+            "classes": [
+              "hdr-flag",
+              "flag-later",
+              "is-zero",
+              "is-active"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 180,
+              "x": 97,
+              "y": 51
+            },
+            "id": "ed36b38f-126c-48e1-a1f3-5b474b70ef20",
+            "kind": "html",
+            "label": "Later entries in Active: 0",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F71c448a7-ccc7-443e-8f75-f1f577cc3b41.json&entityView=entity",
+            "pointerPct": {
+              "x": 49.33332655164931,
+              "y": 44.166670905219185
+            },
+            "screenshot": {
+              "hash": "c49bfe019bd14b79c6c4d7e39535427fb7f9ecae32368fcb0d522023e72de598",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/c49bfe019bd14b79c6c4d7e39535427fb7f9ecae32368fcb0d522023e72de598",
+              "mime": "image/png",
+              "size": 5574
+            },
+            "selector": "#pane-28 > header.activity-section-heading > span.hdr-tail:nth-of-type(2) > span.hdr-flags > button.hdr-flag.flag-later.is-zero.is-active:nth-of-type(2)",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 46.557755996481724,
+              "y": 28.42106066252056
+            },
+            "textExcerpt": "◷0",
+            "viewport": {
+              "height": 818,
+              "width": 1098
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ec255282-16e0-4873-a450-1da32c17511f.json"
+}

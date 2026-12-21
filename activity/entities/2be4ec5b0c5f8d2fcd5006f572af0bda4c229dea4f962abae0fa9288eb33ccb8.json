@@ -1,0 +1,81 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/75136db6-737b-41b2-92bd-aeda5de67ca0.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/75136db6-737b-41b2-92bd-aeda5de67ca0.json#planning%3Aannotation",
+      "properties": {
+        "comment": "pin still doesn't follow the text selected it was put on.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "ariaLabel": "#6 · folding in entity editor and activity board still don't share the operation cont",
+            "bounds": {
+              "height": 19,
+              "width": 22.137500762939453,
+              "x": 666.0499877929688,
+              "y": 459
+            },
+            "classes": [
+              "ui-pin",
+              "live-pin",
+              "active"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 180,
+              "x": 587,
+              "y": 433
+            },
+            "id": "aa93a62f-f6e8-48b2-81bd-70ddedd88667",
+            "kind": "html",
+            "label": "#6 · folding in entity editor and activity board still don't share the operation",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Fbcadb41b-802a-441e-bb70-a098e27d768f.json&community=private&entityView=entity",
+            "pointerPct": {
+              "x": 51.11111111111111,
+              "y": 51.388888888888886
+            },
+            "screenshot": {
+              "hash": "15e1d1eb800938d4585c8024ae31c0805a723098e65aed33894ee6813b4eca72",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/15e1d1eb800938d4585c8024ae31c0805a723098e65aed33894ee6813b4eca72",
+              "mime": "image/png",
+              "size": 4964
+            },
+            "selector": "button.ui-pin.live-pin.active",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 58.49807684122571,
+              "y": 57.89473684210527
+            },
+            "textExcerpt": "18",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "25b909b8-6a98-4557-82df-e026cc256799",
+            "kind": "ui",
+            "label": "#6 · folding in entity editor and activity board still don't share the operation cont",
+            "operationId": "relational-ui.annotation-draft-edit",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=repositories&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F71c448a7-ccc7-443e-8f75-f1f577cc3b41.json&entityView=entity",
+            "selector": "",
+            "surface": "operation",
+            "tag": "operation",
+            "viewport": {
+              "height": 818,
+              "width": 1098
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/75136db6-737b-41b2-92bd-aeda5de67ca0.json"
+}

@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ba0d55a0-0695-4abc-9f02-7c3de31417ff.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ba0d55a0-0695-4abc-9f02-7c3de31417ff.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459703,
+        "description": "for the view dropdown its not an overlay it replace the views icon. I like the spinner though.",
+        "title": "for the view dropdown its not an overlay it replace the views icon. I like the spinner though."
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ba0d55a0-0695-4abc-9f02-7c3de31417ff.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ba0d55a0-0695-4abc-9f02-7c3de31417ff.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-21T06:16:30.782Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-human-user.json",
+        "updatedAt": "2026-12-21T06:16:30.837Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-human-user.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ba0d55a0-0695-4abc-9f02-7c3de31417ff.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ba0d55a0-0695-4abc-9f02-7c3de31417ff.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "none",
+        "estimatedValue": "medium",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "whenever"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ba0d55a0-0695-4abc-9f02-7c3de31417ff.json"
+}

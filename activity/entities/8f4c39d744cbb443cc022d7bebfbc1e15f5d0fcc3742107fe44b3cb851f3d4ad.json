@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/85836665-fa32-40f2-ae08-da67b135ea33.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/85836665-fa32-40f2-ae08-da67b135ea33.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459703,
+        "description": "folding in entity editor and activity board still don't share the operation context menu.\n\nContext panel on text selection also doesn't share the annotation operation of the operation context menu limmiting it to the new annotation instead of our multi choice annotation operations.",
+        "title": "folding in entity editor and activity board still don't share the operation context menu."
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/85836665-fa32-40f2-ae08-da67b135ea33.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/85836665-fa32-40f2-ae08-da67b135ea33.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-21T06:16:30.768Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-human-user.json",
+        "updatedAt": "2026-12-21T06:16:30.836Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-human-user.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/85836665-fa32-40f2-ae08-da67b135ea33.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/85836665-fa32-40f2-ae08-da67b135ea33.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "none",
+        "estimatedValue": "medium",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "whenever"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/85836665-fa32-40f2-ae08-da67b135ea33.json"
+}

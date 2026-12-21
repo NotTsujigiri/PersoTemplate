@@ -1,0 +1,108 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2261c833-6c8c-4630-b0db-0e5b1c5773a1.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2261c833-6c8c-4630-b0db-0e5b1c5773a1.json#planning%3Aannotation",
+      "properties": {
+        "comment": "for the view dropdown its not an overlay it replace the views icon. I like the spinner though.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "ariaLabel": "Description",
+            "bounds": {
+              "height": 177.60000610351562,
+              "width": 372.8000183105469,
+              "x": 414,
+              "y": 388.20001220703125
+            },
+            "classes": [
+              "schema-control",
+              "schema-multiline"
+            ],
+            "crop": {
+              "height": 222,
+              "width": 429,
+              "x": 386,
+              "y": 366
+            },
+            "id": "a55d030f-d696-440c-9d0a-2a7539c0ee5c",
+            "kind": "html",
+            "label": "Description",
+            "linkLabel": "1/8 · Graph-driven OperationContextMenu, shared folding spinbox, 4-icon Annotate row & localized loading indicator",
+            "linkRef": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Fbcadb41b-802a-441e-bb70-a098e27d768f.json",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Fbcadb41b-802a-441e-bb70-a098e27d768f.json&community=private&entityView=entity",
+            "pointerPct": {
+              "x": 24.00932400932401,
+              "y": 41.44144144144144
+            },
+            "property": "description",
+            "screenshot": {
+              "hash": "7fa6c986a403bb5d487157979a4589f3762819471918b27701840af11954514c",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/7fa6c986a403bb5d487157979a4589f3762819471918b27701840af11954514c",
+              "mime": "image/png",
+              "size": 17994
+            },
+            "selector": "div.schema-structured-value > textarea.schema-control.schema-multiline",
+            "tag": "textarea",
+            "targetPointPct": {
+              "x": 20.118024762950547,
+              "y": 39.30179357780273
+            },
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "field": "description",
+            "id": "c5394ee2-cebc-45ab-ade1-abdafd3b385b",
+            "kind": "ui",
+            "label": "Description",
+            "pageUrl": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bcadb41b-802a-441e-bb70-a098e27d768f.json",
+            "selector": "",
+            "surface": "entity-editor",
+            "tag": "entity-editor",
+            "uri": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bcadb41b-802a-441e-bb70-a098e27d768f.json",
+            "viewport": {
+              "height": 818,
+              "width": 1098
+            }
+          },
+          {
+            "anchor": {
+              "end": 0,
+              "kind": "property",
+              "property": "description",
+              "start": 0
+            },
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "ac6756c1-6944-4343-b839-7997fa910fd4",
+            "kind": "uri",
+            "label": "Description",
+            "pageUrl": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bcadb41b-802a-441e-bb70-a098e27d768f.json",
+            "selector": "",
+            "tag": "uri",
+            "uri": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bcadb41b-802a-441e-bb70-a098e27d768f.json",
+            "viewport": {
+              "height": 818,
+              "width": 1098
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2261c833-6c8c-4630-b0db-0e5b1c5773a1.json"
+}

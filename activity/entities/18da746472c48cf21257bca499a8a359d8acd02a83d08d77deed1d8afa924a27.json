@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ddbe99b6-de9a-4f75-b931-eb003034e342.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ddbe99b6-de9a-4f75-b931-eb003034e342.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459703,
+        "description": "i don't like the transparency when at 0, it make it hard to see if its disabled or enabled. get ride of it.\n\nAlso make it behave as a multi selection instead of having to select each flag like right now.\n\nshift + left click for range.\n\nclick clear others.\n\nctrl + click for multi selection or deselect.",
+        "title": "i don't like the transparency when at 0, it make it hard to see if its disabled or enabled. get ride of it."
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ddbe99b6-de9a-4f75-b931-eb003034e342.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ddbe99b6-de9a-4f75-b931-eb003034e342.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-21T06:16:30.795Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-human-user.json",
+        "updatedAt": "2026-12-21T06:16:30.837Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-human-user.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ddbe99b6-de9a-4f75-b931-eb003034e342.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ddbe99b6-de9a-4f75-b931-eb003034e342.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "none",
+        "estimatedValue": "medium",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "whenever"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ddbe99b6-de9a-4f75-b931-eb003034e342.json"
+}

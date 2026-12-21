@@ -1,0 +1,58 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/46f523da-1802-4e53-8061-4f33fa199ed8.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/46f523da-1802-4e53-8061-4f33fa199ed8.json#planning%3Aannotation",
+      "properties": {
+        "comment": "error message that should be on the top right and was trigger when i tried double clicking a data table column edge splitter.\n\nAlso data table edge are shown only when header are hiden. I would prefer them to be alway visible indepedent of header visibility.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 208,
+              "width": 311.7375183105469,
+              "x": 1,
+              "y": 610.4000244140625
+            },
+            "classes": [
+              "status"
+            ],
+            "crop": {
+              "height": 252,
+              "width": 368,
+              "x": 0,
+              "y": 566
+            },
+            "id": "d90512d7-27e5-4489-94b8-60e44d12c356",
+            "kind": "html",
+            "label": "The checks could not be listed: Broccoli/.buildspace/css-design-tokens.check.ts:",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Fd7274f7b-e771-494e-a60e-f462cf7d9b55.json&community=private&entityView=entity",
+            "pointerPct": {
+              "x": 44.565217391304344,
+              "y": 70.79366048177084
+            },
+            "screenshot": {
+              "hash": "95374362ba78d224836d36f5f8b30e2f63da65cf499ef070ac9e0241c8534632",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/95374362ba78d224836d36f5f8b30e2f63da65cf499ef070ac9e0241c8534632",
+              "mime": "image/png",
+              "size": 14783
+            },
+            "selector": "div.view-content.checks-tree > p.status",
+            "tag": "p",
+            "targetPointPct": {
+              "x": 52.28757862812732,
+              "y": 64.42307692307693
+            },
+            "textExcerpt": "The checks could not be listed: Broccoli/.buildspace/css-design-tokens.check.ts:1: Cannot find module '@broccoli/css-contributor' or its corresponding type declarations.\nBroccoli/.buildspace/css-design-tokens.check.ts:1: Inferred `any` esca",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/46f523da-1802-4e53-8061-4f33fa199ed8.json"
+}

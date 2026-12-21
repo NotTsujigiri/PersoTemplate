@@ -1,0 +1,108 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/aeff1682-4122-448f-a2f5-76f48fd7aee3.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/aeff1682-4122-448f-a2f5-76f48fd7aee3.json#planning%3Aannotation",
+      "properties": {
+        "comment": "folding in entity editor and activity board still don't share the operation context menu.\n\nContext panel on text selection also doesn't share the annotation operation of the operation context menu limmiting it to the new annotation instead of our multi choice annotation operations.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "ariaLabel": "Description",
+            "bounds": {
+              "height": 177.60000610351562,
+              "width": 477.8000183105469,
+              "x": 519,
+              "y": 388.20001220703125
+            },
+            "classes": [
+              "schema-control",
+              "schema-multiline"
+            ],
+            "crop": {
+              "height": 222,
+              "width": 534,
+              "x": 486,
+              "y": 366
+            },
+            "id": "62a67534-4683-4ad7-8779-490200a6fde2",
+            "kind": "html",
+            "label": "Description",
+            "linkLabel": "1/8 · Graph-driven OperationContextMenu, shared folding spinbox, 4-icon Annotate row & localized loading indicator",
+            "linkRef": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Fbcadb41b-802a-441e-bb70-a098e27d768f.json",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Fbcadb41b-802a-441e-bb70-a098e27d768f.json&community=private&entityView=entity",
+            "pointerPct": {
+              "x": 34.831460674157306,
+              "y": 50.45045045045045
+            },
+            "property": "description",
+            "screenshot": {
+              "hash": "8499949c500bdd0692b947005ce763fd3985d9f3f109805e846bfd75095151b6",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/8499949c500bdd0692b947005ce763fd3985d9f3f109805e846bfd75095151b6",
+              "mime": "image/png",
+              "size": 20961
+            },
+            "selector": "div.schema-structured-value > textarea.schema-control.schema-multiline",
+            "tag": "textarea",
+            "targetPointPct": {
+              "x": 32.02176520231052,
+              "y": 50.56305445205227
+            },
+            "viewport": {
+              "height": 818,
+              "width": 1020
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "field": "description",
+            "id": "9fab2202-a75c-4df2-8eed-b35d56f7f079",
+            "kind": "ui",
+            "label": "Description",
+            "pageUrl": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bcadb41b-802a-441e-bb70-a098e27d768f.json",
+            "selector": "",
+            "surface": "entity-editor",
+            "tag": "entity-editor",
+            "uri": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bcadb41b-802a-441e-bb70-a098e27d768f.json",
+            "viewport": {
+              "height": 818,
+              "width": 1098
+            }
+          },
+          {
+            "anchor": {
+              "end": 0,
+              "kind": "property",
+              "property": "description",
+              "start": 0
+            },
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "9bb92325-e615-4cac-b224-cdf75d2c9fba",
+            "kind": "uri",
+            "label": "Description",
+            "pageUrl": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bcadb41b-802a-441e-bb70-a098e27d768f.json",
+            "selector": "",
+            "tag": "uri",
+            "uri": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bcadb41b-802a-441e-bb70-a098e27d768f.json",
+            "viewport": {
+              "height": 818,
+              "width": 1098
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/aeff1682-4122-448f-a2f5-76f48fd7aee3.json"
+}
