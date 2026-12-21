@@ -1,0 +1,59 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/660afe8c-de3c-4d75-8790-83b3c911a946.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/660afe8c-de3c-4d75-8790-83b3c911a946.json#planning%3Aannotation",
+      "properties": {
+        "comment": "for some reasson at some specific size for view with datable and scroll area, it trigger a flicker of column + scrollbar.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "ariaLabel": "Selected element properties",
+            "bounds": {
+              "height": 392.9125061035156,
+              "width": 384.6875,
+              "x": 382.5249938964844,
+              "y": 425.4875183105469
+            },
+            "classes": [
+              "dt-table"
+            ],
+            "crop": {
+              "height": 437,
+              "width": 441,
+              "x": 355,
+              "y": 381
+            },
+            "id": "225091f9-7c13-44d2-b1ab-00db6091f3fa",
+            "kind": "html",
+            "label": "Selected element properties",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=ui-editor&mock=mock%3A%2F%2F99a62c14-535f-4d9a-9ab2-642ed280b795%2Fui-editor-v2&scenario=authoring-split&uiTheme=dark&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Fb7a99e2c-cc59-4aca-aaac-7a92dbd7c65b.json&entityView=graph",
+            "pointerPct": {
+              "x": 90.52157239849065,
+              "y": 98.9016046240346
+            },
+            "screenshot": {
+              "hash": "fcfc7b3d3177d15af4571d28118066f1d883d1a4dabfa6bb1ee7974cef0d48ee",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/fcfc7b3d3177d15af4571d28118066f1d883d1a4dabfa6bb1ee7974cef0d48ee",
+              "mime": "image/png",
+              "size": 16847
+            },
+            "selector": "relational-ui-view-panel.view-panel:nth-of-type(2) > div.view-content > relational-ui-data-table.dt-table",
+            "tag": "relational-ui-data-table",
+            "targetPointPct": {
+              "x": 96.61742073263608,
+              "y": 98.67654703623477
+            },
+            "textExcerpt": "Name↑▾Value▾Defined by▾activeRevisionworkingScenariobottomLeftViewcodeScenarioinspectModeScenarioopenedChangedComponentIdScenarioselectedNodeIdel-tableScenariostageHeightScenariostageWidthScenarioviewportPopoverOpenScenario",
+            "viewport": {
+              "height": 818,
+              "width": 1143
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/660afe8c-de3c-4d75-8790-83b3c911a946.json"
+}
