@@ -1,0 +1,80 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/aa17885c-5738-4bb7-b715-1a8881543816.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/aa17885c-5738-4bb7-b715-1a8881543816.json#planning%3Aannotation",
+      "properties": {
+        "comment": "clicking this collapse attachements which make it very annoying.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "ariaLabel": "Parent HTML element",
+            "bounds": {
+              "height": 20,
+              "width": 20,
+              "x": 1316.4000244140625,
+              "y": 606.6875
+            },
+            "classes": [
+              "rui-icon-btn",
+              "mini"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 180,
+              "x": 1236,
+              "y": 581
+            },
+            "id": "eae0e858-d879-4013-af2b-9d65c4785dc2",
+            "kind": "html",
+            "label": "Parent HTML element",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=ui-editor&mock=mock%3A%2F%2F99a62c14-535f-4d9a-9ab2-642ed280b795%2Fui-editor-v2&scenario=authoring-split",
+            "pointerPct": {
+              "x": 53.333333333333336,
+              "y": 51.388888888888886
+            },
+            "screenshot": {
+              "hash": "2c048fd9014631343c98340f6f25581393dbef1e31d0f1b5ab769d71a10b6427",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/2c048fd9014631343c98340f6f25581393dbef1e31d0f1b5ab769d71a10b6427",
+              "mime": "image/png",
+              "size": 1780
+            },
+            "selector": "div.context-chip.active-target.child-chip > div.context-chip-head:nth-of-type(1) > div.context-chip-tools > button.rui-icon-btn.mini:nth-of-type(2)",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 77.9998779296875,
+              "y": 56.56250000000001
+            },
+            "textExcerpt": "↑",
+            "viewport": {
+              "height": 866,
+              "width": 1520
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "dd256f2e-6cb1-47dd-96b5-194de390ce63",
+            "kind": "ui",
+            "label": "Parent HTML element",
+            "operationId": "relational-ui.annotation-draft-edit",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=ui-editor&mock=mock%3A%2F%2F99a62c14-535f-4d9a-9ab2-642ed280b795%2Fui-editor-v2&scenario=authoring-split",
+            "selector": "",
+            "surface": "operation",
+            "tag": "operation",
+            "viewport": {
+              "height": 866,
+              "width": 1520
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/aa17885c-5738-4bb7-b715-1a8881543816.json"
+}

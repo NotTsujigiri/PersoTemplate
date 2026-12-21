@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/fca65def-cbc5-41b8-abda-094546d7989e.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/fca65def-cbc5-41b8-abda-094546d7989e.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459743,
+        "description": "clicking this collapse attachements which make it very annoying.",
+        "title": "clicking this collapse attachements which make it very annoying."
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/fca65def-cbc5-41b8-abda-094546d7989e.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/fca65def-cbc5-41b8-abda-094546d7989e.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-21T10:05:26.825Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-human-user.json",
+        "updatedAt": "2026-12-21T10:05:26.865Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-human-user.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/fca65def-cbc5-41b8-abda-094546d7989e.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/fca65def-cbc5-41b8-abda-094546d7989e.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "none",
+        "estimatedValue": "medium",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "whenever"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/fca65def-cbc5-41b8-abda-094546d7989e.json"
+}
