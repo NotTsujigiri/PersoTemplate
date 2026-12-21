@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/52d0d556-b0ec-41cd-87a3-ea9d38370d98.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/52d0d556-b0ec-41cd-87a3-ea9d38370d98.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459689,
+        "description": "Parked collaborative state-graph & persistence architecture reflection (paused to bring the online UI Editor + Mock workflow up first, which will empirically test synthetic vs. live data isolation and Preview vs. branch Deployment).\n\n### 1. Structural Data Contracts (incorporating 2026-12-21 review comments)\nEvery piece of state belongs to one of 8 behavioral contracts, split into Broccoli/template-owned (`a`) vs. external-dependency/client-owned (`b`) where external tools persist state:\n\n- **1a. Secrets (Broccoli- & Template-Owned):** `~/.Broccoli/<Template>/data/auth/` (Better Auth SQLite + signing secret) and `~/.Broccoli/<Template>/data/mcp.json` (SHA-256 token fingerprints only). Unbranched; never logged or committed. *Open question from comment #1:* Because `BROCCOLI_DATA` (`~/.Broccoli/<Template>/data/`) is currently per-template, `BtrTemplate` and `PersoTemplate` do not share local auth accounts or MCP client registrations (unlike `~/.pi/agent/auth.json`); consider moving user identity & MCP client registrations to `~/.Broccoli/user/` while keeping only port/PID runtime state per template instance.\n- **1b. Secrets (External Clients & Browser-Owned):** `~/.pi/agent/auth.json` (provider keys shared machine-wide across all templates), `~/.gemini/antigravity/mcp_config.json` (Antigravity/Gemini MCP bearer token), `~/.codex/config.toml` (Codex MCP token), `~/.claude.json` (Claude Code MCP token), and the browser `HttpOnly`, `SameSite`, host-only session cookie on `localhost` (because browsers share cookies across ports on `localhost:*`, Broccoli isolates untrusted/candidate `Preview` servers onto `127.0.0.1:<port>` or opaque sandboxed iframes so preview JS never receives the `localhost` session cookie).\n- **2a. Derived Caches (Broccoli Build & Graph Projections):** `<checkout>/Systems/*/dist/`, `.tsbuildinfo`, `~/.Broccoli/<Template>/deployed/<Repo>/Systems/*/dist/`, in-memory/browser materialization caches. Isolated per worktree, never merged or migrated, evicted/rebuilt via future Resource Manager -> Disk.\n- **2b. Derived Caches (External Package & Browser Caches):** `<checkout>/node_modules/`, `deployed/<Repo>/node_modules/`, npm/Playwright caches. Reinstalled from `package.json`/lockfiles; high-volume cleanup target in Resource Manager -> Disk.\n- **3. Transient UI & Runtime State:** Browser `localStorage` (`storageKey`), URL query params, in-memory tab folding state (`Repositories` starts collapsed on refresh), `~/.Broccoli/<Template>/data/launcher/`, live WebSocket/resource queues. Unbranched, never merged, reset cleanly when incompatible.\n- **4. Immutable Observations:** Pinned (`~/.Broccoli/<Template>/buildspaces/<BS>/state/<Repo>/activity/evidence/<sha256>` on orphan `state` branch) vs. Unpinned (`buildspaces/<BS>/evidence/`, `~/.Broccoli/evidence/<checkout>/`, `~/.Broccoli/<Template>/data/{<sessionId>,feed/notices.jsonl,operation-transitions.jsonl,diagnostics}`). Content-addressed write-once pool; conflict-free set union by `<sha256>`; unpinned prunable via Resource Manager.\n- **5. Personal Actor State:** Target `~/.Broccoli/user/` (today split across `~/.Broccoli/<Template>/data/{user-profile.json,workflow.json,planning-priority-weights.json,feed/attention.json}`, Windows-user query catalog, and `state` attention relations). Unbranched, follows the person across templates/buildspaces, forward-migrated (`vN -> vN+1`), never committed to shared project repos.\n- **6. Uncommitted Working State (Drafts):** Worktree uncommitted file edits, `~/.Broccoli/<Template>/data/annotation-drafts/`, `localStorage` chat/form drafts. Draft annotations need capture base-commit/branch stamping so applicability follows Git commit ancestry (`Exact match` / `Carried forward` / `Drifted` / hidden on unrelated branch).\n- **7a. Code-Branched Shared State:** `~/.Broccoli/<Template>/buildspaces/<BS>/worktree/<branch>/<Repo>`, `.buildspace/config.json`, `deployed/<Repo>`. Branched per task/worker; 3-way Git merge/rebase onto `master` gated by Review & Checks; Task <-> Commit relation derived from commit trailers (`Implements:` / `Broccoli-Task:`).\n- **7b. Branch-Independent Shared Graph:** `~/.Broccoli/<Template>/buildspaces/<BS>/state/<Repo>/` on orphan branch `state` (`activity/{graph.json,entities/<sha256>.json,relations/<sha256>.json}`, `definition/`, `mounted/`). Single timeline across code branches (`state-*` only for isolated schema/board experiments); requires graph-aware set-union + per-property entity merge and `state` sync UI (`Ahead / Behind / Conflict`).\n\n### 2. Recorded User Comments on Section 1 (2026-12-21)\n1. `~/.Broccoli/<Template>/data/auth/`: *\"does it mean secrets from BtrTemplate can't be used by PersoTemplate ?\"* -> Yes for `auth/` and `mcp.json` today; provider keys in `~/.pi/agent/auth.json` are already shared.\n2. `data/mcp.json`: *\"unclear where data/ is ?\"* -> Disambiguated to `~/.Broccoli/<Template>/data/mcp.json`.\n3. `~/.codex/`: *\"no gemini / antigravity equivalent ?\"* -> Added `~/.gemini/antigravity/mcp_config.json` (and `~/.claude.json`).\n4. Browser `HttpOnly` cookie note: *\"bit unclear for me there.\"* -> Clarified why `localhost` vs. `127.0.0.1` / opaque iframe prevents port-shared cookie leakage into Previews.\n5. Row 1 Persisted Sources: *\"there is persisted data by broccoli and its template themselves and by its external dependencies. I would maybe split in two rows those cases where applicable.\"* -> Split into `a` (Broccoli/template-owned) and `b` (external dependency-owned) rows.\n\n### 3. Next Step When Resuming From Backlog\nAfter iterating on the online UI Editor + Mock workflow (and preserving `prep/first-user-onboarding` + `state-prep/first-user-onboarding` as a reference starting ground), resume step-by-step `stateDiagram-v2` formalization for:\n- `Deployed` vs. `Mainline` (`master`) vs. `Candidate` / `Preview` / Mock data isolation,\n- Task delivery (`No code -> In candidate -> In review -> Merged -> Deployed`),\n- Check evidence freshness & Annotation commit-ancestry applicability,\n- Forward data migration runner (`vN -> vN+1`) and storage mismatch cleanups.",
+        "title": "Formalize Broccoli data contracts and state machines (Deployed, Preview, Mock, Drafts & State sync)"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/52d0d556-b0ec-41cd-87a3-ea9d38370d98.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/52d0d556-b0ec-41cd-87a3-ea9d38370d98.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-21T02:58:49.305Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-21T02:58:49.363Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/52d0d556-b0ec-41cd-87a3-ea9d38370d98.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/52d0d556-b0ec-41cd-87a3-ea9d38370d98.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "backlog",
+        "purpose": "design",
+        "stage": "design",
+        "urgency": "whenever"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/52d0d556-b0ec-41cd-87a3-ea9d38370d98.json"
+}

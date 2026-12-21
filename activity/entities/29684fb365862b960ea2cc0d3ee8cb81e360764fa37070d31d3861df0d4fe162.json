@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bcadb41b-802a-441e-bb70-a098e27d768f.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bcadb41b-802a-441e-bb70-a098e27d768f.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459689,
+        "description": "Covers linked annotations:\n- `graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3c8bfce7-aedb-461f-bee6-31ccbaba54f5.json` (architectural graph-driven context menu composition & shared folding component with spinbox depth on annotation attachment bushes)\n- `graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/58570ad7-9e0b-4e05-aba1-8b2b7f66d701.json` (part 3: 4 action icons on the `Annotate` context menu row)\n- `graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/84d973e6-1857-4978-ba26-b9f634102177.json` (replace view-wide loading overlay with localized / view-dropdown loading indicator)\n\n### Exact Requirements\n1. **Graph-Driven Context Menu Composition & Shared Folding Control (`3c8bfce7`):**\n   - Stop hardcoding per-surface right-click context menus. Gather `OperationContextMenu` items dynamically from the graph / registered operation bindings along the clicked target's `composedPath()` so clicking any bound control (including folding controls inside annotation attachment bushes, `Repositories`, etc.) automatically surfaces all its bound operations (including the spinbox expand-to-depth control).\n   - Replace custom attachment folding chevrons in `AnnotationDraftsWorkspace` / attachment bushes with the shared `RelationalUi` folding component so attachment folding has identical behavior and right-click spinbox operations as `Repositories`.\n2. **4-Action Iconified `Annotate` Row in `OperationContextMenu` (`58570ad7`):**\n   - Replace the current two-row `Annotate` menu entries (which lack direct range actions) with a clean `Annotate` operation row exposing distinct icons + tooltips for all 4 actions:\n     1. *New annotation*\n     2. *Select range → new annotation*\n     3. *Add to current annotation*\n     4. *Add range to current annotation*\n3. **Localized / View-Dropdown Loading Indicator (`84d973e6`):**\n   - Remove the full view-wide blocking loading overlay (`AsyncOperationSurface` / view busy state) and replace the outdated border/spinner animation with a clean, conventional, modern localized loading indicator: show loading directly on the specific triggered control/cell/row when localized, or on the `ViewToolbarElement` view-dropdown icon area when the whole view is loading.",
+        "title": "1/8 · Graph-driven OperationContextMenu, shared folding spinbox, 4-icon Annotate row & localized loading indicator"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bcadb41b-802a-441e-bb70-a098e27d768f.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bcadb41b-802a-441e-bb70-a098e27d768f.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-21T02:58:49.306Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-21T02:58:49.364Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bcadb41b-802a-441e-bb70-a098e27d768f.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bcadb41b-802a-441e-bb70-a098e27d768f.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "now"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bcadb41b-802a-441e-bb70-a098e27d768f.json"
+}

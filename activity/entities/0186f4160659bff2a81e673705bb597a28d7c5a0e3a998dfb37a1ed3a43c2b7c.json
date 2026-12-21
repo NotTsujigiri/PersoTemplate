@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d7274f7b-e771-494e-a60e-f462cf7d9b55.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d7274f7b-e771-494e-a60e-f462cf7d9b55.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459689,
+        "description": "Covers linked annotations:\n- `graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c93edc5c-9508-4034-a84a-aa0f3f1dcbe3.json` (iconified splitter context menu + `DataTable` columns powered by the `RelationalUi` splitter system)\n- `graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/58570ad7-9e0b-4e05-aba1-8b2b7f66d701.json` (parts 1 & 2: column-menu minimal horizontal scroll-to-header + header menu highlight during/after resize)\n- `graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9c69a753-2aa2-4938-bf11-33befa1742a8.json` (`DataTable` `Operations` column contract synced automatically with row right-click `OperationContextMenu`)\n- `graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/46e76fa7-cdc1-4c48-a53b-c9d709ce57ff.json` (every `DataTable` across Broccoli uses the exact same font size as the `Applied checks` table)\n\n### Exact Requirements\n1. **Iconified `MultiPaneSplitter` Context Menu & `DataTable` Column Splitter Unification (`c93edc5c`):**\n   - Replace the verbose text items in `MultiPaneSplitter`'s right-click context menu (`Set X to Min (fit Y)`, `Collapse X (expand Y)`, etc.) with compact, rapid-parse icons + clear tooltips.\n   - Rework `DataTableElement` column dividers/resizing onto the shared `RelationalUi` splitter system so table columns inherit splitter behaviors and iconified splitter actions (adapting header context-menu width options cleanly).\n2. **Column Menu Minimal Horizontal Scroll-to-Visible & Resize Highlight (`58570ad7`):**\n   - In `DataTableElement`'s column visibility/header menu, add a 3rd column/action per column entry to trigger a **minimal horizontal scroll** of the table so that column's header becomes fully visible (if the header width exceeds the table's available width, align the header's left border with the table's left border).\n   - Preserve/restore the expected hover/active highlight effect on the column header/menu when resizing columns.\n3. **`DataTable` Row `Operations` Column Synced With Row Right-Click Menu (`9c69a753`):**\n   - Support a standard `Operations` column definition on `DataTableElement` for per-row action icon buttons, and guarantee that every operation listed in a row's `Operations` column is also automatically included in the right-click `OperationContextMenu` anywhere on that row.\n4. **Canonical `DataTable` Font Size Everywhere (`46e76fa7`):**\n   - Standardize every `DataTableElement` (`Repositories`, `Annotation drafts`, `Checks`, `Git`, `Coverage`, `Diagnostics`, etc.) onto the exact same font size used by the `Applied checks` table, removing divergent font-size overrides in consumers.",
+        "title": "2/8 · Unify DataTable onto splitter system, iconify splitter menu, standardize table font size, scroll-to-column & Operations column"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d7274f7b-e771-494e-a60e-f462cf7d9b55.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d7274f7b-e771-494e-a60e-f462cf7d9b55.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-21T02:58:49.307Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-21T02:58:49.364Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d7274f7b-e771-494e-a60e-f462cf7d9b55.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d7274f7b-e771-494e-a60e-f462cf7d9b55.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "high",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "now"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d7274f7b-e771-494e-a60e-f462cf7d9b55.json"
+}

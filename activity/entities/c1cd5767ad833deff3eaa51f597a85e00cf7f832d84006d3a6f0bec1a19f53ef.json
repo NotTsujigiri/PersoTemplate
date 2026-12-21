@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/664d86e1-94f9-4871-a8ba-3678838d79e3.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/664d86e1-94f9-4871-a8ba-3678838d79e3.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459689,
+        "description": "Covers linked annotations:\n- `graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ce92c9d0-6478-46c7-912b-1e047aebbfc6.json` (hide `Check code` / `Result` text-editor panel completely when no finding is selected; fix bogus `ENOENT` read; keep `Configuration` and `Result` in the `Findings` view dropdown)\n- `graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7b1585d1-20d0-48d3-aa4d-395b22cde00d.json` (remove `Wall` from `Applied checks`; keep `Wall` in `Check runs` with accurate duration and `Start / End` timestamp tooltip)\n- `graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9c69a753-2aa2-4938-bf11-33befa1742a8.json` (move action buttons out of `Check runs` `Wall` column into `DataTable`'s new `Operations` column, synced with row right-click `OperationContextMenu`)\n- `graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/dc102142-023c-405e-b19e-609633ed55dd.json` (`checks.delete-selected-runs` takes ages — make bulk deletion of `0..N` check runs fast)\n\n### Exact Requirements\n1. **No `Check code` Pane When Zero Findings Are Selected (`ce92c9d0`, `78ee37b0`):**\n   - When viewing `Findings` with **nothing selected**, do **not** render the lower/side `Check code` / `Result` text-editor split pane at all (and never attempt a dummy `filesystem.read` that produces `ENOENT: no such file or directory, lstat ...check-contributor.ts`).\n   - Show the `Text editor` pane only once a finding is selected (without a redundant `Result` view wrapper on that code pane), and ensure `Configuration` and `Result` live cleanly in the same view dropdown as `Findings`.\n2. **`Wall` Column Limited to `Check runs` + `Start / End` Tooltip (`7b1585d1`):**\n   - Remove the `Wall` column from `Applied checks` (keep `Cumulative` / `Last run` etc., since applied checks span partial runs where wall duration is undefined).\n   - Keep `Wall` on `Check runs`, audit its duration math so suspicious multi-hour stale diffs never occur, and show exact `Start` and `End` date-times in `Wall`'s themed tooltip.\n3. **Move `Check runs` Row Buttons Out of `Wall` Into `Operations` Column (`9c69a753`):**\n   - Move per-row buttons out of `Check runs`'s `Wall` (`duration`) column into the `Operations` column (introduced in Subtask 2) so `Wall` displays strictly wall duration and row operations appear both in `Operations` and in the row's right-click `OperationContextMenu`.\n4. **Fast Batched Deletion of `0..N` Check Runs (`dc102142`):**\n   - Optimize `checks.delete-selected-runs` (both backend `CheckRunStore` and frontend refresh) to delete `0..N` selected runs in one batched store/filesystem operation with a single index write and single UI refresh so multi-run deletion completes near-instantly.",
+        "title": "8/8 · Checks views: hide empty Check code pane, Wall column & Start/End tooltip, Operations column & fast bulk run deletion"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/664d86e1-94f9-4871-a8ba-3678838d79e3.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/664d86e1-94f9-4871-a8ba-3678838d79e3.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-21T02:58:49.314Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-21T02:58:49.365Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/664d86e1-94f9-4871-a8ba-3678838d79e3.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/664d86e1-94f9-4871-a8ba-3678838d79e3.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "medium",
+        "estimatedValue": "high",
+        "placement": "blocked",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "now"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/664d86e1-94f9-4871-a8ba-3678838d79e3.json"
+}

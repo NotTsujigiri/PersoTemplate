@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/52dc0cab-1b33-4573-9b36-65d87f128954.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/52dc0cab-1b33-4573-9b36-65d87f128954.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459689,
+        "description": "Covers linked annotation:\n- `graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/17305c72-833a-4874-89d2-a7b7801d8b46.json` (`\"not fixed\"` on `quote: \"Also text selection annotation pins don't follow the selected text when scrolling.\"` in `EntityEditor` `textarea.schema-control.schema-multiline` and scrollable containers)\n\n### Exact Requirements\n- Follow the `bug-fixing` skill (reproduce first with a deterministic test before fixing!):\n  - Text-selection annotation pins currently stay stuck at their captured viewport coordinates or fail to track scrolling when the user scrolls `<textarea>` elements (such as `EntityEditor` multiline `Description`), shadow-DOM scroll containers, or virtualized/code-editor panes.\n  - Compute live text-selection pin coordinates dynamically from the target range (including `<textarea>` / `<input>` mirror caret-range measurement + `textarea.scrollTop`/`scrollLeft` and ancestor scroll containers across shadow boundaries, clipping/hiding cleanly when scrolled out of the visible scrollport) and re-project on capture-phase `scroll` + `resize` events so pins track selected text smoothly in real time.",
+        "title": "6/8 · Fix text-selection annotation pins tracking scroll across textareas and shadow scroll containers"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/52dc0cab-1b33-4573-9b36-65d87f128954.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/52dc0cab-1b33-4573-9b36-65d87f128954.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-21T02:58:49.313Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-21T02:58:49.364Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/52dc0cab-1b33-4573-9b36-65d87f128954.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/52dc0cab-1b33-4573-9b36-65d87f128954.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "medium",
+        "estimatedValue": "high",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "now"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/52dc0cab-1b33-4573-9b36-65d87f128954.json"
+}

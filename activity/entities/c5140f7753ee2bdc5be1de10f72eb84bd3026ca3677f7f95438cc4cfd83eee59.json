@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/991a22a4-1e1e-4aac-8afe-4a6bb960f18c.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/991a22a4-1e1e-4aac-8afe-4a6bb960f18c.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459689,
+        "description": "Covers linked annotations:\n- `graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6bf9c406-cfca-4b4b-b152-083674746430.json` (numbered Pin parent node for `html`/`ui`/`uri` attachments + `Pin` column + optional reading-order `#` column & updated tooltip)\n- `graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4bb254f7-871e-4c15-a590-b888b8047985.json` (remove double-click go-to; add Go-to `↗` icon next to pin visibility with click = first attachment and hold-left-click + scroll = cycle all attachments)\n- `graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9095cbb4-3be3-4cbc-85ff-89dad018bbf3.json` (`+ New` visible in screenshots & right-click operation context menu working + additional toolbar button to create annotation without attachments)\n\n### Exact Requirements\n1. **Numbered Pin Parent Bush + `Pin` Column + Optional Reading-Order `#` (`6bf9c406`):**\n   - When a target pick produces multiple sibling context attachments (`html`, `ui`, `uri`), group all of them at the **same nesting level under a numbered Pin parent** node instead of nesting `ui`/`uri` under `html`.\n   - Add a dedicated **`Pin`** column to the `Annotation drafts` table listing the pin number(s) associated with each draft.\n   - Make `#` (`order`) an **optional reading-order number**: agents can set or omit `#` to specify reading order, while user-created annotations default to the next available number (creation order). Update the `#` column header tooltip to clearly describe its reading-order purpose.\n2. **Replace Double-Click Navigation With Hold+Scroll Go-To Icon (`4bb254f7`):**\n   - Remove double-click \"go to annotation\" navigation from both `Annotation drafts` table rows and attachment chips.\n   - Add a **Go to annotation (`↗`)** icon button next to **Toggle pin visibility** in the annotation list:\n     - **Single left-click:** navigates to the first attachment location of the discussion.\n     - **Hold left-click + mouse wheel scroll:** cycles through and navigates across all attachment locations of that discussion.\n3. **`Annotation drafts` Toolbar `+ New` Capture/Context-Menu Fix & Blank Draft Button (`9095cbb4`):**\n   - Ensure `+ New` is properly bound via `bindOperation` so right-clicking it opens the `OperationContextMenu`, and fix screenshot capture so `+ New` is visible in screenshots when not actively hiding the picker overlay.\n   - Add a dedicated toolbar button in `Annotation drafts tools` to **create a new annotation draft without attachments** (immediately creating/selecting an attachment-less draft ready for typing).",
+        "title": "4/8 · Annotations table & bush: Pin parent hierarchy, Pin + optional # columns, hold+scroll Go-to icon & blank-draft toolbar button"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/991a22a4-1e1e-4aac-8afe-4a6bb960f18c.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/991a22a4-1e1e-4aac-8afe-4a6bb960f18c.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-21T02:58:49.309Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-21T02:58:49.364Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/991a22a4-1e1e-4aac-8afe-4a6bb960f18c.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/991a22a4-1e1e-4aac-8afe-4a6bb960f18c.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "now"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/991a22a4-1e1e-4aac-8afe-4a6bb960f18c.json"
+}

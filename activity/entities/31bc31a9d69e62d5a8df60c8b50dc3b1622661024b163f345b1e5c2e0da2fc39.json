@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e29946ba-fb85-4afb-9804-755c5cfcb677.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e29946ba-fb85-4afb-9804-755c5cfcb677.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459689,
+        "description": "Covers linked annotations:\n- `graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7c29c472-1b14-4210-b31c-ebc9417133ec.json` (draft inspector `ViewToolbarElement`, Collapse All, single & multi-annotation `Create input` / `Create task` icon buttons wired to `EntityClusterCreationModal`, padding/boundary/footer layout polish)\n- `graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f74b5d5c-b3d0-4836-b3c6-f2217d4109e2.json` (ergonomic auto-growing read/write comment editor matching read-only flow without cramped height or awkward resize handle)\n\n### Exact Requirements\n1. **Inspector `ViewToolbarElement` & Single/Multi Entity-Cluster Promotion (`7c29c472`):**\n   - Put a proper `ViewToolbarElement` at the top of the draft inspector; remove `#N` and `↑` / `↓` arrows, and add a **Collapse all** folding icon button.\n   - Remove the `Draft / Input / Task` segmented buttons. Add **Create input** and **Create task** icon buttons both in the single-draft inspector toolbar and in the `Annotation drafts` list toolbar above (for multi-annotation selection).\n   - Wire both single-draft and multi-selection **Create input** / **Create task** actions to `RelationalUi`'s `EntityClusterCreationModal` (from Subtask 3). For multi-annotation task creation, let the user choose inside the modal between:\n     - **One task per annotation** (with toggle to group them under a new parent task or keep top-level), or\n     - **One combined task** linking all selected annotations,\n     updating the left entity/relation list and right `EntityEditorElement` live before confirming creation.\n2. **Inspector Spacing, Area Boundaries, Bottom Action Row & Auto-Growing Editor (`7c29c472`, `f74b5d5c`):**\n   - Increase outer padding around annotations so top/bottom and inter-annotation spacing feel balanced and breathable against the panel borders.\n   - Replace the blurry dotted-line separator between the discussion thread and composer area with crisp surface/card separation and clear visual hierarchy, and redesign the bottom action bar (`Discard`, `Reply`, `+⌖ Element`, `+ Selection`) so composer actions sit naturally with the reply box while draft-level actions sit in the inspector toolbar.\n   - Make read/write comment & reply textareas auto-size smoothly to their text content (up to a comfortable max-height before scrolling) without cramped default height or an awkward native resize handle.",
+        "title": "5/8 · Annotations inspector polish: ViewToolbar, auto-growing editor & single/multi EntityClusterCreationModal promotion"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e29946ba-fb85-4afb-9804-755c5cfcb677.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e29946ba-fb85-4afb-9804-755c5cfcb677.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-21T02:58:49.310Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-21T02:58:49.364Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e29946ba-fb85-4afb-9804-755c5cfcb677.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e29946ba-fb85-4afb-9804-755c5cfcb677.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "blocked",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "now"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e29946ba-fb85-4afb-9804-755c5cfcb677.json"
+}

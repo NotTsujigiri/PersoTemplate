@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3b3919a6-3232-4d80-9315-47c227c31a23.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3b3919a6-3232-4d80-9315-47c227c31a23.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459689,
+        "description": "Covers linked annotation:\n- `graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6fce3330-aab9-4307-9712-08b6e1b5c749.json` (`first show of repositories doesn't show it fully collapsed. I want that after each refresh of the page. I **don't** want expend / collapse state to be persisted. If I switch between activity board and repositories without refreshing though i still expect folding state to stay the same.`)\n\n### Exact Requirements\n1. On every fresh page load / browser refresh, `Repositories` MUST start **100% collapsed** (even at root buildspace/repository rows — do not auto-expand repositories or restore expand/collapse sets from `localStorage`, URL params, or persisted state).\n2. Keep expand/collapse folding state in the in-memory `RepositoriesViewState` for the lifetime of the SPA session so switching from `Repositories` to `Activity board` (or other areas) and back **without** refreshing preserves the user's current folding state.\n3. Verify with a deterministic test covering both fresh load/reload (fully collapsed) and in-session area switching (folding preserved).",
+        "title": "7/8 · Start Repositories fully collapsed on every page refresh while preserving folding across in-session area switches"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3b3919a6-3232-4d80-9315-47c227c31a23.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3b3919a6-3232-4d80-9315-47c227c31a23.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-21T02:58:49.313Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-21T02:58:49.365Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3b3919a6-3232-4d80-9315-47c227c31a23.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3b3919a6-3232-4d80-9315-47c227c31a23.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "low",
+        "estimatedLeverage": "medium",
+        "estimatedValue": "high",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "now"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3b3919a6-3232-4d80-9315-47c227c31a23.json"
+}

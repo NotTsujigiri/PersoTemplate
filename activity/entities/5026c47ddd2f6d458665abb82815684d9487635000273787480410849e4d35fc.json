@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/26936c31-4995-494e-bb2f-095c79803dee.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/26936c31-4995-494e-bb2f-095c79803dee.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459689,
+        "description": "Covers linked annotations:\n- `graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7c29c472-1b14-4210-b31c-ebc9417133ec.json` (reusable generic `RelationalUi` entity-cluster creation modal with left entity/relation list + right `EntityEditorElement`)\n- `graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b219d074-e3c6-4ddb-9ea7-93fc2aa2e32b.json` (non-ISO-8859-1 `fetch` header fix, routing editor & image-modal errors to top-right `NoticeBar`, and using `ImageEditorElement` with top toolbar inside image modals)\n\n### Exact Requirements\n1. **Generic Reusable Entity-Cluster Creation Modal in `RelationalUi` (`7c29c472`):**\n   - Build and export a generic, domain-neutral entity-and-relation cluster creation modal component in `Systems/RelationalUi`:\n     - **Left column:** displays the list/bush of entities and relations about to be created (plus optional creation-mode controls supplied by the caller, e.g. single combined entity vs. one per source item with or without a grouping parent).\n     - **Right column:** embeds `EntityEditorElement` so clicking any proposed entity or relation in the left column lets the user inspect and edit all its schema-validated properties before confirming creation.\n2. **Fix Non-ISO-8859-1 `fetch` Request Header Failure & Route Errors to Top-Right `NoticeBar` (`b219d074`):**\n   - Reproduce and fix `Failed to execute 'fetch' on 'Window': Failed to read the 'headers' property from 'RequestInit': String contains non ISO-8859-1 code point.` (encode/sanitize any non-ASCII header values across bridge/evidence/API requests).\n   - Remove inline `p.editor-error` error rendering from editor footers and ensure both editor operation errors and image-modal load/click errors report cleanly to the reserved top-right `NoticeBar` area next to the `Feed` icon.\n3. **Use `ImageEditorElement` (With Its Top `ViewToolbarElement`) in Image Modals (`b219d074`):**\n   - Replace bare `<img>` modal bodies (in `Feed` `#4 · Feed` evidence modals, annotation screenshot modals, etc.) with `ImageEditorElement` including its top view panel/toolbar so all modal image inspection shares one component ready for future drawing/pointing tools.",
+        "title": "3/8 · Generic RelationalUi entity-cluster creation modal, ImageEditor modal & ISO-8859-1 / NoticeBar error routing"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/26936c31-4995-494e-bb2f-095c79803dee.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/26936c31-4995-494e-bb2f-095c79803dee.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-21T02:58:49.308Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-21T02:58:49.364Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/26936c31-4995-494e-bb2f-095c79803dee.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/26936c31-4995-494e-bb2f-095c79803dee.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "now"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/26936c31-4995-494e-bb2f-095c79803dee.json"
+}
