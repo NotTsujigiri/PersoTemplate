@@ -1,0 +1,280 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/33e209ba-b24e-4aed-8c68-5883fb7aacd1.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/33e209ba-b24e-4aed-8c68-5883fb7aacd1.json#planning%3Aannotation",
+      "properties": {
+        "comment": "human:user:\ni don't want the view to be reachable from there for now.\n\nI don't know whats the right place for in RAM ui editor mock though ? But four ui editor mock at the very least i would prefer it to be in repositories. Lets figure out the detail together by talking in this annotation.\n[Attachments: UI editor, UI editor]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nAgreed on removing `UI editor` from the top-level workspace view dropdown — it shouldn't sit next to `Activity board` and `Buildspace` as a top-level destination when `Repositories` already hosts `UI editor` as a detail view for component files.\n\nTo nail the `Repositories` design cleanly, there are **two coupled decisions** worth aligning on before we touch code:\n\n### 1. What \"in-RAM / scratch mock\" means across server restarts\nRight now `mock://` buffers live **outside Git** (in `<BROCCOLI_DATA>/ui-mocks/<spaceId>/` with their own revision/branch DAG), so they never dirty repo working trees or `master`, **but** they survive browser reloads and `:43130` hot-restarts.\n- If we made mocks strictly volatile in-process RAM, every live-server hot-restart after merging a queued task (or overnight run) would wipe active mock proposals.\n- **Proposal:** Keep mocks **outside Git in buildspace scratch storage** (surviving restarts, with explicit `Delete mock` / `Promote to repo` actions), unless you specifically also want an ephemeral unsaved buffer state before a mock gets a name.\n\n### 2. Where mocks show up inside `Repositories`\nIn `Repositories`, the left pane is the file/entity bush (`Broccoli`, `BtrTemplate`, `PersoTemplate`) and the right pane is the detail view (`Text editor`, `UI editor`, `Git`, `Entity editor`, …). Three ways mocks can live there:\n\n- **Option A (Recommended) — A `Mocks` root container in the `Repositories` left tree (sibling to the repo roots):**\n  - Alongside `Broccoli` / `BtrTemplate` / `PersoTemplate`, the left tree gets a **`Mocks`** root row (with `+ New mock` and right-click `Fork to mock` on any repo component).\n  - Selecting a mock in the left tree opens `UI editor` directly in the right detail pane (and `?area=repositories&mock=mock://...` deep links select that row naturally).\n  - **Big bonus:** We can **delete `UiEditorElement`'s own target-switcher dropdown** from its toolbar, because `Repositories`' left tree becomes the single place to pick either a mock or a real repo component (no duplicated selector, and the left tree never disagrees with what's open on the right).\n- **Option B — Anchor each mock inside a target repo folder in the left tree (marked with a `mock` badge distinct from Git `M`/`U`):**\n  - Nice when iterating on an existing component in place, **awkward** for early cross-system explorations before we know which package owns the component (or multi-component mocks spanning packages).\n- **Option C — Keep the left tree 100% Git-only and reach mocks only through `UI editor`'s internal target dropdown:**\n  - Weakest UX: to open a mock you'd first have to click an unrelated `.ts` component in a repo just to get `UI editor` open, leaving the left tree selection lying about what the right pane shows.\n\n**Two quick questions for you:**\n1. Does **Option A** (`Mocks` sibling root in `Repositories`' left tree, outside Git but persisted across hot-restarts) match what you have in mind, or were you picturing Option B / volatile RAM?\n2. For **multi-component mocks** under Option A: should expanding a mock in the left `Repositories` tree list its virtual `.ts` component files directly there (leaving `UI editor`'s right column purely for the live DOM tree + Properties inspector), or keep the mock a single leaf row in `Repositories` and keep component files inside `UI editor`'s right-hand `Composition` bush?\n\nhuman:user:\nwhen i am looking at what we are mocking right now, we are escentially doing work without a task for the broccoli buildspace.\n\nI think maybe being able to reach the ui editor through a task could be cool considering we have a mock activity type anyway so it seems like something desirable long term at least.\n\nThe fact it is on git would also allow us to leverage git for our history potentially. Doesn't mean a non git history is not desirable but could mean we defer it. It being on git however allow us assuming we push it to a remote server to switch machine and continue work on it.\n\nNow how do we access it from the repository composition is another story but i would assume at the very least since we have to commit it its file and we can access them that way + maybe through the git history and such.\n\nWhat do you think about it ?\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nThat connects several pieces we were treating separately into one much cleaner model — and `stage: 'mocking'` already exists in the Planning task schema (`need-analysis | mocking | planning | design | implementation | verification | review`).\n\n### Why `mocking` task + Git beats a separate mock store\nRight now `<BROCCOLI_DATA>/ui-mocks/` + `ui-mock-store` is a shadow VCS outside both the Activity Board and Git. Making a persistent mock a **`stage: 'mocking'` task backed by a Git branch** gives us:\n1. **No invisible work:** Mocking gets priority, attention tracking, parent/child links to the feature task, and discussion context on the Activity Board instead of floating outside planning.\n2. **Multi-machine sync for free:** Regular `git push` / `git fetch` syncs both the `state` branch (the task) and the mock branch (the `.ts` component files) across machines.\n3. **Less code & zero duplicated VCS:** Once migrated, we can delete the custom JSON mock store and non-Git revision DAG, letting Git own history, diffs against `master`, and alternative branches.\n4. **True in-RAM scratch stays natural:** Opening any component in `Repositories -> UI editor` and editing props/code before saving is the ephemeral in-RAM scratchpad; persisting iterations without touching `master` means committing onto a `mocking` task's branch.\n\n### Three details we should design for up front\n1. **Zero worktree bloat on disk:** We shouldn't check out a full disk worktree per `mocking` task (which caused the disk/RAM bloat earlier). Because `UI editor`'s bundler already compiles in-memory `.ts` overrides against the main workspace packages, it can read and commit `.ts` files directly on `refs/heads/mock/<task>` via Git plumbing with **0 extra worktrees on disk**, while still producing a normal pushable Git branch.\n2. **Enable `UI editor` on branch & historical commits in `RepositoryComposition`:** Today `RepositoryComposition` disables `UI editor` on non-`current` scopes (historical commits / review revisions). Lifting that restriction lets you reach a mock cleanly from both entrypoints:\n   - **Activity board:** Select a `stage: 'mocking'` task → its detail view dropdown (`Entity editor`, `Task graph`, **`Repositories` / `UI editor`**) opens its branch scoped to changed files (matching how `Review` tasks already embed `RepositoryComposition`).\n   - **Repositories:** Switch branch/worktree, or select a commit on a `mock/...` branch in `Repositories -> Git`, and open its component file in `UI editor`.\n3. **Branch hygiene:** When a `mocking` task becomes `completed` or `abandoned`, record its final commit SHA on the task and delete the `mock/...` branch ref so old mock branches don't clutter `Repositories -> Git`.\n\n*(We can also migrate the 5 mocks from `#1`–`#5` onto `stage: 'mocking'` tasks/branches during the transition so none of them are lost before you review them.)*\n\nDoes this match what you have in mind — in particular **plumbing-backed `mock/...` Git branches (0 extra worktrees by default)** reachable both from the **`mocking` task's detail view** and from **`Repositories` / `Git` history**?\n\nhuman:user:\nmust admit i did not follow the whole thing technicaly but you seems to have at least a decent understanding of what we are aiming for.\n\nDo you think its worth iterating more over annotation or we would have a better ROI doing it right away and adjusting through iterating ?\n\nDo we access the mock through the task ? How do we switch to it through the ui ? From repositories and all that ? Access is still a bit blurry for me.\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nStep through `[1]`–`[4]` (`↗`) below:\n- **`[1]` Task view dropdown:** Selecting a `Mocking` task on Activity Board adds `Repositories` here, opening its changed component straight in `UI editor` (like `Review` tasks).\n- **`[2]` Branch switcher:** In `Repositories`, switch `worktree/master` to `mock/<task>` anytime without touching your running deployed app.\n- **`[3]` `UI editor` toolbar:** Delete this duplicate target picker (the left tree selects the file); edits on `master` stay in RAM until saved onto a `Mocking` task branch.\n- **`[4]` `Git` changed files:** Jump from a changed-file row (for the current commit/working tree) straight to that file in `Repositories` (`Text editor` / `UI editor`).\n\n**ROI:** Build now and iterate on the real UI (migrating `#1`–`#5` onto `Mocking` tasks/branches as part of it).\n[Attachments: [1] Task view dropdown (+ Repositories -> UI editor on Mocking tasks), [2] Repositories · Branch switcher (switch to mock/<task>), [3] UI editor · Remove duplicate target picker; Save commits to mock branch, [4] Repositories · Repo root -> Git changed files -> open current file]\n\nhuman:user:\ni notice that your html annotation don' thave a screenshot, is it because we are not able to do serverside / service side / headless rendering ? Or we just didn't do it yet but nothing major is in our way to achieve that ?\n[Attachments: html [3] UI editor · Remove duplicate target picker; Save commits to mock branch]\n\nhuman:user:\ngoto doesn't seem to work there and i don't see pin 42 so we have a navigation issue for this one.\n[Attachments: Navigate to Pin 42 [3] UI editor · Remove duplicate target picker; Save commits]\n\nhuman:user:\ni like the idea but it feel like complexity wise its quite the challenge for older commit. Are we mature enough ? Should we maybe aim being able to access the current version of a file for the commit we are at from a change row where possible or is it moàre complex ?\n[Attachments: Step through `[1]`–`[4]` (`↗`) below: - **`[1]` Task view dropdown:** Selecting]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nThree quick answers:\n\n1. **Missing screenshots on MCP `html` attachments:** We just haven't wired it yet — nothing blocks it. Headless Chromium is already running server-side for `ui_editor` preview captures, so `annotation_drafts` can auto-capture cropped element screenshots for MCP `html` attachments too (worth a small backlog/queued task whenever you want it).\n2. **Pin 42 (`[3]`) navigation:** My typo in the URL (`Slider/slider.ts` instead of `Slider/index.ts`, fixed on `[2]`–`[4]` above so `↗` on Pin 42 works now!). It also exposed a real UX gap: clicking `↗` when a file/selector isn't found fails silently instead of showing a notice.\n3. **Older commits vs. opening the current file from a `Git` change row:** Your instinct is spot-on — compiling an arbitrary old commit's `.ts` file against today's packages is fragile and overkill right now. Opening the **current live file in `Repositories`** from a `Git` changed-file row (when viewing `Working tree` or `HEAD`) is **much simpler** (~10 lines using `workspace.openFile` that `Coverage` already calls) and keeps `UI editor` running purely on coherent checked-out branches.\n\nReady to queue this design (with that simplification) whenever you give the green light!",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 26.850000381469727,
+              "width": 128.5749969482422,
+              "x": 12.800000190734863,
+              "y": 157.35000610351562
+            },
+            "classes": [
+              "menu-item"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 185,
+              "x": 0,
+              "y": 135
+            },
+            "id": "a6c5e619-2468-4b8b-86f2-78b4ed529ef6",
+            "kind": "html",
+            "label": "UI editor",
+            "linkLabel": "UI editor",
+            "linkRef": "relational-engine:frontend%3A85a08547-7122-4885-a66c-fad322d9ed81:operation-definition:relational-ui:relational-ui.view-switch",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline&mock=mock%3A%2F%2F99a62c14-535f-4d9a-9ab2-642ed280b795%2Fui-editor-v2&scenario=authoring-split&uiTheme=dark&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Fb7a99e2c-cc59-4aca-aaac-7a92dbd7c65b.json&entityView=graph",
+            "pointerPct": {
+              "x": 34.378381677576016,
+              "y": 56.38889736599393
+            },
+            "screenshot": {
+              "hash": "c8d31cec1e4c9ae79d65d6f86e164739982a727324a6711c045ad453f4557ae5",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/c8d31cec1e4c9ae79d65d6f86e164739982a727324a6711c045ad453f4557ae5",
+              "mime": "image/png",
+              "size": 2629
+            },
+            "selector": "button.menu-item:nth-of-type(4)",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 39.51001914721435,
+              "y": 67.97020387603072
+            },
+            "textExcerpt": "UI editor",
+            "viewport": {
+              "height": 818,
+              "width": 1206
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "13ba52de-f0a6-498a-8da3-fdc552372d59",
+            "kind": "ui",
+            "label": "UI editor",
+            "operationId": "relational-ui.view-switch",
+            "pageUrl": "",
+            "selector": "",
+            "surface": "operation",
+            "tag": "operation",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "8cf094a9-f9f0-481b-a252-611059846d63",
+            "kind": "html",
+            "label": "[1] Task view dropdown (+ Repositories -> UI editor on Mocking tasks)",
+            "pageUrl": "http://localhost:43130/?template=personal&community=private&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Fb7a99e2c-cc59-4aca-aaac-7a92dbd7c65b.json&entityView=entity",
+            "selector": "relational-ui-view-toolbar > relational-ui-dropdown > button.dropdown-trigger[aria-label^=\"Entity view\"]",
+            "tag": "button",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "71b46b73-8223-4d76-a79b-17cdcf98f621",
+            "kind": "html",
+            "label": "[2] Repositories · Branch switcher (switch to mock/<task>)",
+            "pageUrl": "http://localhost:43130/?template=personal&community=private&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&file=Broccoli%3A%3ASystems%2FRelationalUi%2FApi%2FSlider%2Findex.ts&viewer=visual",
+            "selector": "button.dropdown-trigger[aria-label=\"Worktree branch\"]",
+            "tag": "button",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "35333acb-021c-4970-98e6-80b911c5a605",
+            "kind": "html",
+            "label": "[3] UI editor · Remove duplicate target picker; Save commits to mock branch",
+            "pageUrl": "http://localhost:43130/?template=personal&community=private&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&file=Broccoli%3A%3ASystems%2FRelationalUi%2FApi%2FSlider%2Findex.ts&viewer=visual",
+            "selector": ".ui-editor-v2-root .ui-target-dropdown > button.dropdown-trigger",
+            "tag": "button",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "252fc594-91d4-4ccf-bf98-8a72f743cab8",
+            "kind": "html",
+            "label": "[4] Repositories · Repo root -> Git changed files -> open current file",
+            "pageUrl": "http://localhost:43130/?template=personal&community=private&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&file=Broccoli%3A%3ASystems%2FRelationalUi%2FApi%2FSlider%2Findex.ts&viewer=visual",
+            "selector": ".dt-sticky-row[data-sticky-row-id=\"Broccoli\"], .dt-row[data-row-id=\"Broccoli\"]",
+            "tag": "div",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "bounds": {
+              "height": 24,
+              "width": 402.5874938964844,
+              "x": 693.0125122070312,
+              "y": 581.7999877929688
+            },
+            "classes": [
+              "context-chip-head"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 459,
+              "x": 665,
+              "y": 558
+            },
+            "id": "c2d0c6f8-4a1c-46d3-859e-e7d984655949",
+            "kind": "html",
+            "label": "html [3] UI editor · Remove duplicate target picker; Save commits to mock branch",
+            "pageUrl": "http://localhost:43130/?template=personal&community=private&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&file=Broccoli%3A%3ASystems%2FRelationalUi%2FApi%2FSlider%2Fslider.ts&viewer=visual",
+            "pointerPct": {
+              "x": 11.328976034858387,
+              "y": 38.88888888888889
+            },
+            "screenshot": {
+              "hash": "de119fd059f9dd636fcdc9094dcc74e4255e81b6ea06a1eab1d00fd08542e3f2",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/de119fd059f9dd636fcdc9094dcc74e4255e81b6ea06a1eab1d00fd08542e3f2",
+              "mime": "image/png",
+              "size": 7268
+            },
+            "selector": "div.context-chip.active-target.child-chip > div.context-chip-head:nth-of-type(1)",
+            "tag": "div",
+            "targetPointPct": {
+              "x": 5.958329097807631,
+              "y": 17.50005086263021
+            },
+            "textExcerpt": "html\n            [3] UI editor · Remove duplicate target picker; Save commits to mock branch\n            \n          \n\n          \n            \n                  \n                    ↗",
+            "viewport": {
+              "height": 818,
+              "width": 1143
+            }
+          },
+          {
+            "ariaLabel": "Navigate to Pin 42 [3] UI editor · Remove duplicate target picker; Save commits to mock branch",
+            "bounds": {
+              "height": 20,
+              "width": 20,
+              "x": 1048,
+              "y": 570.4000244140625
+            },
+            "classes": [
+              "rui-icon-btn",
+              "mini"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 180,
+              "x": 963,
+              "y": 544
+            },
+            "id": "6d01267b-e928-4d1f-b4b7-9de1ee602b59",
+            "kind": "html",
+            "label": "Navigate to Pin 42 [3] UI editor · Remove duplicate target picker; Save commits",
+            "pageUrl": "http://localhost:43130/?template=personal&community=private&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&file=Broccoli%3A%3ASystems%2FRelationalUi%2FApi%2FSlider%2Fslider.ts&viewer=visual",
+            "pointerPct": {
+              "x": 52.22222222222223,
+              "y": 55.55555555555556
+            },
+            "screenshot": {
+              "hash": "b8897385637b5134fef9d06823140f829ad4fbff7e8f49834ff6783bb317cca7",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/b8897385637b5134fef9d06823140f829ad4fbff7e8f49834ff6783bb317cca7",
+              "mime": "image/png",
+              "size": 2257
+            },
+            "selector": "div.context-bush-node.context-pin-node:nth-of-type(3) > div.context-chip.context-pin-chip > div.context-chip-head > div.context-chip-tools > button.rui-icon-btn.mini:nth-of-type(1)",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 45,
+              "y": 67.9998779296875
+            },
+            "textExcerpt": "↗",
+            "viewport": {
+              "height": 818,
+              "width": 1143
+            }
+          },
+          {
+            "bounds": {
+              "height": 253.75,
+              "width": 436.5874938964844,
+              "x": 666.6124877929688,
+              "y": 257.45001220703125
+            },
+            "classes": [
+              "draft-message-body"
+            ],
+            "crop": {
+              "height": 298,
+              "width": 493,
+              "x": 639,
+              "y": 235
+            },
+            "id": "f3fbc2b6-ef69-4f6e-bdc9-7a0c495c9a15",
+            "kind": "html",
+            "label": "Step through `[1]`–`[4]` (`↗`) below: - **`[1]` Task view dropdown:** Selecting",
+            "pageUrl": "http://localhost:43130/?template=personal&community=private&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&file=Broccoli%3A%3ASystems%2FRelationalUi%2FApi%2FSlider%2Fslider.ts&viewer=visual",
+            "pointerPct": {
+              "x": 63.894523326572006,
+              "y": 69.46308724832215
+            },
+            "screenshot": {
+              "hash": "31331484012705600e404bc11e0d12e77874bd0f8a9f09a1ad9937c75a00f455",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/31331484012705600e404bc11e0d12e77874bd0f8a9f09a1ad9937c75a00f455",
+              "mime": "image/png",
+              "size": 19370
+            },
+            "selector": "article.draft-message:nth-of-type(6) > p.draft-message-body",
+            "tag": "p",
+            "targetPointPct": {
+              "x": 65.82586909261568,
+              "y": 72.72905922875616
+            },
+            "textExcerpt": "Step through `[1]`–`[4]` (`↗`) below:\n- **`[1]` Task view dropdown:** Selecting a `Mocking` task on Activity Board adds `Repositories` here, opening its changed component straight in `UI editor` (like `Review` tasks).\n- **`[2]` Branch switc",
+            "viewport": {
+              "height": 818,
+              "width": 1143
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/33e209ba-b24e-4aed-8c68-5883fb7aacd1.json"
+}
