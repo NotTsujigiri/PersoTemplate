@@ -1,0 +1,145 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c1b767f2-799d-4a5f-889a-b8f9cf6779af.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c1b767f2-799d-4a5f-889a-b8f9cf6779af.json#planning%3Aannotation",
+      "properties": {
+        "comment": "urn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\n[#6 · Replace `Alt` Splitter Panel: Scaling Analysis With `DataTable` Columns in `SplitterSystem` (7b6531c3)] Now that every `DataTableElement`'s columns participate in `SplitterSystem` (easily 2–4 tables × 8–12 columns on `Checks`, `Repositories`, `Annotations`, plus future `EntityEditor` tables), the scaling math between the two `7b6531c3` candidates becomes crystal clear:\n\n### Why Theory 2 (Translucent Blurred In-Place Overlay) Breaks Down at Scale\n1. **Physical geometry failure on narrow & hidden columns:** A 3-segment `IconRadioButton` (`[Collapse | Min | Max]`, ~84px wide) cannot fit inside narrow columns (`#` = 32px, `Pin` = 36px, `By` = 40px), off-screen horizontally scrolled columns, or 4–6 hidden `0px` columns/collapsed panes stacked on one edge.\n2. **Violent live-layout reflow on `Alt` (and `Alt+Tab`):** Temporarily expanding all collapsed panes and hidden columns *in place* on `Alt` keydown reflows the entire screen and triggers virtual-list/canvas resizes every time you press `Alt`.\n3. **2D overlap ambiguity:** An outer pane, an inner split group, and a table's columns occupy the exact same screen rectangle, making in-place controls collide visually.\n\n### Why Theory 1 (Headerless Bush `DataTableElement`: `[Horizontal policy | Vertical policy | Area / Column]`) Scales Cleanly\n1. **Width-independent & zero layout jump:** Every pane, split group, and table column gets a clean readable row with `IconRadioButton` (`[Collapse | Min | Max]`, none selected when manual/weight) regardless of whether the target on screen is `0px` hidden, `32px` narrow, or scrolled off-screen — while hovering/focusing a row highlights the live pane/column on screen without reflowing the app.\n2. **Progressive disclosure via Bush folding:** By folding `DataTable` column children under their table row by default (auto-expanding the table under your pointer, or expandable via our standard folding spinbox/chevron), you see the clean high-level pane layout at a glance AND can unfold any table to toggle/size its columns in the exact same surface.\n3. **Eliminates raw `<select>` violation:** Replaces the raw HTML `<select>` boxes in `SplitterSystem/index.ts:63, 712` with `DataTableElement` + `IconRadioButton` + `RelationalUiAnchoredSurface`.\n\nTwo details to align on if Theory 1 convinces you too:\n1. Should `DataTable` columns appear as **foldable child rows under their owning table/pane** (collapsed by default unless the pointer was inside that table when `Alt` was pressed)?\n2. Keep **hold-`Alt`** (open on `Alt` down, close on `Alt` up) or add a latch/dismiss rule so scrolling & unfolding a bush with the mouse doesn't require keeping `Alt` held down the entire time?\n[Attachments: Backlog · 7b6531c3 (Replace MultiPaneSplitter Alt layout panel — Bush vs. In-Place Overlay), Broccoli · RelationalUi/Api/SplitterSystem/index.ts:634-835 (current Alt miniature)]\n\nhuman:user:\nBefore i answer any other idea than 1 or 2 ?\n\nBecause bush being text to read doesn't feel like it will scale well either.\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nYou're right — a 1D bush forces your brain to translate a 2D screen into a vertical phonebook of text names. When your eyes are already looking at the left or right side of the screen, reading 15–40 labels to find the matching row defeats a fast `Alt` spatial gesture.\n\n### First: The Root Scaling Trap (Macro Panes vs. Micro Table Columns)\nEven on complex screens, macro workspace panes (`Chat`, `Repositories`, `Editor`, `Checks`, `EntityEditor`) are only **3 to 7 panes** — whereas `DataTable` columns across visible tables are **30 to 50 items**. `DataTable` sharing the splitter *rail/drag/conflict-icon engine* shouldn't dump every table's columns into the global `Alt` view at once (columns either stay on column rails + the table's own column menu, or only appear when zooming/pointing into one specific table).\n\nOnce macro panes and micro columns aren't flattened together, here are **two pure-spatial (zero-text-reading) alternatives** beyond 1 and 2:\n\n### Idea 3 — Non-Reflowing Top-Layer HUD: Compact Mode Pills + Edge Ghost Tabs (Fixes Theory 2's Flaws)\n- **Zero live-DOM reflow:** Pressing `Alt` never resizes or shifts the app. You see the actual live views in place (instant spatial recognition, zero reading).\n- **1-icon badge → hover-expands to `[Collapse | Min | Max]`:** Instead of rendering an 84px 3-button bar inside every pane/column at once, each visible pane shows a single `28px` pill of its *current* mode (`▏` Min, `▣` Max, `↔` Manual) that expands into the 3-choice `IconRadioButton` on pointer hover — so even narrow areas never overflow.\n- **Edge ghost pills for `0px` collapsed panes:** Collapsed panes render *only in the floating overlay* as compact icon tabs docked along the exact border rail where they collapsed (hovering one fans it out in the overlay to click `Min` or `Max`).\n- **Scoped depth:** Shows macro panes by default; pointing at a splitter rail targets the enclosing split group, and table columns either stay out of `Alt` or appear as a floating dock-magnifier ruler along that one table's header only while hovering that table.\n\n### Idea 4 — Icon-Based 2D Spatial Minimap (Macro Panes Only + Optional Zoom-In)\n- Keep an anchored **2D spatial map** right under your cursor (so minimal mouse travel — you don't move across the whole monitor to reach edges), **but**:\n  1. Show only the **3–7 macro panes** at top level, identified by their **View Icon** (Chat, Repositories, Checks, EntityEditor — no text list, no raw `<select>`s) + `[Collapse | Min | Max]` `IconRadioButton` + live screen cross-highlight.\n  2. Any table/nested group is a single tile unless you click/wheel into it to inspect its columns, with wheel/right-click stepping back out.\n\nBetween **Idea 3** (direct in-place HUD without layout shift, larger mouse travel across screen) and **Idea 4** (compact cursor-anchored 2D icon minimap, tiny mouse travel, scoped to macro panes + optional zoom-in) — plus **keeping table columns out of the top-level `Alt` view** — which direction feels closer to right?\n\nhuman:user:\ni don't understnad this one.\n[Attachments: You're right — a 1D bush forces your brain to translate a 2D screen into a verti]\n\nhuman:user:\nLooking at 3/4 the overall directions seems to be that we need nesting to make it work.\n\nI think i agree with the direction but i don't really understand 3/4.\n\ni think miniaml mouse movement is not the biggest concern honestly but more than if we do big movement we want big target so it doesn't need to much readjusting.\n\nI think i like 1 with nesting best.\n\nalt show all so you don't go blind and you have the max space possible to show big icons radio buttons.\n\nYou show only the top levels  and then you can zoom in out of each with wheel.\n\nIf you reach a point where you don't have space for radio button you switch to icon dropdowns whcih should fit in pretty much anything considering its a square.\n\nWhat do you think ?\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nNow that clicks — sorry for the dense prose on 3/4! Just to make sure we're naming the same thing: by \"alt show all in place + big targets\", you mean the **in-place translucent area overlay** (`7b6531c3`'s #2) upgraded with **1-level-at-a-time wheel zoom** + **square `IconDropdown` fallback**, right?\n\nAssuming yes, **that synthesis is awesome** — showing **one splitter level at a time** actually makes three hard problems disappear at once:\n1. **Only 1 control per tile:** Because a single splitter level has one axis (`columns` or `rows`), each tile only needs **one** `[Collapse | Min | Max]` `IconRadioButton` (using axis-oriented icons, none selected when manual) — never two controls fighting on X and Y at once.\n2. **Graceful square fallback:** Whenever a tile's width/height is too small for the 3-button radio bar (e.g. zooming into a 12-column `DataTable`), switching that tile to a single square `IconDropdown` (`28×28px`, showing current mode icon) fits 30+ columns cleanly without overlap. (And wheel stays 100% dedicated to zooming levels, never hijacked by the dropdown.)\n3. **Clear drill-down affordance:** Tiles that contain a child splitter or `DataTable` show a subtle inner split/grid cue so you can see at a glance where wheel-up can zoom deeper (and wheel-down steps back out to the parent level).\n\n**One crucial detail to confirm on \"Alt shows all (including collapsed)\":**\n- Should revealing `0px` collapsed panes/columns happen **strictly inside the translucent overlay grid** (stealing a visible slice of the overlay for collapsed siblings with their icon/name so you're never blind, while keeping the live DOM frozen underneath until you actually click `Min` / `Max` — preventing the whole app from violently reflowing every time you tap `Alt` or `Alt+Tab`)?\n- Or did you want the **live underlying DOM itself** to temporarily uncollapse and reflow while `Alt` is held? (My strong recommendation is **overlay-only reveal** so tapping `Alt` / `Alt+Tab` is instant and zero-jank.)\n\nhuman:user:\ndo you think second option will be that violent ? Because it my prefered one honestly. Overlay can match whats underneath that way i would say ?\n[Attachments: Now that clicks — sorry for the dense prose on 3/4! Just to make sure we're nami]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nNow that we show **one splitter level at a time**, live-DOM uncollapse will **not** be violent — and you're right that matching 1:1 with the real rendered views underneath is much cleaner than fake overlay slots.\n\n### Why 1-Level-at-a-Time Changes the Reflow Math\n- My earlier worry assumed uncollapsing *every* nested splitter and *every* hidden column across 4 tables at once (30–50 items).\n- Scoped to **only the single active zoomed level**, holding `Alt` typically uncollapses **0–2 panes** at top level (and hidden `DataTable` columns stay completely untouched unless you wheel-zoom *into* that table). With virtualized lists, temporarily revealing 1–2 siblings is a single flex pass (`<16ms` — no heavier than 1 frame of dragging a rail) and gives true 1:1 alignment over real content.\n\n### Two Mechanics We'll Wire So It Feels Rock-Solid\n1. **Non-committing preview session on `PaneAllocation` (`SplitterContract`):** Temporarily renders `hidden` siblings at the active level at `min` (or proportional fallback if `min` overflows) **without** emitting `splitterchange` / writing `localStorage`, while preserving each item's true committed state (`hidden` still shows `Collapse` selected; manual `weight` siblings keep their manual state instead of resetting to `max`). Releasing `Alt` or zooming out restores the exact pre-`Alt` layout unless you click a mode.\n2. **Short bare-`Alt` hold guard (~`120ms`, cancelled on `Tab` / chord key / window blur):** Prevents `Alt+Tab` window switching on Windows from ever triggering a 1-frame layout jump.\n\nAre we converged to promote `#6` (`7b6531c3`) into the queue with this exact design?\n\nhuman:user:\nyep you can convert to a task, queue it, split it and plan it how you see fit.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "excerpt": "Trial two MultiPaneSplitter Alt layout theories (1: Headerless bush DataTable vs. 2: Translucent blurred in-place area overlay)",
+            "id": "982652fa-9a59-438d-b6ba-ebc124458aeb",
+            "kind": "uri",
+            "label": "Backlog · 7b6531c3 (Replace MultiPaneSplitter Alt layout panel — Bush vs. In-Place Overlay)",
+            "pageUrl": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7b6531c3-954d-46b1-8c57-d07d816f9325.json",
+            "selector": "",
+            "tag": "uri",
+            "uri": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7b6531c3-954d-46b1-8c57-d07d816f9325.json",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "anchor": {
+              "endLine": 835,
+              "kind": "line",
+              "line": 634
+            },
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "excerpt": "Current SplitterSystem.open() 2D miniature using raw <select> dropdowns that breaks down once DataTable columns join SplitterSystem",
+            "id": "85b72918-44fa-4108-a32c-a1c337c71b07",
+            "kind": "uri",
+            "label": "Broccoli · RelationalUi/Api/SplitterSystem/index.ts:634-835 (current Alt miniature)",
+            "pageUrl": "repo://Broccoli/Systems/RelationalUi/Api/SplitterSystem/index.ts#L634-L835",
+            "selector": "",
+            "tag": "uri",
+            "uri": "repo://Broccoli/Systems/RelationalUi/Api/SplitterSystem/index.ts#L634-L835",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "bounds": {
+              "height": 906.25,
+              "width": 446.95001220703125,
+              "x": 610.6500244140625,
+              "y": 186.375
+            },
+            "classes": [
+              "draft-message-body"
+            ],
+            "crop": {
+              "height": 818,
+              "width": 503,
+              "x": 583,
+              "y": 0
+            },
+            "id": "2c05ebd4-0601-4a06-ae07-523250ffc838",
+            "kind": "html",
+            "label": "You're right — a 1D bush forces your brain to translate a 2D screen into a verti",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F71c448a7-ccc7-443e-8f75-f1f577cc3b41.json&entityView=entity",
+            "pointerPct": {
+              "x": 19.284294234592444,
+              "y": 67.23716381418093
+            },
+            "screenshot": {
+              "hash": "66760b2a54fd8a5d2fa5fb5074b3663c7d9fbee319f0a541b44d7819143b388d",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/66760b2a54fd8a5d2fa5fb5074b3663c7d9fbee319f0a541b44d7819143b388d",
+              "mime": "image/png",
+              "size": 87929
+            },
+            "selector": "article.draft-message:nth-of-type(3) > p.draft-message-body",
+            "tag": "p",
+            "targetPointPct": {
+              "x": 15.51627110232944,
+              "y": 40.12413793103448
+            },
+            "textExcerpt": "You're right — a 1D bush forces your brain to translate a 2D screen into a vertical phonebook of text names. When your eyes are already looking at the left or right side of the screen, reading 15–40 labels to find the matching row defeats a",
+            "viewport": {
+              "height": 818,
+              "width": 1098
+            }
+          },
+          {
+            "bounds": {
+              "height": 525.625,
+              "width": 446.95001220703125,
+              "x": 610.6500244140625,
+              "y": 166.97500610351562
+            },
+            "classes": [
+              "draft-message-body"
+            ],
+            "crop": {
+              "height": 570,
+              "width": 503,
+              "x": 583,
+              "y": 145
+            },
+            "id": "1ca133b5-bd30-4d28-934d-f574074faff8",
+            "kind": "html",
+            "label": "Now that clicks — sorry for the dense prose on 3/4! Just to make sure we're nami",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F71c448a7-ccc7-443e-8f75-f1f577cc3b41.json&entityView=entity",
+            "pointerPct": {
+              "x": 23.26043737574553,
+              "y": 76.14035087719299
+            },
+            "screenshot": {
+              "hash": "d203e952243e719704d08269eace6d3eb31c31add355c251edabf021dfd83cb4",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/d203e952243e719704d08269eace6d3eb31c31add355c251edabf021dfd83cb4",
+              "mime": "image/png",
+              "size": 64728
+            },
+            "selector": "article.draft-message:nth-of-type(6) > p.draft-message-body",
+            "tag": "p",
+            "targetPointPct": {
+              "x": 19.991044444708457,
+              "y": 78.3876326081302
+            },
+            "textExcerpt": "Now that clicks — sorry for the dense prose on 3/4! Just to make sure we're naming the same thing: by \"alt show all in place + big targets\", you mean the **in-place translucent area overlay** (`7b6531c3`'s #2) upgraded with **1-level-at-a-t",
+            "viewport": {
+              "height": 818,
+              "width": 1098
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c1b767f2-799d-4a5f-889a-b8f9cf6779af.json"
+}

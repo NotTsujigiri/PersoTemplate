@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/646185f4-46d7-44e4-a457-cc2cb1c0d5ca.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/646185f4-46d7-44e4-a457-cc2cb1c0d5ca.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459706,
+        "description": "Replace `SplitterSystem`'s cursor-anchored raw-`<select>` miniature (`Systems/RelationalUi/Api/SplitterSystem/index.ts`) with a single-level-at-a-time translucent, slightly blurred in-place layout overlay aligned 1:1 over live DOM content (superseding old two-branch experiment task `7b6531c3`):\n\n1. **1-Level-at-a-Time In-Place Translucent Overlay & Wheel Zoom:**\n   - Holding bare `Alt` (~120ms hold threshold, cancelled immediately on `Tab`, any non-`Alt` chord key, `Alt` `keyup`, or window `blur` so `Alt+Tab` never flashes/reflows) opens a translucent, slightly blurred overlay aligned 1:1 over the real DOM rectangles of the **single active splitter level** (starting at top-level root `MultiPaneSplitter`s).\n   - **Wheel-up** over a tile containing a child `MultiPaneSplitter` or `DataTableElement` (including `PaneAllocation` members with `propagatesToEnclosingPane === false`, such as `DataTableElement` columns) zooms the active overlay level into that child allocation; **wheel-down** steps back out to the parent level. Tiles containing zoomable child allocations display a subtle inner split/grid cue.\n\n2. **Live-DOM Non-Committing Preview Uncollapse (`PaneAllocation` Contract):**\n   - Temporarily uncollapse `hidden` siblings **only at the active zoomed level** in the live DOM (rendering `hidden` items at `min`, falling back to proportional share when `min` sums exceed container extent, and temporarily revealing a nested branch for auto-collapsed container panes) **without** emitting `splitterchange` or writing `localStorage`.\n   - Preserve each sibling's true committed `PaneState` during preview (`hidden` items still show `Collapse` selected; manual `weight` siblings keep their manual state instead of resetting to `max`). Releasing `Alt`, pressing `Escape`, or wheel-zooming out without clicking a mode restores the exact pre-`Alt` layout cleanly; clicking a mode commits `\"menu\"`.\n\n3. **Responsive Axis-Oriented `IconRadioButton` -> Square `IconDropdown` Fallback (Zero Raw `<select>`):**\n   - Because each active level has a single axis (`columns` or `rows`), render **one** centered axis-oriented `[Collapse | Min | Max]` `IconRadioButtonElement` per tile (none selected when committed state is manual `weight`).\n   - Whenever a tile's width/height cannot comfortably fit the 3-button radio bar (e.g. zoomed into a multi-column `DataTableElement`), automatically render a single square `IconDropdownElement` (`28x28px`, displaying the current mode icon, without hijacking wheel events from level zoom).\n   - Remove all raw `<select>` / `<option>` usage from `SplitterSystem/index.ts`.",
+        "title": "Replace MultiPaneSplitter Alt panel with 1-level zoomable translucent in-place overlay"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/646185f4-46d7-44e4-a457-cc2cb1c0d5ca.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/646185f4-46d7-44e4-a457-cc2cb1c0d5ca.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-21T06:27:26.091Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-21T06:27:26.133Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/646185f4-46d7-44e4-a457-cc2cb1c0d5ca.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/646185f4-46d7-44e4-a457-cc2cb1c0d5ca.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/646185f4-46d7-44e4-a457-cc2cb1c0d5ca.json"
+}
