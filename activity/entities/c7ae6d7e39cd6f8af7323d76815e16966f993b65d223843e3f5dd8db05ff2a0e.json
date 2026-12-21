@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6b90954e-9825-429e-acb9-dc21e7aa420c.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6b90954e-9825-429e-acb9-dc21e7aa420c.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459770,
+        "description": "Clicking goto (`↗`) on an annotation attachment (`html`, `uri`, or `ui` — in both `annotation_drafts` and persisted task/input annotations) currently fails silently with zero user feedback when already on the target `pageUrl` or after navigating when the target cannot be found. Fix end-to-end across `Systems/RelationalUi/Api/Annotation/` (`draft-controller.ts` / `draft-workspace.ts`), `Systems/EngineeringHarness/Api/Browser/` (`annotations.ts` / `hub.ts`), and `Systems/SystemEngineering/Api/Browser/` (`repositories-view.ts` / `repository-composition.ts`): (1) when a `Repositories` `file=` deep link references a file path that does not exist in the repository, surface a clear `warning` notice in `NoticeBar` naming the missing repository path; (2) when `navigateUri` cannot resolve a `uri` attachment, surface a clear `warning` notice naming the unresolved URI instead of silently returning `false`; (3) when `goto` (`↗`) on an `html` or `ui` attachment finishes navigating (including when already on the same `pageUrl`) and the target element/selector/row cannot be resolved after view render settles, surface a clear `warning` notice via `onNotice` naming the attachment label/target that could not be found on the page instead of doing nothing. Verify with deterministic unit and Playwright tests in Dark & Light themes.",
+        "title": "Surface clear notice when annotation goto (↗) cannot resolve target file, entity, URI, or DOM selector"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6b90954e-9825-429e-acb9-dc21e7aa420c.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6b90954e-9825-429e-acb9-dc21e7aa420c.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-21T19:47:38.311Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-21T19:47:38.428Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6b90954e-9825-429e-acb9-dc21e7aa420c.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6b90954e-9825-429e-acb9-dc21e7aa420c.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "low",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6b90954e-9825-429e-acb9-dc21e7aa420c.json"
+}
