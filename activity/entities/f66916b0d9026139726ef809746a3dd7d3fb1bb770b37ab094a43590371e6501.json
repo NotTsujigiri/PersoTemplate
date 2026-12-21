@@ -17,7 +17,7 @@
       "properties": {
         "createdAt": "2026-12-21T10:05:26.825Z",
         "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-human-user.json",
-        "updatedAt": "2026-12-21T10:05:26.865Z",
+        "updatedAt": "2026-12-21T10:06:14.314Z",
         "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-human-user.json"
       },
       "typeId": "provenance"
@@ -26,13 +26,13 @@
       "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/fca65def-cbc5-41b8-abda-094546d7989e.json",
       "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/fca65def-cbc5-41b8-abda-094546d7989e.json#planning%3Atask",
       "properties": {
-        "estimatedComplexity": "medium",
+        "estimatedComplexity": "low",
         "estimatedLeverage": "none",
-        "estimatedValue": "medium",
+        "estimatedValue": "high",
         "placement": "queued",
         "purpose": "development",
         "stage": "implementation",
-        "urgency": "whenever"
+        "urgency": "asap"
       },
       "typeId": "planning:task"
     }
