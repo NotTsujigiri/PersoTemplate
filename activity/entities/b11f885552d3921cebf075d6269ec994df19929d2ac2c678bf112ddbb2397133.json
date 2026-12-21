@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4a33ff4c-e6e0-417f-a7fd-fc440b54ad81.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4a33ff4c-e6e0-417f-a7fd-fc440b54ad81.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459748,
+        "description": "In `Systems/RelationalUi`:\n1. Add a reusable `SliderElement` (`<relational-ui-slider>`, exported as `@broccoli/relational-ui-contributor/slider`, registered in `Systems/RelationalUi/package.json` exports and `synthetic` presets) styled strictly with `--relational-ui-*` design tokens: supports `label`, `min`, `max`, `step`, `value`, `unit` / formatter, `disabled`, operation binding (`bindOperation` / value-change), keyboard accessibility, and compact layout suitable for popovers and property cells (explicitly approved by user in `#10` Msg 23 for the UI Editor Viewport `Width × Height` popover).\n2. In `TextEditorElement` (`Systems/RelationalUi/Api/TextEditor/`): omit/hide the `Background highlight` dropdown from the toolbar whenever zero background highlight providers/choices are configured (`#10` Msg 7 — showing `Background highlight: None ▾` when there are no highlights wastes toolbar space).\n3. Add deterministic unit tests for `SliderElement` and `TextEditorElement` toolbar behavior.",
+        "title": "[1/3] Add reusable SliderElement (<relational-ui-slider>) and hide empty TextEditorElement Background highlight dropdown"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4a33ff4c-e6e0-417f-a7fd-fc440b54ad81.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4a33ff4c-e6e0-417f-a7fd-fc440b54ad81.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-21T12:20:25.725Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-21T12:20:25.775Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4a33ff4c-e6e0-417f-a7fd-fc440b54ad81.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4a33ff4c-e6e0-417f-a7fd-fc440b54ad81.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "low",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "now"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4a33ff4c-e6e0-417f-a7fd-fc440b54ad81.json"
+}

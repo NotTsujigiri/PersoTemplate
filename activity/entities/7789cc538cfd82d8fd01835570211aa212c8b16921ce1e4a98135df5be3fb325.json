@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/213143cd-889c-474f-a540-92dffa139cf2.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/213143cd-889c-474f-a540-92dffa139cf2.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459748,
+        "description": "In `Systems/SystemEngineering` (`Api/Contracts/ui-mocks.ts`, `Impl/ui-mock-store.ts`, `Impl/ui-editor-mcp.ts`, `Impl/WebComponents/lit-authoring.ts`, `Impl/WebComponents/browser-authoring.ts`, and contributor operations):\n1. **Non-Git Multi-Component Mock Revision & Branching DAG Store (`UiMockStore`):**\n   - Extend `UiMockRecord` / `UiMockStore` (`<BROCCOLI_DATA>/ui-mocks/<context>/<id>.json`) to store an append-only revision & branching DAG (`revisions`, `branches` defaulting to `main`, `currentBranch`, `headRevisionId`, and optional `workingComponents` draft map supporting multi-component compositions where `1 custom element = 1 file`: `mock://...` new components + `repo://...` modified draft overrides).\n   - **Data preservation on load:** Existing `<id>.json` mock files in `<BROCCOLI_DATA>/ui-mocks/` that only carry `{ id, context, uri, title, revision, createdAt, updatedAt, source }` MUST load seamlessly by seeding an initial root revision node (`main`) from `source` without losing or rejecting existing user/agent mocks.\n   - Each revision node stores `{ id, parents, author, authorName, createdAt, subject, message, components }` and computes per-component `+added / −removed` `GitLineChange` counts and `DiffLine[]` against its parent revision (reusing `@broccoli/git-contributor/contracts` types so the frontend renders real TortoiseGit `computeCommitGraph` lanes and `TextEditorElement` inline/split diffs).\n   - Record every MCP `ui_editor` `create-mock` / `fork-mock` / `update-source` / `apply-edits` mutation as a revision node attributed to the calling MCP actor, and when editing from a non-tip checked-out revision, automatically fork a new child branch/revision in the DAG without losing newer revisions.\n   - Expose contributor operations to list/read mock revisions & component diffs, checkout/time-travel to a revision, create/switch a mock branch, and promote/write a component draft to a repository file (`Promote mock to repository file`, `Write draft to repository file`, `Revert draft`).\n2. **Live MCP <-> Browser Hot-Reload (`ui-mocks:state`):**\n   - Publish a `ui-mocks:state` entity contribution into the relational engine updated whenever `UiMockStore.listeners` fires so open browser `UI editor` tabs synchronize automatically within `<100ms` when an agent mutates a `mock://` buffer via MCP.\n3. **3-Way Selection Offsets & Unhijacked Interactive Context Menu:**\n   - Ensure `LitComposition` elements in `lit-authoring.ts` expose `[startOffset, endOffset]` source spans so `UiEditorElement` can 3-way sync selection across `Render`, `Composition`, and `Code`.\n   - In `browser-authoring.ts`: when `Inspect` mode is OFF (`mode === 'preview'` / interactive mode), do NOT call `event.preventDefault()` on `contextmenu` unless annotation picking is active — allow the rendered component's own `OperationContextMenu` to open normally (`#10` Msg 14).\n4. **TypeScript Single-File Diagnostic Fix (`ui-editor-mcp.ts`):**\n   - In `loadCompilerOptions`, force `composite: false, incremental: false` when running `ts.createProgram({ rootNames: [absFile] })` so intra-package imports under `tsconfig.browser.json` never emit spurious `TS6307`.\n5. Add unit/integration tests covering DAG branching, existing JSON mock loading, `ui-mocks:state` updates, and `TS6307`-free diagnostics.",
+        "title": "[2/3] Add non-Git multi-component mock Revisions & Branching DAG store, ui-mocks:state live hot-reload, unhijacked preview context menu, and composite:false TS diagnostic fix"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/213143cd-889c-474f-a540-92dffa139cf2.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/213143cd-889c-474f-a540-92dffa139cf2.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-21T12:20:25.727Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-21T12:20:25.775Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/213143cd-889c-474f-a540-92dffa139cf2.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/213143cd-889c-474f-a540-92dffa139cf2.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "now"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/213143cd-889c-474f-a540-92dffa139cf2.json"
+}

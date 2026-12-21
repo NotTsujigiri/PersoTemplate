@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e18e1b9b-ac3b-4ff2-b13b-b3c8a3b9329e.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e18e1b9b-ac3b-4ff2-b13b-b3c8a3b9329e.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459748,
+        "description": "Replace the legacy 3-tab (`Visual | Code | Preview`) + raw `<select>`/`<button>` authoring toolbar in `Systems/SystemEngineering/Api/Browser/ui-editor.ts` and `component-authoring.ts` with the exact approved **`ui-editor-v2` (`rev 13`)** production UI (`mock://99a62c14-535f-4d9a-9ab2-642ed280b795/ui-editor-v2` — copy and productionize its layout and component composition faithfully!):\n1. **Swapped 2-Column `MultiPaneSplitter` Layout (`62%` Left | `38%` Right):**\n   - **Top-Left (`Render` `ViewPanelElement`):**\n     - 1-click `Inspect` `IconToggleButtonElement` (`inspect` icon; pressed = click-select elements on stage + authoring right-click `OperationContextMenu`; unpressed = live interactive preview + rendered component's own right-click context menu).\n     - `Scenario` `DropdownElement` (supporting exported `UiScenario` presets).\n     - Compact `Viewport size` `RelationalUiIconButtonElement` (`ui-layout`) opening a `RelationalUiAnchoredSurfaceElement` popover containing a `Preset` `DropdownElement` + `Width` & `Height` `<relational-ui-slider>` controls resizing the stage live (`#10` Msg 19 & 23).\n     - `ZoomControlElement`, `Fit`, and `Preview theme` (`sun`/`moon`) toggle.\n   - **Bottom-Left (`Code` / `Revisions` `ViewPanelElement`, collapsible via splitter):**\n     - `Code`: LSP TypeScript `TextEditorElement` for the selected custom element's owning source, **3-way selection-synced** with `Composition` and `Render` (`[startOffset, endOffset]`), using a dedicated toolbar slot so switching between `Code` and `Revisions` cleanly swaps toolbar tools.\n     - `Revisions`: Non-Git mock revision & branching history matching `Repositories` `Git` view (`repository-git.ts` + `change-editor.ts`) — **no custom toolbar buttons** (only `Reload`, `Clear selection`, and `changeDisplaySwitch` `[No diff | Inline | Side-by-side]` when a changed component diff is open); top sub-pane renders TortoiseGit **SVG commit/branch lanes** (`computeCommitGraph`, `renderCommitGraphCell`, `renderWorkingTreeGraphCell`, `gitRefLabel`, `gitLineCounts`) + commit message `<pre>`; bottom sub-pane renders **`Changed components`** (`Change | Component | Lines`) where selecting a component swaps in `TextEditorElement` `inline`/`split`/`source` diff; selecting any revision row **time-travels `Render`, `Composition`, and `Properties` live**, and editing while inspecting an older revision forks a new branch in the DAG.\n   - **Top-Right (`Composition` `ViewPanelElement`):**\n     - Stage target selector (`Mocks` & `Repository components` with search/filter + `+ New mock` / `Fork to mock`) and **multi-component `DataTableElement` bush** (`Element | Persistence`) expanding across custom-element boundaries (`1 custom element = 1 file`), displaying `Mock · new`, `Repo · modified`, or `Repo · clean` on custom-element roots (blank on inner HTML elements).\n     - Right-click `OperationContextMenu` on both `Composition` rows and `Render` stage (when `Inspect` is on) provides `Insert child / sibling…` (opening a searchable `RelationalUi` component/HTML catalog picker that **automatically adds the package/relative `import`** when inserting a custom element!), `Move up / down`, `Remove`, plus per-file persistence actions (`Promote mock to repository file…`, `Write draft to repository file`, `Revert draft`).\n     - Subscribes to `ui-mocks:state` for `<100ms` automatic live refresh on MCP mutations (with non-destructive conflict prompt only if local unsaved typing exists).\n   - **Bottom-Right (`Properties` `ViewPanelElement`):**\n     - `DataTableElement` with columns **`Name | Type | Value | Defined by`** (`Default`, `Template`, `Scenario`, `Code`), inline editing for editable scalar properties/attributes, and a `Save overrides to Scenario` toolbar button when a scenario-bearing root component is selected.\n2. **Clean Break & Visual Verification:**\n   - Remove all dead raw `<select>`/`<button>` authoring toolbar code and obsolete 3-tab switching code.\n   - Update unit & Playwright browser tests (`npm run test:all`) and inspect recorded Playwright screenshots in both Dark and Light themes across `Code`, `Revisions` (SVG graph + `Changed components` + inline diff), and open `Viewport` slider popover states.",
+        "title": "[3/3] Overhaul production UiEditorElement and ComponentAuthoringSession to ui-editor-v2 swapped 2-column layout, Persistence bush, Properties DataTable, Viewport slider popover, and Git-style Revisions view"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e18e1b9b-ac3b-4ff2-b13b-b3c8a3b9329e.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e18e1b9b-ac3b-4ff2-b13b-b3c8a3b9329e.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-21T12:20:25.728Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-21T12:20:25.775Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e18e1b9b-ac3b-4ff2-b13b-b3c8a3b9329e.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e18e1b9b-ac3b-4ff2-b13b-b3c8a3b9329e.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "high",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "blocked",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "now"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e18e1b9b-ac3b-4ff2-b13b-b3c8a3b9329e.json"
+}

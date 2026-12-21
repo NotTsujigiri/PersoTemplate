@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/74d68c50-bd25-4f16-bb1f-6b6eacdab07a.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/74d68c50-bd25-4f16-bb1f-6b6eacdab07a.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459748,
+        "description": "Deferred from UI Editor v2 (`#10` Msg 18, 25 & 26) — builds cleanly onto UI Editor v2's swapped 2-column layout with zero structural rework:\n1. **`Styles` sibling view in bottom-right `ViewPanelElement` (`Properties | Styles`):** Structured `--relational-ui-*` design-token picker (grouped by surface, text, border, accent, spacing, typography, with live swatch preview and check-compliant token enforcement) + flex/grid layout controls writing directly to the selected element's `static styles = css` rule.\n2. **Forced interactive states popover in `Render` toolbar (`:hov`):** Force `:hover`, `:focus-visible`, `:active`, `disabled`, and `busy` states on the selected element inside the preview runtime so interactive/feedback states can be inspected, screenshot-tested, and annotated deterministically.\n3. **`Animations` sibling view in bottom-left `ViewPanelElement` (`Code | Revisions | Animations`):** Horizontal timeline & playback-rate scrubber driving `document.getAnimations()` inside the preview iframe (`0.1×` / `0.25×` / pause / frame-step `currentTime`) to debug CSS transitions, popover reveals, and motion.",
+        "title": "UI Editor — Iteration 3: Styles & design-token inspector, forced interactive states (:hover/busy), and transition/animation timeline scrubber"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/74d68c50-bd25-4f16-bb1f-6b6eacdab07a.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/74d68c50-bd25-4f16-bb1f-6b6eacdab07a.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-21T12:20:25.732Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-21T12:20:25.775Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/74d68c50-bd25-4f16-bb1f-6b6eacdab07a.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/74d68c50-bd25-4f16-bb1f-6b6eacdab07a.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "high",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "backlog",
+        "purpose": "development",
+        "stage": "design",
+        "urgency": "the-sooner-the-better"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/74d68c50-bd25-4f16-bb1f-6b6eacdab07a.json"
+}
