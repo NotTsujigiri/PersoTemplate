@@ -1,0 +1,58 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bf72b87a-aba8-4852-963f-0f25704d0b79.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bf72b87a-aba8-4852-963f-0f25704d0b79.json#planning%3Aannotation",
+      "properties": {
+        "comment": "annotation is wonkey on this pannel and default template buildspace name is not displayed, instead a uid is.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 28,
+              "width": 366.3999938964844,
+              "x": 14.800000190734863,
+              "y": 127.80000305175781
+            },
+            "classes": [
+              "bush-branch-row"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 422,
+              "x": 0,
+              "y": 106
+            },
+            "id": "6e2b1bd4-d70e-477a-bcc7-736f8e14de29",
+            "kind": "html",
+            "label": "2cee242f-35da-45bd-846b-73806eb74686",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=repositories&uiSource=Broccoli%3A%3ASystems%2FRelationalUi%2FApi%2FAttentionPill%2Fattention-pill.ts&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Fd7274f7b-e771-494e-a60e-f462cf7d9b55.json&entityView=entity",
+            "pointerPct": {
+              "x": 63.22275315415803,
+              "y": 51.11111534966363
+            },
+            "screenshot": {
+              "hash": "39b65a15261904f6c688cb7237ad906fb27f37e0c0df7b24b06f910d4b2ae132",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/39b65a15261904f6c688cb7237ad906fb27f37e0c0df7b24b06f910d4b2ae132",
+              "mime": "image/png",
+              "size": 4905
+            },
+            "selector": "div.bush-item:nth-of-type(4) > div.bush-branch-row",
+            "tag": "div",
+            "targetPointPct": {
+              "x": 68.77729866747958,
+              "y": 53.57142857142857
+            },
+            "textExcerpt": "2cee242f-35da-45bd-846b-73806eb74686",
+            "viewport": {
+              "height": 818,
+              "width": 1030
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bf72b87a-aba8-4852-963f-0f25704d0b79.json"
+}
