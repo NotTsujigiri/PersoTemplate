@@ -1,0 +1,59 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/843e3ea1-5843-4679-9064-c40bfcfb11ce.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/843e3ea1-5843-4679-9064-c40bfcfb11ce.json#planning%3Aannotation",
+      "properties": {
+        "comment": "splitter is broken i can't access the repositories view. left panel",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "ariaLabel": "Conversation and workspace",
+            "bounds": {
+              "height": 782.4000244140625,
+              "width": 1,
+              "x": 0,
+              "y": 36
+            },
+            "classes": [
+              "divider",
+              "stacked"
+            ],
+            "crop": {
+              "height": 818,
+              "width": 180,
+              "x": 0,
+              "y": 0
+            },
+            "id": "18d3516b-95ff-4680-af22-d44a98a87149",
+            "kind": "html",
+            "label": "Conversation and workspace",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=repositories",
+            "pointerPct": {
+              "x": 0,
+              "y": 31.638144047744117
+            },
+            "screenshot": {
+              "hash": "601fc88712e8fdb4c5a69b8d6b906ed7915a0a6306f6573f89214c224bf24e65",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/601fc88712e8fdb4c5a69b8d6b906ed7915a0a6306f6573f89214c224bf24e65",
+              "mime": "image/png",
+              "size": 5701
+            },
+            "selector": "#buildspace-main > relational-ui-multi-pane-splitter >>> div.divider.stacked:nth-of-type(2)",
+            "tag": "div",
+            "targetPointPct": {
+              "x": 0,
+              "y": 28.476484069309848
+            },
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/843e3ea1-5843-4679-9064-c40bfcfb11ce.json"
+}
