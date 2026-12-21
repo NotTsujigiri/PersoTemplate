@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c14a7b49-ec3c-436e-bd40-8a11202eab35.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c14a7b49-ec3c-436e-bd40-8a11202eab35.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459774,
+        "description": "1. Retire the non-Git mock VCS cleanly (`AGENTS.md` clean-break rule — remove every exclusive code/test/route artifact; NOTE: do NOT touch the user's runtime folder `C:\\Users\\vince\\.Broccoli\\PersoTemplate\\data\\ui-mocks\\` yet, as Child Task 3 reads those 5 JSON `.source` payloads to port `#1`–`#5` before deleting that directory!):\n   - Delete `Systems/SystemEngineering/Impl/ui-mock-store.ts`, `Systems/SystemEngineering/Impl/ui-mock-store.test.ts`, `Systems/SystemEngineering/Api/Browser/ui-editor-revisions.ts`, `repository-models.mocks-*` contributor routes, and `mock://` URI resolution in `Systems/Application/Impl/application-uri.ts` and `Systems/EngineeringHarness/Api/Browser/annotations.ts`.\n   - Rework `ui_editor` MCP tool (`Systems/SystemEngineering/Impl/ui-editor-mcp.ts` & tests) to operate exclusively on Git-backed repository web-component `.ts` files on buildspace branches/worktrees: allow specifying `branch` (creating/loading an isolated `mock/<slug>` worktree via `buildspace-git` with `activate: false, linkPackages: true` when authoring a mock so `master` stays untouched), writing/committing `.ts` component files (with optional `taskIds` + `push`), compiling/rendering headless Chromium previews & screenshots, and returning canonical `Repositories` deep-link URLs (`?area=repositories&branch=<branch>&file=<Repo>::<path>&viewer=visual&scenario=<id>`).\n2. `Mocking` task branch lifecycle & automatic cleanup:\n   - Establish clean convention/binding linking a `stage: 'mocking'` task to its buildspace Git branch (via `implements` commit/branch relation or explicit branch convention `mock/<slug>`), and when a `stage: 'mocking'` task transitions to `completed` or `abandoned` in Planning, automatically unload & remove its inactive `mock/...` worktree checkout and delete its unmerged local `mock/...` branch ref (while keeping commit SHAs recorded in planning history) so mock worktrees never accumulate on disk or RAM.\n3. Open live file from `Repositories -> Git` changed-file rows (`Systems/SystemEngineering/Api/Browser/repository-git.ts` & `repository-composition.ts`):\n   - When inspecting `Working tree` or the currently checked-out `HEAD` commit in `Repositories -> Git`, expose an `Open file` (and `Open in UI editor` when the changed file is a web component) operation/action on non-deleted changed-file rows that invokes `workspace.openFile({ repository, path }, viewer)` directly on the active checkout (zero historical-commit compilation). Cover with deterministic unit tests.",
+        "title": "Retire non-Git mock store for Git-branch Mocking tasks & add Open file on Git changed rows"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c14a7b49-ec3c-436e-bd40-8a11202eab35.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c14a7b49-ec3c-436e-bd40-8a11202eab35.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-21T21:48:16.647Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-21T21:48:16.726Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c14a7b49-ec3c-436e-bd40-8a11202eab35.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c14a7b49-ec3c-436e-bd40-8a11202eab35.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "high",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c14a7b49-ec3c-436e-bd40-8a11202eab35.json"
+}

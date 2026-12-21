@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b616b18c-5bec-4122-b105-520c342e0f63.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b616b18c-5bec-4122-b105-520c342e0f63.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459774,
+        "description": "Port all 5 unreviewed mocks from `C:\\Users\\vince\\.Broccoli\\PersoTemplate\\data\\ui-mocks\\99a62c14-535f-4d9a-9ab2-642ed280b795\\` (whose `.source` strings are intact in the v1 JSON files) into the new Git-branch + `stage: 'mocking'` task + `Repositories -> UI editor` workflow:\n1. `entity-editor-archetypes.json` -> Draft `#1` (`draft-17e5201b-b08b-475f-a14a-f08661185e2b`), branch `mock/entity-editor-archetypes`\n2. `task-commit-liveness.json` -> Draft `#2` (`draft-71146065-0a11-486e-b27e-f105e4eacd51`), branch `mock/task-commit-liveness`\n3. `buildspace-git-activity.json` -> Draft `#3` (`draft-41398e8a-e8a6-46b3-a00b-c2b0c9ca1cc7`), branch `mock/buildspace-git-activity`\n4. `checks-actionable-descriptions.json` -> Draft `#4` (`draft-63727a34-76b7-438f-a108-9093b3cdac07`), branch `mock/checks-actionable-descriptions`\n5. `single-schema-contract.json` -> Draft `#5` (`draft-81415215-0e13-48a3-86ae-85b7fbf49f3a`), branch `mock/single-schema-contract`\n\nFor each of the 5 mocks:\n- Create a `stage: 'mocking'` task (`placement: 'backlog'`, linked to the relevant backlog tasks) in buildspace `99a62c14-535f-4d9a-9ab2-642ed280b795`.\n- Create its isolated `mock/<slug>` buildspace branch/worktree (`activate: false, linkPackages: true` so active buildspace stays on `master`), write its `.ts` component to an appropriate `Systems/.../Api/Browser/` path in `Broccoli`, verify 0 compile/bundle errors and clean scenario rendering via `ui_editor`, commit with `taskIds` (`Implements: <mockingTaskId>`) + `push: true`, and unload the inactive worktree from memory once verified.\n- Update the mock reply message attachments on Drafts `#1`–`#5` via `annotation_drafts` `edit-message` so every `↗` link points to the working `Repositories -> UI editor` scenario URL (`?area=repositories&branch=mock/<slug>&file=Broccoli::<path>&viewer=preview&scenario=<scenarioId>`) plus a `uri` link to the `stage: 'mocking'` task (`graph://...`).\n- Verify in real Chromium against live `:43130` (inspecting Dark & Light screenshots via `read_file`) that both clicking each `Mocking` task on Activity Board -> `Repositories` view AND clicking `↗` on Drafts `#1`–`#5` open and render all 5 interactive mocks cleanly!\n- Once all 5 are verified and pushed to `origin`, delete `C:\\Users\\vince\\.Broccoli\\PersoTemplate\\data\\ui-mocks` so zero legacy data remains.",
+        "title": "Port #1–#5 mocks onto stage: mocking tasks & mock/* Git branches, update #1–#5 links, and delete legacy ui-mocks folder"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b616b18c-5bec-4122-b105-520c342e0f63.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b616b18c-5bec-4122-b105-520c342e0f63.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-21T21:48:16.655Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-21T21:48:16.726Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b616b18c-5bec-4122-b105-520c342e0f63.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b616b18c-5bec-4122-b105-520c342e0f63.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "medium",
+        "estimatedValue": "high",
+        "placement": "blocked",
+        "purpose": "design",
+        "stage": "mocking",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b616b18c-5bec-4122-b105-520c342e0f63.json"
+}

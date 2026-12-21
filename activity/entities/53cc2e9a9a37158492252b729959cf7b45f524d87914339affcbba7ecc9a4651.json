@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c4ddc27d-f7f2-45d6-ae50-92529cd2a272.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c4ddc27d-f7f2-45d6-ae50-92529cd2a272.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459774,
+        "description": "1. Remove standalone `UI editor` from top-level workspace views:\n   - Remove `{ id: 'ui-editor', ... }` from `Systems/SystemEngineering/Api/Browser/view-discovery.ts` (and update `view-discovery.test.ts`), and remove `'ui-editor'` from `workViews` / `retainedWorkViews` / `hub.ts` top-level tab routing and `ui-origin.ts`. `UI editor` is now reached exclusively as a component detail view inside `Repositories` (both top-level `Repositories` and task-scoped `RepositoryCompositionElement`).\n2. Clean up `UiEditorElement` inside `Repositories` (`Systems/SystemEngineering/Api/Browser/ui-editor.ts`):\n   - Remove the duplicate `.ui-target-dropdown` target-picker, `+ New mock` button, and non-Git `Revisions` tab from `UiEditorElement` (left `Repositories` tree selects files/components; `Repositories -> Git` handles Git history).\n   - Keep live in-RAM prop/code editing on any selected component: `Save` saves to the currently viewed branch's file, and add a **`Save to mocking task…`** operation so unsaved in-RAM tweaks made while viewing `master` can be persisted onto a new/selected `stage: 'mocking'` task + `mock/<slug>` branch (`activate: false`) without dirtying `master`.\n   - Preserve `scenario=` and `uiTheme=` URL query parameter deep-linking when `viewer=visual` or `viewer=preview` is active inside `Repositories`.\n3. `Mocking` task `Repositories` detail view & `Repositories` `branch=` deep links (`Systems/SystemEngineering/Api/Browser/planning.ts`, `current-repositories.ts`, `hub.ts`):\n   - On the Activity Board, when selecting a `stage: 'mocking'` task that has an associated branch/commits, offer **`Repositories`** in the task's right-pane detail `ViewToolbar` (alongside `Entity editor` and `Task graph`), mounting `RepositoryCompositionElement` against `buildspace-git.load-worktree({ spaceId, branch, activate: false })` (never switching the buildspace's active `master` worktree!), pre-filtered to changed files (`\"repository:git.changed\":true` / branch diff against `master`), auto-opening its primary web component in `UI editor`, and unloading the inactive worktree on dispose.\n   - In top-level `Repositories` (`area=repositories`), support `branch=<branch>` in URL deep links (`?area=repositories&branch=mock/...&file=Broccoli::<path>&viewer=preview&scenario=...`) loading/viewing that branch scope cleanly and keeping the `worktree/<branch>` switcher in sync.\n   - Verify with migrated Playwright specs (`ui-editor-ui.spec.ts`, `repositories-navigation-ui.spec.ts`) and inspect Dark & Light screenshots via `read_file`.",
+        "title": "Remove top-level UI editor, wire Mocking task Repositories detail view, and clean up UI editor toolbar"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c4ddc27d-f7f2-45d6-ae50-92529cd2a272.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c4ddc27d-f7f2-45d6-ae50-92529cd2a272.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-21T21:48:16.652Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-21T21:48:16.726Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c4ddc27d-f7f2-45d6-ae50-92529cd2a272.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c4ddc27d-f7f2-45d6-ae50-92529cd2a272.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "high",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "blocked",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c4ddc27d-f7f2-45d6-ae50-92529cd2a272.json"
+}
