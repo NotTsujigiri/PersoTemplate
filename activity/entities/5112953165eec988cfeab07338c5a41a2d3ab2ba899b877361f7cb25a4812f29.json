@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/16379e9a-f9d2-45b0-a3c3-7fc86b811c56.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/16379e9a-f9d2-45b0-a3c3-7fc86b811c56.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459817,
+        "description": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bb50727d-892c-45e6-8766-0159623bfd4e.json\nhuman:user:\nwe clearly need folding + a collapse all button at the top Persistance is also quit confusing because i expect each element to point to the file they are defined in and right now we only have something at the top level that don't tell us where its persisted but a vague label.\n\nFinaly from the get go i would also enable to open multiple root component / havve the tree be a bush so we can use the ui editor like a component gallery aswell which will prove highly valuable when working on themes.\n\nMight need some adjustement in term of scenario for gallery to make sense. Maybe scenario has it place in the table instead of where its at right now ? That way we also see how its composed and can interact with its composition when its compatible / respect the invariants ?\n\nWhat do you think of that ?\n[Attachments: Component composition bush]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nThis clicks together **way** better than our current toolbar-centric layout — moving Scenarios and multi-component roots into the `Composition` bush solves 4 problems at once:\n\n1. **Multi-root Bush = Live Component & Theme Gallery:**\n   - Opening `1..N` components into the `Composition` bush mounts them together as a gallery on the `Render` canvas (e.g. `IconButton`, `Dropdown`, `DataTable`, `Modal` side-by-side while tuning a theme!).\n2. **Scenarios as rows inside the `Composition` bush (`Component -> Scenario -> Element tree`) instead of a top-toolbar dropdown:**\n   - A top-toolbar `Scenario` dropdown breaks as soon as 2+ root components are open on stage (*which component's scenario does it switch?*).\n   - Putting `Scenario` rows right under each root `Component` in the bush means:\n     - Selecting 1 scenario renders that scenario; **multi-selecting several scenarios (or several components)** renders them side-by-side on stage as a live visual matrix!\n     - Expanding a `Scenario` row shows its actual composed element tree, and selecting the `Scenario` row shows its authored inputs in `Properties` (with right-click `Reset scenario`, `Duplicate scenario`, `Save overrides` on the row's standard `OperationContextMenu` — eliminating `#8`'s toolbar width clutter and special toolbar save/reset buttons completely!).\n3. **Tree folding + `Collapse all` toolbar button:**\n   - Add the standard `Collapse all` icon button on `Composition` (matching `Repositories`) and default child custom elements collapsed so you see the component composition outline first instead of hundreds of inner DOM nodes.\n4. **Replace vague `Persistence` (`Repo · clean`) with `Defined in` (actual file path + dirty state):**\n   - Every custom element row (`broccoli-activity-board`, `relational-ui-data-table`, `relational-ui-dropdown`, etc.) shows its **actual defining repository file** (e.g. `RelationalUi/.../data-table.ts`, colored/badged when modified), and clicking/activating a child custom element opens its defining file in `Code` so you can navigate and edit across composed components directly!\n\nDoes the **`Component -> Scenario -> Element` bush hierarchy** (where single-select focuses 1 scenario and multi-select renders a side-by-side stage gallery) match what you had in mind? If you like it, I can mock this UI Editor v3 bush layout first so we lock it down visually before implementing.\n\nhuman:user:\ni don't think we need to go through the mock stage, i can visualize it pretty well so i would queue it right away.\n\ngraph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f604da19-0346-4750-b274-af9ba24356da.json\nhuman:user:\nremove the scenario prefix and the numbers prefix when expended\n[Attachments: Scenario: Default, Scenario: Default]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nCrystal clear — drop the `Scenario: ` trigger prefix in `ui-editor.ts` (showing `Default` or the active scenario name directly, keeping `\"Scenario\"` in `aria-label`/tooltip) and strip leading `1 · `, `2 · ` numbers from scenario labels across mocks (already stripped on `mock/buildspace-git-activity`). Ready to create/queue (or fold directly into `#14` if we move scenarios into the Composition bush).\n\nhuman:user:\nyou can queue or fold and queue the other as you see fit taking into account the other feedback obviously.\n\ngraph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9b01754c-d232-4a6f-88cb-a6cc84962e34.json\nhuman:user:\nmove to the right of the scenario drop down.\n[Attachments: Inspect elements on click, Inspect elements on click]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nClear — reorder `renderPanel.toolbar.tools` in `ui-editor.ts` so the **Inspect / Interact** toggle sits to the right of the Scenario dropdown (or first tool once Scenario moves into the Composition bush per `#14`). Ready to create/queue.\n\nhuman:user:\nyou can queue",
+        "title": "UI Editor: multi-root Component -> Scenario -> Element gallery bush in Composition with folding, Collapse all, and Defined in file column"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/16379e9a-f9d2-45b0-a3c3-7fc86b811c56.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/16379e9a-f9d2-45b0-a3c3-7fc86b811c56.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-22T23:32:34.636Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-22T23:32:34.691Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/16379e9a-f9d2-45b0-a3c3-7fc86b811c56.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/16379e9a-f9d2-45b0-a3c3-7fc86b811c56.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "high",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/16379e9a-f9d2-45b0-a3c3-7fc86b811c56.json"
+}

@@ -1,0 +1,55 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bb50727d-892c-45e6-8766-0159623bfd4e.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bb50727d-892c-45e6-8766-0159623bfd4e.json#planning%3Aannotation",
+      "properties": {
+        "comment": "human:user:\nwe clearly need folding + a collapse all button at the top Persistance is also quit confusing because i expect each element to point to the file they are defined in and right now we only have something at the top level that don't tell us where its persisted but a vague label.\n\nFinaly from the get go i would also enable to open multiple root component / havve the tree be a bush so we can use the ui editor like a component gallery aswell which will prove highly valuable when working on themes.\n\nMight need some adjustement in term of scenario for gallery to make sense. Maybe scenario has it place in the table instead of where its at right now ? That way we also see how its composed and can interact with its composition when its compatible / respect the invariants ?\n\nWhat do you think of that ?\n[Attachments: Component composition bush]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nThis clicks together **way** better than our current toolbar-centric layout — moving Scenarios and multi-component roots into the `Composition` bush solves 4 problems at once:\n\n1. **Multi-root Bush = Live Component & Theme Gallery:**\n   - Opening `1..N` components into the `Composition` bush mounts them together as a gallery on the `Render` canvas (e.g. `IconButton`, `Dropdown`, `DataTable`, `Modal` side-by-side while tuning a theme!).\n2. **Scenarios as rows inside the `Composition` bush (`Component -> Scenario -> Element tree`) instead of a top-toolbar dropdown:**\n   - A top-toolbar `Scenario` dropdown breaks as soon as 2+ root components are open on stage (*which component's scenario does it switch?*).\n   - Putting `Scenario` rows right under each root `Component` in the bush means:\n     - Selecting 1 scenario renders that scenario; **multi-selecting several scenarios (or several components)** renders them side-by-side on stage as a live visual matrix!\n     - Expanding a `Scenario` row shows its actual composed element tree, and selecting the `Scenario` row shows its authored inputs in `Properties` (with right-click `Reset scenario`, `Duplicate scenario`, `Save overrides` on the row's standard `OperationContextMenu` — eliminating `#8`'s toolbar width clutter and special toolbar save/reset buttons completely!).\n3. **Tree folding + `Collapse all` toolbar button:**\n   - Add the standard `Collapse all` icon button on `Composition` (matching `Repositories`) and default child custom elements collapsed so you see the component composition outline first instead of hundreds of inner DOM nodes.\n4. **Replace vague `Persistence` (`Repo · clean`) with `Defined in` (actual file path + dirty state):**\n   - Every custom element row (`broccoli-activity-board`, `relational-ui-data-table`, `relational-ui-dropdown`, etc.) shows its **actual defining repository file** (e.g. `RelationalUi/.../data-table.ts`, colored/badged when modified), and clicking/activating a child custom element opens its defining file in `Code` so you can navigate and edit across composed components directly!\n\nDoes the **`Component -> Scenario -> Element` bush hierarchy** (where single-select focuses 1 scenario and multi-select renders a side-by-side stage gallery) match what you had in mind? If you like it, I can mock this UI Editor v3 bush layout first so we lock it down visually before implementing.\n\nhuman:user:\ni don't think we need to go through the mock stage, i can visualize it pretty well so i would queue it right away.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "ariaLabel": "Component composition bush",
+            "bounds": {
+              "height": 393.1499938964844,
+              "width": 430.20001220703125,
+              "x": 732.4750366210938,
+              "y": 72.80000305175781
+            },
+            "classes": [
+              "dt-table"
+            ],
+            "crop": {
+              "height": 437,
+              "width": 486,
+              "x": 704,
+              "y": 51
+            },
+            "id": "fb62d7ac-c04a-4fba-97e9-a76e0d42520a",
+            "kind": "html",
+            "label": "Component composition bush",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=repositories&branch=mock%2Fbuildspace-git-activity&file=Broccoli%3A%3ASystems%2FSystemEngineering%2FApi%2FBrowser%2Fmocks%2Fbuildspace-git-activity.mock.ts&viewer=visual&uiTheme=dark&scenario=popover-flat-buildspace",
+            "pointerPct": {
+              "x": 93.96605942965535,
+              "y": 5.446224954635655
+            },
+            "screenshot": {
+              "hash": "2c542df94faaeb1b45cb99f750cc5ac58fdcf5be1874294e5864a60b7861f932",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/2c542df94faaeb1b45cb99f750cc5ac58fdcf5be1874294e5864a60b7861f932",
+              "mime": "image/png",
+              "size": 27685
+            },
+            "selector": "relational-ui-multi-pane-splitter:nth-of-type(2) > relational-ui-view-panel.view-panel:nth-of-type(1) > div.view-content > relational-ui-data-table.dt-table",
+            "tag": "relational-ui-data-table",
+            "textExcerpt": "Element▾Persistence▾broccoli-mock-buildspace-git-activityRepo · cleandiv.mock-rootdiv#board-host.sub-hostbroccoli-activity-board.activity-boardslotrelational-ui-view-toolbar.view-toolbarrelational-ui-dropdownbutton.dropdown-triggerspan.drop",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bb50727d-892c-45e6-8766-0159623bfd4e.json"
+}

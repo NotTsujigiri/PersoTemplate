@@ -1,0 +1,79 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f604da19-0346-4750-b274-af9ba24356da.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f604da19-0346-4750-b274-af9ba24356da.json#planning%3Aannotation",
+      "properties": {
+        "comment": "human:user:\nremove the scenario prefix and the numbers prefix when expended\n[Attachments: Scenario: Default, Scenario: Default]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nCrystal clear — drop the `Scenario: ` trigger prefix in `ui-editor.ts` (showing `Default` or the active scenario name directly, keeping `\"Scenario\"` in `aria-label`/tooltip) and strip leading `1 · `, `2 · ` numbers from scenario labels across mocks (already stripped on `mock/buildspace-git-activity`). Ready to create/queue (or fold directly into `#14` if we move scenarios into the Composition bush).\n\nhuman:user:\nyou can queue or fold and queue the other as you see fit taking into account the other feedback obviously.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "ariaLabel": "Scenario: Default",
+            "bounds": {
+              "height": 28,
+              "width": 126.4625015258789,
+              "x": 90.5999984741211,
+              "y": 40
+            },
+            "classes": [
+              "dropdown-trigger"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 182,
+              "x": 63,
+              "y": 18
+            },
+            "id": "ab9ac6ca-e0dc-49ee-8dd3-6b944bcb01da",
+            "kind": "html",
+            "label": "Scenario: Default",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=repositories&branch=mock%2Fbuildspace-git-activity&file=Broccoli%3A%3ASystems%2FSystemEngineering%2FApi%2FBrowser%2Fmocks%2Fbuildspace-git-activity.mock.ts&viewer=preview&uiTheme=dark",
+            "pointerPct": {
+              "x": 44.505494505494504,
+              "y": 56.666665607028534
+            },
+            "screenshot": {
+              "hash": "033123e377e259954fa426e06b96af1e9f2eb661a06fbba9c8a748fdcd3d622d",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/033123e377e259954fa426e06b96af1e9f2eb661a06fbba9c8a748fdcd3d622d",
+              "mime": "image/png",
+              "size": 4098
+            },
+            "selector": "relational-ui-dropdown.ui-scenario-dropdown > button.dropdown-trigger",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 42.22595700825299,
+              "y": 67.14285441807338
+            },
+            "textExcerpt": "Scenario: Default",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "36a55f46-87b6-4e98-8dca-267c41f4ff66",
+            "kind": "ui",
+            "label": "Scenario: Default",
+            "operationId": "system-engineering.select-preview-scenario",
+            "pageUrl": "",
+            "selector": "",
+            "surface": "operation",
+            "tag": "operation",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f604da19-0346-4750-b274-af9ba24356da.json"
+}

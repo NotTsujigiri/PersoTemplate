@@ -1,0 +1,75 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9b01754c-d232-4a6f-88cb-a6cc84962e34.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9b01754c-d232-4a6f-88cb-a6cc84962e34.json#planning%3Aannotation",
+      "properties": {
+        "comment": "human:user:\nmove to the right of the scenario drop down.\n[Attachments: Inspect elements on click, Inspect elements on click]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nClear — reorder `renderPanel.toolbar.tools` in `ui-editor.ts` so the **Inspect / Interact** toggle sits to the right of the Scenario dropdown (or first tool once Scenario moves into the Composition bush per `#14`). Ready to create/queue.\n\nhuman:user:\nyou can queue",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "ariaLabel": "Inspect elements on click",
+            "bounds": {
+              "height": 28,
+              "width": 28,
+              "x": 56.60000228881836,
+              "y": 40
+            },
+            "crop": {
+              "height": 73,
+              "width": 180,
+              "x": 0,
+              "y": 17
+            },
+            "id": "68554bde-da78-4a68-8081-c4e88a50c9ef",
+            "kind": "html",
+            "label": "Inspect elements on click",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=repositories&branch=mock%2Fbuildspace-git-activity&file=Broccoli%3A%3ASystems%2FSystemEngineering%2FApi%2FBrowser%2Fmocks%2Fbuildspace-git-activity.mock.ts&viewer=preview&uiTheme=dark",
+            "pointerPct": {
+              "x": 37.77777777777778,
+              "y": 33.150696427854776
+            },
+            "screenshot": {
+              "hash": "d07fc273afcbb650b10313fcc93e308a797bc707e796dc1e39f694c0ba6d940a",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/d07fc273afcbb650b10313fcc93e308a797bc707e796dc1e39f694c0ba6d940a",
+              "mime": "image/png",
+              "size": 4363
+            },
+            "selector": "div.view-tools > relational-ui-icon-toggle-button >>> relational-ui-icon-button >>> button",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 40.71427753993443,
+              "y": 4.285744258335659
+            },
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "4a71dbbb-b774-42d7-808b-9d8692fed2e3",
+            "kind": "ui",
+            "label": "Inspect elements on click",
+            "operationId": "system-engineering.toggle-ui-inspect-mode",
+            "pageUrl": "",
+            "selector": "",
+            "surface": "operation",
+            "tag": "operation",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9b01754c-d232-4a6f-88cb-a6cc84962e34.json"
+}
