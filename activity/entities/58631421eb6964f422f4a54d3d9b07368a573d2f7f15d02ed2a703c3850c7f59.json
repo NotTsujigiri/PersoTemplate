@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/02708be9-814e-4b5b-8712-1665745f73d6.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/02708be9-814e-4b5b-8712-1665745f73d6.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459787,
+        "description": "UI mock branch `mock/checks-actionable-descriptions` (`Systems/SystemEngineering/Api/Browser/mocks/checks-actionable-descriptions.mock.ts`) ported from legacy v1 mock JSON for annotation draft #4 (`draft-63727a34-76b7-438f-a108-9093b3cdac07`).",
+        "title": "Mock #4 · Actionable Check Descriptions (Flags / Why / Instead) & .buildspace Policy"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/02708be9-814e-4b5b-8712-1665745f73d6.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/02708be9-814e-4b5b-8712-1665745f73d6.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-22T01:29:04.924Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-22T01:29:05.049Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/02708be9-814e-4b5b-8712-1665745f73d6.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/02708be9-814e-4b5b-8712-1665745f73d6.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "low",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "backlog",
+        "purpose": "design",
+        "stage": "mocking",
+        "urgency": "the-sooner-the-better"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/02708be9-814e-4b5b-8712-1665745f73d6.json"
+}

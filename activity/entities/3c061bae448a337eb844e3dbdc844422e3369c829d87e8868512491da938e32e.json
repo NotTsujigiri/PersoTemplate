@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3ef41248-9a33-4813-95c8-29d7a0de748c.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3ef41248-9a33-4813-95c8-29d7a0de748c.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459787,
+        "description": "UI mock branch `mock/buildspace-git-activity` (`Systems/SystemEngineering/Api/Browser/mocks/buildspace-git-activity.mock.ts`) ported from legacy v1 mock JSON for annotation draft #3 (`draft-41398e8a-e8a6-46b3-a00b-c2b0c9ca1cc7`).",
+        "title": "Mock #3 · Buildspace Per-Repo Git Popover, Raw Git View & Actor Facet"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3ef41248-9a33-4813-95c8-29d7a0de748c.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3ef41248-9a33-4813-95c8-29d7a0de748c.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-22T01:29:04.914Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-22T01:29:05.048Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3ef41248-9a33-4813-95c8-29d7a0de748c.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3ef41248-9a33-4813-95c8-29d7a0de748c.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "low",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "backlog",
+        "purpose": "design",
+        "stage": "mocking",
+        "urgency": "the-sooner-the-better"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3ef41248-9a33-4813-95c8-29d7a0de748c.json"
+}
