@@ -1,0 +1,79 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f3bf9703-0979-475f-a921-c4caa9dfdcf2.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f3bf9703-0979-475f-a921-c4caa9dfdcf2.json#planning%3Aannotation",
+      "properties": {
+        "comment": "take to much width.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "ariaLabel": "Scenario: 1 · Activity Board + Open Per-Repository Buildspace Git Popover (4 Flat Repos)",
+            "bounds": {
+              "height": 28,
+              "width": 533.5125122070312,
+              "x": 90.5999984741211,
+              "y": 76.80000305175781
+            },
+            "classes": [
+              "dropdown-trigger"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 590,
+              "x": 63,
+              "y": 55
+            },
+            "id": "9aeece53-4612-4634-b210-22792a4781ae",
+            "kind": "html",
+            "label": "Scenario: 1 · Activity Board + Open Per-Repository Buildspace Git Popover (4 Fla",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=repositories&branch=mock%2Fbuildspace-git-activity&file=Broccoli%3A%3ASystems%2FSystemEngineering%2FApi%2FBrowser%2Fmocks%2Fbuildspace-git-activity.mock.ts&viewer=preview&scenario=popover-flat-buildspace&uiTheme=dark",
+            "pointerPct": {
+              "x": 59.152542372881356,
+              "y": 45.83333333333333
+            },
+            "screenshot": {
+              "hash": "700196d5691a84d64e0151570312c4eb67993d1ed1f4eea2717733a5a3576f88",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/700196d5691a84d64e0151570312c4eb67993d1ed1f4eea2717733a5a3576f88",
+              "mime": "image/png",
+              "size": 3871
+            },
+            "selector": "relational-ui-dropdown.ui-scenario-dropdown > button.dropdown-trigger",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 60.24226127262009,
+              "y": 39.99998910086496
+            },
+            "textExcerpt": "Scenario: 1 · Activity Board + Open Per-Repository Buildspace Git Popover (4 Flat Repos)",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "5f85bc52-4057-4189-a025-a031143027f9",
+            "kind": "ui",
+            "label": "Scenario: 1 · Activity Board + Open Per-Repository Buildspace Git Popover (4 Flat Repos)",
+            "operationId": "system-engineering.select-preview-scenario",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=repositories&branch=mock%2Fbuildspace-git-activity&file=Broccoli%3A%3ASystems%2FSystemEngineering%2FApi%2FBrowser%2Fmocks%2Fbuildspace-git-activity.mock.ts&viewer=preview&uiTheme=dark",
+            "selector": "",
+            "surface": "operation",
+            "tag": "operation",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f3bf9703-0979-475f-a921-c4caa9dfdcf2.json"
+}

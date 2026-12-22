@@ -1,0 +1,59 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e817de31-2976-43c8-bb79-0a2a7fff30cf.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e817de31-2976-43c8-bb79-0a2a7fff30cf.json#planning%3Aannotation",
+      "properties": {
+        "comment": "element tree does not match the render i would say.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "ariaLabel": "Component composition bush",
+            "bounds": {
+              "height": 365.2875061035156,
+              "width": 353.3999938964844,
+              "x": 755.5750122070312,
+              "y": 109.5999984741211
+            },
+            "classes": [
+              "dt-table"
+            ],
+            "crop": {
+              "height": 409,
+              "width": 409,
+              "x": 728,
+              "y": 88
+            },
+            "id": "0e1c682f-9e60-4951-8781-65a555a470d0",
+            "kind": "html",
+            "label": "Component composition bush",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=repositories&branch=mock%2Fbuildspace-git-activity&file=Broccoli%3A%3ASystems%2FSystemEngineering%2FApi%2FBrowser%2Fmocks%2Fbuildspace-git-activity.mock.ts&viewer=preview&uiTheme=dark",
+            "pointerPct": {
+              "x": 73.74082532663509,
+              "y": 61.71148995024068
+            },
+            "screenshot": {
+              "hash": "f5c96b13b8a6726504901457e77411bff804a0dab830ab88301ed6cbc20c0b74",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/f5c96b13b8a6726504901457e77411bff804a0dab830ab88301ed6cbc20c0b74",
+              "mime": "image/png",
+              "size": 8082
+            },
+            "selector": "relational-ui-multi-pane-splitter:nth-of-type(2) > relational-ui-view-panel.view-panel:nth-of-type(1) > div.view-content > relational-ui-data-table.dt-table",
+            "tag": "relational-ui-data-table",
+            "targetPointPct": {
+              "x": 77.53960614361863,
+              "y": 63.183106885938464
+            },
+            "textExcerpt": "Element▾Persistence▾broccoli-mock-buildspace-git-activityRepo · cleandiv#root.root-host",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e817de31-2976-43c8-bb79-0a2a7fff30cf.json"
+}

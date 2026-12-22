@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f2598603-db77-491f-8ce3-ae5bf8a26366.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f2598603-db77-491f-8ce3-ae5bf8a26366.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459800,
+        "description": "wasn't text editor selection supposed to be updated when you select an element in render or in the element table ?",
+        "title": "wasn't text editor selection supposed to be updated when you select an element in render or in the element tab"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f2598603-db77-491f-8ce3-ae5bf8a26366.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f2598603-db77-491f-8ce3-ae5bf8a26366.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-22T06:31:42.290Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-human-user.json",
+        "updatedAt": "2026-12-22T06:31:42.356Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-human-user.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f2598603-db77-491f-8ce3-ae5bf8a26366.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f2598603-db77-491f-8ce3-ae5bf8a26366.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "none",
+        "estimatedValue": "medium",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "whenever"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f2598603-db77-491f-8ce3-ae5bf8a26366.json"
+}

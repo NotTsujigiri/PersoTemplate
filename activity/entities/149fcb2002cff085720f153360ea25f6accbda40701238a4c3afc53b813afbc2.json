@@ -1,0 +1,129 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8c0beddb-ae0b-48f7-a5ac-8b81964581b7.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8c0beddb-ae0b-48f7-a5ac-8b81964581b7.json#planning%3Aannotation",
+      "properties": {
+        "comment": "wasn't text editor selection supposed to be updated when you select an element in render or in the element table ?",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 48,
+              "width": 353.3999938964844,
+              "x": 755.5750122070312,
+              "y": 135.60000610351562
+            },
+            "classes": [
+              "dt-row"
+            ],
+            "crop": {
+              "height": 92,
+              "width": 409,
+              "x": 728,
+              "y": 114
+            },
+            "id": "241475b2-9c3e-4282-825d-0712fe1350d6",
+            "kind": "html",
+            "label": "broccoli-mock-buildspace-git-activityRepo · clean … div#root.root-host",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=repositories&branch=mock%2Fbuildspace-git-activity&file=Broccoli%3A%3ASystems%2FSystemEngineering%2FApi%2FBrowser%2Fmocks%2Fbuildspace-git-activity.mock.ts&viewer=preview&uiTheme=dark",
+            "pointerPct": {
+              "x": 57.11492337924052,
+              "y": 26.08695652173913
+            },
+            "screenshot": {
+              "hash": "f60035f50fd619e40f373e88ab0fc713a77a9167227377ff9967a21649c2e67f",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/f60035f50fd619e40f373e88ab0fc713a77a9167227377ff9967a21649c2e67f",
+              "mime": "image/png",
+              "size": 4267
+            },
+            "selector": "relational-ui-view-panel.view-panel:nth-of-type(1) > div.view-content > relational-ui-data-table.dt-table > relational-ui-virtual-list > div.dt-row:nth-of-type(1)",
+            "siblingRange": {
+              "count": 2,
+              "endSelector": "relational-ui-view-panel.view-panel:nth-of-type(1) > div.view-content > relational-ui-data-table.dt-table > relational-ui-virtual-list > div.dt-row:nth-of-type(2)"
+            },
+            "tag": "div",
+            "targetPointPct": {
+              "x": 58.29797056374879,
+              "y": 4.999987284342447
+            },
+            "textExcerpt": "broccoli-mock-buildspace-git-activityRepo · clean · div#root.root-host",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "a16336c1-4bdd-4a2c-b73f-7c0f42b09c09",
+            "kind": "ui",
+            "label": "broccoli-mock-buildspace-git-activity",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=repositories&branch=mock%2Fbuildspace-git-activity&file=Broccoli%3A%3ASystems%2FSystemEngineering%2FApi%2FBrowser%2Fmocks%2Fbuildspace-git-activity.mock.ts&viewer=preview&uiTheme=dark",
+            "rowId": "root",
+            "selector": "",
+            "surface": "data-table",
+            "tableId": "Component composition bush",
+            "tag": "data-table",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "bounds": {
+              "height": 357.4125061035156,
+              "width": 753.5750122070312,
+              "x": 1,
+              "y": 460.9875183105469
+            },
+            "classes": [
+              "view-toolbar"
+            ],
+            "crop": {
+              "height": 401,
+              "width": 810,
+              "x": 0,
+              "y": 417
+            },
+            "id": "90935d0f-eebe-461a-bc88-02667a4ef5f2",
+            "kind": "html",
+            "label": "No changesCode (TypeScript): Live LSP TypeScript source synced 3-way with Compos",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=repositories&branch=mock%2Fbuildspace-git-activity&file=Broccoli%3A%3ASystems%2FSystemEngineering%2FApi%2FBrowser%2Fmocks%2Fbuildspace-git-activity.mock.ts&viewer=preview&uiTheme=dark",
+            "pointerPct": {
+              "x": 90.46913429542825,
+              "y": 19.401500825572786
+            },
+            "screenshot": {
+              "hash": "a9e2bdaf1f0364face7ddc82a6ccfdaf0f728eeccef50f7778a1e7c140c4b1d6",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/a9e2bdaf1f0364face7ddc82a6ccfdaf0f728eeccef50f7778a1e7c140c4b1d6",
+              "mime": "image/png",
+              "size": 22288
+            },
+            "selector": "relational-ui-multi-pane-splitter:nth-of-type(1) > relational-ui-view-panel.view-panel:nth-of-type(2) > relational-ui-view-toolbar.view-toolbar",
+            "siblingRange": {
+              "count": 2,
+              "endSelector": "relational-ui-multi-pane-splitter:nth-of-type(1) > relational-ui-view-panel.view-panel:nth-of-type(2) > div.view-content"
+            },
+            "tag": "relational-ui-view-toolbar",
+            "targetPointPct": {
+              "x": 97.11043704192248,
+              "y": 9.46035726858619
+            },
+            "textExcerpt": "No changesCode (TypeScript): Live LSP TypeScript source synced 3-way with Composition and Render. · 13141516171819202122232425262728293031323334353637383940414243444546474849505152\n        \n      \n      \n        \n      \n          readonly b",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8c0beddb-ae0b-48f7-a5ac-8b81964581b7.json"
+}

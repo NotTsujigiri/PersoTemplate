@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/33ccf070-0d25-4514-b543-e8ab5ba8002e.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/33ccf070-0d25-4514-b543-e8ab5ba8002e.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459800,
+        "description": "element tree does not match the render i would say.",
+        "title": "element tree does not match the render i would say."
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/33ccf070-0d25-4514-b543-e8ab5ba8002e.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/33ccf070-0d25-4514-b543-e8ab5ba8002e.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-22T06:31:42.297Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-human-user.json",
+        "updatedAt": "2026-12-22T06:31:42.356Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-human-user.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/33ccf070-0d25-4514-b543-e8ab5ba8002e.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/33ccf070-0d25-4514-b543-e8ab5ba8002e.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "none",
+        "estimatedValue": "medium",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "whenever"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/33ccf070-0d25-4514-b543-e8ab5ba8002e.json"
+}

@@ -1,0 +1,57 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7ca0e731-0692-47c9-aa0f-15bae9df8d8d.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7ca0e731-0692-47c9-aa0f-15bae9df8d8d.json#planning%3Aannotation",
+      "properties": {
+        "comment": "screenshot is incorrect when commenting the whole render area. Rendered content is missing",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 350.38751220703125,
+              "width": 753.5750122070312,
+              "x": 1,
+              "y": 109.5999984741211
+            },
+            "classes": [
+              "stage-canvas"
+            ],
+            "crop": {
+              "height": 394,
+              "width": 810,
+              "x": 0,
+              "y": 88
+            },
+            "id": "c5894c62-5615-4bc5-a9ee-a8f3672a6357",
+            "kind": "html",
+            "label": "div",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=repositories&branch=mock%2Fbuildspace-git-activity&file=Broccoli%3A%3ASystems%2FSystemEngineering%2FApi%2FBrowser%2Fmocks%2Fbuildspace-git-activity.mock.ts&viewer=preview&uiTheme=dark",
+            "pointerPct": {
+              "x": 88.09876995322145,
+              "y": 22.84263959390863
+            },
+            "screenshot": {
+              "hash": "bc7fc488b3ba5455f562fa33c068f9f0accd0047ddbe9b5a8777e362014600e2",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/bc7fc488b3ba5455f562fa33c068f9f0accd0047ddbe9b5a8777e362014600e2",
+              "mime": "image/png",
+              "size": 10294
+            },
+            "selector": "div.stage-canvas",
+            "tag": "div",
+            "targetPointPct": {
+              "x": 94.56258833929058,
+              "y": 19.521244092016566
+            },
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7ca0e731-0692-47c9-aa0f-15bae9df8d8d.json"
+}
