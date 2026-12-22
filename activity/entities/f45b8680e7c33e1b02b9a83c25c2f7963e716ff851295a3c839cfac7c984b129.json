@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/285e055c-7470-480d-b3fd-c00b6575f108.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/285e055c-7470-480d-b3fd-c00b6575f108.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459797,
+        "description": "Follow-up audit & consolidation pass on `8716f11b` (`deaeee344..667f41ecc`): the initial 5-stage pass landed at `+3,062 / -1,213` (`+1,849` net non-test production LOC) instead of the user's explicit acceptance bar of **net-negative production LOC (`git diff --stat deaeee344..HEAD -- ':!*.test.ts' ':!*.spec.ts' ':!*.test-support.ts' ':!*.fixture.ts'` strictly `< 0`)** plus deterministic check enforcement catching bespoke caches/worker side-steps.\n\n### Required deliverables (ALL mandatory before closing)\n\n1. **Deduplicate & compress the 4 new primitives (`-900+` LOC without weakening any contract or type safety):**\n   - `RelationalEngineApplication` `DerivationCache` (`231` lines) and `RelationalEngine` `LazySlice` (`213` lines) currently duplicate the exact same LRU + `inFlight` Promise-coalescing cache engine twice. Build `DerivationCache` cleanly atop `RelationalEngine`'s `LazySlice` (or shared minimal core) and strip ceremonial bloat across `LazySlice`, `DerivationCache`, `LeaseRegistry` (`260` lines), `HostExecutor` (`183` lines), and `Systems/Application/Impl/host-executor.ts` (`511` lines) so all 4 primitives + Node adapter together are crisp, readable, and under ~450 lines total.\n2. **Add deterministic static check enforcement catching bespoke LRU/worker side-steps ahead of & across cutover:**\n   - Add/extend a deterministic static TypeScript AST check rule (in `@broccoli/typescript-contributor/check-contributor` and applied in `.buildspace/*.check.ts`) that detects and forbids manual `Map` LRU eviction loops (`.keys().next().value` eviction pattern) outside `RelationalEngine` / `RelationalEngineApplication` so neither existing systems nor future agents can hand-roll bespoke LRU caches instead of using `LazySlice` / `DerivationCache`.\n   - Tighten `.buildspace/restricted-host-capabilities.check.ts` so `node:worker_threads` is NOT permitted via `node:*` wildcards in contributor packages (`Css`, `Esbuild`, `TypeScript`, `WebComponents`, `ProjectTools`, `Lit`, `SystemEngineering`, `RelationalUi`, etc.) — restrict `node:worker_threads` strictly to the explicit owning worker-host boundary (`Systems/Application` + `ChecksContract/Impl/worker-client.ts` or unify `worker-client.ts` onto `HostExecutor`).\n3. **Eliminate stacked/remaining bespoke caches, in-flight maps, and timer-lease boilerplate across contributors (`-1,500+` LOC):**\n   - **`Systems/SystemEngineering/Impl/data-model.ts`:** Remove stacked double-caching (`configValidity` manual LRU loop on top of `configDerivations` + `configFlights`).\n   - **`Systems/ProjectTools/Impl/ts-program-cache.ts`, `Systems/SystemEngineering/Impl/check-runner.ts`, `check-contributor-resolver.ts`, `check-run-store.ts`, `candidate-previews.ts`, `coverage-index-worker.ts`:** Replace manual LRU loops (`runCaches`, `sharedProgramsByConfig`, `classifiedTargets`, `#latestCache`, `#recommendations`, `#sizes`, `#bindingRecommendationsCache` + epoch maps, `CachedRepoConfigEvaluation`, etc.) and manual `inFlight` maps with `DerivationCache` / `LazySlice` / `LeaseRegistry`.\n   - **`Systems/Lsp/Impl/manager.ts` & `Systems/Application/Impl/html-attachment-capture.ts` & `Systems/RelationalUi/Api/FrontendGraph/index.ts` (and `RelationalEngineBridge`):** Replace bespoke `idleTimer` / `inactivityTimer` / `launchPromise` / `closePromise` / `activeCaptures` ref-counting and manual in-flight coalescing maps with `LeaseRegistry`, `DerivationCache`, and `HostExecutor` concurrency gates.\n4. **Hard acceptance gate:**\n   - `git diff --shortstat deaeee344..HEAD -- \":!*.test.ts\" \":!*.spec.ts\" \":!*.test-support.ts\" \":!*.fixture.ts\"` MUST show **deletions > insertions (`net non-test LOC < 0`, ideally `-300` to `-1,000+` net lines)** across `TheBroccoli` (and non-positive across `BtrTemplate` & `PersoTemplate`), with zero check exclusions/relaxations, `tsc -b` + unit/check suites passing, and `:43130` rebuilt & restarted cleanly.",
+        "title": "Drive Engine Lazy-Slice / Derivation / Lease wave to net-negative LOC (< 0 vs deaeee344) and enforce static bespoke-cache & worker_threads checks"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/285e055c-7470-480d-b3fd-c00b6575f108.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/285e055c-7470-480d-b3fd-c00b6575f108.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-22T05:21:20.231Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-22T05:21:20.302Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/285e055c-7470-480d-b3fd-c00b6575f108.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/285e055c-7470-480d-b3fd-c00b6575f108.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "high",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/285e055c-7470-480d-b3fd-c00b6575f108.json"
+}
