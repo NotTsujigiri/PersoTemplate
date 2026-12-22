@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f75cf6c6-8674-4fbd-b3db-15289722fc6b.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f75cf6c6-8674-4fbd-b3db-15289722fc6b.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459818,
+        "description": "human:user:\nwould be nice to have a reset button when your action made it so you are not anymore in the selected scenario stat so you don't have to switch to another one and back to it to restore the inital state.\n\nWould also be nice to have scenario not just be an initial state but something you can play pause step through input which rejoin our needs for blackbox testing in the browser + our help section showing animated example to explain how things work. High leverage to get there. What your take on that ?\n[Attachments: Scenario: 1 · Real Activity Board + Buildspace Git Popover (Auto-commit, Commit/, Scenario: 1 · Real Activity Board + Buildspace Git Popover (Auto-commit, Commit/Restore, Fetch/Pull/Push)]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nStrong agree — this is massive leverage, and it connects directly to deterministic simulation replay:\n\n1. **Immediate QoL (`Reset scenario` icon button):** Trivial to ship right now — a `reload` icon button (or context action if scenarios move into the bush per `#14`) that resets the component back to `t = 0` of the active scenario whenever live interaction or property edits diverged from initial state.\n2. **Unifying `UiScenario` + Browser Blackbox Testing + Animated Help via Deterministic Step Traces (`setup + steps[]`):**\n   - Right now a `UiScenario` is only a `t = 0` snapshot (`props`). Extending it with an optional **`steps: readonly ScenarioStep[]`** sequence of **canonical UI operations / user gestures** (bound through our existing `UiControlOperation` / semantic target IDs, plus optional per-step assertions & Help captions) collapses **three separate systems into one single source of truth**:\n     - **UI Editor:** `Play / Pause / Step back / Step forward / Reset (t = 0)` scrubber. You can pause at `t = 2`, interact live to explore an edge case, and reset cleanly.\n     - **Playwright Blackbox Tests:** Executes the exact same `steps[]` deterministically (awaiting operation settlement + render frame per step, zero `waitForTimeout`) and verifies assertions/screenshots.\n     - **Help Section:** Mounts the **live component replaying that exact `UiScenario` trace** (with captions and \"Pause & try it yourself\") instead of static prose or pre-recorded GIFs/videos that rot every time UI styling changes — **guaranteed never to go stale because CI runs the same scenario as a test**.\n   - **Two critical engineering constraints to get right from day one:**\n     1. **Step backward via deterministic fast-replay (`t = 0 -> k - 1`), never manual inverse DOM undo:** Writing reverse-mutation handlers for arbitrary UI actions is brittle; resetting to `t = 0` against an in-memory engine (`#10`) with a deterministic clock/ID seed and replaying `1..k-1` takes `<5ms` and is bug-free by construction.\n     2. **Address targets semantically (`operationId` + `targetId` / accessible role), never pixel coords or brittle CSS `nth-child` chains**, so layout tweaks don't break traces.\n\nHow does splitting **1) Immediate `Reset scenario`** (queue now) and **2) Unified `UiScenario` deterministic trace runner (`UI Editor` + `Playwright` + `Help`)** sound?\n\nhuman:user:\nhelp section could also be filled with blackbox browser test scenarios honestly, it will again be a high leverage way of doing things by having test being used to protect from regression and create with confidence as well as document thing. We can even imagine complementing the thing with attention tracking so user can have a granular breakdown of what change + what they know, what they are learning with new / later / acknowledge. (basicaly also leveraging the same scenarios for release notes).\n[Attachments: **Help Section:** Mounts the **live component replaying that exact `UiScenario`]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nQueued **1) the immediate `Reset scenario` action** right now so you stop having to switch scenarios back and forth, and kept `#12` open for this bigger piece because adding **`Attention` (`New` / `Later` / `Acknowledged`)** on top of blackbox test scenarios completes the loop beautifully:\n\n- **One authored artifact (`UiScenario` with deterministic `steps[]` + assertions/captions) -> four payoffs:**\n  1. **UI Editor:** `Play / Pause / Step / Reset` while designing and inspecting states.\n  2. **Playwright Blackbox Browser Suite:** Executes the exact same scenario steps in CI (zero drift between docs and product).\n  3. **Interactive Help Section:** Populated directly from those blackbox browser test scenarios — live, steppable, and pause-to-try instead of static prose or rotting videos.\n  4. **Attention-Tracked Onboarding & Release Notes (`New` / `Later` / `Acknowledged`):** Keying each Help scenario's `Attention` state to its semantic step/UI revision hash gives a new user a self-paced interactive learning track (`New` -> `Acknowledged` / `Later`), and whenever an upgrade adds a feature or changes an existing workflow's scenario, only those affected scenarios flip back to `New` — giving **granular, playable release notes for free**.\n\nWant me to queue this as a clean **2-stage sequence** right away too?\n- **Stage 1:** Deterministic `UiScenario` step-trace contract (`setup + steps[]` against the `#10` isolated `RelationalEngine` slice) + UI Editor `Play / Pause / Step` scrubber + shared Playwright blackbox step runner.\n- **Stage 2:** Interactive Help scenario player populated from browser test scenarios + `Attention` (`New` / `Later` / `Acknowledged`) tracking for learning & release-note diffs.",
+        "title": "would be nice to have a reset button when your action made it so you are not anymore in the selected scenario stat so you don't have to switch to another one an"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f75cf6c6-8674-4fbd-b3db-15289722fc6b.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f75cf6c6-8674-4fbd-b3db-15289722fc6b.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-22T23:32:49.266Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-22T23:32:49.330Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f75cf6c6-8674-4fbd-b3db-15289722fc6b.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f75cf6c6-8674-4fbd-b3db-15289722fc6b.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "low",
+        "estimatedLeverage": "medium",
+        "estimatedValue": "medium",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f75cf6c6-8674-4fbd-b3db-15289722fc6b.json"
+}

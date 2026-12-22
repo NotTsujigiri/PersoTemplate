@@ -1,0 +1,148 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/38de0e9d-9df9-4f6b-8d6a-ee0efbbd53f5.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/38de0e9d-9df9-4f6b-8d6a-ee0efbbd53f5.json#planning%3Aannotation",
+      "properties": {
+        "comment": "human:user:\nbutton styling feel out of place. Also had to start commenting out of annotation 3 because everytime i want to add a new one after having annotated something out of it (because its about another topic) and i come back to it i have to scroll to the bottom.\n\nOne solution we could have is for the annotation inspector a toggle button that alllow us to switch recency sorting to have more new comment at the top and the lower you scroll the older the comments get.\n\nAlso screenshot is incorrect. I would rather have icon button honestly and have the same one in the git column.\n[Attachments: Commit (2) … Push (1), Commit (2) … Push (1)]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nThree distinct items here — addressed #1 in the mock and diagnosed #2 & #3:\n\n1. **Popover operation buttons (`Mock #3`):** Replaced all 5 custom text pills with uniform `RelationalUiIconButtonElement`s matching the `Git` column button (`690b5d85c`, linked in `#3`). When implementing `#3` for real, we'll add dedicated `git-commit`, `git-restore`, `git-fetch`, `git-pull`, and `git-push` glyphs to `RelationalUiIconName`.\n2. **`Annotation inspector` recency sort toggle:** Agreed — an `order-descending` / `order-ascending` toggle button on the `Annotation inspector` toolbar (`Newest first` vs `Oldest first`). One important detail: when **`Newest first`** is active, **the reply composer should also move to the top (above the latest message)** so you can both read the newest reply and answer immediately with zero scrolling. Sound right?\n3. **Incorrect screenshot (`ev-f0eb73ab.png` + `#16`'s `ev-1389ef50.png`) — found both root causes:**\n   - **Open popovers disappear during DOM capture:** `RelationalUiAnchoredSurfaceElement` uses native HTML `[popover=\"manual\"]` (`#top-layer`). When `web-capture.ts` clones the DOM into SVG `<foreignObject>`, cloned `[popover]` nodes lose `:popover-open`, so browser UA CSS (`[popover]:not(:popover-open) { display: none }`) hides the open popover and captures the `Active 2` board header behind it instead.\n   - **Scaled preview `<iframe>` coordinate & double-composite mismatch:** Picking inside an `autoFit` `transform: scale(...)` preview iframe mixed scaled and unscaled rects and double-composited the board (`ev-1389ef50.png`).\n   - Ready to create/queue a deterministic fix for both capture bugs immediately.\n\nhuman:user:\nis it one enum ? I was having the reflexion earlier that if its the case we need to do something about it because its clearly something we need extensibility for and second something clearly linked with operation at the RelationalEngineApplicationUi (RelationalUi if rename is still not done) we need to graph so icon stay synced between views / surfaces.\n[Attachments: RelationalUiIconName]\n\nhuman:user:\nyep though i mentionned it (to lazy to read my slop answer) but clearly thats what i want.\n[Attachments: One important detail: when **`Newest first`** is active, **the reply composer sh]\n\nhuman:user:\nyou can queue the whole thing",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 17.466058197021486,
+              "width": 241.77060578233738,
+              "x": 286.8558861289499,
+              "y": 122.94246586428685
+            },
+            "classes": [
+              "popover-op-btn"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 326,
+              "x": 282,
+              "y": 21
+            },
+            "elementId": "element:34186",
+            "id": "41fabf2b-104d-4621-ac95-4c0980154e12",
+            "kind": "html",
+            "label": "Commit (2) … Push (1)",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=repositories&branch=mock%2Fbuildspace-git-activity&file=Broccoli%3A%3ASystems%2FSystemEngineering%2FApi%2FBrowser%2Fmocks%2Fbuildspace-git-activity.mock.ts&viewer=preview&uiTheme=dark&scenario=popover-flat-buildspace",
+            "pointerPct": {
+              "x": 16.51073994080713,
+              "y": 38.43749894036187
+            },
+            "screenshot": {
+              "hash": "b7c541f240455c2398d12a1fa627461b9b6f732cf1989f8f7cf3a09373299908",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/b7c541f240455c2398d12a1fa627461b9b6f732cf1989f8f7cf3a09373299908",
+              "mime": "image/png",
+              "size": 4353
+            },
+            "selector": "button.popover-op-btn:nth-of-type(1)",
+            "siblingRange": {
+              "count": 5,
+              "endSelector": "button.popover-op-btn:nth-of-type(5)"
+            },
+            "tag": "button",
+            "targetPointPct": {
+              "x": 9.48875207532993,
+              "y": 8.333333333333332
+            },
+            "textExcerpt": "Commit (2) · Restore · Fetch · Pull (3) · Push (1)",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "elementId": "element:34186",
+            "excerpt": "Commit (2) · Restore · Fetch · Pull (3) · Push (1)",
+            "id": "7194e69a-b91e-481e-a396-ecd6e25ebfe6",
+            "kind": "ui",
+            "label": "Commit (2) … Push (1)",
+            "pageUrl": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/mocks/buildspace-git-activity.mock.ts",
+            "scenarioId": "popover-flat-buildspace",
+            "selector": "button.popover-op-btn:nth-of-type(1)",
+            "surface": "ui-editor",
+            "tag": "ui-editor",
+            "targetUri": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/mocks/buildspace-git-activity.mock.ts",
+            "theme": "dark",
+            "viewer": "preview",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "bounds": {
+              "height": 16.79998779296875,
+              "width": 122.1875,
+              "x": 626.4249877929688,
+              "y": 448.6750183105469
+            },
+            "classes": [
+              "draft-message-body"
+            ],
+            "id": "a6885aa3-1bbe-45db-a3c8-28fe7e0ddfad",
+            "kind": "html",
+            "label": "RelationalUiIconName",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=repositories&branch=mock%2Fbuildspace-git-activity&file=Broccoli%3A%3ASystems%2FSystemEngineering%2FApi%2FBrowser%2Fmocks%2Fbuildspace-git-activity.mock.ts&viewer=preview&uiTheme=dark&scenario=popover-mixed-branches",
+            "quote": "RelationalUiIconName",
+            "ranges": [
+              {
+                "coordinateSpace": "rendered-text",
+                "end": 419,
+                "start": 399,
+                "text": "RelationalUiIconName"
+              }
+            ],
+            "selector": "article.draft-message:nth-of-type(2) > p.draft-message-body",
+            "tag": "p",
+            "viewport": {
+              "height": 818,
+              "width": 1126
+            }
+          },
+          {
+            "bounds": {
+              "height": 71.17501831054688,
+              "width": 456.862548828125,
+              "x": 623.0875244140625,
+              "y": 503.8500061035156
+            },
+            "classes": [
+              "draft-message-body"
+            ],
+            "id": "a458b353-101d-41df-b370-8a6fb5a108e8",
+            "kind": "html",
+            "label": "One important detail: when **`Newest first`** is active, **the reply composer sh",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=repositories&branch=mock%2Fbuildspace-git-activity&file=Broccoli%3A%3ASystems%2FSystemEngineering%2FApi%2FBrowser%2Fmocks%2Fbuildspace-git-activity.mock.ts&viewer=preview&uiTheme=dark&scenario=popover-mixed-branches",
+            "quote": "One important detail: when **`Newest first`** is active, **the reply composer should also move to the top (above the latest message)** so you can both read the newest reply and answer immediately with zero scrolling. Sound right?",
+            "ranges": [
+              {
+                "coordinateSpace": "rendered-text",
+                "end": 841,
+                "start": 612,
+                "text": "One important detail: when **`Newest first`** is active, **the reply composer should also move to the top (above the latest message)** so you can both read the newest reply and answer immediately with zero scrolling. Sound right?"
+              }
+            ],
+            "selector": "article.draft-message:nth-of-type(2) > p.draft-message-body",
+            "tag": "p",
+            "viewport": {
+              "height": 818,
+              "width": 1126
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/38de0e9d-9df9-4f6b-8d6a-ee0efbbd53f5.json"
+}
