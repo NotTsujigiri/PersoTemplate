@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ed8c87f2-89d1-4051-a098-62ca2004a697.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ed8c87f2-89d1-4051-a098-62ca2004a697.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459790,
+        "description": "Final cleanup and verification gate ensuring zero residue remains from the Child 1 emergency hotfix and all mechanical acceptance criteria hold:\n\n1. **Zero hotfix residue:** Audit every line touched in Child 1 (`html-attachment-capture.ts`, `buildspace-catalog.ts`, `hub.ts`, `repository-composition.ts`, `WebComponents/index.ts`, `data-model.ts`, `ui-editor-workspace.ts`) and ensure any ad-hoc hotfix timers, one-off queues, or temporary maps have been completely replaced by the canonical `Lease`, `Fingerprinted Derivation`, `Lazy Slice`, and `Host Executor` mechanisms (zero duplicate representations or fallback paths).\n2. **Net-negative LOC verification:** Measure `git diff --stat` from the pre-hotfix baseline (`deaeee344`) across `Broccoli`, `BtrTemplate`, and `PersoTemplate`, verifying that production code lines removed exceed production code lines added (`net LOC < 0`).\n3. **Full deterministic verification & live deploy:** Run `npm run test:all` across the buildspace plus a deterministic multi-branch preview/capture stress test verifying bounded memory and complete lease release after tab close, push `master`, and update/restart deployed `:43130`.",
+        "title": "5/5 · Remove all temporary Child 1 hotfix residue, verify net-negative LOC from baseline, and pass full verification"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ed8c87f2-89d1-4051-a098-62ca2004a697.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ed8c87f2-89d1-4051-a098-62ca2004a697.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-22T04:13:30.167Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-22T04:13:30.264Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ed8c87f2-89d1-4051-a098-62ca2004a697.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ed8c87f2-89d1-4051-a098-62ca2004a697.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "low",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "blocked",
+        "purpose": "development",
+        "stage": "verification",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ed8c87f2-89d1-4051-a098-62ca2004a697.json"
+}

@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8716f11b-961f-41cb-b8a8-e8e6967e0ee9.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8716f11b-961f-41cb-b8a8-e8e6967e0ee9.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459790,
+        "description": "End-to-end remediation and architectural leverage wave following the 23.1 GB `runtime.js` memory incident:\n\n1. **Immediate Hotfix (Child 1 — merge to `master` & restart `:43130` immediately so interactive UI mock work can resume safely):**\n   - Serialize server-side headless screenshot captures (`concurrency = 1`), auto-unmount temporary (`activate: false`) worktrees on tab close / screenshot completion, unlock `viewer=preview|visual` from the single target file without eager 55-package scans on inactive branches, drop raw `.d.ts` string retention in `WebComponents/index.ts`, and bound worker pools.\n2. **Compiler & Check Gates Ahead of Time (Child 2):**\n   - Isolate Node.js completely out of `RelationalEngine` and `RelationalEngineApplication` (relocate `./node` file-backed stores to the outer Node host layer and remove `\"types\": [\"node\"]` from `RelationalEngineApplication/tsconfig.json`), and forbid direct `node:worker_threads` imports in domain/contributor packages via `restrictedHostCapabilities`.\n3. **Unified Mental Model in Engine Contracts (Child 3):**\n   - Implement the 4 runtime-agnostic building blocks across `RelationalEngine` (Depth 0) and `RelationalEngineApplication` (Depth 1), with a single bounded Node worker adapter injected at `Systems/Application`:\n     1. **Lazy Slice** (`RelationalEngine`): listing identities never materializes heavy facets; `resolve` runs only for queried slices.\n     2. **Fingerprinted Derivation** (`RelationalEngineApplication`): content-addressed memoization + in-flight coalescing shared across branches/callers with matching input fingerprints.\n     3. **Lease** (`RelationalEngineApplication`): reference-counted resource/scope retention with deterministic release/grace expiry on viewer/operation end.\n     4. **Host Executor** (outer host boundary): abstract worker executor contract with zero Node.js leakage into engine/contributors.\n4. **Contributor Consolidation with Net-Negative LOC (Child 4):**\n   - Migrate `data-model`, `ui-editor-workspace`, `WebComponents`, `check-runner`, worktree viewer mounts, and `Repositories` catalog/preview loading onto the 4 shared primitives, deleting bespoke `inFlight*` maps, path-keyed LRU caches, and duplicate worker pools so total `+-` LOC across the wave is strongly net-negative.\n5. **Zero-Hotfix-Residue Cleanup & Verification Gate (Child 5):**\n   - Remove every temporary hotfix band-aid introduced in Child 1 in favor of the shared engine primitives, verify net-negative LOC across all affected repos, run `npm run test:all` + deterministic memory/lease regression checks, and update deployed `:43130`.",
+        "title": "RAMageddon hotfix, Engine Lazy-Slice / Derivation / Lease consolidation (net-negative LOC), and zero-hotfix-residue cleanup"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8716f11b-961f-41cb-b8a8-e8e6967e0ee9.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8716f11b-961f-41cb-b8a8-e8e6967e0ee9.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-22T04:13:30.153Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-22T04:13:30.263Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8716f11b-961f-41cb-b8a8-e8e6967e0ee9.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8716f11b-961f-41cb-b8a8-e8e6967e0ee9.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "high",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "now"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8716f11b-961f-41cb-b8a8-e8e6967e0ee9.json"
+}

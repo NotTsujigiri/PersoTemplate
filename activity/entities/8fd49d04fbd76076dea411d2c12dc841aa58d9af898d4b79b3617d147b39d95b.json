@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f2ba5b13-960d-4b41-861d-03f4468d9656.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f2ba5b13-960d-4b41-861d-03f4468d9656.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459790,
+        "description": "Fast, low-risk stabilization to land on `master` and deploy/restart on `:43130` immediately so interactive UI mock/annotation review can resume without memory blowups (temporary hotfix code will be retired in Child 5 once Children 2–4 land):\n\n1. **Serialize server-side annotation screenshots (`concurrency = 1`)** in `Systems/Application/Impl/html-attachment-capture.ts` so parallel MCP `annotation_drafts` calls never open multiple concurrent headless Chromium tabs against `:43130`.\n2. **Temporary worktree unmount on tab close / screenshot end:** Add a lightweight server-side TTL/lease on `activate: false` temporary worktree mounts (`buildspace-catalog.ts` / `buildspace-git.ts` / `hub.ts`) so headless captures release immediately on completion and closed browser tabs auto-unload after ~30s grace, evicting per-scope caches (`CheckRunner` `#resolved`, etc.) on unload.\n3. **Fast single-file preview unlock & skip eager 55-package scans on inactive `?branch=...` mounts:** In `hub.ts` / `repository-composition.ts`, classify the deep-linked `?file=...&viewer=preview|visual` target immediately via `uiSourceEntries(repo, [path])` and skip eager whole-monorepo `Models` / `UI` / `Checks` scans when viewing an inactive branch unless explicitly requested.\n4. **Drop raw `.d.ts` text retention & cap eternal worker pools:** Remove `contents` raw file-text retention from `discoveryCache` in `Systems/SystemEngineering/Impl/WebComponents/index.ts` (or bound by hash/stat instead of raw `.d.ts` strings) and cap `MAX_IDLE_MODEL_WORKERS` / `MAX_IDLE_INVENTORY_WORKERS` to `1` with a 5-minute idle recycle timer.\n5. **Verification & Immediate Deploy:** Add focused deterministic tests for serialized capture + temporary worktree auto-unload, merge to `master`, update deployed runtime, and restart `:43130`.",
+        "title": "1/5 · RAMageddon hotfix: serialize screenshots, auto-unmount inactive worktree leases, fast single-file preview & drop .d.ts retention"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f2ba5b13-960d-4b41-861d-03f4468d9656.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f2ba5b13-960d-4b41-861d-03f4468d9656.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-22T04:13:30.154Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-22T04:13:30.263Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f2ba5b13-960d-4b41-861d-03f4468d9656.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f2ba5b13-960d-4b41-861d-03f4468d9656.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "low",
+        "estimatedLeverage": "medium",
+        "estimatedValue": "high",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "now"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f2ba5b13-960d-4b41-861d-03f4468d9656.json"
+}

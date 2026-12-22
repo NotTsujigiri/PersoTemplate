@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/dd606be2-760c-422a-8257-190d09314a14.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/dd606be2-760c-422a-8257-190d09314a14.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459790,
+        "description": "Implement the unified 4-part runtime-agnostic mental model cleanly across Depth 0 (`RelationalEngine`), Depth 1 (`RelationalEngineApplication`), and the outer Node host (`Systems/Application`), using clear, minimal APIs whose nouns match the mental model 1-for-1:\n\n1. **Lazy Slice (`RelationalEngine`):**\n   - Support selective on-demand slice resolution and dependency-keyed invalidation/eviction so listing lightweight entity identities never forces eager whole-world facet materialization.\n2. **Fingerprinted Derivation (`RelationalEngineApplication`):**\n   - Pure TypeScript content-addressed derivation cache + automatic in-flight promise coalescing + bounded capacity/eviction (`(derivationId, inputFingerprint) -> value`), enabling transparent sharing across branches, scopes, and callers whenever input fingerprints match.\n3. **Lease (`RelationalEngineApplication`):**\n   - Reference-counted resource/scope lease registry with configurable grace TTL, explicit release, and automatic cleanup callbacks when the last holder disconnects or expires (usable identically in server and browser engines).\n4. **Host Executor (`RelationalEngineApplication` contract + `Systems/Application` Node `worker_threads` adapter):**\n   - Minimal typed `HostExecutor` interface in `RelationalEngineApplication` (zero Node.js imports) paired with one shared, bounded, idle-recycling `node:worker_threads` pool implementation in `Systems/Application` (and concurrency-gate support for heavy host tasks).",
+        "title": "3/5 · Implement unified Lazy Slice, Fingerprinted Derivation, Lease & Host Executor primitives across RelationalEngine & RelationalEngineApplication"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/dd606be2-760c-422a-8257-190d09314a14.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/dd606be2-760c-422a-8257-190d09314a14.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-22T04:13:30.161Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-22T04:13:30.264Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/dd606be2-760c-422a-8257-190d09314a14.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/dd606be2-760c-422a-8257-190d09314a14.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "blocked",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/dd606be2-760c-422a-8257-190d09314a14.json"
+}

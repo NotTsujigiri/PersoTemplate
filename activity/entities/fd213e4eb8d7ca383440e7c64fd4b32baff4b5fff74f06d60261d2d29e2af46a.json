@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e0baaa8d-5439-4361-9356-5366e7b78c5d.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e0baaa8d-5439-4361-9356-5366e7b78c5d.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459790,
+        "description": "Establish deterministic compiler and static check guardrails ahead of the engine consolidation so neither this wave nor future agents can leak Node.js into runtime-agnostic layers or spawn bespoke worker pools in contributors:\n\n1. **Isolate Node.js completely out of `RelationalEngine` and `RelationalEngineApplication`:**\n   - Relocate file-backed Node stores currently exported from `Systems/RelationalEngineApplication/Api/node.ts` (`AttentionStore`, `AnnotationDraftStore`, `OperationPolicyEngine`, `OperationExecutionLog` file persistence) to an owning Node host / persistence boundary (`Systems/Application` or isolated host persistence adapter), delete `RelationalEngineApplication/Api/node.ts` and the `\"./node\"` export, and remove `\"types\": [\"node\"]` from `Systems/RelationalEngineApplication/tsconfig.json` (and `RelationalEngine/tsconfig.json` if present) so `tsc` rejects any `node:*` usage at compile time.\n2. **Enforce single worker-execution boundary via `restrictedHostCapabilities`:**\n   - Configure/extend `restrictedHostCapabilities` check rules so `RelationalEngine`, `RelationalEngineApplication`, and contributor packages (such as `SystemEngineering`) cannot directly import `node:worker_threads` — mechanically requiring background worker execution to flow through the injected `HostExecutor` contract owned at the outer application host.\n3. **Update all affected callers across `Broccoli`, `BtrTemplate`, and `PersoTemplate`** cleanly with zero backward-compatibility shims or aliases.",
+        "title": "2/5 · Ahead-of-time compiler & check gates: isolate Node.js out of RelationalEngineApplication and forbid bespoke worker_threads in contributors"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e0baaa8d-5439-4361-9356-5366e7b78c5d.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e0baaa8d-5439-4361-9356-5366e7b78c5d.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-22T04:13:30.156Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-22T04:13:30.264Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e0baaa8d-5439-4361-9356-5366e7b78c5d.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e0baaa8d-5439-4361-9356-5366e7b78c5d.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "blocked",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e0baaa8d-5439-4361-9356-5366e7b78c5d.json"
+}

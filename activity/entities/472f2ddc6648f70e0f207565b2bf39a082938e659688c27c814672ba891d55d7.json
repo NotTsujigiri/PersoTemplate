@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/64a24a4a-4e7c-4aa0-a399-a4ae606564a6.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/64a24a4a-4e7c-4aa0-a399-a4ae606564a6.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459790,
+        "description": "Cut over existing bespoke per-feature caches, `inFlight*` maps, private worker pools, and ad-hoc scope retention onto the unified `Lazy Slice`, `Fingerprinted Derivation`, `Lease`, and `Host Executor` primitives — driving a strongly **net-negative LOC diff** with zero visual/UX regressions:\n\n1. **`data-model.ts` & `data-model-worker.ts`:** Delete bespoke `ModelWorkerClient` pool, `inFlightConfigs`, `inFlightPlans`, `configCache`, and `repoPlanCache`; express package model extraction as content-fingerprinted derivations (repo-relative outputs so unchanged packages across `master` and branch worktrees share cached derivations at ~100% hit rate!) executed on the shared `HostExecutor`.\n2. **`ui-editor-workspace.ts`, `ui-editor-worker.ts` & `WebComponents/index.ts`:** Delete bespoke `InventoryWorkerClient` pool, `inFlightInventories`, `inventoryCache`, and `discoveryCache`; express per-package UI component discovery as content-fingerprinted derivations on the shared `HostExecutor`.\n3. **`check-runner.ts` & worktree scope lifecycle (`buildspace-catalog.ts`, `runtime.ts`, `hub.ts`):** Route temporary worktree mounts and per-scope check/recommendation caches through engine `Lease`s and `Fingerprinted Derivation`s so unleased scopes deterministically release all retained memory.\n4. **`Repositories` lazy slice loading (`hub.ts`, `repository-catalog.ts`, `repository-composition.ts`):** Ensure single-file code/preview navigation materializes only the requested slice while full catalog projections load lazily on demand and share across identical package fingerprints.",
+        "title": "4/5 · Consolidate data-model, ui-editor-workspace, WebComponents, check-runner & Repositories onto shared primitives (net-negative LOC)"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/64a24a4a-4e7c-4aa0-a399-a4ae606564a6.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/64a24a4a-4e7c-4aa0-a399-a4ae606564a6.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-22T04:13:30.165Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-22T04:13:30.264Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/64a24a4a-4e7c-4aa0-a399-a4ae606564a6.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/64a24a4a-4e7c-4aa0-a399-a4ae606564a6.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "high",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "blocked",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/64a24a4a-4e7c-4aa0-a399-a4ae606564a6.json"
+}

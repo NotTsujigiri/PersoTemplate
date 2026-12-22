@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ec798eb7-c3e6-4169-87ca-d00301926828.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ec798eb7-c3e6-4169-87ca-d00301926828.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459790,
+        "description": "Follow-up UI & engine exploration (kept separate from the zero-visual-impact server/engine consolidation so its browser-side observability UX can be mocked and reviewed interactively first):\n\nExplore sharing one browser-side `RelationalEngine` / `RelationalEngineApplication` instance across open browser tabs (e.g. via `SharedWorker` / `MessagePort` in `RelationalEngineBridge`, aligning with `S6`) using the same `Lazy Slice`, `Fingerprinted Derivation`, and `Lease` model — with explicit, user-observable browser-side diagnostics showing active tab leases, shared materialized slices, and connection state.",
+        "title": "Mock explicit browser-side observability for cross-tab RelationalEngine sharing (SharedWorker / S6)"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ec798eb7-c3e6-4169-87ca-d00301926828.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ec798eb7-c3e6-4169-87ca-d00301926828.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-22T04:13:30.173Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-22T04:13:30.264Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ec798eb7-c3e6-4169-87ca-d00301926828.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ec798eb7-c3e6-4169-87ca-d00301926828.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "high",
+        "estimatedValue": "medium",
+        "placement": "backlog",
+        "purpose": "design",
+        "stage": "mocking",
+        "urgency": "whenever"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ec798eb7-c3e6-4169-87ca-d00301926828.json"
+}
