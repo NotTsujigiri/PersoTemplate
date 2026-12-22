@@ -7,7 +7,7 @@
         "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
         "createdRevision": 1796880459816,
         "description": "human:user:\ni would not consider that selection sync between render / element and code is working adequalty right now.\n[Attachments: Inspect elements on click, Inspect elements on click]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nChecked `ui-editor.ts:1350-1367` & `TextEditorElement` and found the **two exact bugs** causing 3-way selection sync to fail in practice:\n\n1. **Unfocused `<textarea>` hides native browser selection highlight:** When you click an element in `Render` (`<iframe>`) or a row in `Composition` (`DataTableElement`), keyboard focus stays in `Render` or `Composition` — and browsers do **not** paint native `textarea::selection` when the `<textarea>` isn't `document.activeElement`! `TextEditorElement.selectRange` scrolls the buffer, **but draws zero visible highlight** when unfocused. Fix: paint an explicit unfocused selection highlight range in `TextEditorElement`'s backdrop layer so selected code ranges are unmistakably highlighted even while focus is in `Render` or `Composition`.\n2. **`runtime:*` nodes explicitly skip `revealSpanInCodeEditor` (`if (origin !== 'code' && !isRuntime)`):** All dynamically constructed / child-component DOM nodes (`broccoli-activity-board`, `relational-ui-data-table`, etc.) were assigned `runtime:*` IDs and skipped completely instead of resolving to their creation call site / tag in the current file (or their defining component file per `#14`), and clicking in `Code` outside a static `html` literal never reverse-mapped to the corresponding node.\n\nReady to create/queue as a proper fix with deterministic browser assertions verifying visible unfocused code highlight in both directions.\n\nhuman:user:\nqueue",
-        "title": "i would not consider that selection sync between render / element and code is working adequalty right now."
+        "title": "UI Editor & TextEditorElement: fix 3-way Render <-> Composition <-> Code selection sync (unfocused selection highlight & runtime element mapping)"
       },
       "typeId": "planning:identity"
     },
@@ -17,7 +17,7 @@
       "properties": {
         "createdAt": "2026-12-22T23:32:20.289Z",
         "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
-        "updatedAt": "2026-12-22T23:32:20.362Z",
+        "updatedAt": "2026-12-22T23:34:22.407Z",
         "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
       },
       "typeId": "provenance"
@@ -26,9 +26,9 @@
       "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8e976da0-fce8-4801-954b-63275f8a5243.json",
       "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8e976da0-fce8-4801-954b-63275f8a5243.json#planning%3Atask",
       "properties": {
-        "estimatedComplexity": "low",
-        "estimatedLeverage": "medium",
-        "estimatedValue": "medium",
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
         "placement": "queued",
         "purpose": "development",
         "stage": "implementation",

@@ -7,7 +7,7 @@
         "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
         "createdRevision": 1796880459816,
         "description": "human:user:\ni think for attachement no panel around at all and the top level basically taking the full width would make more sense.\n[Attachments: Pin 57 Task activity type 2 ↗]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nAgreed — removing the surrounding box/panel chrome on `.draft-message-attachments` in `draft-workspace-styles.ts` and letting top-level attachment rows span the full message width removes nested-box clutter. Ready to create/queue.\n\nhuman:user:\nqueue",
-        "title": "i think for attachement no panel around at all and the top level basically taking the full width would make more sense."
+        "title": "Annotation inspector: remove surrounding panel chrome on message attachments and span top-level attachments full width"
       },
       "typeId": "planning:identity"
     },
@@ -17,7 +17,7 @@
       "properties": {
         "createdAt": "2026-12-22T23:32:20.273Z",
         "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
-        "updatedAt": "2026-12-22T23:32:20.362Z",
+        "updatedAt": "2026-12-22T23:34:22.407Z",
         "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
       },
       "typeId": "provenance"
@@ -26,8 +26,8 @@
       "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c22a5042-88a1-4bb3-9774-8651fc32a78c.json",
       "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c22a5042-88a1-4bb3-9774-8651fc32a78c.json#planning%3Atask",
       "properties": {
-        "estimatedComplexity": "low",
-        "estimatedLeverage": "medium",
+        "estimatedComplexity": "negligible",
+        "estimatedLeverage": "low",
         "estimatedValue": "medium",
         "placement": "queued",
         "purpose": "development",

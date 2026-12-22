@@ -7,7 +7,7 @@
         "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
         "createdRevision": 1796880459819,
         "description": "human:user:\nsome styling disperency between actual activity board and in ui editor acitvity board. There dropdown text is not centered. Are we indead using the same component or did you mock activity board ?\n\nIf we are using the actual component it shows that we have a css encapsulation issue isn't it ?\n\nAlso when selecting task (not the element but in interactive mode like we do in the real activity board) the entity editor does not appear. Is it caused by an incomplete scenario ? It shouldn't be possible do have incomplete scenario by design when composing it.\n[Attachments: Task activity type, Task activity type]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nSpot-on diagnosis on **both** counts:\n\n1. **CSS encapsulation defect (confirmed):** Yes, Mock `#3` mounts the **actual** `ActivityBoardElement` (`SystemEngineering/Api/Browser/activity-board.ts`). The uncentered `<select>` text happens because `ActivityBoardElement` renders into Light DOM without calling `installLightDomStyles` for its own CSS — in the main app it relies on ambient `<select>` rules from global stylesheets (`index.html` / `planning.css`) that aren't present when `<broccoli-activity-board>` is mounted standalone in UI Editor's isolated preview iframe. Every component should encapsulate 100% of the styles it depends on (and replacing those raw native `<select>` elements on cards with `RelationalUi`'s `DropdownElement` would eliminate browser-native `<select>` alignment quirks entirely).\n2. **Why clicking a task didn't open `EntityEditor` — and how to prevent \"incomplete scenarios by design\":**\n   - `ActivityBoardElement` is only the board pane; the `[ActivityBoard | Details (EntityEditor)]` split lives one level up in `planning.ts`, and `ActivityBoardElement.create({ select, mutate, load })` currently takes imperative callback closures (so the mock passed `select: () => {}`).\n   - Your principle — *\"it shouldn't be possible to have an incomplete scenario by design when composing it\"* — points directly at the architectural cure: **components should read and mutate a real in-memory `RelationalEngine` graph instance rather than ad-hoc callback props**. When a `UiScenario` seeds a schema-validated `RelationalEngine` graph (entities + relations satisfying all invariants) and mounts the composed workspace against that engine, clicking a card updates the selection state in the engine and `EntityEditor` reacts automatically — zero dead `() => {}` callback stubs, and compiler/invariant checks reject incomplete scenario data up front.\n\nWe can queue **1) `ActivityBoardElement` CSS encapsulation (+ `DropdownElement` migration if you want)** right away, and design **2) `RelationalEngine`-backed `UiScenario` composition** alongside `#12` and `#14`.\n\nhuman:user:\ncan we queue both, reading the second aspect i feel like you have the right direction and me being involved in the design won't bring much more value unless you think otherwise ?",
-        "title": "some styling disperency between actual activity board and in ui editor acitvity board. There dropdown text is not centered. Are we indead using the same compone"
+        "title": "UI Scenarios: back UiScenario composition with a self-contained in-memory RelationalEngine slice so multi-pane flows cannot mount incomplete"
       },
       "typeId": "planning:identity"
     },
@@ -17,7 +17,7 @@
       "properties": {
         "createdAt": "2026-12-22T23:33:01.144Z",
         "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
-        "updatedAt": "2026-12-22T23:33:01.199Z",
+        "updatedAt": "2026-12-22T23:34:22.409Z",
         "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
       },
       "typeId": "provenance"
@@ -32,7 +32,7 @@
         "placement": "queued",
         "purpose": "development",
         "stage": "implementation",
-        "urgency": "asap"
+        "urgency": "the-sooner-the-better"
       },
       "typeId": "planning:task"
     }

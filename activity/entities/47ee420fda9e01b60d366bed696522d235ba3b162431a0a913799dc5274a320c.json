@@ -7,7 +7,7 @@
         "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
         "createdRevision": 1796880459816,
         "description": "human:user:\nwhen in the mode where we can select element ctrl + mouse wheel should work even if we hover element since we don't care about blocking inputs to the mock.\n\nAlso tooltip is annoying because it doesn't give clear and short name for the two mode with their explanation so i can't reference either of them easily.\n\nTooltip should be a two item list with the mode name in bold and its explanation + in paranthesis which one is active next to the mode name active before its explanation.\n[Attachments: relational-ui-zoom-control, Reset, Inspect elements on click, Inspect elements on click]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nBoth parts make complete sense:\n1. **`Ctrl + mouse wheel` zoom over stage elements:** Currently the sandboxed `<iframe class=\"component-preview\">` consumes wheel events inside its document instead of forwarding `ctrlKey` wheel deltas to the host `installPointerZoom` controller. In element-selection mode (and for `Ctrl + wheel` across the stage), we can forward `{ deltaY, clientX, clientY }` over the frame bridge so pointer-centered zoom always works while hovering any element.\n2. **Short mode names & 2-item rich tooltip:** Proposal for the two mode names + exact tooltip structure (`setThemedTooltip` rich content):\n   - **Inspect** (active) — Click elements to select them across Render, Composition, Properties, and Code; right-click opens authoring operations.\n   - **Interact** — Deliver clicks, keyboard input, and context menus directly to the live component.\n   *(When toggled off, `(active)` moves to **Interact**.)*\n\nDo **Inspect** and **Interact** work for you as the two canonical mode names? If yes, this one is ready to queue.\n\nhuman:user:\nyep you can queue.",
-        "title": "when in the mode where we can select element ctrl + mouse wheel should work even if we hover element since we don't care about blocking inputs to the mock."
+        "title": "UI Editor: pass Ctrl + mouse wheel zoom through stage elements in Inspect mode and format two-item Inspect/Interact tooltip"
       },
       "typeId": "planning:identity"
     },
@@ -17,7 +17,7 @@
       "properties": {
         "createdAt": "2026-12-22T23:32:20.249Z",
         "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
-        "updatedAt": "2026-12-22T23:32:20.361Z",
+        "updatedAt": "2026-12-22T23:34:22.406Z",
         "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
       },
       "typeId": "provenance"

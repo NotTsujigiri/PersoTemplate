@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/614ab675-938e-4570-b4fb-a141c6d78483.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/614ab675-938e-4570-b4fb-a141c6d78483.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459821,
+        "description": "Surfaced while clicking `↗` on `Pin 39` / `Pin 40` in Draft `#3` (`msg-44559160`, evidence `ev-7cbf6b76-3a9e-4fd1-b8ad-4ee31ed23254`):\n\n1. `defaultSamePage(pageUrl, currentHref)` in `Systems/RelationalUi/Api/Annotation/draft-controller.ts:207` only compares 7 query keys (`template`, `community`, `space`, `channel`, `area`, `page`, `topic`) and ignores `branch`, `file`, `viewer`, `scenario`, `mock`, `entity` (and other in-area sub-route query params). Clicking `↗` on Scenario 1 while already inside `area=repositories` on Scenario 2 returns `samePage === true` and skips `navigateUrl(attachment.pageUrl)`.\n2. `revealAttachmentInDocument` in `Systems/RelationalUi/Api/Annotation/context-protocol.ts:335-372` returns `false` whenever a `kind: 'html'` attachment is a page-level link (no `selector` and no `quote`), causing `draft-controller.ts` to emit a false warning (`Could not locate target ... on this page.`) even when navigation succeeded or the user is already at `pageUrl`.\n\nFix both deterministically and cover with unit + browser navigation tests.",
+        "title": "Fix Annotation attachment go-to (↗) navigation across scenario/file/branch query params and page-level HTML links"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/614ab675-938e-4570-b4fb-a141c6d78483.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/614ab675-938e-4570-b4fb-a141c6d78483.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-22T23:34:22.350Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-22T23:34:22.410Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/614ab675-938e-4570-b4fb-a141c6d78483.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/614ab675-938e-4570-b4fb-a141c6d78483.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "low",
+        "estimatedLeverage": "medium",
+        "estimatedValue": "high",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "now"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/614ab675-938e-4570-b4fb-a141c6d78483.json"
+}
