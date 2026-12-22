@@ -1,0 +1,84 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b535a106-30f0-459d-9305-c9cf07a6bf65.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b535a106-30f0-459d-9305-c9cf07a6bf65.json#planning%3Aannotation",
+      "properties": {
+        "comment": "human:user:\nsome styling disperency between actual activity board and in ui editor acitvity board. There dropdown text is not centered. Are we indead using the same component or did you mock activity board ?\n\nIf we are using the actual component it shows that we have a css encapsulation issue isn't it ?\n\nAlso when selecting task (not the element but in interactive mode like we do in the real activity board) the entity editor does not appear. Is it caused by an incomplete scenario ? It shouldn't be possible do have incomplete scenario by design when composing it.\n[Attachments: Task activity type, Task activity type]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nSpot-on diagnosis on **both** counts:\n\n1. **CSS encapsulation defect (confirmed):** Yes, Mock `#3` mounts the **actual** `ActivityBoardElement` (`SystemEngineering/Api/Browser/activity-board.ts`). The uncentered `<select>` text happens because `ActivityBoardElement` renders into Light DOM without calling `installLightDomStyles` for its own CSS — in the main app it relies on ambient `<select>` rules from global stylesheets (`index.html` / `planning.css`) that aren't present when `<broccoli-activity-board>` is mounted standalone in UI Editor's isolated preview iframe. Every component should encapsulate 100% of the styles it depends on (and replacing those raw native `<select>` elements on cards with `RelationalUi`'s `DropdownElement` would eliminate browser-native `<select>` alignment quirks entirely).\n2. **Why clicking a task didn't open `EntityEditor` — and how to prevent \"incomplete scenarios by design\":**\n   - `ActivityBoardElement` is only the board pane; the `[ActivityBoard | Details (EntityEditor)]` split lives one level up in `planning.ts`, and `ActivityBoardElement.create({ select, mutate, load })` currently takes imperative callback closures (so the mock passed `select: () => {}`).\n   - Your principle — *\"it shouldn't be possible to have an incomplete scenario by design when composing it\"* — points directly at the architectural cure: **components should read and mutate a real in-memory `RelationalEngine` graph instance rather than ad-hoc callback props**. When a `UiScenario` seeds a schema-validated `RelationalEngine` graph (entities + relations satisfying all invariants) and mounts the composed workspace against that engine, clicking a card updates the selection state in the engine and `EntityEditor` reacts automatically — zero dead `() => {}` callback stubs, and compiler/invariant checks reject incomplete scenario data up front.\n\nWe can queue **1) `ActivityBoardElement` CSS encapsulation (+ `DropdownElement` migration if you want)** right away, and design **2) `RelationalEngine`-backed `UiScenario` composition** alongside `#12` and `#14`.\n\nhuman:user:\ncan we queue both, reading the second aspect i feel like you have the right direction and me being involved in the design won't bring much more value unless you think otherwise ?",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "ariaLabel": "Task activity type",
+            "bounds": {
+              "height": 19.705296427408854,
+              "width": 81.32913987944136,
+              "x": 393.52202715811785,
+              "y": 196.8037368435304
+            },
+            "classes": [
+              "task-stage"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 180,
+              "x": 385,
+              "y": 105
+            },
+            "elementId": "element:34186",
+            "id": "e1ae45d8-50a8-4c2c-8809-9868e83fc6b3",
+            "kind": "html",
+            "label": "Task activity type",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=repositories&branch=mock%2Fbuildspace-git-activity&file=Broccoli%3A%3ASystems%2FSystemEngineering%2FApi%2FBrowser%2Fmocks%2Fbuildspace-git-activity.mock.ts&viewer=preview&uiTheme=dark",
+            "pointerPct": {
+              "x": 64.47916666666667,
+              "y": 42.10069444444444
+            },
+            "screenshot": {
+              "hash": "20daf5065ee3709ffa1b88c05aa8d6f981f681670ec1d31bcef81f9856ad3f34",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/20daf5065ee3709ffa1b88c05aa8d6f981f681670ec1d31bcef81f9856ad3f34",
+              "mime": "image/png",
+              "size": 5987
+            },
+            "selector": "article.activity-card.selected > div.activity-card-metadata:nth-of-type(2) > select.task-stage:nth-of-type(1)",
+            "tag": "select",
+            "targetPointPct": {
+              "x": 79.03356748627759,
+              "y": 26.363650235262785
+            },
+            "textExcerpt": "Need-analysisMockingPlanningDesignImplementationVerificationReview",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "elementId": "element:34186",
+            "excerpt": "Need-analysisMockingPlanningDesignImplementationVerificationReview",
+            "id": "007b7f65-2e0f-43d4-a1ab-61c841899a83",
+            "kind": "ui",
+            "label": "Task activity type",
+            "pageUrl": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/mocks/buildspace-git-activity.mock.ts",
+            "selector": "article.activity-card.selected > div.activity-card-metadata:nth-of-type(2) > select.task-stage:nth-of-type(1)",
+            "surface": "ui-editor",
+            "tag": "ui-editor",
+            "targetUri": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/mocks/buildspace-git-activity.mock.ts",
+            "theme": "dark",
+            "viewer": "preview",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b535a106-30f0-459d-9305-c9cf07a6bf65.json"
+}
