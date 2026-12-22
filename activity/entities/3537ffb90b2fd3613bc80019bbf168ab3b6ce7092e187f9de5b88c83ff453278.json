@@ -1,0 +1,98 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e6a31e1b-d301-4b72-b19a-cbd3dc3fdd17.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e6a31e1b-d301-4b72-b19a-cbd3dc3fdd17.json#planning%3Aannotation",
+      "properties": {
+        "comment": "human:user:\nmove the preset prefix out of the drop down on the left like for width and height\n[Attachments: Viewport preset]\n\nhuman:user:\nremove the label.\n[Attachments: Viewport dimensions]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\n100% clear on both: drop the `Viewport dimensions` heading and align `Preset` as a left-side row label beside `[Compact · 800 × 600 ▾]` matching `Width` and `Height`. Ready to create/queue whenever you want.\n\nhuman:user:\nyou can queue",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "ariaLabel": "Viewport preset",
+            "bounds": {
+              "height": 28,
+              "width": 245,
+              "x": 319.8000183105469,
+              "y": 107.05000305175781
+            },
+            "classes": [
+              "dropdown-trigger"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 301,
+              "x": 292,
+              "y": 85
+            },
+            "id": "23626577-85aa-45bd-b7ba-014f3d648cea",
+            "kind": "html",
+            "label": "Viewport preset",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=repositories&branch=mock%2Fbuildspace-git-activity&file=Broccoli%3A%3ASystems%2FSystemEngineering%2FApi%2FBrowser%2Fmocks%2Fbuildspace-git-activity.mock.ts&viewer=preview&scenario=popover-flat-buildspace&uiTheme=dark",
+            "pointerPct": {
+              "x": 64.78405315614619,
+              "y": 37.5
+            },
+            "screenshot": {
+              "hash": "3bd40f95f935561ad84bc373db7f82a06d24112461a92002683c5b84ec76923e",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/3bd40f95f935561ad84bc373db7f82a06d24112461a92002683c5b84ec76923e",
+              "mime": "image/png",
+              "size": 6794
+            },
+            "selector": "div.viewport-popover-card > relational-ui-dropdown > button.dropdown-trigger",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 68.24489048549107,
+              "y": 17.678560529436385
+            },
+            "textExcerpt": "Preset: 800 × 600",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "bounds": {
+              "height": 16.25,
+              "width": 129.46250915527344,
+              "x": 319.8000183105469,
+              "y": 82.80000305175781
+            },
+            "crop": {
+              "height": 72,
+              "width": 185,
+              "x": 292,
+              "y": 55
+            },
+            "id": "0bada81c-19fb-4a5d-a9f7-6c70af6c9b6a",
+            "kind": "html",
+            "label": "Viewport dimensions",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=repositories&branch=mock%2Fbuildspace-git-activity&file=Broccoli%3A%3ASystems%2FSystemEngineering%2FApi%2FBrowser%2Fmocks%2Fbuildspace-git-activity.mock.ts&viewer=preview&scenario=popover-flat-buildspace&uiTheme=dark",
+            "pointerPct": {
+              "x": 38.91891891891892,
+              "y": 45.27778625488281
+            },
+            "screenshot": {
+              "hash": "1b68eded0c381da185249e01c77ca60a85663cfec03a15a70839db7ae99448c9",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/1b68eded0c381da185249e01c77ca60a85663cfec03a15a70839db7ae99448c9",
+              "mime": "image/png",
+              "size": 2964
+            },
+            "selector": "strong",
+            "tag": "strong",
+            "targetPointPct": {
+              "x": 34.14114400983917,
+              "y": 29.538480318509613
+            },
+            "textExcerpt": "Viewport dimensions",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e6a31e1b-d301-4b72-b19a-cbd3dc3fdd17.json"
+}

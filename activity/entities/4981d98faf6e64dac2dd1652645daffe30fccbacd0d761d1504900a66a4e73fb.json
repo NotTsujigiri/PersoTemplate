@@ -1,0 +1,115 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3ea5ac9c-4703-48bd-ab3f-2703393a85ee.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3ea5ac9c-4703-48bd-ab3f-2703393a85ee.json#planning%3Aannotation",
+      "properties": {
+        "comment": "human:user:\ngap below bother me its free space not needed i would thay it would make sense for the popup to fit its content until obviously we reach screen borders at which point the table scroll take the relay.\n[Attachments: Buildspace repositories Git status, Buildspace repositories Git status]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nFixed in `mock/buildspace-git-activity` (`690b5d85c`, linked in `#3`): `.git-popover-wrap` now shrink-wraps its rows (`height: auto` + `flex: 0 1 auto` on `ViewPanel` / `DataTable`, capped by `max-height: min(460px, calc(100vh - 64px))`), so there is zero empty space below `SamplePacks` and table scrolling only takes over once the row list reaches the viewport boundary.\n\nSystem-wide takeaway: `DataTableElement` and `ViewPanelElement` currently default to `height: 100%; flex: 1 1 auto` (built for splitter panes), so we should expose intrinsic fit-content sizing cleanly when hosted inside `AnchoredSurfaceElement` popovers rather than requiring per-popover CSS overrides.\n\nhuman:user:\ndon't know about this honestly with my current knowledge level, if you are confident in the call you can queue it. Ok for the mock though.\n[Attachments: System-wide takeaway: `DataTableElement` and `ViewPanelElement` currently defaul]",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "ariaLabel": "Buildspace repositories Git status",
+            "bounds": {
+              "height": 162.29998420503145,
+              "width": 644.9006469726562,
+              "x": 72.41523301908978,
+              "y": 148.51456577194932
+            },
+            "classes": [
+              "dt-table"
+            ],
+            "crop": {
+              "height": 225,
+              "width": 776,
+              "x": 24,
+              "y": 54
+            },
+            "elementId": "element:34186",
+            "id": "14fc49c6-8c69-4989-acf1-86f27729f9cf",
+            "kind": "html",
+            "label": "Buildspace repositories Git status",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=repositories&branch=mock%2Fbuildspace-git-activity&file=Broccoli%3A%3ASystems%2FSystemEngineering%2FApi%2FBrowser%2Fmocks%2Fbuildspace-git-activity.mock.ts&viewer=preview&uiTheme=dark&scenario=popover-flat-buildspace",
+            "pointerPct": {
+              "x": 79.54736296663579,
+              "y": 84.96111382378471
+            },
+            "screenshot": {
+              "hash": "b17b8b7d77d72ccf75d4a88a501533f729fed3b6b9f5b590f5d35cfe3b5b6f96",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/b17b8b7d77d72ccf75d4a88a501533f729fed3b6b9f5b590f5d35cfe3b5b6f96",
+              "mime": "image/png",
+              "size": 79875
+            },
+            "selector": "div.git-popover-wrap > relational-ui-view-panel.view-panel > div.view-content > relational-ui-data-table.dt-table",
+            "tag": "relational-ui-data-table",
+            "targetPointPct": {
+              "x": 79.23437966240778,
+              "y": 93.57754441785572
+            },
+            "textExcerpt": "Repository↑▾Branch▾Uncommitted▾Remote▾Git▾AudioEnginebuildspace/mainClean1 behindMusicStudiobuildspace/mainClean2 behindPersoTemplatebuildspace/main4 modified1 aheadSamplePacksbuildspace/main1 modifiedSynced",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "elementId": "element:34186",
+            "excerpt": "Repository↑▾Branch▾Uncommitted▾Remote▾Git▾AudioEnginebuildspace/mainClean1 behindMusicStudiobuildspace/mainClean2 behindPersoTemplatebuildspace/main4 modified1 aheadSamplePacksbuildspace/main1 modifiedSynced",
+            "id": "91daabab-4c2f-4c27-ae7d-8b007f275f02",
+            "kind": "ui",
+            "label": "Buildspace repositories Git status",
+            "pageUrl": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/mocks/buildspace-git-activity.mock.ts",
+            "scenarioId": "popover-flat-buildspace",
+            "selector": "div.git-popover-wrap > relational-ui-view-panel.view-panel > div.view-content > relational-ui-data-table.dt-table",
+            "surface": "ui-editor",
+            "tag": "ui-editor",
+            "targetUri": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/mocks/buildspace-git-activity.mock.ts",
+            "theme": "dark",
+            "viewer": "preview",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "bounds": {
+              "height": 53.04998779296875,
+              "width": 641.7874755859375,
+              "x": 838.0875244140625,
+              "y": 638.5625
+            },
+            "classes": [
+              "draft-message-body"
+            ],
+            "id": "3582a22e-56c2-47cf-92b0-046a9baa16c3",
+            "kind": "html",
+            "label": "System-wide takeaway: `DataTableElement` and `ViewPanelElement` currently defaul",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=repositories&branch=mock%2Fbuildspace-git-activity&file=Broccoli%3A%3ASystems%2FSystemEngineering%2FApi%2FBrowser%2Fmocks%2Fbuildspace-git-activity.mock.ts&viewer=preview&uiTheme=dark&scenario=popover-mixed-branches",
+            "quote": "System-wide takeaway: `DataTableElement` and `ViewPanelElement` currently default to `height: 100%; flex: 1 1 auto` (built for splitter panes), so we should expose intrinsic fit-content sizing cleanly when hosted inside `AnchoredSurfaceElement` popovers rather than requiring per-popover CSS overrides.",
+            "ranges": [
+              {
+                "coordinateSpace": "rendered-text",
+                "end": 676,
+                "start": 374,
+                "text": "System-wide takeaway: `DataTableElement` and `ViewPanelElement` currently default to `height: 100%; flex: 1 1 auto` (built for splitter panes), so we should expose intrinsic fit-content sizing cleanly when hosted inside `AnchoredSurfaceElement` popovers rather than requiring per-popover CSS overrides."
+              }
+            ],
+            "selector": "article.draft-message:nth-of-type(2) > p.draft-message-body",
+            "tag": "p",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3ea5ac9c-4703-48bd-ab3f-2703393a85ee.json"
+}

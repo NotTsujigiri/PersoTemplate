@@ -1,0 +1,101 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/92f07fe3-8d9e-4b52-939b-ec0dda9aa14e.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/92f07fe3-8d9e-4b52-939b-ec0dda9aa14e.json#planning%3Aannotation",
+      "properties": {
+        "comment": "human:user:\nbuttons are right aligned instead of left like on all other views operation panel. In addition new / blank and pin are not icon only and i want icon only for those..\n[Attachments: Annotation drafts tools, Annotation inspector tools]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nClear on both toolbars (`Annotation drafts` and `Annotation inspector` in `draft-workspace.ts` / `draft-workspace-styles.ts`):\n1. Left-align `.view-tools` right after the view switcher (matching every other `ViewToolbar` in Broccoli instead of `margin-left: auto` right alignment).\n2. Convert `+ New`, `+ Blank`, and `⌖ Pins` from text pills into standard icon-only `RelationalUiIconButtonElement` / `IconToggleButtonElement` controls with tooltips.\n\nReady to create/queue.\n\nhuman:user:\nqueue",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "ariaLabel": "Annotation drafts tools",
+            "bounds": {
+              "height": 28,
+              "width": 527.125,
+              "x": 988.875,
+              "y": 40
+            },
+            "classes": [
+              "view-tools"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 583,
+              "x": 937,
+              "y": 18
+            },
+            "id": "fe414cf1-d268-4f42-82e0-14fe78912b7a",
+            "kind": "html",
+            "label": "Annotation drafts tools",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=repositories&branch=mock%2Fbuildspace-git-activity&file=Broccoli%3A%3ASystems%2FSystemEngineering%2FApi%2FBrowser%2Fmocks%2Fbuildspace-git-activity.mock.ts&viewer=preview&uiTheme=dark&scenario=popover-flat-buildspace",
+            "pointerPct": {
+              "x": 51.14924069334263,
+              "y": 43.333329094780815
+            },
+            "screenshot": {
+              "hash": "b687b86bdd2f93c906b8c3fc8f72b84ec03b27a63d442e78e8f1cefd96c9d11a",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/b687b86bdd2f93c906b8c3fc8f72b84ec03b27a63d442e78e8f1cefd96c9d11a",
+              "mime": "image/png",
+              "size": 5226
+            },
+            "selector": "relational-ui-annotation-drafts-workspace > relational-ui-view-toolbar.view-toolbar > div.view-tools",
+            "tag": "div",
+            "targetPointPct": {
+              "x": 46.72991666913683,
+              "y": 32.85713195800781
+            },
+            "textExcerpt": "+ New\n        \n\n        \n          + Blank\n        \n\n        \n          ⌖ Pins",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "ariaLabel": "Annotation inspector tools",
+            "bounds": {
+              "height": 28,
+              "width": 527.125,
+              "x": 988.875,
+              "y": 348.75
+            },
+            "classes": [
+              "view-tools"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 583,
+              "x": 937,
+              "y": 327
+            },
+            "id": "75a867a6-6a21-4f8a-a775-c46eefcb8b46",
+            "kind": "html",
+            "label": "Annotation inspector tools",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=repositories&branch=mock%2Fbuildspace-git-activity&file=Broccoli%3A%3ASystems%2FSystemEngineering%2FApi%2FBrowser%2Fmocks%2Fbuildspace-git-activity.mock.ts&viewer=preview&uiTheme=dark&scenario=popover-flat-buildspace",
+            "pointerPct": {
+              "x": 34.81989708404803,
+              "y": 60.83335876464844
+            },
+            "screenshot": {
+              "hash": "81e379a0e351baa5d591a652974f7278c0f0e432164b2ba678576c4a90a888b9",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/81e379a0e351baa5d591a652974f7278c0f0e432164b2ba678576c4a90a888b9",
+              "mime": "image/png",
+              "size": 3883
+            },
+            "selector": "div.draft-inspector-pane:nth-of-type(2) > relational-ui-view-toolbar.view-toolbar > div.view-tools",
+            "tag": "div",
+            "targetPointPct": {
+              "x": 28.669670381788,
+              "y": 78.75006539481026
+            },
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/92f07fe3-8d9e-4b52-939b-ec0dda9aa14e.json"
+}

@@ -1,0 +1,58 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/247152b0-f555-4fd0-8bca-6fd7d8e95aae.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/247152b0-f555-4fd0-8bca-6fd7d8e95aae.json#planning%3Aannotation",
+      "properties": {
+        "comment": "human:user:\ni think for attachement no panel around at all and the top level basically taking the full width would make more sense.\n[Attachments: Pin 57 Task activity type 2 ↗]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nAgreed — removing the surrounding box/panel chrome on `.draft-message-attachments` in `draft-workspace-styles.ts` and letting top-level attachment rows span the full message width removes nested-box clutter. Ready to create/queue.\n\nhuman:user:\nqueue",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 39.20000076293945,
+              "width": 567.9249877929688,
+              "x": 927.2750244140625,
+              "y": 548.5499877929688
+            },
+            "classes": [
+              "draft-message-attachments"
+            ],
+            "crop": {
+              "height": 83,
+              "width": 624,
+              "x": 896,
+              "y": 527
+            },
+            "id": "5e56b042-0494-4038-9eca-80782120b610",
+            "kind": "html",
+            "label": "Pin 57 Task activity type 2 ↗",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=repositories&branch=mock%2Fbuildspace-git-activity&file=Broccoli%3A%3ASystems%2FSystemEngineering%2FApi%2FBrowser%2Fmocks%2Fbuildspace-git-activity.mock.ts&viewer=preview&uiTheme=dark",
+            "pointerPct": {
+              "x": 5.769230769230769,
+              "y": 29.638598338667173
+            },
+            "screenshot": {
+              "hash": "bc88ff869fb08001d3e00788faad57e37b9a35e4ecc1a1541158eb9862a23e4f",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/bc88ff869fb08001d3e00788faad57e37b9a35e4ecc1a1541158eb9862a23e4f",
+              "mime": "image/png",
+              "size": 4622
+            },
+            "selector": "div.draft-message-attachments:nth-of-type(2)",
+            "tag": "div",
+            "targetPointPct": {
+              "x": 0.8319717722404462,
+              "y": 7.780736655006863
+            },
+            "textExcerpt": "Pin 57\n              Task activity type\n              2\n            \n\n            \n              \n                    \n                      ↗",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/247152b0-f555-4fd0-8bca-6fd7d8e95aae.json"
+}

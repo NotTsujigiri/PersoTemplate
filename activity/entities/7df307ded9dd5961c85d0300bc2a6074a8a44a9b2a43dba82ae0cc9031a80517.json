@@ -1,0 +1,132 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ccc5309e-0df3-4a8e-8715-da71c018dc0b.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ccc5309e-0df3-4a8e-8715-da71c018dc0b.json#planning%3Aannotation",
+      "properties": {
+        "comment": "human:user:\nwhen in the mode where we can select element ctrl + mouse wheel should work even if we hover element since we don't care about blocking inputs to the mock.\n\nAlso tooltip is annoying because it doesn't give clear and short name for the two mode with their explanation so i can't reference either of them easily.\n\nTooltip should be a two item list with the mode name in bold and its explanation + in paranthesis which one is active next to the mode name active before its explanation.\n[Attachments: relational-ui-zoom-control, Reset, Inspect elements on click, Inspect elements on click]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nBoth parts make complete sense:\n1. **`Ctrl + mouse wheel` zoom over stage elements:** Currently the sandboxed `<iframe class=\"component-preview\">` consumes wheel events inside its document instead of forwarding `ctrlKey` wheel deltas to the host `installPointerZoom` controller. In element-selection mode (and for `Ctrl + wheel` across the stage), we can forward `{ deltaY, clientX, clientY }` over the frame bridge so pointer-centered zoom always works while hovering any element.\n2. **Short mode names & 2-item rich tooltip:** Proposal for the two mode names + exact tooltip structure (`setThemedTooltip` rich content):\n   - **Inspect** (active) — Click elements to select them across Render, Composition, Properties, and Code; right-click opens authoring operations.\n   - **Interact** — Deliver clicks, keyboard input, and context menus directly to the live component.\n   *(When toggled off, `(active)` moves to **Interact**.)*\n\nDo **Inspect** and **Interact** work for you as the two canonical mode names? If yes, this one is ready to queue.\n\nhuman:user:\nyep you can queue.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 28,
+              "width": 128.08750915527344,
+              "x": 340.6000061035156,
+              "y": 40
+            },
+            "classes": [
+              "zoom-control"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 184,
+              "x": 313,
+              "y": 18
+            },
+            "id": "1037aee7-55a8-460c-a3fa-ce1693b66f1d",
+            "kind": "html",
+            "label": "relational-ui-zoom-control",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=repositories&branch=mock%2Fbuildspace-git-activity&file=Broccoli%3A%3ASystems%2FSystemEngineering%2FApi%2FBrowser%2Fmocks%2Fbuildspace-git-activity.mock.ts&viewer=visual&scenario=popover-flat-buildspace&uiTheme=dark",
+            "pointerPct": {
+              "x": 83.52582351021145,
+              "y": 33.33333333333333
+            },
+            "screenshot": {
+              "hash": "e32bba7d960602a7217747bdb2061787a4f6835f4ce63d26e9ade6584f007bf9",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/e32bba7d960602a7217747bdb2061787a4f6835f4ce63d26e9ade6584f007bf9",
+              "mime": "image/png",
+              "size": 4117
+            },
+            "selector": "div.view-tools > relational-ui-zoom-control.zoom-control",
+            "tag": "relational-ui-zoom-control",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "715e4642-b4a9-4836-ba35-9e04c855de50",
+            "kind": "ui",
+            "label": "Reset",
+            "operationId": "system-engineering.reset-zoom",
+            "pageUrl": "",
+            "selector": "",
+            "surface": "operation",
+            "tag": "operation",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "ariaLabel": "Inspect elements on click",
+            "bounds": {
+              "height": 28,
+              "width": 28,
+              "x": 56.60000228881836,
+              "y": 40
+            },
+            "crop": {
+              "height": 72,
+              "width": 180,
+              "x": 0,
+              "y": 18
+            },
+            "id": "71d4a76c-a3ef-41a0-af6a-2e624b886ff0",
+            "kind": "html",
+            "label": "Inspect elements on click",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=repositories&branch=mock%2Fbuildspace-git-activity&file=Broccoli%3A%3ASystems%2FSystemEngineering%2FApi%2FBrowser%2Fmocks%2Fbuildspace-git-activity.mock.ts&viewer=visual&scenario=popover-flat-buildspace&uiTheme=dark",
+            "pointerPct": {
+              "x": 37.333335876464844,
+              "y": 57.77778625488281
+            },
+            "screenshot": {
+              "hash": "26268d574e5068c65563dbe279853cf9eb0233b5d0cb0281a261f9cd1f13b239",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/26268d574e5068c65563dbe279853cf9eb0233b5d0cb0281a261f9cd1f13b239",
+              "mime": "image/png",
+              "size": 4566
+            },
+            "selector": "div.view-tools > relational-ui-icon-toggle-button >>> relational-ui-icon-button >>> button",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 37.85715103149414,
+              "y": 70.00002179827008
+            },
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "96e2581d-33b8-4f0c-a3bd-bb6b8c10c35f",
+            "kind": "ui",
+            "label": "Inspect elements on click",
+            "operationId": "system-engineering.toggle-ui-inspect-mode",
+            "pageUrl": "",
+            "selector": "",
+            "surface": "operation",
+            "tag": "operation",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ccc5309e-0df3-4a8e-8715-da71c018dc0b.json"
+}

@@ -1,0 +1,82 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b514a9c9-7922-41a0-96e2-61082e87f88b.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b514a9c9-7922-41a0-96e2-61082e87f88b.json#planning%3Aannotation",
+      "properties": {
+        "comment": "human:user:\nstyling doesn't feel right / feel out of place. I suggest a background / borderless icon button (even if having it black on light theme will probably feel off but we will have more work to do for the light theme anyway and i am not using it right now so doesn't matter much).\n[Attachments: Create Queued, Create Queued]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nAgreed — `activity-board.ts:1763` currently renders a boxy text `<button>+</button>` via `createOperationButton(..., { text: '+' })`. Switching it to a borderless, transparent-background `add` icon button inheriting `.activity-section-heading`'s header foreground (`var(--relational-ui-header-text)`) with a subtle hover background fixes the visual clash on both dark and light section headers. Ready to create/queue.\n\nhuman:user:\nqueue",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "ariaLabel": "Create Queued",
+            "bounds": {
+              "height": 18.988740877046173,
+              "width": 18.798407036623395,
+              "x": 522.9164101819042,
+              "y": 149.32069290161132
+            },
+            "crop": {
+              "height": 72,
+              "width": 180,
+              "x": 494,
+              "y": 51
+            },
+            "elementId": "element:34186",
+            "id": "2b1ce9ce-863a-4a62-a64e-49f8cb9f587e",
+            "kind": "html",
+            "label": "Create Queued",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=repositories&branch=mock%2Fbuildspace-git-activity&file=Broccoli%3A%3ASystems%2FSystemEngineering%2FApi%2FBrowser%2Fmocks%2Fbuildspace-git-activity.mock.ts&viewer=preview&uiTheme=dark&scenario=popover-flat-buildspace",
+            "pointerPct": {
+              "x": 51.55554877387153,
+              "y": 55.0694465637207
+            },
+            "screenshot": {
+              "hash": "f9e64618a923edc6f6ac6174d7519db97c91477a8e195613eaa40b143817b040",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/f9e64618a923edc6f6ac6174d7519db97c91477a8e195613eaa40b143817b040",
+              "mime": "image/png",
+              "size": 2763
+            },
+            "selector": "#pane-103 > header.activity-section-heading > span.hdr-tail:nth-of-type(2) > button",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 62.12018999417912,
+              "y": 66.74528781439987
+            },
+            "textExcerpt": "+",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "elementId": "element:34186",
+            "excerpt": "+",
+            "id": "79467a61-a08e-4826-b7d8-f11071d80950",
+            "kind": "ui",
+            "label": "Create Queued",
+            "pageUrl": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/mocks/buildspace-git-activity.mock.ts",
+            "scenarioId": "popover-flat-buildspace",
+            "selector": "#pane-103 > header.activity-section-heading > span.hdr-tail:nth-of-type(2) > button",
+            "surface": "ui-editor",
+            "tag": "ui-editor",
+            "targetUri": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/mocks/buildspace-git-activity.mock.ts",
+            "theme": "dark",
+            "viewer": "preview",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b514a9c9-7922-41a0-96e2-61082e87f88b.json"
+}

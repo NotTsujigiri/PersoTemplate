@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/41d6f46d-4587-4f50-9b4f-8fac25462d50.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/41d6f46d-4587-4f50-9b4f-8fac25462d50.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459816,
+        "description": "human:user:\nmove the preset prefix out of the drop down on the left like for width and height\n[Attachments: Viewport preset]\n\nhuman:user:\nremove the label.\n[Attachments: Viewport dimensions]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\n100% clear on both: drop the `Viewport dimensions` heading and align `Preset` as a left-side row label beside `[Compact · 800 × 600 ▾]` matching `Width` and `Height`. Ready to create/queue whenever you want.\n\nhuman:user:\nyou can queue",
+        "title": "move the preset prefix out of the drop down on the left like for width and height"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/41d6f46d-4587-4f50-9b4f-8fac25462d50.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/41d6f46d-4587-4f50-9b4f-8fac25462d50.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-22T23:32:20.266Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-22T23:32:20.362Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/41d6f46d-4587-4f50-9b4f-8fac25462d50.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/41d6f46d-4587-4f50-9b4f-8fac25462d50.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "low",
+        "estimatedLeverage": "medium",
+        "estimatedValue": "medium",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/41d6f46d-4587-4f50-9b4f-8fac25462d50.json"
+}

@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9e2b2e82-feda-4558-91d5-0584f86bc5c7.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9e2b2e82-feda-4558-91d5-0584f86bc5c7.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459816,
+        "description": "human:user:\ngap below bother me its free space not needed i would thay it would make sense for the popup to fit its content until obviously we reach screen borders at which point the table scroll take the relay.\n[Attachments: Buildspace repositories Git status, Buildspace repositories Git status]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nFixed in `mock/buildspace-git-activity` (`690b5d85c`, linked in `#3`): `.git-popover-wrap` now shrink-wraps its rows (`height: auto` + `flex: 0 1 auto` on `ViewPanel` / `DataTable`, capped by `max-height: min(460px, calc(100vh - 64px))`), so there is zero empty space below `SamplePacks` and table scrolling only takes over once the row list reaches the viewport boundary.\n\nSystem-wide takeaway: `DataTableElement` and `ViewPanelElement` currently default to `height: 100%; flex: 1 1 auto` (built for splitter panes), so we should expose intrinsic fit-content sizing cleanly when hosted inside `AnchoredSurfaceElement` popovers rather than requiring per-popover CSS overrides.\n\nhuman:user:\ndon't know about this honestly with my current knowledge level, if you are confident in the call you can queue it. Ok for the mock though.\n[Attachments: System-wide takeaway: `DataTableElement` and `ViewPanelElement` currently defaul]",
+        "title": "gap below bother me its free space not needed i would thay it would make sense for the popup to fit its content until obviously we reach screen borders at which"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9e2b2e82-feda-4558-91d5-0584f86bc5c7.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9e2b2e82-feda-4558-91d5-0584f86bc5c7.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-22T23:32:20.297Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-22T23:32:20.362Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9e2b2e82-feda-4558-91d5-0584f86bc5c7.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9e2b2e82-feda-4558-91d5-0584f86bc5c7.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "low",
+        "estimatedLeverage": "medium",
+        "estimatedValue": "medium",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9e2b2e82-feda-4558-91d5-0584f86bc5c7.json"
+}

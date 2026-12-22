@@ -1,0 +1,75 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/02281c4e-194e-4000-9a2a-76a53c37dc13.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/02281c4e-194e-4000-9a2a-76a53c37dc13.json#planning%3Aannotation",
+      "properties": {
+        "comment": "human:user:\ni would not consider that selection sync between render / element and code is working adequalty right now.\n[Attachments: Inspect elements on click, Inspect elements on click]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nChecked `ui-editor.ts:1350-1367` & `TextEditorElement` and found the **two exact bugs** causing 3-way selection sync to fail in practice:\n\n1. **Unfocused `<textarea>` hides native browser selection highlight:** When you click an element in `Render` (`<iframe>`) or a row in `Composition` (`DataTableElement`), keyboard focus stays in `Render` or `Composition` — and browsers do **not** paint native `textarea::selection` when the `<textarea>` isn't `document.activeElement`! `TextEditorElement.selectRange` scrolls the buffer, **but draws zero visible highlight** when unfocused. Fix: paint an explicit unfocused selection highlight range in `TextEditorElement`'s backdrop layer so selected code ranges are unmistakably highlighted even while focus is in `Render` or `Composition`.\n2. **`runtime:*` nodes explicitly skip `revealSpanInCodeEditor` (`if (origin !== 'code' && !isRuntime)`):** All dynamically constructed / child-component DOM nodes (`broccoli-activity-board`, `relational-ui-data-table`, etc.) were assigned `runtime:*` IDs and skipped completely instead of resolving to their creation call site / tag in the current file (or their defining component file per `#14`), and clicking in `Code` outside a static `html` literal never reverse-mapped to the corresponding node.\n\nReady to create/queue as a proper fix with deterministic browser assertions verifying visible unfocused code highlight in both directions.\n\nhuman:user:\nqueue",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "ariaLabel": "Inspect elements on click",
+            "bounds": {
+              "height": 28,
+              "width": 28,
+              "x": 56.60000228881836,
+              "y": 40
+            },
+            "crop": {
+              "height": 72,
+              "width": 180,
+              "x": 0,
+              "y": 18
+            },
+            "id": "f2b6c248-db73-4efc-acf7-f4b10ead547c",
+            "kind": "html",
+            "label": "Inspect elements on click",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=repositories&branch=mock%2Fbuildspace-git-activity&file=Broccoli%3A%3ASystems%2FSystemEngineering%2FApi%2FBrowser%2Fmocks%2Fbuildspace-git-activity.mock.ts&viewer=visual&uiTheme=dark&scenario=popover-flat-buildspace",
+            "pointerPct": {
+              "x": 40.444446139865455,
+              "y": 55.55555555555556
+            },
+            "screenshot": {
+              "hash": "b669431c4bf773f60603d81ae9189666c66c57dd7ec52580706c37e2f800480c",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/b669431c4bf773f60603d81ae9189666c66c57dd7ec52580706c37e2f800480c",
+              "mime": "image/png",
+              "size": 4132
+            },
+            "selector": "div.view-tools > relational-ui-icon-toggle-button >>> relational-ui-icon-button >>> button",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 57.857145581926616,
+              "y": 64.28571428571429
+            },
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "010de8a9-e4cf-4162-8b9e-79f69fb42b49",
+            "kind": "ui",
+            "label": "Inspect elements on click",
+            "operationId": "system-engineering.toggle-ui-inspect-mode",
+            "pageUrl": "",
+            "selector": "",
+            "surface": "operation",
+            "tag": "operation",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/02281c4e-194e-4000-9a2a-76a53c37dc13.json"
+}
