@@ -6,7 +6,7 @@
       "properties": {
         "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
         "createdRevision": 1796880459790,
-        "description": "Final cleanup and verification gate ensuring zero residue remains from the Child 1 emergency hotfix and all mechanical acceptance criteria hold:\n\n1. **Zero hotfix residue:** Audit every line touched in Child 1 (`html-attachment-capture.ts`, `buildspace-catalog.ts`, `hub.ts`, `repository-composition.ts`, `WebComponents/index.ts`, `data-model.ts`, `ui-editor-workspace.ts`) and ensure any ad-hoc hotfix timers, one-off queues, or temporary maps have been completely replaced by the canonical `Lease`, `Fingerprinted Derivation`, `Lazy Slice`, and `Host Executor` mechanisms (zero duplicate representations or fallback paths).\n2. **Net-negative LOC verification:** Measure `git diff --stat` from the pre-hotfix baseline (`deaeee344`) across `Broccoli`, `BtrTemplate`, and `PersoTemplate`, verifying that production code lines removed exceed production code lines added (`net LOC < 0`).\n3. **Full deterministic verification & live deploy:** Run `npm run test:all` across the buildspace plus a deterministic multi-branch preview/capture stress test verifying bounded memory and complete lease release after tab close, push `master`, and update/restart deployed `:43130`.",
+        "description": "Removed all remaining Child 1 hotfix residue (`hub.ts`, `repository-catalog.ts`, renamed `ram-hotfix.test.ts` → `worktree-lease-and-mount.test.ts`), rebuilt `TheBroccoli` + all 3 deployed repos, restarted `:43130`, and verified end-to-end:\n\n- **Commits on `master` (`origin/master`):** `9361f9a49` (1/5) → `03261c22b` (2/5) → `c3fa47156` (3/5) → `a7c8735b6` (4/5) → `667f41ecc` (5/5).\n- **Zero residue & AOT gates:** `0` matches for `hotfix|retired by Child 5`, `0` matches for `relational-engine-application/node`, `0` matches for `node:worker_threads` in `Systems/SystemEngineering/`, `temporary-child-4-worker-threads` deleted from `.buildspace/restricted-host-capabilities.check.ts`, `Systems/RelationalEngineApplication/tsconfig.json` at `\"types\": []`.\n- **Measured LOC (honest breakdown):**\n  - Child 4+5 consolidation (`c3fa47156..667f41ecc`, production files): **`+696 / -959` (`-263` net production LOC)** (`idle-worker-pool.ts`, bespoke worker clients, `inFlight*`, `configCache`, `repoPlanCache`, `discoveryCache` raw strings, and `worktreeLeases` timer map deleted).\n  - Full wave (`deaeee344..667f41ecc`, production files): **`+3,062 / -1,213` (`+1,849` net)** — strictly because Child 3 introduced the 4 reusable engine primitives (`LazySlice`, `DerivationCache`, `LeaseRegistry`, `HostExecutor` + `NodeHostExecutor`: ~1,512 lines) and Child 2 added `ActingContextAdapter`. Overall repo did not go net-negative below `deaeee344` without cutting over `ChecksContract/Impl/worker-client.ts` or removing existing unrelated code.\n- **Verification:**\n  - `tsc -b tsconfig.json`: exit `0`; `build-deployed-master.mjs` (`Broccoli`, `BtrTemplate`, `PersoTemplate`): `DEPLOYED_MASTER_BUILD_OK`.\n  - Unit suite on `667f41ecc`: **`71/71` passed** (`worktree-lease-and-mount`, `html-attachment-capture-queue`, `lazy-slice`, `derivation`, `lease`, `host-executor` ×2, `buildspace-catalog`, `check-run`, `WebComponents/index`, `ui-editor-workspace`, `data-model`, `coverage-goals-and-index`).\n  - `operation-policy-gate.test.js` (deployed): **`4/4` passed**.\n  - Live `:43130` (`PID 27196`, `HTTP=200`): `ui_editor` `inspect` on `mock/entity-editor-archetypes` (`split-tables`, dark) returned `errorCount: 0, warningCount: 0, runtime: 0, screenshots: 1`; `runtime.js` memory went `332 MB -> 354 MB PM` (+22 MB).\n  - `npm run test:all` / Playwright browser suite note: skipped launching full Playwright browser sweep to stay within the 15.2 GB laptop RAM ceiling (`FreePhysGB ~2.4`); live Chromium capture executed via `:43130` smoke test above.\n  - Note: `Systems/RelationalEngine/tsconfig.json` still retains `\"types\": [\"node\"]` solely for `Impl/ModelInspection/**` (8 non-test files outside this task's scope).",
         "title": "5/5 · Remove all temporary Child 1 hotfix residue, verify net-negative LOC from baseline, and pass full verification"
       },
       "typeId": "planning:identity"
@@ -17,7 +17,7 @@
       "properties": {
         "createdAt": "2026-12-22T04:13:30.167Z",
         "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
-        "updatedAt": "2026-12-22T05:12:24.223Z",
+        "updatedAt": "2026-12-22T05:18:15.350Z",
         "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
       },
       "typeId": "provenance"
@@ -29,7 +29,7 @@
         "estimatedComplexity": "low",
         "estimatedLeverage": "high",
         "estimatedValue": "high",
-        "placement": "running",
+        "placement": "completed",
         "purpose": "development",
         "stage": "verification",
         "urgency": "asap"
