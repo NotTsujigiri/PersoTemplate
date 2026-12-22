@@ -1,0 +1,198 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e37213f1-3cc6-48ee-b10f-6ee6f50a79a1.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e37213f1-3cc6-48ee-b10f-6ee6f50a79a1.json#planning%3Aannotation",
+      "properties": {
+        "comment": "User (human:user):\nany way to use wildcard for export instead of having to list each export ? Api are already split from impl so we just have to tell we export Api or am i missing something here.\n[Attachments: Systems/Application/package.json, Systems/Application/package.json]\n\nUser (human:user):\nnot leaking nodejs is also true for vocabulary. If you have interface or function but you still reference nodejs only half the job is done.\n[Attachments: Node `worker_threads, Diff of Systems/Application/Api/host-executor.ts (28:38–28:58)]\n\nUser (human:user):\nthose three files for a generic application that might not use system engineering or any contributor for the matter is highly suspicious.\n[Attachments: AddedSystems/Application/Impl/Workers/coverage-index-worker.ts+4−0 … AddedSystem, Added]",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 23,
+              "width": 551,
+              "x": 377.5,
+              "y": 676.8250122070312
+            },
+            "classes": [
+              "dt-cell",
+              "dt-wrap-text"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 607,
+              "x": 350,
+              "y": 652
+            },
+            "id": "5ea74826-813b-44f3-9132-c59a6b181011",
+            "kind": "html",
+            "label": "Systems/Application/package.json",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=repositories&branch=mock%2Fbuildspace-git-activity",
+            "pointerPct": {
+              "x": 51.72981878088962,
+              "y": 55.55555555555556
+            },
+            "screenshot": {
+              "hash": "fe1bbda5515aa6dbc360ebbd6c225330ea675662c1df64a04c94ab4c8083b964",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/fe1bbda5515aa6dbc360ebbd6c225330ea675662c1df64a04c94ab4c8083b964",
+              "mime": "image/png",
+              "size": 6528
+            },
+            "selector": "div.dt-row:nth-of-type(4) > div.dt-band > div.dt-cell.dt-wrap-text:nth-of-type(2)",
+            "tag": "div",
+            "targetPointPct": {
+              "x": 51.99637023593466,
+              "y": 65.97820779551631
+            },
+            "textExcerpt": "Systems/Application/package.json",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "columnKey": "path",
+            "id": "b130bf5e-ef61-404c-afb0-2c2d5c575df0",
+            "kind": "ui",
+            "label": "Systems/Application/package.json",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F8716f11b-961f-41cb-b8a8-e8e6967e0ee9.json&entityView=entity",
+            "rowId": "Systems/Application/package.json",
+            "selector": "",
+            "surface": "data-table",
+            "tableId": "Commit changed files",
+            "tag": "data-table",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "bounds": {
+              "height": 16,
+              "width": 153.94998168945312,
+              "x": 590.0000305175781,
+              "y": 269.2000274658203
+            },
+            "classes": [
+              "file-editor"
+            ],
+            "id": "688ee537-de30-418d-8157-4a6bc17a5489",
+            "kind": "html",
+            "label": "Node `worker_threads",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=repositories&branch=mock%2Fbuildspace-git-activity",
+            "quote": "Node `worker_threads",
+            "ranges": [
+              {
+                "coordinateSpace": "property-text",
+                "end": 742,
+                "start": 722,
+                "text": "Node `worker_threads"
+              }
+            ],
+            "selector": "textarea.file-editor",
+            "tag": "textarea",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "excerpt": "Node `worker_threads",
+            "id": "63c0c4a4-e45e-41b7-9020-bc86041a7da4",
+            "kind": "ui",
+            "label": "Diff of Systems/Application/Api/host-executor.ts (28:38–28:58)",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F8716f11b-961f-41cb-b8a8-e8e6967e0ee9.json&entityView=entity",
+            "selector": "",
+            "surface": "text-editor",
+            "tag": "text-editor",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "bounds": {
+              "height": 90,
+              "width": 842.6749877929688,
+              "x": 277.5,
+              "y": 606.8250122070312
+            },
+            "classes": [
+              "dt-row"
+            ],
+            "crop": {
+              "height": 134,
+              "width": 899,
+              "x": 250,
+              "y": 585
+            },
+            "id": "3ab07c26-61ca-47d9-bf79-5d5a8dd63502",
+            "kind": "html",
+            "label": "AddedSystems/Application/Impl/Workers/coverage-index-worker.ts+4−0 … AddedSystem",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=repositories&branch=mock%2Fbuildspace-git-activity",
+            "pointerPct": {
+              "x": 58.598441356281285,
+              "y": 33.582089552238806
+            },
+            "screenshot": {
+              "hash": "9fc1a07f4ae753358a9a0a3e471c692c3c529dd748f7d39ddfcddf428c518717",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/9fc1a07f4ae753358a9a0a3e471c692c3c529dd748f7d39ddfcddf428c518717",
+              "mime": "image/png",
+              "size": 15341
+            },
+            "selector": "div.view-content > relational-ui-data-table.dt-table > relational-ui-virtual-list > div.dt-row:nth-of-type(5)",
+            "siblingRange": {
+              "count": 3,
+              "endSelector": "div.dt-row:nth-of-type(7)"
+            },
+            "tag": "div",
+            "targetPointPct": {
+              "x": 59.25178687226427,
+              "y": 25.749986436631943
+            },
+            "textExcerpt": "AddedSystems/Application/Impl/Workers/coverage-index-worker.ts+4−0 · AddedSystems/Application/Impl/Workers/data-model-worker.ts+4−0 · AddedSystems/Application/Impl/Workers/ui-editor-worker.ts+4−0",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "a764d035-07d8-46cc-8668-7a72a22fa620",
+            "kind": "ui",
+            "label": "Added",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F8716f11b-961f-41cb-b8a8-e8e6967e0ee9.json&entityView=entity",
+            "rowId": "Systems/Application/Impl/Workers/coverage-index-worker.ts",
+            "selector": "",
+            "surface": "data-table",
+            "tableId": "Commit changed files",
+            "tag": "data-table",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e37213f1-3cc6-48ee-b10f-6ee6f50a79a1.json"
+}
