@@ -1,0 +1,86 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/33e96c32-4d8f-48cb-8036-6f2b666d7c7d.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/33e96c32-4d8f-48cb-8036-6f2b666d7c7d.json#planning%3Aannotation",
+      "properties": {
+        "comment": "human:user:\nfit to cell content does not fit correctly. Fit to header content work.\n[Attachments: DataTableElement: full 'Attention tracking' header with hover value-preview tool]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nFound the exact discrepancy in `DataTable/index.ts:1569-1624`:\n- **Header fit (`#measureHeaderWidth`)** measures the real rendered `.dt-heading` DOM (`getBoundingClientRect().width`).\n- **Cell fit (`#measureBodyContentWidth`)** falls back to `measure.text(options.text(row.value, column.key))` whenever `options.contentWidth` isn't provided — **ignoring `options.renderCell` completely**! So on any widget cell (`AttentionPill` where `text()` is `\"New\"`, `ActorAvatar` where `text()` is actor names, `Actions` icon buttons where `text()` is `\"\"`, `Pin` / `State` chips), it measures the raw string instead of the rendered cell DOM.\n\n**Fix:** When `options.renderCell` is present without `options.contentWidth`, measure the actual rendered `.dt-cell` DOM (via `#measuring`'s hidden `.dt-cell` `max-content` probe + mounted `.dt-row` cells, accounting for cell box-sizing/divider width) so cell auto-fit sizes custom widgets and text cells accurately. Ready to queue as a bugfix.\n[Attachments: Broccoli · DataTable/index.ts:1591-1624]\n\nhuman:user:\ndon't understand the technical detail for now but you can queue this badboy.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 51.60000228881836,
+              "width": 384,
+              "x": 4,
+              "y": 107.80000305175781
+            },
+            "classes": [
+              "activity-card",
+              "selected"
+            ],
+            "crop": {
+              "height": 98,
+              "width": 440,
+              "x": 0,
+              "y": 84
+            },
+            "id": "3a5519ef-d7b0-45b7-8bba-a22b93a6771e",
+            "kind": "html",
+            "label": "DataTableElement: full 'Attention tracking' header with hover value-preview tool",
+            "linkLabel": "DataTableElement: full 'Attention tracking' header with hover value-preview tooltip and split body vs header divider double-click auto-fit",
+            "linkRef": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9ab8e9d9-cedd-44f9-a2d6-3f2f369d728d.json",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F9ab8e9d9-cedd-44f9-a2d6-3f2f369d728d.json&area=timeline&entityView=entity",
+            "pointerPct": {
+              "x": 73.13636779785156,
+              "y": 24.28571739975287
+            },
+            "screenshot": {
+              "hash": "467219df312586243abe645f5887c25a660a67f9bae97563b2e45f69efcb445b",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/467219df312586243abe645f5887c25a660a67f9bae97563b2e45f69efcb445b",
+              "mime": "image/png",
+              "size": 7972
+            },
+            "selector": "article.activity-card.selected",
+            "tag": "article",
+            "targetPointPct": {
+              "x": 82.76042143503824,
+              "y": 0
+            },
+            "textExcerpt": "DataTableElement: full 'Attention tracking' header with hover value-preview tooltip and split body vs header divider double-click auto-fitNeed-analysisMockingPlanningDesignImplementationVerificationReviewBacklogQueuedIn progressWaitingCompl",
+            "viewport": {
+              "height": 818,
+              "width": 1190
+            }
+          },
+          {
+            "anchor": {
+              "endLine": 1624,
+              "kind": "line",
+              "line": 1591
+            },
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "excerpt": "#measureBodyContentWidth measures options.text() string and ignores options.renderCell DOM widgets",
+            "id": "42558e7b-4c41-4e5a-8953-6809c44b313e",
+            "kind": "uri",
+            "label": "Broccoli · DataTable/index.ts:1591-1624",
+            "pageUrl": "repo://Broccoli/Systems/RelationalUi/Api/DataTable/index.ts#L1591-L1624",
+            "selector": "",
+            "tag": "uri",
+            "uri": "repo://Broccoli/Systems/RelationalUi/Api/DataTable/index.ts#L1591-L1624",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/33e96c32-4d8f-48cb-8036-6f2b666d7c7d.json"
+}

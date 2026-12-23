@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/92fe5645-ed90-4399-a966-eaf2b885af15.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/92fe5645-ed90-4399-a966-eaf2b885af15.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459918,
+        "description": "Design and discuss how the UI should surface read-only cross-actor attention states (for example inspecting whether an agent or teammate has `New`, `Later`, or `Acknowledged` items across `Annotation drafts`, per-comment headers, `DataTableElement` `Attention tracking` columns, and `ActivityBoardElement` filters) while keeping attention mutations strictly scoped to the viewing user by default.\n\nCandidate UI surfaces to compare (and mock if needed):\n- Zero-clutter read-receipts on `<actor-avatar>` hover tooltips in `By` columns and comment headers.\n- Explicit actor-perspective switching on `Attention tracking` columns / Activity Board attention filters (rendering read-only `AttentionPill`s and enabling filtering/sorting from another actor's standpoint).\n- Relationship to future delegated/team triage rules if cross-actor mutation permissions are ever refined.",
+        "title": "Design UI for viewing cross-actor attention tracking states across tables, comments, and Activity Board"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/92fe5645-ed90-4399-a966-eaf2b885af15.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/92fe5645-ed90-4399-a966-eaf2b885af15.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-23T07:00:03.001Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-23T07:00:03.054Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/92fe5645-ed90-4399-a966-eaf2b885af15.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/92fe5645-ed90-4399-a966-eaf2b885af15.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "high",
+        "estimatedValue": "medium",
+        "placement": "backlog",
+        "purpose": "discussion",
+        "stage": "design",
+        "urgency": "whenever"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/92fe5645-ed90-4399-a966-eaf2b885af15.json"
+}

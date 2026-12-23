@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8f2b7202-ec77-4627-b709-d2cae6a5ab09.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8f2b7202-ec77-4627-b709-d2cae6a5ab09.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459913,
+        "description": "Clean up the `annotation_drafts` (and `planning_read`) attention read contracts, store, contributor, and MCP schema (`Systems/RelationalEngineApplication/Api/Contracts/annotation-drafts.ts`, `Systems/Application/Impl/Stores/annotation-draft-store.ts`, `Systems/RelationalEngineApplication/Impl/ApplicationContracts/annotation-drafts-contributor.ts`, `Systems/SystemEngineering/Impl/planning-*.ts`, `Systems/RelationalUi/Api/Annotation/draft-client.ts`, `Systems/RelationalUi/Api/Annotation/draft-controller.ts`):\n\n1. **Remove dead and misleading per-participant attention counts from `AnnotationDraftActorSummary` (clean break):**\n   - Strip `count`, `newCount`, `laterCount`, and `acknowledgedCount` from `AnnotationDraftActorSummary` (leaving `{ readonly id: string; readonly name?: string }` for participant display-name resolution, which is all `draft-controller.ts` reads) and delete `#summarizeActors`'s dead count aggregation.\n   - Expose a top-level `viewerAttentionCounts: { readonly new: number; readonly later: number; readonly acknowledged: number }` on `list` / `summary` results alongside `viewerActorId` so ownership of attention counts is unmistakable.\n\n2. **Read-only cross-actor attention inspection (`attentionActorId`) while keeping mutations strictly caller-only:**\n   - Add an optional `attentionActorId?: string` read parameter on `annotation_drafts` (`list`, `summary`, `read`) and `planning_read` (`activity`, `summary`, item `read`). When omitted, defaults to the authenticated calling actor; when provided, projects `attention` (and `viewerActorId` / `viewerAttentionCounts`) from `attentionActorId`'s standpoint.\n   - Keep all attention mutations (`annotation_drafts` `command: \"attention\"` and `planning_mutate` `op: \"attention\"`) strictly bound to the authenticated calling actor (never allowing cross-actor mutation).\n\n3. **Add compact `command: \"summary\"` and array `attention` filter (aligned with `planning_read`):**\n   - Allow `attention` filter on `list` and `summary` to accept either a single state (`\"new\" | \"later\" | \"acknowledged\"`) or an array of states (`readonly (\"new\" | \"later\" | \"acknowledged\")[]`).\n   - Support `command: \"summary\"` returning compact per-draft headers (`id`, `scope`, `order`, `attention`, `createdBy`, `updatedBy`, `lastMessageAuthor`, `messageCount`, `attachmentCount`, `updatedAt`, `title`) without full message bodies or DOM attachment payloads so routine MCP status checks stay ~1–2 KB inline instead of spilling 45+ KB to disk.\n\n4. **Support atomic multi-message `replies` in a single `command: \"reply\"` call:**\n   - Extend `command: \"reply\"` to accept `replies: readonly { readonly id?: string; readonly text: string; readonly attachments?: readonly AnnotationContextAttachmentInput[] }[]` (defaulting each entry's `id` to top-level `id` when omitted).\n   - Appends multiple short, single-topic comments in deterministic reading order in one atomic store snapshot write and single revision increment.\n   - Update unit and MCP schema contract tests (`Systems/ApplicationTests/annotation-drafts*.test.ts`, `Systems/ApplicationTests/mcp-schema-contract.test.ts`).",
+        "title": "Attention & annotation_drafts MCP: read-only attentionActorId inspection, compact summary + attention[], and batch multi-comment replies"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8f2b7202-ec77-4627-b709-d2cae6a5ab09.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8f2b7202-ec77-4627-b709-d2cae6a5ab09.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-23T06:37:01.572Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-23T07:48:59.631Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8f2b7202-ec77-4627-b709-d2cae6a5ab09.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8f2b7202-ec77-4627-b709-d2cae6a5ab09.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "low",
+        "estimatedLeverage": "high",
+        "estimatedValue": "medium",
+        "placement": "completed",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "the-sooner-the-better"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8f2b7202-ec77-4627-b709-d2cae6a5ab09.json"
+}

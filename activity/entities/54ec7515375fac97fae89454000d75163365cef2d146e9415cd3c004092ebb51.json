@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2fe7427a-83c6-4d11-b283-c453bde34d50.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2fe7427a-83c6-4d11-b283-c453bde34d50.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459920,
+        "description": "Discuss replacing static boolean `readOnly` property flags on entity/component schemas with an explicit **actor/system authority** model (and how it connects to a future permission system):\n\n- Many properties currently marked statically `readOnly` (e.g. `id`, `createdAt`, `createdBy`, `computedPriority`, derived deployment/check status) are not universally immutable — they are **authored or derived by a specific authority** (a store, derivation rule, check runner, or designated actor role) rather than editable by arbitrary interactive forms.\n- Conversely, user-authored fields like `description` on `Activity board entry` (`EntityClusterCreationModal`) belong to human/agent authoring authority on creation and update.\n- Explore whether declaring write/derivation authority per property/component cleanly unifies form editability (`EntityEditorElement`, `EntityClusterCreationModal`), MCP mutation validation, agent vs human actor boundaries (such as self-only attention disposition), and future multi-actor permissions without scattering ad-hoc `EXCLUDED_*_FIELDS` lists or static `readOnly` booleans.",
+        "title": "Discuss replacing static property readOnly flags with actor/system authority and permission contracts"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2fe7427a-83c6-4d11-b283-c453bde34d50.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2fe7427a-83c6-4d11-b283-c453bde34d50.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-23T07:26:41.263Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-23T07:26:41.317Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2fe7427a-83c6-4d11-b283-c453bde34d50.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2fe7427a-83c6-4d11-b283-c453bde34d50.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "high",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "backlog",
+        "purpose": "discussion",
+        "stage": "design",
+        "urgency": "whenever"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2fe7427a-83c6-4d11-b283-c453bde34d50.json"
+}

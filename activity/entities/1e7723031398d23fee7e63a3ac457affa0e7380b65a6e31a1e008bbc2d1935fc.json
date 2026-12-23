@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3c75dec2-13fe-4320-aea6-505e7988a240.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3c75dec2-13fe-4320-aea6-505e7988a240.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459919,
+        "description": "Fix vertical-scrollbar caret and wrapping desynchronization in headless `TextEditorElement` (`Systems/RelationalUi/Impl/TextEditor/styles.ts:158-165`, `Systems/RelationalUi/Api/TextEditor/index.ts`):\n\n1. **Root cause:** In `data-headless=\"true\"`, `textarea.file-editor` uses `overflow-y: auto` while `.text-editor-color-lines` sits in `position: absolute; width: 100%; overflow: hidden` without scroll sync. When typing exceeds `max-height` and `<textarea>` spawns a vertical scrollbar (~15px), `<textarea>` wraps lines 15px narrower than `.text-editor-color-lines` and scrolls independently, desyncing the caret from painted text.\n2. **Fix:** Move `overflow-y: auto` onto the shared `.text-editor-input-stack` grid scroll container (with `overflow: hidden` and full content height on both `<textarea>` and `.text-editor-color-lines` inside the shared `1fr` grid cell) so both layers always share identical wrapping width and native scroll offset with zero JS scroll-lag.\n3. **Verification:** Add deterministic Playwright tests verifying sub-pixel line-wrap width equality and caret/scroll alignment in headless `TextEditorElement` both below and above `max-height` overflow, and inspect dark/light screenshots.",
+        "title": "TextEditorElement headless mode: move vertical overflow scroll onto shared input stack so scrollbar never desyncs caret from painted text"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3c75dec2-13fe-4320-aea6-505e7988a240.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3c75dec2-13fe-4320-aea6-505e7988a240.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-23T07:24:56.818Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-23T07:46:44.272Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3c75dec2-13fe-4320-aea6-505e7988a240.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3c75dec2-13fe-4320-aea6-505e7988a240.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "low",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3c75dec2-13fe-4320-aea6-505e7988a240.json"
+}

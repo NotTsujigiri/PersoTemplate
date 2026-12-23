@@ -1,0 +1,108 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d3069932-68dd-40a6-904c-05fbca276676.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d3069932-68dd-40a6-904c-05fbca276676.json#planning%3Aannotation",
+      "properties": {
+        "comment": "human:user:\nremove, honestly i think looking at composer / edit existing / display existing i think we are missing on reusing the same components which mean some adjustment we made on styling and layout are not reflected in the others when it would be desirable.\n\nAlso we compose a new annotation we have a gap for where it will end up before we save it the first time which make no sense honestly.\n[Attachments: Attachments (1)]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\n100% agreed on all three points — `draft-workspace.ts` currently maintains **three separate inline templates** (`view`, `edit`, `compose`), which is why `Attachments (1)` (`span.targets-toolbar-title`) lingered on compose/edit after we cleaned up posted messages, and why `.stack-inspector-body` (`flex: 1`) leaves an empty void above a brand-new `0`-message draft until you save it.\n\n**Unified proposal:**\n1. **Single reusable message card (`mode: 'view' | 'edit' | 'compose'`):** Share one card layout across all three states — optional actor/time header, body (`<relational-ui-markdown>` in `'view'`, headless `TextEditorElement` in `'edit'`/`'compose'`), the **same** borderless `.draft-message-attachments` pin bush (removing `Attachments (N)` and `\"0 attachments…\"` prose everywhere), and the same footer bar in `'edit'`/`'compose'` (Pin icon button left, `Cancel`/`Save` or `Stack`/`Reply` right).\n2. **Eliminate the vertical gap:** Render the `'compose'` card directly in natural top-to-bottom thread flow (so a `0`-message draft starts **at the very top** where Message 1 will live, and a reply sits right below the last message), using `position: sticky; bottom: 0` inside the scroll container so the composer still stays pinned at the bottom whenever a long thread overflows.\n\nDoes that unified card + top-flow / sticky-on-overflow layout match what you want queued?\n[Attachments: Broccoli · draft-workspace.ts:2094-2136, Broccoli · draft-workspace.ts:3145-3419]\n\nhuman:user:\nlook good overall did not think to much and i don't think wasting time in overthinking how we split things matter to much. As long as the goal of keeping things synced is achieve we good to queue.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 16.67500114440918,
+              "width": 452.375,
+              "x": 712.4249877929688,
+              "y": 713.3250122070312
+            },
+            "classes": [
+              "targets-toolbar-title"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 508,
+              "x": 682,
+              "y": 686
+            },
+            "id": "8ecd2143-9bf9-4d1f-abf4-3daf093a952d",
+            "kind": "html",
+            "label": "Attachments (1)",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F9e8d5ce0-c7e0-41e8-bcf0-e509c83ef6a5.json&area=timeline&entityView=entity",
+            "pointerPct": {
+              "x": 36.96850153404896,
+              "y": 54.44446139865451
+            },
+            "screenshot": {
+              "hash": "a2c89a67718047faa8172e6116fad5c8d8ccb42b0ef9a3e255e1b633261ed49b",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/a2c89a67718047faa8172e6116fad5c8d8ccb42b0ef9a3e255e1b633261ed49b",
+              "mime": "image/png",
+              "size": 4704
+            },
+            "selector": "span.targets-toolbar-title",
+            "tag": "span",
+            "targetPointPct": {
+              "x": 34.78861563967947,
+              "y": 71.21438791613798
+            },
+            "textExcerpt": "Attachments (1)",
+            "viewport": {
+              "height": 818,
+              "width": 1190
+            }
+          },
+          {
+            "anchor": {
+              "endLine": 2136,
+              "kind": "line",
+              "line": 2094
+            },
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "excerpt": "span.targets-toolbar-title ('Attachments (N)') and composer-only attachment wrapper",
+            "id": "8f4b6015-5170-4394-995c-b622424d7527",
+            "kind": "uri",
+            "label": "Broccoli · draft-workspace.ts:2094-2136",
+            "pageUrl": "repo://Broccoli/Systems/RelationalUi/Api/Annotation/draft-workspace.ts#L2094-L2136",
+            "selector": "",
+            "tag": "uri",
+            "uri": "repo://Broccoli/Systems/RelationalUi/Api/Annotation/draft-workspace.ts#L2094-L2136",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "anchor": {
+              "endLine": 3419,
+              "kind": "line",
+              "line": 3145
+            },
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "excerpt": "Three divergent templates (view / edit / compose) + empty flex:1 .stack-inspector-body above 0-message composer",
+            "id": "295362b0-c0c6-4448-a20e-b7ec6174af51",
+            "kind": "uri",
+            "label": "Broccoli · draft-workspace.ts:3145-3419",
+            "pageUrl": "repo://Broccoli/Systems/RelationalUi/Api/Annotation/draft-workspace.ts#L3145-L3419",
+            "selector": "",
+            "tag": "uri",
+            "uri": "repo://Broccoli/Systems/RelationalUi/Api/Annotation/draft-workspace.ts#L3145-L3419",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d3069932-68dd-40a6-904c-05fbca276676.json"
+}

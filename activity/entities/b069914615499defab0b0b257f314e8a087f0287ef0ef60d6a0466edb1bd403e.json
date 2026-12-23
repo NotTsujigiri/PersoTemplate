@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/be8088d6-1143-4f3e-8b76-c9742f2efe9c.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/be8088d6-1143-4f3e-8b76-c9742f2efe9c.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459919,
+        "description": "Fix `DataTableElement` body divider double-click (`fit-to-cell-content`) when columns render custom DOM widgets via `options.renderCell` without an explicit `options.contentWidth` (`Systems/RelationalUi/Api/DataTable/index.ts:1591-1624`):\n\n1. **Root cause:** `#measureHeaderWidth` measures rendered `.dt-heading` DOM (`getBoundingClientRect().width`), whereas `#measureBodyContentWidth` falls back to `measure.text(options.text(row.value, column.key))` whenever `options.contentWidth` is omitted — ignoring `options.renderCell` widgets (`AttentionPill`, `ActorAvatar`, icon-button actions where `text()` is `\"\"`, chips/badges).\n2. **Fix:** When `options.renderCell` is present without `options.contentWidth`, measure actual rendered `.dt-cell` DOM intrinsic width (using `#measuring`'s hidden `max-content` `.dt-cell` probe and mounted `.dt-row` cells, accounting for cell box-sizing, padding, tree indentation, and divider border) so cell auto-fit sizes both widget cells and text cells accurately.\n3. **Verification:** Add deterministic unit + Playwright tests covering `AttentionPill`, `ActorAvatar`, icon-button action columns, tree-indented cells, and text columns, and verify visual screenshots.",
+        "title": "DataTableElement: measure rendered cell DOM widgets in fit-to-cell-content when renderCell is used without contentWidth"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/be8088d6-1143-4f3e-8b76-c9742f2efe9c.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/be8088d6-1143-4f3e-8b76-c9742f2efe9c.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-23T07:24:56.826Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-23T07:46:44.272Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/be8088d6-1143-4f3e-8b76-c9742f2efe9c.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/be8088d6-1143-4f3e-8b76-c9742f2efe9c.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "low",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/be8088d6-1143-4f3e-8b76-c9742f2efe9c.json"
+}

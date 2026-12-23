@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/930301eb-fa49-4181-b87d-c3b0ec128474.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/930301eb-fa49-4181-b87d-c3b0ec128474.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459920,
+        "description": "Mock visual and stylistic options in the UI Editor for connecting an anchor UI component (especially compact icon buttons) to its open interactive tooltip (e.g. subtle callout stem/beak, flush dock, or directional tether) so the interactive hover path between control and tooltip is visually clear as well as geometrically bridged (`c07253c1`).",
+        "title": "Mock visual and stylistic attachment connecting an anchor control to its open interactive tooltip"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/930301eb-fa49-4181-b87d-c3b0ec128474.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/930301eb-fa49-4181-b87d-c3b0ec128474.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-23T07:26:41.261Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-23T07:26:41.317Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/930301eb-fa49-4181-b87d-c3b0ec128474.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/930301eb-fa49-4181-b87d-c3b0ec128474.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "medium",
+        "estimatedValue": "medium",
+        "placement": "backlog",
+        "purpose": "design",
+        "stage": "mocking",
+        "urgency": "whenever"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/930301eb-fa49-4181-b87d-c3b0ec128474.json"
+}

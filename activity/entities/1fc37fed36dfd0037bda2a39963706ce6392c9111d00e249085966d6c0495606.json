@@ -1,0 +1,73 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a1f6ab58-b239-4e4e-ad02-a914c8d38a18.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a1f6ab58-b239-4e4e-ad02-a914c8d38a18.json#planning%3Aannotation",
+      "properties": {
+        "comment": "when i look at +/- i am quite worried considering how often + is superior to minus in a quite significant ratio.\n\nI'd like to monitor that closer and i was thinking to do that we might want a generic statistic view to do this and all future kind of  statistical analysis based on thae data we are able to gather. Add a backlog task to discuss that.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 3064.60009765625,
+              "width": 751.6749877929688,
+              "x": 1,
+              "y": 103.5999984741211
+            },
+            "crop": {
+              "height": 818,
+              "width": 808,
+              "x": 0,
+              "y": 0
+            },
+            "id": "28ad39e8-9eb1-45e6-b96e-4b9fd803e852",
+            "kind": "html",
+            "label": "Working tree changes (clean)+0−0masterorigin/masterKeep walkthroughs.ts out of @",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories",
+            "pointerPct": {
+              "x": 92.90532027140702,
+              "y": 12.909535265784974
+            },
+            "screenshot": {
+              "hash": "589ba0e93fa3e4752c9014a330eace2523ac60749d20976cb73020eb17dac751",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/589ba0e93fa3e4752c9014a330eace2523ac60749d20976cb73020eb17dac751",
+              "mime": "image/png",
+              "size": 75568
+            },
+            "selector": "#pane-26 > relational-ui-data-table.dt-table > relational-ui-virtual-list",
+            "tag": "relational-ui-virtual-list",
+            "textExcerpt": "Working tree changes (clean)+0−0masterorigin/masterKeep walkthroughs.ts out of @broccoli/relational-ui-contributor/scenario to prevent duplicate customElements.define in preview iframes+10−19Separate Element and Scenario columns in UI Edito",
+            "viewport": {
+              "height": 818,
+              "width": 1156
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "columnKey": "lines",
+            "id": "2172f867-bb46-46ff-9ed6-b854ad6c3e0f",
+            "kind": "ui",
+            "label": "+0 −0",
+            "pageUrl": "",
+            "rowId": "working-tree",
+            "selector": "",
+            "surface": "data-table",
+            "tableId": "Git commits",
+            "tag": "data-table",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a1f6ab58-b239-4e4e-ad02-a914c8d38a18.json"
+}

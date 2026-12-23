@@ -1,0 +1,86 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/49c32df7-4415-4246-88e6-012f564d2b30.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/49c32df7-4415-4246-88e6-012f564d2b30.json#planning%3Aannotation",
+      "properties": {
+        "comment": "human:user:\ncan't reach the acknowledge / later icon buttons because there is no path between the ui component (at least for icon button but probably for many other and its something that need to be fixed at tooltip level + visually / stylisticly) and the tooltip i can use before exiting the ui component hide the tooltip. Queue right a\no add in backlog a mock task where we decide\n[Attachments: Tooltips: split value-preview (hover on truncation) vs operation tooltips (hover]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nConfirmed at `tooltip-controller.ts:490-500`: `gap: 6` leaves 6px of empty air between the anchor and `.tooltip.interactive`, and `handleDocumentPointerOut` synchronously calls `active.hide()` the instant `relatedTarget` hits that 6px gap!\n\n*(Note: the last words of your comment got clipped by the `#10` scrollbar bug — `\"Queue right a / o add in backlog a mock task where we decide\"`.)*\n\nConfirming your two-part plan before I promote/delete this draft:\n1. **Queue ASAP (functional fix in `Tooltip`):** Add a hit-area bridge across `gap` plus a geometric safe-triangle hover corridor from the anchor to the open interactive tooltip so the cursor can travel reliably to `Acknowledge` / `Later` without premature dismissal (while still hiding immediately when moving away to another control).\n2. **Add to Backlog (`mocking` task):** Mock visual/stylistic attachment options connecting an anchor control and an interactive tooltip (e.g. callout stem/beak, flush dock, or subtle tether) so the reachable path is also visually obvious. Did I reconstruct the clipped sentence right?\n[Attachments: Broccoli · tooltip-controller.ts:490-500]\n\nhuman:user:\nyep you can queue not that asap honestly but its pretty high value long run so no reason to delay it if we have room. I also ideally would like you to add a backlog task to have styling that allow you to know something is new acknoweldged / later without having to hover the ui component the tooltip is for but there are some consideration considering using the color would conflict potentially with color used for other purpose so its a complicated high value but not urgent and low leverage task i don't want to do right away.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 51.60000228881836,
+              "width": 384,
+              "x": 4,
+              "y": 107.80000305175781
+            },
+            "classes": [
+              "activity-card",
+              "selected"
+            ],
+            "crop": {
+              "height": 96,
+              "width": 440,
+              "x": 0,
+              "y": 86
+            },
+            "id": "6e9dabf1-828b-49f5-9ef0-56d530d3fd56",
+            "kind": "html",
+            "label": "Tooltips: split value-preview (hover on truncation) vs operation tooltips (hover",
+            "linkLabel": "Tooltips: split value-preview (hover on truncation) vs operation tooltips (hover with inline AttentionPill while New/Later, quiet once Acknowledged)",
+            "linkRef": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/62d86a67-56f1-4f39-9500-01738cfcc280.json",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F62d86a67-56f1-4f39-9500-01738cfcc280.json&area=timeline&entityView=entity",
+            "pointerPct": {
+              "x": 78.59091325239702,
+              "y": 25
+            },
+            "screenshot": {
+              "hash": "e9f8f2949e84fa22b4f857f4f6269c0916e354ad4e2d831b36e93d281c7397d2",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/e9f8f2949e84fa22b4f857f4f6269c0916e354ad4e2d831b36e93d281c7397d2",
+              "mime": "image/png",
+              "size": 9188
+            },
+            "selector": "article.activity-card.selected",
+            "tag": "article",
+            "targetPointPct": {
+              "x": 89.01042143503824,
+              "y": 4.263559788095055
+            },
+            "textExcerpt": "Tooltips: split value-preview (hover on truncation) vs operation tooltips (hover with inline AttentionPill while New/Later, quiet once Acknowledged)Need-analysisMockingPlanningDesignImplementationVerificationReviewBacklogQueuedIn progressWa",
+            "viewport": {
+              "height": 818,
+              "width": 1190
+            }
+          },
+          {
+            "anchor": {
+              "endLine": 500,
+              "kind": "line",
+              "line": 490
+            },
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "excerpt": "handleDocumentPointerOut hides active tooltip immediately across the 6px anchor-to-tooltip gap",
+            "id": "515d25a1-c2e6-4f04-ac4a-9fde89971982",
+            "kind": "uri",
+            "label": "Broccoli · tooltip-controller.ts:490-500",
+            "pageUrl": "repo://Broccoli/Systems/RelationalUi/Api/Tooltip/tooltip-controller.ts#L490-L500",
+            "selector": "",
+            "tag": "uri",
+            "uri": "repo://Broccoli/Systems/RelationalUi/Api/Tooltip/tooltip-controller.ts#L490-L500",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/49c32df7-4415-4246-88e6-012f564d2b30.json"
+}

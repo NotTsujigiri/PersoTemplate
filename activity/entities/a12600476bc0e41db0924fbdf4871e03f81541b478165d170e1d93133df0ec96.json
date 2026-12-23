@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/20a48f68-3ce7-424a-9d52-71a52125ee9c.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/20a48f68-3ce7-424a-9d52-71a52125ee9c.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459925,
+        "description": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a1f6ab58-b239-4e4e-ad02-a914c8d38a18.json\nwhen i look at +/- i am quite worried considering how often + is superior to minus in a quite significant ratio.\n\nI'd like to monitor that closer and i was thinking to do that we might want a generic statistic view to do this and all future kind of  statistical analysis based on thae data we are able to gather. Add a backlog task to discuss that.",
+        "title": "Discuss generic Statistics view over relational slices to monitor +/- code delta and cross-domain metrics"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/20a48f68-3ce7-424a-9d52-71a52125ee9c.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/20a48f68-3ce7-424a-9d52-71a52125ee9c.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-23T07:51:51.949Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-23T07:51:52.002Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/20a48f68-3ce7-424a-9d52-71a52125ee9c.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/20a48f68-3ce7-424a-9d52-71a52125ee9c.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "backlog",
+        "purpose": "discussion",
+        "stage": "need-analysis",
+        "urgency": "whenever"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/20a48f68-3ce7-424a-9d52-71a52125ee9c.json"
+}

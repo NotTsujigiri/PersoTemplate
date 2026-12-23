@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/610a6de3-561a-4971-b9c4-3ac907b9bd0e.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/610a6de3-561a-4971-b9c4-3ac907b9bd0e.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459916,
+        "description": "Move authoritative attention tracking on collaborative annotation drafts from per-draft to **per-comment (`message.id`)** with a simple mechanical draft-row rollup (`new > later > acknowledged`) and zero count clutter on `AttentionPill`:\n\n1. **Per-comment (`message.id`) authoritative attention (`Systems/RelationalEngineApplication/Api/Contracts/annotation-drafts.ts`, `Systems/Application/Impl/Stores/annotation-draft-store.ts`, `Systems/RelationalEngineApplication/Impl/ApplicationContracts/annotation-drafts-contributor.ts`):**\n   - Track per-actor attention records keyed by `annotation-message:<messageId>` (`deriveAttentionState` using `message.author` and `message.updatedAt`, so a user's own authored comments start `acknowledged` for them, another actor's new or edited comment is `new` for them, posting a reply never silently clears `new` on earlier unread comments, `edit-message` only re-flags that edited comment, and `extract-message` preserves `message.id` so attention travels with the extracted comment automatically).\n   - Project `attention: 'new' | 'later' | 'acknowledged'` onto each `AnnotationDraftMessageView` (`messages[i].attention`).\n   - Support setting attention per message (`messageIds?: readonly string[]`) as well as batch draft-level attention (`id` / `ids`) on `annotation_drafts` (`command: 'attention'`).\n\n2. **Simple draft-level mechanical rollup (`new > later > acknowledged`) & batch action:**\n   - For drafts with `messages.length > 0`, derive `draft.attention` strictly from its messages: `'new'` if any message is `'new'`, else `'later'` if any message is `'later'`, else `'acknowledged'` (falling back to draft-level `annotation-draft:<draftId>` only while `messages.length === 0`).\n   - Batch disposition on a draft row (`setAttention` by draft ID):\n     - `'acknowledged'`: marks all `'new'` and `'later'` messages in the draft `'acknowledged'` in one go.\n     - `'later'`: when any message is `'new'`, transitions all `'new'` messages in the draft to `'later'` (preserving already-`'acknowledged'` messages); when all messages are already `'acknowledged'`, transitions the draft's messages to `'later'`.\n\n3. **UI integration (`Systems/RelationalUi/Api/Annotation/draft-workspace.ts`, `draft-contract.ts`, `draft-client.ts`, `draft-controller.ts`):**\n   - Keep the `Attention tracking` column in the `Annotation drafts` `DataTableElement` using the standard `30×17px` `RelationalUiAttentionPillElement` as-is (no count numbers added to `AttentionPill`).\n   - Render a compact `RelationalUiAttentionPillElement` in each `.draft-message-head` inside the Annotation inspector wired to per-message `setAttention`.\n   - When selecting a draft whose rollup is `'new'` (and no manual scroll position was already recorded for that revision), auto-scroll the thread container to the first `'new'` message.\n   - Add deterministic unit and UI tests covering multi-comment replies, partial acknowledgement, reply-without-clearing-unread, `edit-message`, `extract-message`, and 1-click draft-row batch acknowledge/later.",
+        "title": "Annotations: per-comment attention tracking with simple (new > later > acknowledged) draft-row rollup and batch disposition"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/610a6de3-561a-4971-b9c4-3ac907b9bd0e.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/610a6de3-561a-4971-b9c4-3ac907b9bd0e.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-23T06:53:44.081Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-23T07:49:06.301Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/610a6de3-561a-4971-b9c4-3ac907b9bd0e.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/610a6de3-561a-4971-b9c4-3ac907b9bd0e.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/610a6de3-561a-4971-b9c4-3ac907b9bd0e.json"
+}

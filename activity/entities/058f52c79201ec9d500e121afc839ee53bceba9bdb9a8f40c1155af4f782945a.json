@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8871df0d-512f-4169-857e-1d14f663dbc3.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8871df0d-512f-4169-857e-1d14f663dbc3.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459919,
+        "description": "Unify the three divergent message templates (`view`, `edit`, `compose`) in the Annotation inspector (`Systems/RelationalUi/Api/Annotation/draft-workspace.ts:2094-2136, 3145-3419`) atop `610a6de3`'s per-comment attention header:\n\n1. **Single reusable message card structure (`mode: 'view' | 'edit' | 'compose'`):**\n   - Share one card layout across displaying posted comments, editing an existing comment, and composing a new comment/reply so styling and layout stay permanently in sync.\n   - Header: actor avatar, name, timestamp, per-message `AttentionPill`, and author actions in `'view'` / `'edit'`.\n   - Body: `<relational-ui-markdown>` in `'view'`, headless `TextEditorElement` in `'edit' | 'compose'`.\n   - Attachments: render the exact same borderless `.draft-message-attachments` pin bush across all three modes — removing `span.targets-toolbar-title` (`Attachments (N)`) and `\"0 attachments…\"` prose completely.\n   - Footer (in `'edit' | 'compose'`): `Pin` icon button on the left; `Cancel`/`Save` or `Stack`/`Reply` actions on the right.\n2. **Eliminate empty top gap on brand-new (`0`-message) drafts:**\n   - Render `'compose'` in natural top-to-bottom thread flow so a `0`-message draft starts right at the top of the inspector (with zero empty space above it), while using `position: sticky; bottom: 0` inside the scroll container so the reply composer remains docked at the bottom when a multi-message thread overflows vertically.\n3. **Verification:** Add deterministic UI tests and inspect dark/light Playwright screenshots across `0`-message compose, multi-message reply overflow, and inline message edit.",
+        "title": "Annotation inspector: unify message view/edit/compose card component, remove Attachments (N) header, and eliminate empty top gap on new drafts"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8871df0d-512f-4169-857e-1d14f663dbc3.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8871df0d-512f-4169-857e-1d14f663dbc3.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-23T07:24:56.840Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-23T07:48:59.632Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8871df0d-512f-4169-857e-1d14f663dbc3.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8871df0d-512f-4169-857e-1d14f663dbc3.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "medium",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "the-sooner-the-better"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8871df0d-512f-4169-857e-1d14f663dbc3.json"
+}

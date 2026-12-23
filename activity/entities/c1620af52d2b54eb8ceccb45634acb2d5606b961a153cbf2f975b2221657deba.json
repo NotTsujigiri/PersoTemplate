@@ -1,0 +1,104 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c69d06e4-a962-4d44-9db1-7047b0aec8f9.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c69d06e4-a962-4d44-9db1-7047b0aec8f9.json#planning%3Aannotation",
+      "properties": {
+        "comment": "human:user:\n7 dirty only appeared once i clicked on it. Save(s) should trigger a worktree change refresh.\n[Attachments: state • 7 dirty, Buildspace Git]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nConfirmed two missing refresh triggers in `buildspace-git-popover.ts`:\n1. `createBuildspaceGitPopover` never calls `void refresh()` on initial mount (`snapshot` stays `undefined` until the first click).\n2. Saves / mutations (`planning.*`, `annotation-drafts.*`, `filesystem.write`, `ui-editor` save) don't notify open `BuildspaceGitPopover` instances to re-read worktree status.\n\n**Fix:** Trigger an initial non-blocking `refresh()` on mount and broadcast/refresh active `BuildspaceGitPopover` instances after any state- or worktree-mutating save (and live feed worktree updates). Ready to queue right away.\n[Attachments: Broccoli · buildspace-git-popover.ts:752-810]\n\nhuman:user:\nqueue this bad boy.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 26,
+              "width": 107.4375,
+              "x": 271.4250183105469,
+              "y": 41
+            },
+            "classes": [
+              "buildspace-git-trigger",
+              "is-dirty"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 180,
+              "x": 235,
+              "y": 18
+            },
+            "id": "5967b32d-a6f7-4a5b-985c-2c76e63e7603",
+            "kind": "html",
+            "label": "state • 7 dirty",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F84eaeb80-53cb-4873-b3a8-842edde76ea8.json&area=timeline&entityView=entity",
+            "pointerPct": {
+              "x": 65.55555555555556,
+              "y": 43.333329094780815
+            },
+            "screenshot": {
+              "hash": "cf8132603b5ba6777610a317250602888798ba5ca7e8e2c07d0270c91e1d17bf",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/cf8132603b5ba6777610a317250602888798ba5ca7e8e2c07d0270c91e1d17bf",
+              "mime": "image/png",
+              "size": 3191
+            },
+            "selector": "button.buildspace-git-trigger.is-dirty:nth-of-type(1)",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 75.92784799483712,
+              "y": 31.538449800931488
+            },
+            "textExcerpt": "state • 7 dirty",
+            "viewport": {
+              "height": 818,
+              "width": 1190
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "ee81ce2a-f27b-4aeb-8d0c-128547cf064e",
+            "kind": "ui",
+            "label": "Buildspace Git",
+            "operationId": "git.toggle-buildspace-git",
+            "pageUrl": "",
+            "selector": "",
+            "surface": "operation",
+            "tag": "operation",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "anchor": {
+              "endLine": 810,
+              "kind": "line",
+              "line": 752
+            },
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "excerpt": "createBuildspaceGitPopover never calls refresh() on mount and has no post-save refresh hook",
+            "id": "6a3ebfe9-e6bf-462a-b0d5-ff8b5daae451",
+            "kind": "uri",
+            "label": "Broccoli · buildspace-git-popover.ts:752-810",
+            "pageUrl": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/buildspace-git-popover.ts#L752-L810",
+            "selector": "",
+            "tag": "uri",
+            "uri": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/buildspace-git-popover.ts#L752-L810",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c69d06e4-a962-4d44-9db1-7047b0aec8f9.json"
+}

@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/06013c66-6e99-4b89-bb4e-02bf69b4a4f7.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/06013c66-6e99-4b89-bb4e-02bf69b4a4f7.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459920,
+        "description": "Mock proposed executable `Operation` / MCP action cards inside collaborative annotation comments so an agent can attach a concrete, inspectable proposed mutation (for example: *Queue task from this draft*, *Create backlog mocking task*, or *Apply field update*) directly to a comment and the user can approve/execute (or dismiss) it in one click without having to type `\"queue that bad boy\"` each time.\n\nMock should show:\n- Clear distinction between comment prose, passive context pins (`uri` / `html` / `ui`), and proposed executable operations,\n- Inspectable proposed inputs (e.g. target placement `Queued` vs `Backlog`, title, urgency/value/leverage/complexity),\n- Clear post-execution state (executed / superseded / dismissed) with link to the resulting entity.",
+        "title": "Mock proposed executable Operation / MCP action cards inside annotation comments for one-click user approval"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/06013c66-6e99-4b89-bb4e-02bf69b4a4f7.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/06013c66-6e99-4b89-bb4e-02bf69b4a4f7.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-23T07:26:41.262Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-23T07:26:41.317Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/06013c66-6e99-4b89-bb4e-02bf69b4a4f7.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/06013c66-6e99-4b89-bb4e-02bf69b4a4f7.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "backlog",
+        "purpose": "design",
+        "stage": "mocking",
+        "urgency": "whenever"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/06013c66-6e99-4b89-bb4e-02bf69b4a4f7.json"
+}

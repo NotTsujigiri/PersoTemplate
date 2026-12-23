@@ -1,0 +1,102 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c04c60c7-6bda-41f1-a339-6b14b1f6e20c.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c04c60c7-6bda-41f1-a339-6b14b1f6e20c.json#planning%3Aannotation",
+      "properties": {
+        "comment": "human:user:\nwhen you edit / compose i had a bug where my input and what i saw didn't match. I assume its because we are trying to edit rendered markdown. I don't want that until we nail down rendered markdown editing. In the meantime if its the actual root cause make editing editing raw markdown souce. It could also be an issue that appear with cursor location when veritcal scrollbar spawn (which i think is the right theory considering it match what i observed while typing this comment).\n[Attachments: Reply to annotation, Reply to annotation (1:1)]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nYour vertical-scrollbar theory nailed the exact root cause:\n\n1. Headless `TextEditorElement` **is** already editing raw Markdown source (`mode: 'source'` with syntax token coloring, not rendered Markdown).\n2. Look at `TextEditor/styles.ts:158-165`: `textarea.file-editor` has `overflow-y: auto` while the painted `.text-editor-color-lines` overlay sits in `position: absolute; width: 100%; overflow: hidden` without scroll sync. The moment typing exceeds `max-height` and `textarea.file-editor` spawns a ~15px vertical scrollbar, `<textarea>` wraps lines 15px narrower than `.text-editor-color-lines` and scrolls independently — completely desyncing the invisible `<textarea>` caret from the visible text!\n\n**Fix:** Move `overflow-y: auto` onto the shared outer `.text-editor-input-stack` wrapper (with `overflow: hidden` on both the full-height grid `<textarea>` and `.text-editor-color-lines` inside the same grid cell), guaranteeing identical wrapping width down to the sub-pixel and zero-lag native scroll lockstep whether a scrollbar is present or not. Ready to queue ASAP.\n[Attachments: Broccoli · TextEditor/styles.ts:158-165]\n\nhuman:user:\nqueue that bad boy. Also one idea i have is you being able to propose a tool call / operation call in your comment instead of me having to each time answer queue it but i feel like i'd like to mock it so you backlog that part.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "ariaLabel": "Reply to annotation",
+            "bounds": {
+              "height": 48.25,
+              "width": 355.6750183105469,
+              "x": 808.3250122070312,
+              "y": 712.5499877929688
+            },
+            "classes": [
+              "file-editor"
+            ],
+            "crop": {
+              "height": 92,
+              "width": 412,
+              "x": 778,
+              "y": 691
+            },
+            "id": "b0eec95b-6dc6-4c93-a96d-0a9665c6183e",
+            "kind": "html",
+            "label": "Reply to annotation",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F62d86a67-56f1-4f39-9500-01738cfcc280.json&area=timeline&entityView=entity",
+            "pointerPct": {
+              "x": 28.883495145631066,
+              "y": 52.82612676205842
+            },
+            "screenshot": {
+              "hash": "d6af6ca3fdf104ec526c711441f2ed7b6314904c1fc9888ecf392c6aa552bce6",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/d6af6ca3fdf104ec526c711441f2ed7b6314904c1fc9888ecf392c6aa552bce6",
+              "mime": "image/png",
+              "size": 1898
+            },
+            "selector": "relational-ui-text-editor.comment-textarea.text-editor > div.text-editor-pane.text-editor-source > div.text-editor-input-stack > textarea.file-editor",
+            "tag": "textarea",
+            "targetPointPct": {
+              "x": 24.931463619282045,
+              "y": 56.06227736398963
+            },
+            "viewport": {
+              "height": 818,
+              "width": 1190
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "3cd6a985-3489-4a95-978a-78c11df474ee",
+            "kind": "ui",
+            "label": "Reply to annotation (1:1)",
+            "pageUrl": "",
+            "selector": "",
+            "surface": "text-editor",
+            "tag": "text-editor",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "anchor": {
+              "endLine": 165,
+              "kind": "line",
+              "line": 158
+            },
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "excerpt": "textarea.file-editor has overflow-y:auto while .text-editor-color-lines is position:absolute; width:100%; overflow:hidden",
+            "id": "7318583f-1f80-4060-888b-62edc0ef7a00",
+            "kind": "uri",
+            "label": "Broccoli · TextEditor/styles.ts:158-165",
+            "pageUrl": "repo://Broccoli/Systems/RelationalUi/Impl/TextEditor/styles.ts#L158-L165",
+            "selector": "",
+            "tag": "uri",
+            "uri": "repo://Broccoli/Systems/RelationalUi/Impl/TextEditor/styles.ts#L158-L165",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c04c60c7-6bda-41f1-a339-6b14b1f6e20c.json"
+}

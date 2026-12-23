@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/208ed076-5a75-44d3-b33b-2ff8c1345e2e.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/208ed076-5a75-44d3-b33b-2ff8c1345e2e.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459920,
+        "description": "Design a non-conflicting resting visual affordance on UI components (such as toolbar buttons and operations) that lets the user see at a glance whether a control's operation/feature attention state is `New`, `Later`, or `Acknowledged` **without having to hover** the control first.\n\nKey design constraint (`ui-antipatterns` — *Reusing styling conventions for a different meaning*): naive border/background/text coloring on controls risks colliding with existing semantic color conventions (selection, active view, dirty git state, warning/error status, primary actions). Explore subtle, unmistakable resting cues that compose across icon buttons, text buttons, and dense toolbars without visual noise or semantic collision.",
+        "title": "Design non-conflicting resting visual affordance indicating New / Later / Acknowledged attention on UI controls without hovering"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/208ed076-5a75-44d3-b33b-2ff8c1345e2e.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/208ed076-5a75-44d3-b33b-2ff8c1345e2e.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-23T07:26:41.262Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-23T07:26:41.317Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/208ed076-5a75-44d3-b33b-2ff8c1345e2e.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/208ed076-5a75-44d3-b33b-2ff8c1345e2e.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "high",
+        "estimatedLeverage": "low",
+        "estimatedValue": "high",
+        "placement": "backlog",
+        "purpose": "design",
+        "stage": "design",
+        "urgency": "whenever"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/208ed076-5a75-44d3-b33b-2ff8c1345e2e.json"
+}
