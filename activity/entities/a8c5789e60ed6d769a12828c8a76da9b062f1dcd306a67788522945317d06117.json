@@ -1,0 +1,151 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/95a43683-1b5b-4241-82fc-57715700793f.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/95a43683-1b5b-4241-82fc-57715700793f.json#planning%3Aannotation",
+      "properties": {
+        "comment": "human:user:\nattention tracking column is still wider than it could be after double click on column splitter.\n[Attachments: DataTableElement: measure rendered cell DOM widgets in fit-to-cell-content when, div, New]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nFound the exact 1-line culprit at `draft-workspace.ts:254`: `be8088d6`'s cell DOM measurement actually measured the `30px` `AttentionPill` + padding at `~47px`, **but `createDraftColumns()` hardcoded `minWidth: 72` on the `attention` column** (left over from before the compact `30px` pill), clamping double-click auto-fit up to `72px`!\n\n**Fix:** Clear the inflated hardcoded `minWidth` overrides on `Annotation drafts` columns (`attention: 72`, `state: 58`, `by: 42`, `actions: 74`) and audit other `DataTableElement` definitions so double-click `fit-to-cell-content` always shrinks cleanly down to the actual measured widget + padding. Ready to queue `ASAP` whenever you confirm.\n[Attachments: Broccoli · draft-workspace.ts:247-257]\n\nhuman:user:\nqueue",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 51.60000228881836,
+              "width": 476,
+              "x": 4,
+              "y": 107.80000305175781
+            },
+            "classes": [
+              "activity-card",
+              "selected"
+            ],
+            "crop": {
+              "height": 96,
+              "width": 532,
+              "x": 0,
+              "y": 86
+            },
+            "id": "ec6b5e09-d5e4-4fb6-b716-84ffa5e6087f",
+            "kind": "html",
+            "label": "DataTableElement: measure rendered cell DOM widgets in fit-to-cell-content when",
+            "linkLabel": "DataTableElement: measure rendered cell DOM widgets in fit-to-cell-content when renderCell is used without contentWidth",
+            "linkRef": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/be8088d6-1143-4f3e-8b76-c9742f2efe9c.json",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Fbe8088d6-1143-4f3e-8b76-c9742f2efe9c.json&entityView=entity",
+            "pointerPct": {
+              "x": 75.78947597876528,
+              "y": 25
+            },
+            "screenshot": {
+              "hash": "360deff76186650b2cdbb1feb336a27f611e1fab29d8c6f48ae77fa357fcf981",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/360deff76186650b2cdbb1feb336a27f611e1fab29d8c6f48ae77fa357fcf981",
+              "mime": "image/png",
+              "size": 8121
+            },
+            "selector": "article.activity-card.selected",
+            "tag": "article",
+            "targetPointPct": {
+              "x": 83.86554878298976,
+              "y": 4.263559788095055
+            },
+            "textExcerpt": "DataTableElement: measure rendered cell DOM widgets in fit-to-cell-content when renderCell is used without contentWidthNeed-analysisMockingPlanningDesignImplementationVerificationReviewBacklogQueuedIn progressWaitingCompletedAbandoned3.00 /",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "bounds": {
+              "height": 21,
+              "width": 72,
+              "x": 1392.800048828125,
+              "y": 101.0999984741211
+            },
+            "classes": [
+              "dt-cell",
+              "draft-attention-cell"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 180,
+              "x": 1339,
+              "y": 75
+            },
+            "id": "4c31a4a3-76e3-41f2-b058-700d93b22b05",
+            "kind": "html",
+            "label": "div",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Fbe8088d6-1143-4f3e-8b76-c9742f2efe9c.json&entityView=entity",
+            "pointerPct": {
+              "x": 38.333333333333336,
+              "y": 38.61111534966363
+            },
+            "screenshot": {
+              "hash": "3c13c3730cea6c54235fd6b39f97105bed6f25a1d9e8afa3d7da9e32f453861a",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/3c13c3730cea6c54235fd6b39f97105bed6f25a1d9e8afa3d7da9e32f453861a",
+              "mime": "image/png",
+              "size": 4802
+            },
+            "selector": "div.dt-row:nth-of-type(2) > div.dt-band > div.dt-cell.draft-attention-cell:nth-of-type(4)",
+            "tag": "div",
+            "targetPointPct": {
+              "x": 21.111043294270836,
+              "y": 8.095259893508185
+            },
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "columnKey": "attention",
+            "contributionId": "annotation-drafts",
+            "id": "d656d50e-35b8-4554-a6a0-8f6539173780",
+            "kind": "ui",
+            "label": "New",
+            "pageUrl": "",
+            "rowId": "draft-71146065-0a11-486e-b27e-f105e4eacd51",
+            "selector": "",
+            "surface": "data-table",
+            "tableId": "annotation-drafts",
+            "tag": "data-table",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "anchor": {
+              "endLine": 257,
+              "kind": "line",
+              "line": 247
+            },
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "excerpt": "createDraftColumns hardcodes minWidth: 72 on the attention column, clamping 47px auto-fit up to 72px",
+            "id": "50567d76-5e86-477b-93a6-79fb89f06b81",
+            "kind": "uri",
+            "label": "Broccoli · draft-workspace.ts:247-257",
+            "pageUrl": "repo://Broccoli/Systems/RelationalUi/Api/Annotation/draft-workspace.ts#L247-L257",
+            "selector": "",
+            "tag": "uri",
+            "uri": "repo://Broccoli/Systems/RelationalUi/Api/Annotation/draft-workspace.ts#L247-L257",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/95a43683-1b5b-4241-82fc-57715700793f.json"
+}

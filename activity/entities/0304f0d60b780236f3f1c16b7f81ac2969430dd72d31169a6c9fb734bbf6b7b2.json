@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3578152d-5e88-4750-8acc-52ad2d3a16bd.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3578152d-5e88-4750-8acc-52ad2d3a16bd.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459950,
+        "description": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f2323514-f1df-4a0d-8a8a-a85e1f4d4c6c.json\nhuman:user:\nwhy not have number like we have for closed and similar ? Basicaly why not use the same component everywhere.\n[Attachments: ●New … ✓Acknowledged, New entries in Closed: 0 … Acknowledged entries in Closed: 358]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\n100% — `activity-board.ts` currently hand-builds two duplicate button groups (`.activity-attention-filter` at `line 808` with words `\"New / Later / Acknowledged\"`, and `createHeaderFlags` at `line 1888` with counts `●0 · ◷19 · ✓358`), even though `allLeaves` is already right there at `line 813` to sum the board-wide counts!\n\nExtracting **one shared `RelationalUiAttentionFilterElement` component** in `Systems/RelationalUi` (rendering `icon + count` with the state name & breakdown in its tooltip, ~70px narrower in the top toolbar) lets us use the exact same component in the top Activity Board toolbar, every section header (`Closed`, `Backlog`, `Queued`, etc.), and any other attention-filtered toolbar (`Annotation drafts`, `DataTable`, etc.).\n\nDo you approve creating that shared `RelationalUiAttentionFilterElement` component and queuing the unification?\n[Attachments: Broccoli · activity-board.ts:808-825]\n\nhuman:user:\nyep go ahead, also just to confirm attention system is in relationalEngineApplication + relationalUi right ? (you can queue it and answer after no need to delay the queue to answer).",
+        "title": "why not have number like we have for closed and similar ? Basicaly why not use the same component everywhere."
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3578152d-5e88-4750-8acc-52ad2d3a16bd.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3578152d-5e88-4750-8acc-52ad2d3a16bd.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-23T20:16:02.409Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-23T20:16:02.492Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3578152d-5e88-4750-8acc-52ad2d3a16bd.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3578152d-5e88-4750-8acc-52ad2d3a16bd.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3578152d-5e88-4750-8acc-52ad2d3a16bd.json"
+}

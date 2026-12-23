@@ -1,0 +1,108 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d523ef77-3c26-49e0-8b66-9cb60daa3bc1.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d523ef77-3c26-49e0-8b66-9cb60daa3bc1.json#planning%3Aannotation",
+      "properties": {
+        "comment": "human:user:\nif i understood correctly what you did there again with element + scenario, the same element can appear multiple time if it has multiple scenario.\n\nIf that the case that not what i want.  What i want is to have the element appear once and a dropdown for that element in its scenario cell to switch between scenario for this element, scneario composability then expose for dropdown governed by the top one by keeping thing in sync. Don't know if its understandable and if its hold up edge cases there ?\n[Attachments: broccoli-mock-repositories-git-popoverDefaultBroccoli/Systems/SystemEngineering/, broccoli-mock-repositories-git-popover]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nCompletely clear — right now `ui-editor.ts` repeats the root element across N rows (`1 row per (Element, Scenario)`), whereas you want **each mounted element instance to appear once** in the `Composition` bush with a **`DropdownElement` inside its `Scenario` cell** (for any element whose component defines scenarios), and child element `Scenario` dropdowns kept in sync with the parent scenario governing them.\n\nThat holds up cleanly across the **three main edge cases** if we handle them explicitly:\n1. **Parent scenario configures a child with props that don't match any of the child's named scenarios:** The child's `Scenario` dropdown displays `Custom (from parent)` rather than falsely claiming `Default`, while still letting you open the dropdown to switch the child into one of its named scenarios.\n2. **You manually switch a child's `Scenario` dropdown while the parent is on Scenario `S`:** The live preview applies the child scenario override and marks the parent's `Scenario` cell `S • modified` (with right-click `Reset scenario`); picking a scenario in the parent dropdown again re-applies the parent's governed state across its children.\n3. **Single active scenario per element row:** Replaces multi-row `Ctrl+click` side-by-side scenario duplication with 1 live scenario per element row.\n\nIf those 3 edge-case rules match your mental model, I can queue this refactor right away!\n[Attachments: Broccoli · ui-editor.ts:1308-1372]\n\nhuman:user:\nyep to me it sound good, i would do that before doing the comment bush mock task. (still queue the comment bush mock task just do it after this one).",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 96,
+              "width": 1082.800048828125,
+              "x": 454.9750061035156,
+              "y": 98.80000305175781
+            },
+            "classes": [
+              "dt-row"
+            ],
+            "crop": {
+              "height": 140,
+              "width": 1139,
+              "x": 381,
+              "y": 76
+            },
+            "id": "0e2ad900-7c40-446d-a6e1-ccd6fd91bf95",
+            "kind": "html",
+            "label": "broccoli-mock-repositories-git-popoverDefaultBroccoli/Systems/SystemEngineering/",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=repositories&branch=mock%2Frepositories-git-popover&file=Broccoli%3A%3ASystems%2FSystemEngineering%2FApi%2FBrowser%2Fmocks%2Frepositories-git-popover.mock.ts&viewer=preview&scenario=sparse-mock-branch",
+            "pointerPct": {
+              "x": 38.12115998305806,
+              "y": 17.42858341761998
+            },
+            "screenshot": {
+              "hash": "ab308de0c178fe6904f6f922d191ca337263edfd520d1af6f0a0ead1594232ae",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/ab308de0c178fe6904f6f922d191ca337263edfd520d1af6f0a0ead1594232ae",
+              "mime": "image/png",
+              "size": 39249
+            },
+            "selector": "relational-ui-view-panel.view-panel:nth-of-type(1) > div.view-content > relational-ui-data-table.dt-table > relational-ui-virtual-list > div.dt-row:nth-of-type(1)",
+            "siblingRange": {
+              "count": 4,
+              "endSelector": "div.view-content > relational-ui-data-table.dt-table > relational-ui-virtual-list > div.dt-row:nth-of-type(4)"
+            },
+            "tag": "div",
+            "targetPointPct": {
+              "x": 33.2679155762298,
+              "y": 1.6666809717814128
+            },
+            "textExcerpt": "broccoli-mock-repositories-git-popoverDefaultBroccoli/Systems/SystemEngineering/Api/Browser/mocks/repositories-git-popover.mock.ts · broccoli-mock-repositories-git-popoverCoordinated worktree/master (policy aligned)Broccoli/Systems/SystemEn",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "ff6649cc-5e04-4994-92f1-39452a7e1053",
+            "kind": "ui",
+            "label": "broccoli-mock-repositories-git-popover",
+            "pageUrl": "",
+            "rowId": "Broccoli::Systems/SystemEngineering/Api/Browser/mocks/repositories-git-popover.mock.ts::scenario::__default__",
+            "selector": "",
+            "surface": "data-table",
+            "tableId": "Component composition bush",
+            "tag": "data-table",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "anchor": {
+              "endLine": 1372,
+              "kind": "line",
+              "line": 1308
+            },
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "excerpt": "Composition outlineTable currently creates one top-level row per (Element, Scenario) pair",
+            "id": "3e91e140-ad8b-4d00-b97f-66e72293d683",
+            "kind": "uri",
+            "label": "Broccoli · ui-editor.ts:1308-1372",
+            "pageUrl": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/ui-editor.ts#L1308-L1372",
+            "selector": "",
+            "tag": "uri",
+            "uri": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/ui-editor.ts#L1308-L1372",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d523ef77-3c26-49e0-8b66-9cb60daa3bc1.json"
+}

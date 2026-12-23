@@ -1,0 +1,85 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3cbf4a5e-26b5-49f3-a26e-62f47163b68c.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3cbf4a5e-26b5-49f3-a26e-62f47163b68c.json#planning%3Aannotation",
+      "properties": {
+        "comment": "human:user:\nsame way we have auto commit we could have autopush / auto pull / auto fetch  ? Auto fetch make sense only if auto pull is disabled so having one toggle button for each might not be the case also. auto commit / auto push make sense to have individualy in my opinion i might want to commit manual but push on commit.\n[Attachments: All (3)state]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nYour decomposition of the sync modes is spot-on:\n- **Outbound (`Local → Remote`) — 2 independent toggles:** `Auto-commit` and `Push on commit` (`Auto-push`), since manual commit + automatic push on commit is a super useful combination.\n- **Inbound (`Remote → Local`) — 1 three-state choice (`Manual` | `Auto-fetch` | `Auto-pull`):** Since `Auto-pull` strictly includes `fetch`, a single 3-state radio makes the nonsensical `pull=ON, fetch=OFF` combination impossible (with `Auto-pull` using `--ff-only` strictly when the worktree is clean and falling back to fetch-only if dirty, so background sync never disrupts active edits).\n\nUI-wise, rather than adding 3–4 separate toggle pills to `BuildspaceGitPopover`'s toolbar, we could group them into **one compact `Sync policy` menu icon button** beside `Commit / Push / Pull`. Want to include that `Sync policy` menu in `#9`'s `BuildspaceGitPopover` mock, or backlog/queue it as its own task?\n\nhuman:user:\nno need to mock it and ok to try to show the relation between button group instead of just a list of independent icon button. Queue the bad boy.\n[Attachments: UI-wise, rather than adding 3–4 separate toggle pills to BuildspaceGitPopover's]",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 28,
+              "width": 522,
+              "x": 18.80000114440918,
+              "y": 83.80000305175781
+            },
+            "classes": [
+              "buildspace-git-toolbar"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 578,
+              "x": 0,
+              "y": 62
+            },
+            "id": "0724558d-6688-44e1-9e1f-8addce3a9438",
+            "kind": "html",
+            "label": "All (3)state",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F388a7ef8-8840-480b-bf05-49f58c76a036.json&entityView=entity",
+            "pointerPct": {
+              "x": 57.16262870181391,
+              "y": 55.55555555555556
+            },
+            "screenshot": {
+              "hash": "65a34cfe74c44bd128606d01ed6802f48acfd16f6dcd8b1c4a8a4d9d54e2f505",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/65a34cfe74c44bd128606d01ed6802f48acfd16f6dcd8b1c4a8a4d9d54e2f505",
+              "mime": "image/png",
+              "size": 5328
+            },
+            "selector": "div.buildspace-git-toolbar",
+            "tag": "div",
+            "targetPointPct": {
+              "x": 59.69348520154697,
+              "y": 64.99998910086495
+            },
+            "textExcerpt": "All (3)state",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "bounds": {
+              "height": 54.6500244140625,
+              "width": 619.8624877929688,
+              "x": 375,
+              "y": 613.7999877929688
+            },
+            "id": "037ae520-467e-4a88-9476-6c8e9a5189f3",
+            "kind": "html",
+            "label": "UI-wise, rather than adding 3–4 separate toggle pills to BuildspaceGitPopover's",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline",
+            "quote": "UI-wise, rather than adding 3–4 separate toggle pills to BuildspaceGitPopover's toolbar, we could group them into one compact Sync policy menu icon button beside Commit / Push / Pull. Want to include that Sync policy menu in #9's BuildspaceGitPopover mock, or backlog/queue it as its own task?",
+            "ranges": [
+              {
+                "coordinateSpace": "rendered-text",
+                "end": 293,
+                "start": 0,
+                "text": "UI-wise, rather than adding 3–4 separate toggle pills to BuildspaceGitPopover's toolbar, we could group them into one compact Sync policy menu icon button beside Commit / Push / Pull. Want to include that Sync policy menu in #9's BuildspaceGitPopover mock, or backlog/queue it as its own task?"
+              }
+            ],
+            "selector": "article.draft-message:nth-of-type(2) > relational-ui-markdown.draft-message-body >>> p:nth-of-type(2)",
+            "tag": "p",
+            "viewport": {
+              "height": 818,
+              "width": 1042
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3cbf4a5e-26b5-49f3-a26e-62f47163b68c.json"
+}

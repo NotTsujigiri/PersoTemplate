@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/36be6db2-62bc-4afd-8dd4-bef88deff69b.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/36be6db2-62bc-4afd-8dd4-bef88deff69b.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459950,
+        "description": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d523ef77-3c26-49e0-8b66-9cb60daa3bc1.json\nhuman:user:\nif i understood correctly what you did there again with element + scenario, the same element can appear multiple time if it has multiple scenario.\n\nIf that the case that not what i want.  What i want is to have the element appear once and a dropdown for that element in its scenario cell to switch between scenario for this element, scneario composability then expose for dropdown governed by the top one by keeping thing in sync. Don't know if its understandable and if its hold up edge cases there ?\n[Attachments: broccoli-mock-repositories-git-popoverDefaultBroccoli/Systems/SystemEngineering/, broccoli-mock-repositories-git-popover]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nCompletely clear — right now `ui-editor.ts` repeats the root element across N rows (`1 row per (Element, Scenario)`), whereas you want **each mounted element instance to appear once** in the `Composition` bush with a **`DropdownElement` inside its `Scenario` cell** (for any element whose component defines scenarios), and child element `Scenario` dropdowns kept in sync with the parent scenario governing them.\n\nThat holds up cleanly across the **three main edge cases** if we handle them explicitly:\n1. **Parent scenario configures a child with props that don't match any of the child's named scenarios:** The child's `Scenario` dropdown displays `Custom (from parent)` rather than falsely claiming `Default`, while still letting you open the dropdown to switch the child into one of its named scenarios.\n2. **You manually switch a child's `Scenario` dropdown while the parent is on Scenario `S`:** The live preview applies the child scenario override and marks the parent's `Scenario` cell `S • modified` (with right-click `Reset scenario`); picking a scenario in the parent dropdown again re-applies the parent's governed state across its children.\n3. **Single active scenario per element row:** Replaces multi-row `Ctrl+click` side-by-side scenario duplication with 1 live scenario per element row.\n\nIf those 3 edge-case rules match your mental model, I can queue this refactor right away!\n[Attachments: Broccoli · ui-editor.ts:1308-1372]\n\nhuman:user:\nyep to me it sound good, i would do that before doing the comment bush mock task. (still queue the comment bush mock task just do it after this one).",
+        "title": "if i understood correctly what you did there again with element + scenario, the same element can appear multiple time if it has multiple scenario."
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/36be6db2-62bc-4afd-8dd4-bef88deff69b.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/36be6db2-62bc-4afd-8dd4-bef88deff69b.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-23T20:16:02.347Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-23T20:16:02.491Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/36be6db2-62bc-4afd-8dd4-bef88deff69b.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/36be6db2-62bc-4afd-8dd4-bef88deff69b.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/36be6db2-62bc-4afd-8dd4-bef88deff69b.json"
+}

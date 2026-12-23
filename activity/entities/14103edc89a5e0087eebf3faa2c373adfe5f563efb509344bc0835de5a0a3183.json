@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a5cf6e22-371e-444f-a53c-54d6cfeb5a50.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a5cf6e22-371e-444f-a53c-54d6cfeb5a50.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459950,
+        "description": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8d3a7716-3320-44dc-b665-3aaf4bb54cb0.json\nhuman:user:\ni see no visual change nor am i able to reach tooltip i need to acknowledge / later reliably.\n[Attachments: Tooltips: add safe hover bridge and triangle corridor from anchor control to ope]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nTwo transparent reasons — including a smoking-gun Shadow DOM bug I just found in `c07253c1`:\n1. **Why no visual change:** We split the visual connector/tether into Backlog mocking task `930301eb`, so `c07253c1` only touched invisible hit-testing.\n2. **Why reaching `Acknowledge` / `Later` still failed (`tooltip-controller.ts:551, 581`):** `handleDocumentPointerOut` (`line 581`) and `handleDocumentPointerMove` (`line 551`) checked **`event.target`** instead of **`event.composedPath()[0]`**. For every icon button inside a Shadow Root (`ViewToolbar`, `DataTable`, `EntityEditor`, etc.), `document`-level `event.target` is retargeted by Shadow DOM to the outer component host (an *ancestor* of the button), so `leftAnchor` (`isNodeWithinElement(event.target, active.anchor)`) returned **`false` 100% of the time** — skipping the hover corridor completely and hiding the tooltip on the very first pixel outside the button! On top of that, anchoring the triangle at `exitPoint` (already inside the 6px gap) made the corridor only ~2px tall.\n\n**Fix:** Use `event.composedPath()[0]` in `pointerout` and `pointermove`, anchor the safe triangle from the **anchor's center/far edge** to a padded box around `.tooltip.interactive` (with a wider gap bridge), and verify in Playwright on real Shadow-DOM toolbar `RelationalUiIconButtonElement`s. Ready to queue `ASAP` on your word.\n[Attachments: Broccoli · tooltip-controller.ts:550-595]\n\nhuman:user:\nok yeah i don't think its worth mocking queue the tether ui change directly.\n[Attachments: Why no visual change: We split the visual connector/tether into Backlog mocking]",
+        "title": "i see no visual change nor am i able to reach tooltip i need to acknowledge / later reliably."
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a5cf6e22-371e-444f-a53c-54d6cfeb5a50.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a5cf6e22-371e-444f-a53c-54d6cfeb5a50.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-23T20:16:02.376Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-23T20:16:02.492Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a5cf6e22-371e-444f-a53c-54d6cfeb5a50.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a5cf6e22-371e-444f-a53c-54d6cfeb5a50.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a5cf6e22-371e-444f-a53c-54d6cfeb5a50.json"
+}

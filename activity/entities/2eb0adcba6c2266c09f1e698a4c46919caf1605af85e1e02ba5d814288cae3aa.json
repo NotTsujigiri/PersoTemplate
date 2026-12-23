@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/87110b3a-b330-46f5-82d0-0084cce9ea71.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/87110b3a-b330-46f5-82d0-0084cce9ea71.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459950,
+        "description": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1236bc85-9c2e-435c-b676-301458a8bb3c.json\nhuman:user:\nif you collapse the comment display area and release the splitter edge you can't catch it back.\n\nIf you grow the compose area but content isn't big enough to grow the comment area then you have unused space at the bottom. Comment area growing even if empty would make more sense than leaving an unused area below the composer.\n[Attachments: Comments and reply composer splitter]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nFound both exact root causes:\n1. **Cannot catch collapsed comment rail back (`SplitterSystem/index.ts:254-304`):** When `.draft-thread-pane` collapses at the top of `.draft-inspector-splitter`, `SplitterSystem.#enclosingRail` merges `.draft-inspector-splitter`'s rail into the outer `.draft-workspace-splitter` rail **above** the `Annotation inspector` toolbar (`28px` higher!), hiding the rail below the toolbar where you released it. Setting `propagatesToEnclosingPane = false` on `.draft-inspector-splitter` keeps its divider pinned right below the `Annotation inspector` toolbar so you can always grab and pull it back down.\n2. **Unused blank space below composer (`draft-workspace-styles.ts:365, 737`):** Inside `.draft-composer-pane`, `.draft-composer` and `relational-ui-text-editor.comment-textarea` used `flex: 0 0 auto`, so dragging the composer taller left dead space underneath `Reply`. Making `.draft-composer` and `.comment-textarea` `flex: 1 1 auto` grows the comment input box to fill any extra composer height while keeping `Pin` and `Reply` anchored cleanly at the bottom.\n\nReady to queue both fixes `ASAP` on your word.\n[Attachments: Broccoli · SplitterSystem/index.ts:254-304, Broccoli · draft-workspace-styles.ts:353-373]\n\nhuman:user:\nqueue it.",
+        "title": "if you collapse the comment display area and release the splitter edge you can't catch it back."
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/87110b3a-b330-46f5-82d0-0084cce9ea71.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/87110b3a-b330-46f5-82d0-0084cce9ea71.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-23T20:16:02.357Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-23T20:16:02.491Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/87110b3a-b330-46f5-82d0-0084cce9ea71.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/87110b3a-b330-46f5-82d0-0084cce9ea71.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/87110b3a-b330-46f5-82d0-0084cce9ea71.json"
+}

@@ -1,0 +1,108 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1236bc85-9c2e-435c-b676-301458a8bb3c.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1236bc85-9c2e-435c-b676-301458a8bb3c.json#planning%3Aannotation",
+      "properties": {
+        "comment": "human:user:\nif you collapse the comment display area and release the splitter edge you can't catch it back.\n\nIf you grow the compose area but content isn't big enough to grow the comment area then you have unused space at the bottom. Comment area growing even if empty would make more sense than leaving an unused area below the composer.\n[Attachments: Comments and reply composer splitter]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nFound both exact root causes:\n1. **Cannot catch collapsed comment rail back (`SplitterSystem/index.ts:254-304`):** When `.draft-thread-pane` collapses at the top of `.draft-inspector-splitter`, `SplitterSystem.#enclosingRail` merges `.draft-inspector-splitter`'s rail into the outer `.draft-workspace-splitter` rail **above** the `Annotation inspector` toolbar (`28px` higher!), hiding the rail below the toolbar where you released it. Setting `propagatesToEnclosingPane = false` on `.draft-inspector-splitter` keeps its divider pinned right below the `Annotation inspector` toolbar so you can always grab and pull it back down.\n2. **Unused blank space below composer (`draft-workspace-styles.ts:365, 737`):** Inside `.draft-composer-pane`, `.draft-composer` and `relational-ui-text-editor.comment-textarea` used `flex: 0 0 auto`, so dragging the composer taller left dead space underneath `Reply`. Making `.draft-composer` and `.comment-textarea` `flex: 1 1 auto` grows the comment input box to fill any extra composer height while keeping `Pin` and `Reply` anchored cleanly at the bottom.\n\nReady to queue both fixes `ASAP` on your word.\n[Attachments: Broccoli · SplitterSystem/index.ts:254-304, Broccoli · draft-workspace-styles.ts:353-373]\n\nhuman:user:\nqueue it.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "ariaLabel": "Comments and reply composer splitter",
+            "bounds": {
+              "height": 1,
+              "width": 552.6000366210938,
+              "x": 967.4000244140625,
+              "y": 693.4000244140625
+            },
+            "classes": [
+              "divider"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 609,
+              "x": 911,
+              "y": 657
+            },
+            "id": "3197baad-b4df-4b59-bbd0-b06e45f21285",
+            "kind": "html",
+            "label": "Comments and reply composer splitter",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Fc3a54298-1a00-4391-85c6-7b7e9b3d2710.json&entityView=entity",
+            "pointerPct": {
+              "x": 44.17077175697865,
+              "y": 51.388888888888886
+            },
+            "screenshot": {
+              "hash": "443a99ba9dbfa093fe8fa2c892a0191c2026997b71b8b691deb49f0dd05bdd87",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/443a99ba9dbfa093fe8fa2c892a0191c2026997b71b8b691deb49f0dd05bdd87",
+              "mime": "image/png",
+              "size": 2894
+            },
+            "selector": "relational-ui-multi-pane-splitter.draft-inspector-splitter >>> div.divider:nth-of-type(2)",
+            "tag": "div",
+            "targetPointPct": {
+              "x": 38.47266766138723,
+              "y": 59.99755859375
+            },
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "anchor": {
+              "endLine": 304,
+              "kind": "line",
+              "line": 254
+            },
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "excerpt": "#enclosingRail merges start rail into outer workspace splitter rail across #inspectorToolbar",
+            "id": "09171f74-d311-43b3-911d-d2d704f46c78",
+            "kind": "uri",
+            "label": "Broccoli · SplitterSystem/index.ts:254-304",
+            "pageUrl": "repo://Broccoli/Systems/RelationalUi/Api/SplitterSystem/index.ts#L254-L304",
+            "selector": "",
+            "tag": "uri",
+            "uri": "repo://Broccoli/Systems/RelationalUi/Api/SplitterSystem/index.ts#L254-L304",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "anchor": {
+              "endLine": 373,
+              "kind": "line",
+              "line": 353
+            },
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "excerpt": ".draft-composer-pane > .draft-composer uses flex: 0 0 auto instead of stretching .comment-textarea",
+            "id": "e28a8870-e128-4965-8cf4-3c50d5acac00",
+            "kind": "uri",
+            "label": "Broccoli · draft-workspace-styles.ts:353-373",
+            "pageUrl": "repo://Broccoli/Systems/RelationalUi/Api/Annotation/draft-workspace-styles.ts#L353-L373",
+            "selector": "",
+            "tag": "uri",
+            "uri": "repo://Broccoli/Systems/RelationalUi/Api/Annotation/draft-workspace-styles.ts#L353-L373",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1236bc85-9c2e-435c-b676-301458a8bb3c.json"
+}

@@ -1,0 +1,138 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f2323514-f1df-4a0d-8a8a-a85e1f4d4c6c.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f2323514-f1df-4a0d-8a8a-a85e1f4d4c6c.json#planning%3Aannotation",
+      "properties": {
+        "comment": "human:user:\nwhy not have number like we have for closed and similar ? Basicaly why not use the same component everywhere.\n[Attachments: ●New … ✓Acknowledged, New entries in Closed: 0 … Acknowledged entries in Closed: 358]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\n100% — `activity-board.ts` currently hand-builds two duplicate button groups (`.activity-attention-filter` at `line 808` with words `\"New / Later / Acknowledged\"`, and `createHeaderFlags` at `line 1888` with counts `●0 · ◷19 · ✓358`), even though `allLeaves` is already right there at `line 813` to sum the board-wide counts!\n\nExtracting **one shared `RelationalUiAttentionFilterElement` component** in `Systems/RelationalUi` (rendering `icon + count` with the state name & breakdown in its tooltip, ~70px narrower in the top toolbar) lets us use the exact same component in the top Activity Board toolbar, every section header (`Closed`, `Backlog`, `Queued`, etc.), and any other attention-filtered toolbar (`Annotation drafts`, `DataTable`, etc.).\n\nDo you approve creating that shared `RelationalUiAttentionFilterElement` component and queuing the unification?\n[Attachments: Broccoli · activity-board.ts:808-825]\n\nhuman:user:\nyep go ahead, also just to confirm attention system is in relationalEngineApplication + relationalUi right ? (you can queue it and answer after no need to delay the queue to answer).",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 19,
+              "width": 174.82500457763672,
+              "x": 90.5999984741211,
+              "y": 44.5
+            },
+            "classes": [
+              "hdr-flag",
+              "flag-new",
+              "is-active"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 231,
+              "x": 63,
+              "y": 18
+            },
+            "id": "e596d968-f11f-4123-8196-b10b07dd5e50",
+            "kind": "html",
+            "label": "●New … ✓Acknowledged",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Fbe8088d6-1143-4f3e-8b76-c9742f2efe9c.json&entityView=entity",
+            "pointerPct": {
+              "x": 18.874458213905235,
+              "y": 53.333351347181534
+            },
+            "screenshot": {
+              "hash": "aa0b19f9335a7b547a112627cfd61c3376500d5184a72dc35542adeb6d4180ea",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/aa0b19f9335a7b547a112627cfd61c3376500d5184a72dc35542adeb6d4180ea",
+              "mime": "image/png",
+              "size": 4226
+            },
+            "selector": "div.activity-attention-filter > button.hdr-flag.flag-new.is-active:nth-of-type(1)",
+            "siblingRange": {
+              "count": 3,
+              "endSelector": "button.hdr-flag.flag-ack.is-mixed:nth-of-type(3)"
+            },
+            "tag": "button",
+            "targetPointPct": {
+              "x": 9.15200891237196,
+              "y": 62.63164721037212
+            },
+            "textExcerpt": "●New · ◷Later · ✓Acknowledged",
+            "viewport": {
+              "height": 818,
+              "width": 1194
+            }
+          },
+          {
+            "ariaLabel": "New entries in Closed: 0",
+            "bounds": {
+              "height": 19,
+              "width": 105.98749923706055,
+              "x": 268.51251220703125,
+              "y": 77.4000015258789
+            },
+            "classes": [
+              "hdr-flag",
+              "flag-new",
+              "is-active"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 180,
+              "x": 232,
+              "y": 51
+            },
+            "id": "4ab9d7fe-2941-4c12-89ee-5da912c80794",
+            "kind": "html",
+            "label": "New entries in Closed: 0 … Acknowledged entries in Closed: 358",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Fbe8088d6-1143-4f3e-8b76-c9742f2efe9c.json&entityView=entity",
+            "pointerPct": {
+              "x": 29.888899061414932,
+              "y": 55.27778201633029
+            },
+            "screenshot": {
+              "hash": "b9ceff78be291704dbbae0762ef8710e786e6c1c62ef5930288267c97eb43912",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/b9ceff78be291704dbbae0762ef8710e786e6c1c62ef5930288267c97eb43912",
+              "mime": "image/png",
+              "size": 3818
+            },
+            "selector": "#pane-12 > header.activity-section-heading > span.hdr-tail:nth-of-type(2) > span.hdr-flags > button.hdr-flag.flag-new.is-active:nth-of-type(1)",
+            "siblingRange": {
+              "count": 3,
+              "endSelector": "#pane-12 > header.activity-section-heading > span.hdr-tail:nth-of-type(2) > span.hdr-flags > button.hdr-flag.flag-ack:nth-of-type(3)"
+            },
+            "tag": "button",
+            "targetPointPct": {
+              "x": 16.31089159378026,
+              "y": 70.5263238204153
+            },
+            "textExcerpt": "●0 · ◷19 · ✓358",
+            "viewport": {
+              "height": 818,
+              "width": 1194
+            }
+          },
+          {
+            "anchor": {
+              "endLine": 825,
+              "kind": "line",
+              "line": 808
+            },
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "excerpt": "Top toolbar .activity-attention-filter duplicates .hdr-flags (L1888) and renders words instead of summed leaf counts",
+            "id": "6004cc16-5e82-41d9-b2fa-1b0bd9a006a2",
+            "kind": "uri",
+            "label": "Broccoli · activity-board.ts:808-825",
+            "pageUrl": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/activity-board.ts#L808-L825",
+            "selector": "",
+            "tag": "uri",
+            "uri": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/activity-board.ts#L808-L825",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f2323514-f1df-4a0d-8a8a-a85e1f4d4c6c.json"
+}
