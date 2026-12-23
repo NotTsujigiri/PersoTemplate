@@ -1,0 +1,84 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/dabcff1a-e2cf-4f97-ae5b-78268aba8ac2.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/dabcff1a-e2cf-4f97-ae5b-78268aba8ac2.json#planning%3Aannotation",
+      "properties": {
+        "comment": "human:user:\nthose feel out of place, i suggest we merge them and use the same pin operation icon or pin to current one or the other. I also suggest we get ride of in the right click the two range option considering click + drag already allow us to move from single element to range ergonomicly it is clutter. Being able to add to new or current comment is enough.\n[Attachments: +⌖ Element + Selection]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nClear on both:\n1. Merge `+⌖ Element` and `+ Selection` in `.composer-footer-left` (`draft-workspace.ts:3569`) into **one icon-only `Pin to current annotation` (`⌖`) button** (capturing an active text selection if present, or entering click / click-drag element picking).\n2. Remove the two `\"Select sibling range…\"` items from the right-click context menu (since click + drag already selects contiguous ranges ergonomically), keeping just **New annotation** and **Add to current annotation**.\n\nReady to queue.\n\nhuman:user:\nwould not be the same symbol used in other place, considering i queue earlier a task asking you to associate icon to operation so we avoid those kind of issue, i would double check that the work is actually done correctly. Button icon should come from the operation they trigger, not from the button component itself.\n[Attachments: ⌖]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nGood call asking me to verify — I audited `6d1410d1e` (`IconButton/icon-button.ts`, `IconToggleButton/index.ts`, `ThemeBindings/icon-button-colors.ts`, and `Annotation/draft-workspace.ts`) and **your suspicion is 100% right — `6d1410d1e` left two holes**:\n\n1. **Buttons still allow per-button icon overrides (`#explicitIcon`):** `RelationalUiIconButtonElement.create({ icon?, operation })` and `themedIconButtonOptions({ icon? })` kept `icon` on the button as an override over `#operationController.deriveIcon()`, and `IconToggleButtonElement` wasn't wired to `deriveIcon()` at all (`accessor icon: IconId = 'check'`).\n2. **Call sites (including `draft-workspace.ts`) weren't migrated:** `draft-workspace.ts` still defines `const TRASH_ICON`, `CREATE_TASK_ICON`, etc. and renders raw `<button class=\"rui-icon-btn\">` / inline `<svg>` (including `+⌖ Element`) instead of deriving icons solely from their bound `Operation`.\n\n**To fix both `#15` and the root cause permanently:**\n1. **Enforce Operation-owned icons:** Remove per-button `icon` overrides on operation-bound button controls (`RelationalUiIconButtonElement`, `IconToggleButtonElement`), migrate `draft-workspace.ts` and remaining call sites so every operation button derives its glyph exclusively from its `Operation`, and add a **check** banning per-button icon overrides / inline `<svg>` on operation-bound buttons.\n2. **`#15` cleanup:** Bind both the top toolbar pin action and the merged composer-footer `Pin to current annotation` button to their canonical `Operation`-owned icons (zero `+⌖ Element` / `+ Selection` text pills) and drop the two `\"Select sibling range…\"` items from the right-click menu.\n\nGood to queue both together?\n\nhuman:user:\nqueue.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 20,
+              "width": 136.8625030517578,
+              "x": 576.4249877929688,
+              "y": 798.5875244140625
+            },
+            "classes": [
+              "composer-footer-left"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 193,
+              "x": 548,
+              "y": 746
+            },
+            "id": "df55b94c-7b6a-47b6-82ec-6779c1fee382",
+            "kind": "html",
+            "label": "+⌖ Element + Selection",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F2c640fee-a78c-49eb-b384-211ebfee2340.json&entityView=entity",
+            "pointerPct": {
+              "x": 84.60491753612776,
+              "y": 75.81600613064236
+            },
+            "screenshot": {
+              "hash": "1f3f86e7956b4e73a504bd55263018d15c665e7e0e34d4cf6fbadb3fc8df7698",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/1f3f86e7956b4e73a504bd55263018d15c665e7e0e34d4cf6fbadb3fc8df7698",
+              "mime": "image/png",
+              "size": 2488
+            },
+            "selector": "div.composer-footer-left:nth-of-type(1)",
+            "tag": "div",
+            "textExcerpt": "+⌖ Element\n        \n        \n          + Selection",
+            "viewport": {
+              "height": 818,
+              "width": 1219
+            }
+          },
+          {
+            "bounds": {
+              "height": 16.79998779296875,
+              "width": 6.4124755859375,
+              "x": 758.9125366210938,
+              "y": 528
+            },
+            "classes": [
+              "draft-message-body"
+            ],
+            "id": "207fdb56-b574-4582-967a-453b2e5b3518",
+            "kind": "html",
+            "label": "⌖",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F285e055c-7470-480d-b3fd-c00b6575f108.json",
+            "quote": "⌖",
+            "ranges": [
+              {
+                "coordinateSpace": "rendered-text",
+                "end": 162,
+                "start": 161,
+                "text": "⌖"
+              }
+            ],
+            "selector": "article.draft-message:nth-of-type(1) > p.draft-message-body",
+            "tag": "p",
+            "viewport": {
+              "height": 818,
+              "width": 1219
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/dabcff1a-e2cf-4f97-ae5b-78268aba8ac2.json"
+}
