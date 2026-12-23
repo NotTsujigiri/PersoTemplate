@@ -1,0 +1,58 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1b93605e-81ff-433c-967b-3be919355d8d.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1b93605e-81ff-433c-967b-3be919355d8d.json#planning%3Aannotation",
+      "properties": {
+        "comment": "human:user:\ncomposer still has the old layout with the div boundary around the attachement contrary to other comment in the annotaiton.\n[Attachments: Pin 1 Control / operation explanation tooltips ↗]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nConfirmed missed spot from `#11` (`c22a5042`): `.draft-message-attachments` on posted messages had its outer box removed, while `.composer-attachments-tray` (`Attachments (1)` wrapper in `draft-workspace.ts` / `draft-workspace-styles.ts`) kept the old bordered container. Will remove the outer wrapper/border on `.composer-attachments-tray` too so staged composer attachments match posted message attachments identically. Ready to queue.\n\nhuman:user:\nqueue.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 164.15000915527344,
+              "width": 751.5750122070312,
+              "x": 427.625,
+              "y": 550.0250244140625
+            },
+            "classes": [
+              "composer-attachments-tray"
+            ],
+            "crop": {
+              "height": 208,
+              "width": 808,
+              "x": 400,
+              "y": 528
+            },
+            "id": "6d871c64-57a2-4008-9643-5fea4c9c8d5a",
+            "kind": "html",
+            "label": "Pin 1 Control / operation explanation tooltips ↗",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F285e055c-7470-480d-b3fd-c00b6575f108.json",
+            "pointerPct": {
+              "x": 18.292077697149598,
+              "y": 12.11539048414964
+            },
+            "screenshot": {
+              "hash": "621081c9c3b8cb9ffcbffa74e2ec9507ade54df6fa392268641632b7007a55ea",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/621081c9c3b8cb9ffcbffa74e2ec9507ade54df6fa392268641632b7007a55ea",
+              "mime": "image/png",
+              "size": 15562
+            },
+            "selector": "div.composer-attachments-tray",
+            "tag": "div",
+            "targetPointPct": {
+              "x": 15.989752964254347,
+              "y": 1.9341989740405394
+            },
+            "textExcerpt": "Pin 1\n              Control / operation explanation tooltips\n              \n            \n\n            \n              \n                    \n                      ↗\n                    \n                  \n              \n                \n     ",
+            "viewport": {
+              "height": 818,
+              "width": 1219
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1b93605e-81ff-433c-967b-3be919355d8d.json"
+}

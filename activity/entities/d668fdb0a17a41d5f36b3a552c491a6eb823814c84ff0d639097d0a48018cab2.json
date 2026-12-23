@@ -1,0 +1,78 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a54b975c-03f0-44ad-8570-f0025b841e50.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a54b975c-03f0-44ad-8570-f0025b841e50.json#planning%3Aannotation",
+      "properties": {
+        "comment": "human:user:\nclicking there show the activity board when it should show view picker.\n[Attachments: PersoTemplate, PersoTemplate]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nFound the exact bug in `Systems/EngineeringHarness/Api/Browser/app.ts:1224-1241`: clicking the `PersoTemplate` breadcrumb calls `onSurface('files', buildspaceId, valid, /* resume = */ true)`, which reuses the active `tab` (`Activity Board`) instead of resetting to `VIEW_PICKER_VIEW_ID`. Clicking the buildspace breadcrumb segment will always open `View picker` (`resume = false`). Ready to queue.\n\nhuman:user:\nSecond occurence of a bypass, is it our API that allow a bypass or is it just a correct localized override functionnaly incorrect but we have no API weakness per say the choice is explicitly done just the wrong choice ? (in some case skipping view picker is done by design so completly banning it is not the correct answer).\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nGreat catch asking that — I traced the full call chain (`Systems/DefaultTemplate/Api/shell.ts:393` -> `Systems/EngineeringHarness/Api/Browser/app.ts:1187`) and **it IS an API weakness (duplicated ad-hoc view-resolution logic across callers), not just a bad boolean**:\n\n1. **What `PersoTemplate` crumb actually calls today:** In `shell.ts:393`, clicking the channel crumb bypasses `onSurface` completely and calls `ShellOptions.openContentRoot()`, which `app.ts:1187` hardcoded to `() => hub.openBoard()` (a leftover callback from before Buildspaces had a root `ViewPicker`).\n2. **Why both `#8` and `#10` happened:** Right now every host (`shell.ts`/`app.ts`, `repositories-view.ts:4135`, `planning.ts`) hand-rolls its own `if/else` deciding when to show `ViewPicker` vs. jump straight into a view.\n3. **The right API boundary (preserving legitimate skips by design):**\n   - Callers should only declare `views = availableViews(targetScope)` + any explicit user/URL `requestedViewer`.\n   - **One shared resolver (`resolveTargetView(views, requestedViewer)`)** enforces the single rule everywhere:\n     - **Skip `ViewPicker` by design** when `requestedViewer` is explicitly specified (e.g. deep-link / user picked a view) **or** `views.length === 1` (only one view applies to that target).\n     - **Open `ViewPicker`** whenever `views.length > 1` and no `requestedViewer` was asked for (which automatically handles both clicking the `PersoTemplate` buildspace crumb and multi-selecting files in `Repositories`!).\n\nWant me to queue `#8` removing `ShellOptions.openContentRoot` and routing buildspace root navigation + `repositories-view.ts` through that single shared `resolveTargetView` rule?\n\nhuman:user:\ndon't know about the exact implementation detail but if its not flattery and actual actionnable leverage queue it.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 20,
+              "width": 108.6500015258789,
+              "x": 320.75,
+              "y": 7.599999904632568
+            },
+            "classes": [
+              "navigation-crumb-label"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 180,
+              "x": 285,
+              "y": 0
+            },
+            "id": "99379b2e-4d30-4853-9ae4-559282b93891",
+            "kind": "html",
+            "label": "PersoTemplate",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline",
+            "pointerPct": {
+              "x": 61.111111111111114,
+              "y": 26.111115349663628
+            },
+            "screenshot": {
+              "hash": "ddad8e89ea6cfea776159794013e33df028ca130ffb2b180708ee98b0154f28d",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/ddad8e89ea6cfea776159794013e33df028ca130ffb2b180708ee98b0154f28d",
+              "mime": "image/png",
+              "size": 1874
+            },
+            "selector": "broccoli-navigation-crumb.navigation-crumb:nth-of-type(3) > button.navigation-crumb-label",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 68.33870129519943,
+              "y": 56.00001573562622
+            },
+            "textExcerpt": "PersoTemplate",
+            "viewport": {
+              "height": 818,
+              "width": 1219
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "f1165f1e-2dd5-4421-bd64-1b3bba41a188",
+            "kind": "ui",
+            "label": "PersoTemplate",
+            "operationId": "default-template.navigate-breadcrumb",
+            "pageUrl": "",
+            "selector": "",
+            "surface": "operation",
+            "tag": "operation",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a54b975c-03f0-44ad-8570-f0025b841e50.json"
+}
