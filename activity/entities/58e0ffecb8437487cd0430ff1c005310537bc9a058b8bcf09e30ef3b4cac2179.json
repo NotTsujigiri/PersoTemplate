@@ -6,8 +6,8 @@
       "properties": {
         "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
         "createdRevision": 1796880459787,
-        "description": "UI mock branch `mock/task-commit-liveness` (`Systems/SystemEngineering/Api/Browser/mocks/task-commit-liveness.mock.ts`) ported from legacy v1 mock JSON for annotation draft #2 (`draft-71146065-0a11-486e-b27e-f105e4eacd51`).",
-        "title": "Mock #2 · Computed Task-Commit Relation & Deployed Version Liveness"
+        "description": "Rebase `mock/task-commit-liveness` onto current `master` (after `fix_ui_editor_preview_annotate` and `36be6db2` land) and rebuild `#2`'s UI Editor mock (`Systems/SystemEngineering/Api/Browser/mocks/task-commit-liveness.mock.ts`) composing the **real `<broccoli-activity-board>` (`ActivityBoardElement`)** and **`EntityEditorElement`**:\n\n1. **Real component composition (user-approved component rework on `mock/task-commit-liveness`):**\n   - Compose the mock directly from the real `ActivityBoardElement` (mounted via `UiScenarioEngineSession`) + `EntityEditorElement` + shell-level `Deployed` status pill & anchored `DataTableElement` popover (`BuildspaceGitPopover` pattern) — zero fake stand-in tables pretending to be `Activity board`!\n   - Rework `ActivityBoardElement` on `mock/task-commit-liveness` to support an optional `.activity-tag` deployment-liveness badge rendered **only** on `completed` cards that are not yet live in the current tab (`Merged · deploy needed` or `Deployed · reload tab`, staying completely quiet on already-live completed cards).\n2. **Scenarios exposed via the component's `Scenario` dropdown (`36be6db2`):**\n   - **Scenario 1 — Real `ActivityBoardElement` + `EntityEditor` `Relations` (`Implemented by` commits):** Completed cards showing quiet live state vs `Merged · deploy needed` / `Deployed · reload tab` `.activity-tag`, and selecting a task opens `EntityEditorElement` displaying dynamically derived `Implemented by` commits from `Task: <uri>` trailers.\n   - **Scenario 2 — Shell `Deployed` version manifest popover (`:43130` vs `master` vs `This tab`):** Compact per-repo `DataTableElement` (`Repository | Deployed | Master HEAD | This tab`) with `Update deployed & restart` and `Reload tab` operations.\n   - **Scenario 3 — `Repositories -> Git commits` reverse `Tasks` column:** Bidirectional navigation from commits back to `1..N` tasks.\n3. **Verification:** Verify `buildspace-git.resolve-mock-target` for `7cf350a4` opens the mock via `Open mock in UI editor`, verify right-click `Annotate` works inside the preview in both `Inspect` and `Interact` modes, and inspect dark & light Playwright screenshots.",
+        "title": "Mock #2 · Rebuild Task-Commit Relation & Deployed Liveness mock on real ActivityBoardElement and EntityEditorElement"
       },
       "typeId": "planning:identity"
     },
@@ -17,7 +17,7 @@
       "properties": {
         "createdAt": "2026-12-22T01:29:04.906Z",
         "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
-        "updatedAt": "2026-12-22T01:29:05.048Z",
+        "updatedAt": "2026-12-23T20:17:37.171Z",
         "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
       },
       "typeId": "provenance"
@@ -26,10 +26,10 @@
       "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7cf350a4-0ba0-486e-8945-2e919ccdc85b.json",
       "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7cf350a4-0ba0-486e-8945-2e919ccdc85b.json#planning%3Atask",
       "properties": {
-        "estimatedComplexity": "low",
+        "estimatedComplexity": "medium",
         "estimatedLeverage": "high",
         "estimatedValue": "high",
-        "placement": "backlog",
+        "placement": "blocked",
         "purpose": "design",
         "stage": "mocking",
         "urgency": "the-sooner-the-better"

@@ -6,8 +6,8 @@
       "properties": {
         "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
         "createdRevision": 1796880459746,
-        "description": "shows that we probably want to be able to reply to individual annotation (maybe a bush ?) maybe ref in the comment itself ? Don't know yet and probably deserve a mock.",
-        "title": "shows that we probably want to be able to reply to individual annotation (maybe a bush ?) maybe ref in the com"
+        "description": "Build an interactive UI Editor mock on a dedicated `mock/annotation-comment-bush` branch (`Systems/RelationalUi/Api/Annotation/mocks/annotation-comment-bush.mock.ts`, sequenced after `fix_ui_editor_preview_annotate` and `36be6db2`) exploring per-comment `Reply`, visual nesting vs inline quote references, multi-comment quotes, and selective auto-acknowledge in the Annotation inspector:\n\n1. **Disposition rule to model deterministically across all scenarios:**\n   - **Clicking `Reply` icon button on Comment `X`** (available on others' comments *and* your own earlier comments to branch a follow-up) → targets `X` and **auto-acknowledges Comment `X` on submit**.\n   - **Quoting a selected text span from Comment `X`** (partial quote, or quoting spans from **two different comments `X` and `Y`** into one reply) → links the exact quoted excerpt(s) to `X` (and `Y`) **without** auto-acknowledging `X` or `Y` (leaving unread parts `New` until explicitly acknowledged or replied to via `Reply`).\n2. **Scenarios to compare in UI Editor (`Scenario` dropdown on the real/extended `AnnotationDraftsWorkspaceElement`):**\n   - **Scenario 1 — Indented Comment Bush + Cross-Quote Chips:** Direct whole-comment `Reply` nests visually as an indented child under `X` (with collapsible vertical thread rail), while partial quotes and **multi-comment quotes (answering parts of Comment 2 and Comment 4 in one message)** render clickable inline `❝ @Author · \"excerpt…\"` quote-pin cards inside the message that highlight/scroll to the source span(s) + subtle `1 reply` back-link badges on the quoted source paragraphs.\n   - **Scenario 2 — Flat Chronological Stream with Contextual `↳ Reply to` & Multi-Quote Chips:** Every comment stays in chronological vertical order (zero deep-indentation squeeze in narrow 420px docks), using compact clickable `↳ @Author` / `❝ @Author · \"excerpt…\"` reference chips at the top of the reply card and back-link badges on the referenced comments/spans.\n   - **Scenario 3 — Live Interactive Walkthrough:** Clicking `Reply` on an unread comment vs selecting text across two comments and submitting, observing `AttentionPill` transitions (`Reply` -> `Acknowledged`, partial quote -> stays `New`).\n3. **Verification:** Ensure `Open mock in UI editor` on `f21497db` opens `mock/annotation-comment-bush` cleanly, right-click `Annotate` works inside the mock, and inspect dark & light Playwright screenshots.",
+        "title": "Mock per-comment Reply, comment bush vs multi-comment quote references, and selective auto-acknowledge in Annotation inspector"
       },
       "typeId": "planning:identity"
     },
@@ -17,8 +17,8 @@
       "properties": {
         "createdAt": "2026-12-21T10:25:03.816Z",
         "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-human-user.json",
-        "updatedAt": "2026-12-21T10:25:03.860Z",
-        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-human-user.json"
+        "updatedAt": "2026-12-23T20:17:37.170Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
       },
       "typeId": "provenance"
     },
@@ -27,11 +27,11 @@
       "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f21497db-9b39-481e-8077-88f1da28913c.json#planning%3Atask",
       "properties": {
         "estimatedComplexity": "medium",
-        "estimatedLeverage": "medium",
+        "estimatedLeverage": "high",
         "estimatedValue": "high",
-        "placement": "backlog",
-        "purpose": "development",
-        "stage": "implementation",
+        "placement": "blocked",
+        "purpose": "design",
+        "stage": "mocking",
         "urgency": "the-sooner-the-better"
       },
       "typeId": "planning:task"

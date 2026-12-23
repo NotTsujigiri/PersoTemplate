@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3c9a3551-af84-4f13-8423-a4715ff40fce.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3c9a3551-af84-4f13-8423-a4715ff40fce.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459951,
+        "description": "Make fake/mismatched view icons and ad-hoc unmounted view headers architecturally impossible by binding `ViewPanelElement`, `ViewToolbarElement`, and `ViewPickerElement` strictly to registered **`ViewDefinition`** contracts (`Systems/RelationalUi/Api/ViewToolbar/index.ts`, `Systems/RelationalUi/Api/ViewPicker/*`, and view consumers across `Systems/*`), mirroring `Operation`-owned button icons (`a1788d76c`):\n\n1. **First-class `ViewDefinition` contract (`Systems/RelationalUi`):**\n   - Define `ViewDefinition` (`defineView(...)`) owning its canonical `id`, `label`, `icon`, `help` documentation, optional `canOpen(context)` predicate (decorrelating views from data slices so multiple views — e.g. `Activity board` and `Data table` — can open over compatible entity slices), and its view mounting / rendering contract.\n   - Refactor `ViewPanelElement` / `ViewToolbarElement` / `ViewPickerElement` to accept `ViewDefinition` descriptors rather than raw `{ id, label, icon }` string literals (clean break — remove raw `icon` override literals on ad-hoc `ToolbarView` objects).\n2. **Deterministic check enforcement:**\n   - Add a deterministic check verifying that views passed to `ViewPanelElement` / `ViewToolbarElement` / `ViewPickerElement` come from canonical `defineView(...)` declarations (never inline `{ icon: '...' }` ad-hoc literals pretending to be another view).\n3. **Consumer migration:**\n   - Migrate `Systems/RelationalUi`, `Systems/SystemEngineering`, `Systems/Harness`, and `Systems/EngineeringHarness` view definitions cleanly onto `defineView(...)`.\n4. **Verification:** Run full `npm run test:all` + deterministic check suite and inspect Playwright screenshots across Activity Board, Repositories, UI Editor, Chat, and Annotation workspace views.",
+        "title": "ViewDefinition-owned icons and view mounting: bind ViewPanel, ViewToolbar, and ViewPicker strictly to defineView contracts"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3c9a3551-af84-4f13-8423-a4715ff40fce.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3c9a3551-af84-4f13-8423-a4715ff40fce.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-23T20:17:37.053Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-23T20:17:37.174Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3c9a3551-af84-4f13-8423-a4715ff40fce.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3c9a3551-af84-4f13-8423-a4715ff40fce.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "high",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "the-sooner-the-better"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3c9a3551-af84-4f13-8423-a4715ff40fce.json"
+}

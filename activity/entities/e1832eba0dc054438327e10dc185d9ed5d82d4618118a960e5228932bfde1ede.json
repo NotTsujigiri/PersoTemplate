@@ -6,8 +6,8 @@
       "properties": {
         "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
         "createdRevision": 1796880459950,
-        "description": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/95a43683-1b5b-4241-82fc-57715700793f.json\nhuman:user:\nattention tracking column is still wider than it could be after double click on column splitter.\n[Attachments: DataTableElement: measure rendered cell DOM widgets in fit-to-cell-content when, div, New]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nFound the exact 1-line culprit at `draft-workspace.ts:254`: `be8088d6`'s cell DOM measurement actually measured the `30px` `AttentionPill` + padding at `~47px`, **but `createDraftColumns()` hardcoded `minWidth: 72` on the `attention` column** (left over from before the compact `30px` pill), clamping double-click auto-fit up to `72px`!\n\n**Fix:** Clear the inflated hardcoded `minWidth` overrides on `Annotation drafts` columns (`attention: 72`, `state: 58`, `by: 42`, `actions: 74`) and audit other `DataTableElement` definitions so double-click `fit-to-cell-content` always shrinks cleanly down to the actual measured widget + padding. Ready to queue `ASAP` whenever you confirm.\n[Attachments: Broccoli · draft-workspace.ts:247-257]\n\nhuman:user:\nqueue",
-        "title": "attention tracking column is still wider than it could be after double click on column splitter."
+        "description": "Clear inflated hardcoded `minWidth` overrides on `AnnotationDraftsWorkspaceElement`'s `DataTableElement` (`Systems/RelationalUi/Api/Annotation/draft-workspace.ts:200-282`) and audit other `DataTableElement` column definitions across `Systems/*`:\n\n1. **Root cause:** `be8088d6` accurately measures rendered DOM cell widgets (`AttentionPill` `30px` + cell padding `~47px`), **but** `createDraftColumns()` in `draft-workspace.ts:254` hardcoded `minWidth: 72` on `attention` (plus legacy inflated `minWidth` floors on `state: 58`, `by: 42`, `actions: 74`, `pin: 34`), clamping double-click `fit-to-cell-content` up to `72px`!\n2. **Fix:** Remove arbitrary inflated per-column `minWidth` overrides in `draft-workspace.ts` (and audit `DataTableElement` column configs across `Systems/*` for stale arbitrary `minWidth` clamps blocking `fit-to-cell-content`), relying on `DataTableElement`'s structural column grip floor so double-clicking a body divider shrinks cleanly down to the actual measured widget/text width + cell padding.\n3. **Verification:** Add deterministic Playwright test double-clicking the `Attention tracking` body divider in `Annotation drafts` and asserting the column shrinks below `54px` (fitting the `30px` `AttentionPill` + padding snugly without clipping); inspect dark & light screenshots.",
+        "title": "DataTableElement & Annotation drafts: remove inflated column minWidth overrides so fit-to-cell-content shrinks snugly to widgets"
       },
       "typeId": "planning:identity"
     },
@@ -17,7 +17,7 @@
       "properties": {
         "createdAt": "2026-12-23T20:16:02.392Z",
         "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
-        "updatedAt": "2026-12-23T20:16:02.492Z",
+        "updatedAt": "2026-12-23T20:17:37.173Z",
         "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
       },
       "typeId": "provenance"
@@ -26,8 +26,8 @@
       "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1ee633e7-4e01-49a9-a204-b4bf5a201cc4.json",
       "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1ee633e7-4e01-49a9-a204-b4bf5a201cc4.json#planning%3Atask",
       "properties": {
-        "estimatedComplexity": "medium",
-        "estimatedLeverage": "high",
+        "estimatedComplexity": "low",
+        "estimatedLeverage": "medium",
         "estimatedValue": "high",
         "placement": "queued",
         "purpose": "development",
