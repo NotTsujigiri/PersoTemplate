@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9613a853-2541-4994-99d0-96947667a0f7.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9613a853-2541-4994-99d0-96947667a0f7.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459878,
+        "description": "User request: use a headless (chromeless) Markdown `TextEditorElement` for annotation comment / edit textareas, and render Markdown consistently across annotation drafts and discussions:\n\n1. **Headless / chromeless inline mode on `TextEditorElement` (`Systems/RelationalUi/Api/TextEditor`):**\n   - Support embedding `TextEditorElement` as a clean inline Markdown input without line-number gutter, fold/expression gutter, right overview strip, or editor toolbar chrome, with content-driven auto-height (`min-height` up to `max-height` before internal scroll), Markdown syntax coloring (`documentProvider`), placeholder support, and `Ctrl+Enter` / `Escape` handling.\n2. **Replace raw `<textarea>`s in Annotation UI (`Systems/RelationalUi/Api/Annotation/draft-workspace.ts` and `discussion.ts`):**\n   - Replace `textarea.comment-textarea`, `textarea.draft-message-edit-textarea`, and `discussion.ts`'s inline comment `<textarea>` with the headless Markdown `TextEditorElement`.\n3. **Render Markdown in `Annotation inspector` posted messages (`draft-workspace.ts:3285`):**\n   - Replace raw `<p class=\"draft-message-body\">${message.text}</p>` with `<relational-ui-markdown class=\"draft-message-body\" .markdown=${message.text}></relational-ui-markdown>` (matching `discussion.ts:36`), ensuring text-selection annotation capture (`quote` / `ranges`) and `↗` selection-range reveal continue to resolve cleanly across rendered Markdown nodes.",
+        "title": "Annotations & TextEditorElement: headless Markdown TextEditor for comment/edit areas and rendered Markdown on draft messages"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9613a853-2541-4994-99d0-96947667a0f7.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9613a853-2541-4994-99d0-96947667a0f7.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-23T03:43:16.677Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-23T03:43:16.752Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9613a853-2541-4994-99d0-96947667a0f7.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9613a853-2541-4994-99d0-96947667a0f7.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9613a853-2541-4994-99d0-96947667a0f7.json"
+}
