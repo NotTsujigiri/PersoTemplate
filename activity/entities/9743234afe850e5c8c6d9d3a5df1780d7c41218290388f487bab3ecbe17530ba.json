@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7c8f7e41-b9c7-469c-a9ad-afc9a595b523.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7c8f7e41-b9c7-469c-a9ad-afc9a595b523.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459885,
+        "description": "Replace the 3-level `Component -> Scenario -> Element` single-column nesting in UI Editor `Composition` (`Systems/SystemEngineering/Api/Browser/ui-editor.ts` and `Systems/SystemEngineering/Api/Browser/component-authoring.ts`) with a clean 3-column `Element | Scenario | Defined in` `DataTableElement` where each top-level row represents an `(Element, Scenario)` root pair and expands directly into its pure `Element` tree:\n\n1. **Columns (`Element | Scenario | Defined in`):**\n   - `Element`: strictly element tags/selectors (`broccoli-...` / `relational-ui-...` on top-level root rows; inner composed HTML and custom elements as direct children). Never place scenario names in the `Element` column.\n   - `Scenario`: normalized scenario label (`Default` or authored scenario label via `normalizeScenarioRowLabel`) on top-level `(Element, Scenario)` root rows; empty string on inner child DOM element rows.\n   - `Defined in`: defining repository file path (`<Repo>/<path>`, with ` · modified` dirty indicator) on top-level `(Element, Scenario)` root rows and on inner custom-element rows; empty string on plain inner HTML elements.\n\n2. **Pure 2-level `(Element, Scenario)` Root -> Composed `Element` Bush:**\n   - Emit one top-level row per `(RootComponentState, Scenario)` (`Default` plus authored scenarios).\n   - Direct children of each top-level row are its composed `Element` rows (`buildElementRowsFor(...)`) — remove the intermediate `kind: 'scenario'` child-row layer completely (clean break, no dead branches).\n   - Active scenario root rows default-expand when appropriate and reflect live `runtimeComposition` merged with static authored composition; inactive scenario root rows remain collapsed by default while still exposing static authored element children so their disclosure affordance is accurate.\n\n3. **Gallery Multi-Select, 3-Way Sync, Operations & Verification:**\n   - Single-selecting a top-level `(Element, Scenario)` row focuses/switches that scenario on `Render` (preserving live iframe reuse via `rekeySingleTileForScenario` for 1-to-1 switches), updates `Properties` to root component inputs + scenario values, and syncs `Code`.\n   - Multi-selecting `2..K` top-level `(Element, Scenario)` rows (within one component or across multiple opened components) mounts all selected `(Element, Scenario)` tiles side-by-side in the `Render` gallery.\n   - Selecting an inner child `Element` row activates/focuses its owning `(Element, Scenario)` tile and preserves 3-way `Render <-> Composition <-> Code` selection sync and `Properties` editing.\n   - Top-level `(Element, Scenario)` row context-menu operations combine scenario operations (`Reset scenario`, `Save property overrides to Scenario…`) and root component operations (`Insert element…` when editable, `Open component…`, `Close component` when multiple components are open), using `Operation`-owned icons.\n   - Update `Composition` `ViewPanel` help text, unit/integration tests, and Playwright UI Editor tests; inspect recorded Playwright screenshots to confirm clean visual layout.",
+        "title": "UI Editor: separate Element and Scenario into columns in Composition with top-level (Element, Scenario) gallery roots"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7c8f7e41-b9c7-469c-a9ad-afc9a595b523.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7c8f7e41-b9c7-469c-a9ad-afc9a595b523.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-23T04:13:17.575Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-23T04:13:17.634Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7c8f7e41-b9c7-469c-a9ad-afc9a595b523.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7c8f7e41-b9c7-469c-a9ad-afc9a595b523.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7c8f7e41-b9c7-469c-a9ad-afc9a595b523.json"
+}
