@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e58689f9-2386-44b6-b7c9-0cecea74c4c4.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e58689f9-2386-44b6-b7c9-0cecea74c4c4.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459866,
+        "description": "human:user:\ni am doubting that because once i scrolled to view the previous message i have to scroll up to see the composer.\n\nI suggest we keep for each annotation the scrollbar location so switching back to it return us where we were. If we don't have the info we scroll to the bottom.\n\nI would also keep at all time the composer at the bottom so you can scroll up and compose at the same time.\n\nDon't think with those change we will need the button anymore.\n[Attachments: Sort messages: Newest first, Newest first]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\n100% better than `Newest first` — right now `.stack-inspector-body` (`draft-workspace.ts:3615`) scrolls the message thread and composer together inside one container.\n\nClean fix:\n1. Keep the **composer pinned outside/below the scroll viewport** at the bottom at all times so you can scroll up to inspect any earlier message while typing.\n2. Remember **`scrollTop` per annotation ID** (defaulting to scrolled-to-bottom on first open, and restoring your exact scroll position when switching back).\n3. Clean-break remove the `Newest first` / `Oldest first` sort toggle button.\n\nReady to queue.\n\nhuman:user:\nqueue",
+        "title": "i am doubting that because once i scrolled to view the previous message i have to scroll up to see the composer."
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e58689f9-2386-44b6-b7c9-0cecea74c4c4.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e58689f9-2386-44b6-b7c9-0cecea74c4c4.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-23T03:19:55.817Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-23T03:19:55.879Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e58689f9-2386-44b6-b7c9-0cecea74c4c4.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e58689f9-2386-44b6-b7c9-0cecea74c4c4.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "low",
+        "estimatedLeverage": "medium",
+        "estimatedValue": "high",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e58689f9-2386-44b6-b7c9-0cecea74c4c4.json"
+}

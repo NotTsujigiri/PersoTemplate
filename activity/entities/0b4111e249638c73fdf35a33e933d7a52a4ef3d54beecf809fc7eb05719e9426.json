@@ -1,0 +1,80 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7e434396-2df4-4af3-8e5d-f168fac16d86.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7e434396-2df4-4af3-8e5d-f168fac16d86.json#planning%3Aannotation",
+      "properties": {
+        "comment": "human:user:\nselecting one file show the view picker on the right selecting multiple show directly check.\n\nNo reason to not show view picker.\n\nIt would also allow me to open ui editor with two ui component to be able to see the ui editor in \"gallery mode\"\n[Attachments: index.ts, index.ts]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nConfirmed exact hardcoded bypass at `Systems/SystemEngineering/Api/Browser/repositories-view.ts:4135` (`checksOnlyByMultiSelection` skips `ViewPicker` whenever `state.selected.size > 1`).\n\nRemoving that bypass and computing `availableViews` across multi-selections (`Checks`, **`UI Editor`** mounting all `K` selected component files together into the multi-root gallery bush, `Git` when multiple repos are selected) makes `ViewPicker` consistent for `1..N` selected items and unlocks opening 2+ components in `UI Editor` gallery mode straight from `Repositories`. Ready to queue.\n\nhuman:user:\nqueue",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 17,
+              "width": 127.7874984741211,
+              "x": 100,
+              "y": 296.3000183105469
+            },
+            "classes": [
+              "check-tree-label"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 184,
+              "x": 72,
+              "y": 269
+            },
+            "id": "fdf694f8-00f5-4c53-b844-cbfd4b5af64d",
+            "kind": "html",
+            "label": "index.ts",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=repositories&file=Broccoli%3A%3ASystems%2FRelationalUi%2FApi%2FActionButton%2Findex.ts&viewer=view-picker",
+            "pointerPct": {
+              "x": 75.54347826086956,
+              "y": 44.722239176432296
+            },
+            "screenshot": {
+              "hash": "7a6155623a6be8571ab0b9a9820aa5759e46a638983ad5f812f29b3229818dfe",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/7a6155623a6be8571ab0b9a9820aa5759e46a638983ad5f812f29b3229818dfe",
+              "mime": "image/png",
+              "size": 2809
+            },
+            "selector": "div.dt-row:nth-of-type(31) > div.dt-band > div.dt-cell.dt-tree-cell:nth-of-type(1) > div.dt-cell-content > div.check-tree-label",
+            "tag": "div",
+            "targetPointPct": {
+              "x": 86.8629571166378,
+              "y": 28.82349350873162
+            },
+            "textExcerpt": "index.ts",
+            "viewport": {
+              "height": 818,
+              "width": 1219
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "columnKey": "item",
+            "id": "6f0ab9f8-5f92-4855-b336-877ae1c6319a",
+            "kind": "ui",
+            "label": "index.ts",
+            "pageUrl": "",
+            "rowId": "Broccoli::Systems/RelationalUi/Api/ActionButton/index.ts",
+            "selector": "",
+            "surface": "data-table",
+            "tableId": "Repositories",
+            "tag": "data-table",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7e434396-2df4-4af3-8e5d-f168fac16d86.json"
+}

@@ -1,0 +1,79 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0858706a-342c-47d5-881d-0f1a68730f8d.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0858706a-342c-47d5-881d-0f1a68730f8d.json#planning%3Aannotation",
+      "properties": {
+        "comment": "human:user:\nnot a fan of abrieviation. Attention tracking is too long to show fully. It is however the accurate name.\n\nI already knew handling properly long header so column who are penalized by them is something i wanted to address.\n\nWe could have double clicking column splitter to trigger adjust to content ignore the header width and double clicking the header column splitter at the header row be header only adjust size ?\n\nIf header is too long its shortened to stay in one row + on hover you can see the full label in a context panel like for task card title or the other things in that category.\n[Attachments: Sort by Attn, Sort by Attn]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nPairs cleanly with `#6`'s overflow tooltip kind across every `DataTableElement`:\n\n1. **No header abbreviations:** Rename `Attn` -> **`Attention tracking`** (kept single-row with `text-overflow: ellipsis`, showing the full `\"Attention tracking\"` label on hover whenever truncated).\n2. **Split double-click auto-fit on `DataTableElement` column dividers:**\n   - **Double-click divider in the table body:** fit column width to **cell content only** (ignoring header text width so compact columns like `[Later | ✓]` stay narrow).\n   - **Double-click divider in the header row:** fit column width to **the header label** (expanding so the full header text fits).\n\nReady to queue.\n\nhuman:user:\nqueue",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "ariaLabel": "Sort by Attn",
+            "bounds": {
+              "height": 25,
+              "width": 88.80000305175781,
+              "x": 947.6124877929688,
+              "y": 72.80000305175781
+            },
+            "classes": [
+              "dt-heading-label"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 180,
+              "x": 902,
+              "y": 49
+            },
+            "id": "e6418fcd-e6a0-4748-bb4e-9c06245c62f6",
+            "kind": "html",
+            "label": "Sort by Attn",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F285e055c-7470-480d-b3fd-c00b6575f108.json",
+            "pointerPct": {
+              "x": 40.111185709635414,
+              "y": 50.27778413560655
+            },
+            "screenshot": {
+              "hash": "21551b9a897b5b2e909da2971cf24aa803c971c75b3a936f716b1ecf09fee94d",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/21551b9a897b5b2e909da2971cf24aa803c971c75b3a936f716b1ecf09fee94d",
+              "mime": "image/png",
+              "size": 3076
+            },
+            "selector": "relational-ui-column-heading.dt-heading:nth-of-type(5) > button.dt-heading-label:nth-of-type(1)",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 29.941042309287052,
+              "y": 49.600006103515625
+            },
+            "textExcerpt": "Attn↑",
+            "viewport": {
+              "height": 818,
+              "width": 1219
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "13149a9f-08f5-4a0b-a9ac-d9391d2b3e2f",
+            "kind": "ui",
+            "label": "Sort by Attn",
+            "operationId": "relational-ui.table-sort",
+            "pageUrl": "",
+            "selector": "",
+            "surface": "operation",
+            "tag": "operation",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0858706a-342c-47d5-881d-0f1a68730f8d.json"
+}

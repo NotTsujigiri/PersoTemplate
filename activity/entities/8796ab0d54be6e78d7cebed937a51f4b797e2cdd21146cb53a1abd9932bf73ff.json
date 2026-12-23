@@ -1,0 +1,54 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cba74e3a-6101-4f8f-ab99-c60649421729.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cba74e3a-6101-4f8f-ab99-c60649421729.json#planning%3Aannotation",
+      "properties": {
+        "comment": "human:user:\ni can't annotate the button on the left with right click. I understand why you made it not clickable when placing a bin to be able to toggle it off but i think it would be better to be able to cancel pinning with right click instead.\n[Attachments: New blank annotation draft]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nMuch cleaner UX:\n1. While **pin-placement mode** (`⌖`) is active, **right-click anywhere** (or `Escape`) cancels pin placement cleanly (suppressing the context menu on that cancelling right-click) — which removes the need to special-case/block picking on the `Annotation drafts` toolbar buttons themselves.\n2. When **not** in pin-placement mode, right-clicking those left toolbar buttons opens the standard context menu (`Annotate`, `Show tooltip`) like every other control.\n\nReady to queue.\n\nhuman:user:\nqueue",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "ariaLabel": "New blank annotation draft",
+            "bounds": {
+              "height": 24,
+              "width": 25.600000381469727,
+              "x": 841.4249877929688,
+              "y": 42
+            },
+            "classes": [
+              "rui-icon-btn"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 180,
+              "x": 764,
+              "y": 18
+            },
+            "id": "82e414e0-ab6c-4908-8d17-e39b05b4ceb0",
+            "kind": "html",
+            "label": "New blank annotation draft",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline",
+            "pointerPct": {
+              "x": 56.1249934302436,
+              "y": 36.11111111111111
+            },
+            "screenshot": {
+              "hash": "e8cc337b977ea4cc99f0da8d7258e427a0eeb4c2a7a65c028cc09f4187e90e0d",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/e8cc337b977ea4cc99f0da8d7258e427a0eeb4c2a7a65c028cc09f4187e90e0d",
+              "mime": "image/png",
+              "size": 2316
+            },
+            "selector": "relational-ui-annotation-drafts-workspace > relational-ui-view-toolbar.view-toolbar > div.view-tools > div.draft-workspace-actions > button.rui-icon-btn:nth-of-type(2)",
+            "tag": "button",
+            "viewport": {
+              "height": 818,
+              "width": 1219
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cba74e3a-6101-4f8f-ab99-c60649421729.json"
+}

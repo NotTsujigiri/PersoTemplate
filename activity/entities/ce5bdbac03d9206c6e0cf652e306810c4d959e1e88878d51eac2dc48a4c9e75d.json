@@ -1,0 +1,79 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/049afd25-93b7-408a-88f8-4fd543530bb4.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/049afd25-93b7-408a-88f8-4fd543530bb4.json#planning%3Aannotation",
+      "properties": {
+        "comment": "human:user:\ni think there might be a quality leverage opportunity to be able to create a task or input from a info / warning / error directly without having to go through annotating and creating the task. Basicly it annotate the message(s) and create a task or input or multiple task basicaly what we already do with our cluster creation modal.\n[Attachments: Warning: Could not locate target \"Pin 2 · Git view (Details): inspect state comm, Warning: Could not locate target \"Pin 2 · Git view (Details): inspect state commits & changed entities by title\" (div.repository-git) on this page.]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nGreat leverage win — we can add direct **`Create task / input…`** operations on `RelationalUiNoticeBarElement` (both on the active banner / right-click context menu and on single or multi-selected rows in the notice history list) that open `EntityClusterCreationModal` pre-populated with structured notice attachment(s) (severity, full untruncated message, current URL/route, source operation context, and screenshot) without going through manual pinning first. Ready to queue.\n\nhuman:user:\nqueue",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "ariaLabel": "Warning: Could not locate target \"Pin 2 · Git view (Details): inspect state commits & changed entities by title\" (div.repository-git) on this page.",
+            "bounds": {
+              "height": 26,
+              "width": 365.75,
+              "x": 665.4500122070312,
+              "y": 4.599999904632568
+            },
+            "classes": [
+              "notice-trigger"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 422,
+              "x": 637,
+              "y": 0
+            },
+            "id": "dd5627bc-ffb1-452e-8f12-5a2105da3b07",
+            "kind": "html",
+            "label": "Warning: Could not locate target \"Pin 2 · Git view (Details): inspect state comm",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline",
+            "pointerPct": {
+              "x": 33.27014796541765,
+              "y": 20.55555979410807
+            },
+            "screenshot": {
+              "hash": "dbb3aac4a2d4e2ac76e2f6fb0e608febe847adf4a9fe5e20cc47eaa823e6fa18",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/dbb3aac4a2d4e2ac76e2f6fb0e608febe847adf4a9fe5e20cc47eaa823e6fa18",
+              "mime": "image/png",
+              "size": 6292
+            },
+            "selector": "relational-ui-notice-bar >>> button.notice-trigger",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 30.60834236692584,
+              "y": 39.23078133509709
+            },
+            "textExcerpt": "Could not locate target \"Pin 2 · Git view (Details): inspect state commits & changed entities by title\" (div.repository-git) on this page.",
+            "viewport": {
+              "height": 818,
+              "width": 1219
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "c0c9305d-44b9-4f44-8fcf-aaa784dd92d3",
+            "kind": "ui",
+            "label": "Warning: Could not locate target \"Pin 2 · Git view (Details): inspect state commits & changed entities by title\" (div.repository-git) on this page.",
+            "operationId": "relational-ui.notice-toggle",
+            "pageUrl": "",
+            "selector": "",
+            "surface": "operation",
+            "tag": "operation",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/049afd25-93b7-408a-88f8-4fd543530bb4.json"
+}

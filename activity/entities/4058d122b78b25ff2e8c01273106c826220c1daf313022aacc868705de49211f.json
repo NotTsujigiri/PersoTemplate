@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ceea072d-062c-4e09-b8d2-c8b77432b534.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ceea072d-062c-4e09-b8d2-c8b77432b534.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459866,
+        "description": "human:user:\ni can't annotate the button on the left with right click. I understand why you made it not clickable when placing a bin to be able to toggle it off but i think it would be better to be able to cancel pinning with right click instead.\n[Attachments: New blank annotation draft]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nMuch cleaner UX:\n1. While **pin-placement mode** (`⌖`) is active, **right-click anywhere** (or `Escape`) cancels pin placement cleanly (suppressing the context menu on that cancelling right-click) — which removes the need to special-case/block picking on the `Annotation drafts` toolbar buttons themselves.\n2. When **not** in pin-placement mode, right-clicking those left toolbar buttons opens the standard context menu (`Annotate`, `Show tooltip`) like every other control.\n\nReady to queue.\n\nhuman:user:\nqueue",
+        "title": "i can't annotate the button on the left with right click. I understand why you made it not clickable when placing a bin to be able to toggle it off but i think "
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ceea072d-062c-4e09-b8d2-c8b77432b534.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ceea072d-062c-4e09-b8d2-c8b77432b534.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-23T03:19:55.800Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-23T03:19:55.879Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ceea072d-062c-4e09-b8d2-c8b77432b534.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ceea072d-062c-4e09-b8d2-c8b77432b534.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "low",
+        "estimatedLeverage": "medium",
+        "estimatedValue": "high",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ceea072d-062c-4e09-b8d2-c8b77432b534.json"
+}

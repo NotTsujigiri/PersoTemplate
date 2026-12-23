@@ -1,0 +1,78 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/23aa60a2-a599-4cb1-a090-8e9702b56b28.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/23aa60a2-a599-4cb1-a090-8e9702b56b28.json#planning%3Aannotation",
+      "properties": {
+        "comment": "human:user:\ni am doubting that because once i scrolled to view the previous message i have to scroll up to see the composer.\n\nI suggest we keep for each annotation the scrollbar location so switching back to it return us where we were. If we don't have the info we scroll to the bottom.\n\nI would also keep at all time the composer at the bottom so you can scroll up and compose at the same time.\n\nDon't think with those change we will need the button anymore.\n[Attachments: Sort messages: Newest first, Newest first]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\n100% better than `Newest first` — right now `.stack-inspector-body` (`draft-workspace.ts:3615`) scrolls the message thread and composer together inside one container.\n\nClean fix:\n1. Keep the **composer pinned outside/below the scroll viewport** at the bottom at all times so you can scroll up to inspect any earlier message while typing.\n2. Remember **`scrollTop` per annotation ID** (defaulting to scrolled-to-bottom on first open, and restoring your exact scroll position when switching back).\n3. Clean-break remove the `Newest first` / `Oldest first` sort toggle button.\n\nReady to queue.\n\nhuman:user:\nqueue",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "ariaLabel": "Sort messages: Newest first",
+            "bounds": {
+              "height": 24,
+              "width": 25.600000381469727,
+              "x": 929.4249877929688,
+              "y": 362.75
+            },
+            "classes": [
+              "rui-icon-btn"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 180,
+              "x": 852,
+              "y": 339
+            },
+            "id": "ec2fd75c-50d4-451f-b93c-2145c607aa98",
+            "kind": "html",
+            "label": "Sort messages: Newest first",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F8c1036c4-b4ac-43f9-8ab5-898558456069.json&entityView=entity",
+            "pointerPct": {
+              "x": 52.333407931857636,
+              "y": 45.27778625488281
+            },
+            "screenshot": {
+              "hash": "858fb16b5a729a66123ee9be33287103c707dce1c8a303aef9376897e21d1065",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/858fb16b5a729a66123ee9be33287103c707dce1c8a303aef9376897e21d1065",
+              "mime": "image/png",
+              "size": 1778
+            },
+            "selector": "div.draft-inspector-pane:nth-of-type(2) > relational-ui-view-toolbar.view-toolbar > div.view-tools > div.draft-workspace-actions > button.rui-icon-btn:nth-of-type(2)",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 65.52791497814782,
+              "y": 36.87502543131511
+            },
+            "viewport": {
+              "height": 818,
+              "width": 1219
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "1d20a5ac-0dc1-4556-9271-97e6910ebf63",
+            "kind": "ui",
+            "label": "Newest first",
+            "operationId": "relational-ui.annotation-draft-edit",
+            "pageUrl": "",
+            "selector": "",
+            "surface": "operation",
+            "tag": "operation",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/23aa60a2-a599-4cb1-a090-8e9702b56b28.json"
+}

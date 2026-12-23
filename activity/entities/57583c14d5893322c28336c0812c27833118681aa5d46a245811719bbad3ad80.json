@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9ab8e9d9-cedd-44f9-a2d6-3f2f369d728d.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9ab8e9d9-cedd-44f9-a2d6-3f2f369d728d.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459866,
+        "description": "human:user:\nnot a fan of abrieviation. Attention tracking is too long to show fully. It is however the accurate name.\n\nI already knew handling properly long header so column who are penalized by them is something i wanted to address.\n\nWe could have double clicking column splitter to trigger adjust to content ignore the header width and double clicking the header column splitter at the header row be header only adjust size ?\n\nIf header is too long its shortened to stay in one row + on hover you can see the full label in a context panel like for task card title or the other things in that category.\n[Attachments: Sort by Attn, Sort by Attn]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nPairs cleanly with `#6`'s overflow tooltip kind across every `DataTableElement`:\n\n1. **No header abbreviations:** Rename `Attn` -> **`Attention tracking`** (kept single-row with `text-overflow: ellipsis`, showing the full `\"Attention tracking\"` label on hover whenever truncated).\n2. **Split double-click auto-fit on `DataTableElement` column dividers:**\n   - **Double-click divider in the table body:** fit column width to **cell content only** (ignoring header text width so compact columns like `[Later | ✓]` stay narrow).\n   - **Double-click divider in the header row:** fit column width to **the header label** (expanding so the full header text fits).\n\nReady to queue.\n\nhuman:user:\nqueue",
+        "title": "not a fan of abrieviation. Attention tracking is too long to show fully. It is however the accurate name."
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9ab8e9d9-cedd-44f9-a2d6-3f2f369d728d.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9ab8e9d9-cedd-44f9-a2d6-3f2f369d728d.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-23T03:19:55.834Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-23T03:19:55.880Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9ab8e9d9-cedd-44f9-a2d6-3f2f369d728d.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9ab8e9d9-cedd-44f9-a2d6-3f2f369d728d.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "low",
+        "estimatedLeverage": "medium",
+        "estimatedValue": "high",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9ab8e9d9-cedd-44f9-a2d6-3f2f369d728d.json"
+}
