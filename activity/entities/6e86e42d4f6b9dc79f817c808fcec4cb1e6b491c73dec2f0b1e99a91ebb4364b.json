@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/488fb6ed-74ef-4a17-9969-f0ec2ea09e58.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/488fb6ed-74ef-4a17-9969-f0ec2ea09e58.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459931,
+        "description": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cf004655-e1fd-4dd4-80bd-b832504b8c19.json\nhuman:user:\nalso i really like overall this icon button + its context panel, i think we could reuse it to replace what we currently have in repositories which i like less unless you see gaps in doing so ?\n[Attachments: state • 7 dirty, Buildspace Git]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nChecked `createWorktreeSwitcher` (`buildspace-actions.ts:1162-1336`) against `createBuildspaceGitPopover` — replacing `Repositories`'s `worktree/<branch>` dropdown (and `buildspace-view.ts`'s copy, deleting `createWorktreeSwitcher` completely) is a strong upgrade, with only **2 scope differences** to account for:\n\n1. **Worktree-backed branch switching + `Merge branch…` (needed in `Repositories`):**\n   - In `Activity Board`, the popover manages the `.buildspace` **`state`** worktrees (with `Auto-commit`).\n   - In `Repositories`, it manages the **`source`** worktrees (`master`, `mock/*`, feature branches — switching/creating isolated worktrees rather than `git checkout` in place, omitting `Auto-commit`, and keeping a **`Merge…`** toolbar action to merge a branch into `master`).\n2. **Legacy menu items we should drop rather than carry over:**\n   - `Load / Unload <branch> from memory` (obsolete manual cache toggles; switching branches already loads on demand).\n   - `Update deployed…` (belongs in `#2`'s app-wide Deployed version manifest popover, not inside `Repositories` Git).\n\nIf you're happy parameterizing `BuildspaceGitPopover` for both `state` (`Auto-commit`) and `source` (worktree switch/create + `Merge…`) and deleting `createWorktreeSwitcher`, we can queue this right after `#7`!\n[Attachments: Broccoli · repositories-view.ts:2046-2072, Broccoli · buildspace-actions.ts:1162-1336]\n\nhuman:user:\nam not sure i understood too well. Is the challenge the fact that some of our buildspace repositories are linked by dependencies and as such commit are linked we can't switch branches without any restriction between each repositories ?\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nNo — cross-repo branch differences aren't an obstacle at all! `BuildspaceGitPopover` already handles both cases cleanly: its top branch switcher switches branches shared across repositories, while each repository row in its table has its own independent `Branch` cell whenever only one repo is on a branch (like `mock/*` in `Broccoli` while `PersoTemplate` and `BtrTemplate` stay on `master`).\n\nMy `state` vs `source` remark was much simpler: in `Activity Board`, that popover points at the hidden `.buildspace/` planning-data checkouts (`state` branch, with `Auto-commit`); in `Repositories`, we just point that **exact same popover component** at your code worktrees (`master`, `mock/*`, etc. — switching/creating worktrees instead of `Auto-commit`, plus a `Merge…` action to merge a branch into `master`) and delete `Repositories`'s old `worktree/<branch>` dropdown completely.\n\nGood to queue that replacement?\n\nhuman:user:\ni am unsure we understand each other here. state branches are connected through branch names only. We do that so it can scale as the number of repositories grow. If you add to have a dependency logic between those branches between repo going further than branch name it would mean that changing something in broccoli for example would affect other state branche potentialy and you would need to update all those branche to point to the new state branch which realisticly i can't see it scaling well considering how often we change task and such and there is no real dependency contrary to code we are trying to enforce between those branches.\n\nFor repositories however if you take the example of btr template and perso template, we can't switch each in all combination of branches and expect our code to compile and work. We have actual dependency and dependency compatibility tracking with PersoTemplate/.buildspace/config.json and ../../../../../../Documents/GitHub/Btr/BtrTemplate/.buildspace/config.json.\n[Attachments: No — cross-repo branch differences aren't an obstacle at all! BuildspaceGitPopov]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nYou're completely right — I missed your point in my previous reply, and that **is** a real gap.\n\n- **`state` branches (`Activity Board`):** Connected strictly by branch name (no cross-repo commit lock, for the exact scaling reason you noted), so independent per-repo branch dropdowns in the table are safe.\n- **Code worktrees (`Repositories`):** Governed by the `.buildspace/config.json` dependency DAG (`Broccoli ← BtrTemplate ← PersoTemplate`, each pinning upstream `{ branch, commit }` policies). Exposing `Activity Board`'s unconstrained per-repo `Branch` dropdowns in `Repositories` would let you put the repos into an incompatible branch mix that violates `.buildspace/config.json` and fails to compile.\n\nTo reuse `BuildspaceGitPopover`'s UI in `Repositories` cleanly, its `source` mode should switch at the **coordinated `worktree/<branch>` level** (where repos without that feature branch stay pinned to their compatible `.buildspace/config.json` policy, e.g. `Broccoli` on `mock/*` while `BtrTemplate`/`PersoTemplate` stay at their compatible `master`), and the per-repo table should display each repo's branch/HEAD + **`.buildspace/config.json` policy compatibility status** (e.g. `Matches policy` vs `Ahead — needs Merge buildspace…` to roll upstream commits through the DAG) rather than unconstrained per-repo branch pickers.\n\nShould we **mock** that `Repositories` mode of `BuildspaceGitPopover` (coordinated worktree switch + policy compatibility column + `Merge buildspace…`) first before implementing it?\n[Attachments: PersoTemplate · .buildspace/config.json:1-18]\n\nhuman:user:\nthis part is not clear for me, i think a mock is a safe bet.\n[Attachments: To reuse BuildspaceGitPopover's UI in Repositories cleanly, its source mode shou]",
+        "title": "also i really like overall this icon button + its context panel, i think we could reuse it to replace what we currently have in repositories which i like less u"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/488fb6ed-74ef-4a17-9969-f0ec2ea09e58.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/488fb6ed-74ef-4a17-9969-f0ec2ea09e58.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-23T09:19:58.607Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-23T09:19:58.685Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/488fb6ed-74ef-4a17-9969-f0ec2ea09e58.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/488fb6ed-74ef-4a17-9969-f0ec2ea09e58.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/488fb6ed-74ef-4a17-9969-f0ec2ea09e58.json"
+}

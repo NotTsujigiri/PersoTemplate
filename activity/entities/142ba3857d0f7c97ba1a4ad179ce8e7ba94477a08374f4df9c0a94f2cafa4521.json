@@ -1,0 +1,111 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5e054d21-b914-4a22-af46-1c1757e44e27.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5e054d21-b914-4a22-af46-1c1757e44e27.json#planning%3Aannotation",
+      "properties": {
+        "comment": "human:user:\ncomposer ins't fully at the bottom meaning you see part of what you scroll at the bottom. Also the rectangle around the comment panel used to compose feel a bit out of place. Can't think of a better way to delimit it from other comment though and i think one way or another we need to clearly demark the composer from the other scrollable comment. It also made me realize that the scrollbar bar is not at the right level in term of layout. We scroll the comment not the composer ? Composer if it need more space has its own scroll bar at least ffor it text i assume. (we might need to test for large attachement count to see how it work).\n\nI would say however we could potentially have a splitter edge between the composer and the existing comment area but not to sure on that one.\n\nWhat do you think ?\n[Attachments: You ​ ​]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nAll three things you spotted come from one layout mistake in `draft-workspace-styles.ts:331-350`: `.draft-composer-sticky` was placed **inside** `.stack-inspector-body` (`overflow: auto; padding: 12px`). In CSS, `position: sticky; bottom: 0` stops `12px` early at the scroll container's bottom padding (letting scrolled comments peek underneath!), puts the scrollbar across the composer instead of strictly on the comment list, and stacks **three nested borders** (sticky top line + `.draft-composer` outer card box + `TextEditorElement` input box).\n\nMoving the reply composer **outside** the scrollable `.draft-thread` fixes the bottom leak and puts the scrollbar strictly on the posted comments, and removing the outer `.draft-composer` card border eliminates the box-inside-a-box. For the boundary between comments and reply composer, here is the trade-off on adding a **splitter edge**:\n- **Option A — 2-row `MultiPaneSplitter` (`Comments` top | splitter edge | flush `Composer` bottom, and single full pane on `0`-message drafts):** The splitter bar itself cleanly demarcates the composer without an extra card rectangle, and lets you drag the composer taller when writing long Markdown or staging many pins (with internal scroll inside the composer pane). *Trade-off:* Because `MultiPaneSplitter` splits 100% height by weights (e.g. `65% / 35%`), a short 1-comment thread will have open space between Comment 1 and the splitter bar at the bottom.\n- **Option B — Auto-height bottom-docked composer (full-bleed `1px` top divider, no manual splitter):** Composer hugs its own content height (growing naturally up to `~45%` of the pane before scrolling internally), while `.draft-thread` takes the remaining height above it.\n\nDo you prefer **Option A** (resizable splitter edge) or **Option B** (auto-height bottom dock)?\n[Attachments: Broccoli · draft-workspace-styles.ts:331-350]\n\nhuman:user:\nfeel like its pretty similar to how chat composer work in harness and honestly the more i use our annotation system the more i see the similitude and opportunity there but its another subject.\n\nAnyway B i know i like it. Ideally i would even consider making it an hybrid. It grow by itself with content but you can use a splitter if you want less or more.\n\nHonestly don't think its much, composer just need to adjust min size it provide to the splitter system and it should happen automaticly unless i am missing something.\n[Attachments: Option B — Auto-height bottom-docked composer (full-bleed 1px top divider, no ma]",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 131.4499969482422,
+              "width": 520.3375244140625,
+              "x": 618.0625,
+              "y": 662.9500122070312
+            },
+            "classes": [
+              "draft-message",
+              "draft-composer"
+            ],
+            "crop": {
+              "height": 175,
+              "width": 576,
+              "x": 590,
+              "y": 641
+            },
+            "id": "fc234f03-5bf4-467b-bb99-2e2423e22c55",
+            "kind": "html",
+            "label": "You ​ ​",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F8871df0d-512f-4169-857e-1d14f663dbc3.json&entityView=entity",
+            "pointerPct": {
+              "x": 55.104170905219185,
+              "y": 30.74285016741071
+            },
+            "screenshot": {
+              "hash": "d82ab5cc72ae9f4cd34d758a3f3d9891ed51957337b17b409c623fdde7b6ad9a",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/d82ab5cc72ae9f4cd34d758a3f3d9891ed51957337b17b409c623fdde7b6ad9a",
+              "mime": "image/png",
+              "size": 5793
+            },
+            "selector": "article.draft-message.draft-composer",
+            "tag": "article",
+            "targetPointPct": {
+              "x": 55.605738744265544,
+              "y": 24.22972713987835
+            },
+            "textExcerpt": "You\n          \n          \n          \n          \n        \n\n        \n                \n      \n      \n        ​\n      \n        ​\n      \n    \n      \n    \n              \n\n        \n\n        \n              \n                \n                  \n     ",
+            "viewport": {
+              "height": 818,
+              "width": 1166
+            }
+          },
+          {
+            "anchor": {
+              "endLine": 350,
+              "kind": "line",
+              "line": 331
+            },
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "excerpt": "Sticky composer inside 12px-padded scroll container + outer .draft-composer border",
+            "id": "20fd5f86-134e-4e51-b753-13e12d595183",
+            "kind": "uri",
+            "label": "Broccoli · draft-workspace-styles.ts:331-350",
+            "pageUrl": "repo://Broccoli/Systems/RelationalUi/Api/Annotation/draft-workspace-styles.ts#L331-L350",
+            "selector": "",
+            "tag": "uri",
+            "uri": "repo://Broccoli/Systems/RelationalUi/Api/Annotation/draft-workspace-styles.ts#L331-L350",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "bounds": {
+              "height": 35.7249755859375,
+              "width": 848.8500366210938,
+              "x": 311.07501220703125,
+              "y": 541.6625366210938
+            },
+            "id": "fe8955cb-9388-454c-95f1-f6b4216eb854",
+            "kind": "html",
+            "label": "Option B — Auto-height bottom-docked composer (full-bleed 1px top divider, no ma",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F8871df0d-512f-4169-857e-1d14f663dbc3.json&entityView=entity&area=repositories&file=BtrTemplate%3A%3A.buildspace%2Fconfig.json&viewer=view-picker",
+            "quote": "Option B — Auto-height bottom-docked composer (full-bleed 1px top divider, no manual splitter): Composer hugs its own content height (growing naturally up to ~45% of the pane before scrolling internally), while .draft-thread takes the remaining height above it.",
+            "ranges": [
+              {
+                "coordinateSpace": "rendered-text",
+                "end": 261,
+                "start": 0,
+                "text": "Option B — Auto-height bottom-docked composer (full-bleed 1px top divider, no manual splitter): Composer hugs its own content height (growing naturally up to ~45% of the pane before scrolling internally), while .draft-thread takes the remaining height above it."
+              }
+            ],
+            "selector": "article.draft-message:nth-of-type(2) > relational-ui-markdown.draft-message-body >>> li:nth-of-type(2)",
+            "tag": "li",
+            "viewport": {
+              "height": 818,
+              "width": 1219
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5e054d21-b914-4a22-af46-1c1757e44e27.json"
+}

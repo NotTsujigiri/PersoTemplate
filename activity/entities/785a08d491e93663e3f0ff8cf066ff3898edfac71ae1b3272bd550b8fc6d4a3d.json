@@ -1,0 +1,274 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/50bd1bab-9873-4f3d-8834-8fafa5496076.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/50bd1bab-9873-4f3d-8834-8fafa5496076.json#planning%3Aannotation",
+      "properties": {
+        "comment": "human:user:\ntruncation tooltip should not have the attention tracking ui component. It make no sense at least for task card title. I would not commit in saying it never make sense because i don't have all the use cases in mind. Do we make it one or another or we make it composable at API level ?\n[Attachments: Tooltips: split value-preview (hover on truncation) vs operation tooltips (hover, Select entry]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\n**Composable at the API level** — and this card title (`activity-board.ts:1469-1490`) proves why making them mutually exclusive (`'value-preview'` *or* `'operation'`) breaks down:\n\nHere `.activity-card-title > button` is **both** a truncated data label (`current.title`) **and** bound to `PLANNING_SELECT_CARD_OP` (`planning.select-entry`). Because `kind` was an either/or enum, `OperationBinding` stamped `kind: 'operation'`, which:\n1. Showed an `AttentionPill` when hovering a truncated task title, **and**\n2. Even worse: once `planning.select-entry` is marked `Acknowledged`, hover suppresses `'operation'` tooltips — meaning **truncated card titles would stop previewing their full title on hover!**\n\n**Composable API design:**\n- Decouple the orthogonal facets on `RelationalUiTooltipSpec` instead of a mutually exclusive `kind` enum:\n  1. **`valuePreview`** (`{ text, isTruncated? }`): overflow-triggered full-value reader on hover (no `AttentionPill` by default).\n  2. **`operation`** (`{ operationId, text }`): operation explanation (always accessible via right-click `Show tooltip` / `Help`, and shown on hover while unacknowledged unless the binding opts out for self-evident data-item selection like `planning.select-entry`).\n  3. **`attention`** (`{ targetId, state, onSelect }`): explicit composable attention facet attached by default to `operation` tooltips (and usable independently if another surface ever needs it, never forced onto `valuePreview`).\n- On `.activity-card-title > button` (and table/tree item labels), hover when overflowing cleanly shows `valuePreview` (`current.title`) with **no `AttentionPill`**, while right-click still knows the bound `planning.select-entry` operation.\n\nDoes this composable 3-facet contract (`valuePreview` + `operation` + `attention`) align with your mental model?\n[Attachments: Broccoli · activity-board.ts:1469-1490, Broccoli · tooltip-controller.ts:213-252]\n\nhuman:user:\ni don't understand why this part and since its used as an argument for composable at api level i'd like to.\n[Attachments: PLANNING_SELECT_CARD_OP]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nGood pushback — let me explain what `PLANNING_SELECT_CARD_OP` is doing there, and separate what's accidental on card titles from where composability actually earns its keep:\n\n1. **What `PLANNING_SELECT_CARD_OP` is:** Each task card's title on the Activity Board is a clickable `<button>` that selects the card. Instead of wiring raw `onclick` callbacks, Broccoli binds clickable elements to named `Operation`s (`PLANNING_SELECT_CARD_OP` / `planning.select-entry`) for right-click discovery, deterministic scenario replay, and operation tracing. Because `bindOperationElement` automatically attaches an `'operation'` tooltip (with `AttentionPill`) to every bound element, card title buttons accidentally got an operation/attention tooltip instead of a truncation `value-preview` tooltip.\n2. **Where composability genuinely matters:** On a self-evident data item like a task card title, you *never* want a hover operation/attention tooltip — hover should **only** preview the full title when truncated. Where one control genuinely needs **both** is a compact dynamic action trigger like `state • 7 dirty` or a narrow `Code · Systems/.../long-file-name.ts` view button, whose label is dynamic data that can truncate *and* a real operation with help / `New` / `Later` attention.\n\nSo making `valuePreview`, `operation`, and `attention` composable facets on the tooltip API (while binding data-item selection like `PLANNING_SELECT_CARD_OP` with `valuePreview` only on hover) handles both cases cleanly without forcing an either/or choice. Does that picture make sense?\n[Attachments: Broccoli · activity-board.ts:1470-1496]\n\nhuman:user:\nok good pick to illustrate where it would have genuine value potentially. Tooltip are indead composable even if right now the composition is obscur and untammed.\n\nfor our git component, you show the branch name (if its too long its truncated) + its an action when you click it it open the context panel. I think we need as such make tooltip explicitly composable so you acknowledge the operation part clearly and its not mixed with the truncated tooltip.\n\nMade me also realize we have a blindspot for the acknowledge of button triggering context panel. It might be usefull to be able to acknowledge the context panel change through the tooltip so we handle aggregate acknowladge at least in this case, we might want later be able to acklowedge for a full view all that nested into. And it also help us show that something in a context panel is new through the way we access it.\n\nWhat your though there ?\n[Attachments: Where composability genuinely matters: On a self-evident data item like a task c]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nThat context-panel insight connects directly to the `new > later > acknowledged` rollup we just shipped for comments — without rolling nested attention up to the trigger button, anything `New` inside a closed popover/dropdown is invisible until you happen to open it.\n\n**One UX safeguard worth designing into the composed tooltip if we allow acknowledging from the trigger:**\nIf `Buildspace Git` itself is already `Acknowledged`, and `New` rolls up from a new control *inside* the closed panel (say a new `Merge…` button), a single undifferentiated `[New]` pill on the trigger tooltip would let you click `Acknowledge` **without realizing `New` came from unseen items inside the closed panel** — accidentally marking unseen features read before ever opening the panel!\n\nMaking the tooltip compose **three distinct, clearly labeled sections** solves both:\n1. **Full value preview** (only when the trigger's dynamic label, like a long branch name, is truncated — no `AttentionPill`),\n2. **Operation section** (the trigger action's own description + its own `AttentionPill` while `New`/`Later`),\n3. **Nested contents rollup** (shown when operations/items inside the triggered context panel — or later a View — have `New`/`Later` attention, e.g. `Inside panel` + rolled-up `AttentionPill` so you *see* that something inside is new and can intentionally batch-`Acknowledge` / `Later` all nested items in one click).\n\nWant me to queue **Step 1** now (explicit `valuePreview` + `operation` + `attention` tooltip composition, removing `AttentionPill` from card/row selection truncation tooltips) and add a **Backlog design/mocking task** for **Containment attention rollup & batch disposition across context-panel triggers and views** (or mock both together first)?\n[Attachments: Broccoli · tooltip-controller.ts:213-252]\n\nhuman:user:\nyep that exactly the opportunity i though about, with composable tooltip its something we can handle cleanly. Good catch for the ambiguity it would introduce. You can queue the whole thing i don't think there is much worth to go through a mock for tooltip composability or how things are presented inside.\n[Attachments: Making the tooltip compose three distinct, clearly labeled sections solves both:]",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "ariaLabel": "Tooltips: split value-preview (hover on truncation) vs operation tooltips (hover with inline AttentionPill while New/Later, quiet once Acknowledged)",
+            "bounds": {
+              "height": 20,
+              "width": 376.3999938964844,
+              "x": 7.800000190734863,
+              "y": 111.5999984741211
+            },
+            "crop": {
+              "height": 72,
+              "width": 432,
+              "x": 0,
+              "y": 86
+            },
+            "id": "f3f3b9c1-5550-4756-99c4-d3ae38f2877c",
+            "kind": "html",
+            "label": "Tooltips: split value-preview (hover on truncation) vs operation tooltips (hover",
+            "linkLabel": "Tooltips: split value-preview (hover on truncation) vs operation tooltips (hover with inline AttentionPill while New/Later, quiet once Acknowledged)",
+            "linkRef": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/62d86a67-56f1-4f39-9500-01738cfcc280.json",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F62d86a67-56f1-4f39-9500-01738cfcc280.json&area=timeline&entityView=entity",
+            "pointerPct": {
+              "x": 70.97223776358145,
+              "y": 45.55555979410808
+            },
+            "screenshot": {
+              "hash": "b1d98f579386003fab459521524b6fcb6b8bc87eebdd821b5942cc422fb99936",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/b1d98f579386003fab459521524b6fcb6b8bc87eebdd821b5942cc422fb99936",
+              "mime": "image/png",
+              "size": 7687
+            },
+            "selector": "article.activity-card.selected > div.activity-card-title:nth-of-type(1) > button",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 79.38365350508255,
+              "y": 36.000022888183594
+            },
+            "textExcerpt": "Tooltips: split value-preview (hover on truncation) vs operation tooltips (hover with inline AttentionPill while New/Later, quiet once Acknowledged)",
+            "viewport": {
+              "height": 818,
+              "width": 1190
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "cbedd6ef-2a21-4dcf-97f8-21a12507b3c6",
+            "kind": "ui",
+            "label": "Select entry",
+            "operationId": "planning.select-entry",
+            "pageUrl": "",
+            "selector": "",
+            "surface": "operation",
+            "tag": "operation",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "anchor": {
+              "endLine": 1490,
+              "kind": "line",
+              "line": 1469
+            },
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "excerpt": ".activity-card-title > button binds PLANNING_SELECT_CARD_OP onto a truncated data title button",
+            "id": "474c50f5-0d52-4d72-9431-1cf891f07634",
+            "kind": "uri",
+            "label": "Broccoli · activity-board.ts:1469-1490",
+            "pageUrl": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/activity-board.ts#L1469-L1490",
+            "selector": "",
+            "tag": "uri",
+            "uri": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/activity-board.ts#L1469-L1490",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "anchor": {
+              "endLine": 252,
+              "kind": "line",
+              "line": 213
+            },
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "excerpt": "setRelationalUiTooltip currently forces mutually exclusive kind: 'value-preview' | 'operation'",
+            "id": "080ff634-b3b0-4803-8a59-44f6d98e4ddd",
+            "kind": "uri",
+            "label": "Broccoli · tooltip-controller.ts:213-252",
+            "pageUrl": "repo://Broccoli/Systems/RelationalUi/Api/Tooltip/tooltip-controller.ts#L213-L252",
+            "selector": "",
+            "tag": "uri",
+            "uri": "repo://Broccoli/Systems/RelationalUi/Api/Tooltip/tooltip-controller.ts#L213-L252",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "bounds": {
+              "height": 14.40000057220459,
+              "width": 158.02500915527344,
+              "x": 466.4750061035156,
+              "y": 500.3500061035156
+            },
+            "crop": {
+              "height": 72,
+              "width": 214,
+              "x": 438,
+              "y": 472
+            },
+            "id": "1bd22d3c-4392-43c8-aef1-391b548d2325",
+            "kind": "html",
+            "label": "PLANNING_SELECT_CARD_OP",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&file=Broccoli%3A%3ASystems%2FSystemEngineering%2FApi%2FBrowser%2Fui-editor.ts&viewer=code&line=2618#L2618-L2640",
+            "pointerPct": {
+              "x": 48.598130841121495,
+              "y": 47.22222222222222
+            },
+            "screenshot": {
+              "hash": "0351e1e4a36e10bdf7f8136b9d3b0dbf46ea223129948693e0f7fb263a23756f",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/0351e1e4a36e10bdf7f8136b9d3b0dbf46ea223129948693e0f7fb263a23756f",
+              "mime": "image/png",
+              "size": 3123
+            },
+            "selector": "article.draft-message:nth-of-type(2) > relational-ui-markdown.draft-message-body >>> p:nth-of-type(2) > code:nth-of-type(3)",
+            "tag": "code",
+            "targetPointPct": {
+              "x": 47.7930640853654,
+              "y": 39.23606716648471
+            },
+            "textExcerpt": "PLANNING_SELECT_CARD_OP",
+            "viewport": {
+              "height": 818,
+              "width": 1156
+            }
+          },
+          {
+            "anchor": {
+              "endLine": 1496,
+              "kind": "line",
+              "line": 1470
+            },
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "excerpt": "Card title <button> binds PLANNING_SELECT_CARD_OP via bindOperationElement",
+            "id": "323bf21c-3361-45ed-a83d-aeedcac06005",
+            "kind": "uri",
+            "label": "Broccoli · activity-board.ts:1470-1496",
+            "pageUrl": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/activity-board.ts#L1470-L1496",
+            "selector": "",
+            "tag": "uri",
+            "uri": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/activity-board.ts#L1470-L1496",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "bounds": {
+              "height": 72.77499389648438,
+              "width": 837.0499572753906,
+              "x": 303.9875183105469,
+              "y": 484.2749938964844
+            },
+            "id": "98edd981-e6ad-4c6f-892d-cb10af8b7fa9",
+            "kind": "html",
+            "label": "Where composability genuinely matters: On a self-evident data item like a task c",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F8871df0d-512f-4169-857e-1d14f663dbc3.json&entityView=entity&area=repositories&file=BtrTemplate%3A%3A.buildspace%2Fconfig.json&viewer=view-picker",
+            "quote": "Where composability genuinely matters: On a self-evident data item like a task card title, you never want a hover operation/attention tooltip — hover should only preview the full title when truncated. Where one control genuinely needs both is a compact dynamic action trigger like state • 7 dirty or a narrow Code · Systems/.../long-file-name.ts view button, whose label is dynamic data that can truncate and a real operation with help / New / Later attention.",
+            "ranges": [
+              {
+                "coordinateSpace": "rendered-text",
+                "end": 460,
+                "start": 0,
+                "text": "Where composability genuinely matters: On a self-evident data item like a task card title, you never want a hover operation/attention tooltip — hover should only preview the full title when truncated. Where one control genuinely needs both is a compact dynamic action trigger like state • 7 dirty or a narrow Code · Systems/.../long-file-name.ts view button, whose label is dynamic data that can truncate and a real operation with help / New / Later attention."
+              }
+            ],
+            "selector": "article.draft-message:nth-of-type(4) > relational-ui-markdown.draft-message-body >>> li:nth-of-type(2)",
+            "tag": "li",
+            "viewport": {
+              "height": 818,
+              "width": 1184
+            }
+          },
+          {
+            "anchor": {
+              "endLine": 252,
+              "kind": "line",
+              "line": 213
+            },
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "excerpt": "Current single-kind RelationalUiTooltipSpec to replace with composable facets",
+            "id": "388f07e1-abc0-4636-a059-98637b750385",
+            "kind": "uri",
+            "label": "Broccoli · tooltip-controller.ts:213-252",
+            "pageUrl": "repo://Broccoli/Systems/RelationalUi/Api/Tooltip/tooltip-controller.ts#L213-L252",
+            "selector": "",
+            "tag": "uri",
+            "uri": "repo://Broccoli/Systems/RelationalUi/Api/Tooltip/tooltip-controller.ts#L213-L252",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "bounds": {
+              "height": 104.20001220703125,
+              "width": 908.1250610351562,
+              "x": 271.07501220703125,
+              "y": 435.875
+            },
+            "classes": [
+              "content"
+            ],
+            "id": "f41ec657-813d-4d7d-8f8d-63b91c1049e9",
+            "kind": "html",
+            "label": "Making the tooltip compose three distinct, clearly labeled sections solves both:",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F8871df0d-512f-4169-857e-1d14f663dbc3.json&entityView=entity&area=repositories&file=BtrTemplate%3A%3A.buildspace%2Fconfig.json&viewer=view-picker",
+            "quote": "Making the tooltip compose three distinct, clearly labeled sections solves both:\n\nFull value preview (only when the trigger's dynamic label, like a long branch name, is truncated — no AttentionPill),\nOperation section (the trigger action's own description + its own AttentionPill while New/Later),\nNested contents rollup (shown when operations/items inside the triggered context panel — or later a View — have New/Later attention, e.g. Inside panel + rolled-up AttentionPill so you see that something inside is new and can intentionally batch-Acknowledge / Later all nested items in one click).",
+            "ranges": [
+              {
+                "coordinateSpace": "rendered-text",
+                "end": 1334,
+                "start": 740,
+                "text": "Making the tooltip compose three distinct, clearly labeled sections solves both:\n\nFull value preview (only when the trigger's dynamic label, like a long branch name, is truncated — no AttentionPill),\nOperation section (the trigger action's own description + its own AttentionPill while New/Later),\nNested contents rollup (shown when operations/items inside the triggered context panel — or later a View — have New/Later attention, e.g. Inside panel + rolled-up AttentionPill so you see that something inside is new and can intentionally batch-Acknowledge / Later all nested items in one click)."
+              }
+            ],
+            "selector": "article.draft-message:nth-of-type(6) > relational-ui-markdown.draft-message-body >>> div.content",
+            "tag": "div",
+            "viewport": {
+              "height": 818,
+              "width": 1219
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/50bd1bab-9873-4f3d-8834-8fafa5496076.json"
+}
