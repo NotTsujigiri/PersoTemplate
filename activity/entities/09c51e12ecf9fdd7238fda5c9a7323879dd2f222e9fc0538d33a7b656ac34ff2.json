@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d5d4889d-1ddc-448b-9a3b-41d75289f9d0.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d5d4889d-1ddc-448b-9a3b-41d75289f9d0.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459962,
+        "description": "Update `Systems/ApplicationTests/repository-composition.test-support.ts:88` (and any remaining callers such as `dropdown-and-toolbar-ui.spec.ts:94, 530` and `repository-composition*.spec.ts`) to stop clicking the removed `'Expand all'` toolbar button on the `Repositories` treegrid and instead expand the fixture repository tree via current disclosure controls, restoring 100% pass across all tests using `repository-composition.test-support.ts`.",
+        "title": "Fix stale 'Expand all' click in repository-composition.test-support.ts after Repositories toolbar cleanup"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d5d4889d-1ddc-448b-9a3b-41d75289f9d0.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d5d4889d-1ddc-448b-9a3b-41d75289f9d0.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-23T21:33:48.718Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-23T21:33:48.781Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d5d4889d-1ddc-448b-9a3b-41d75289f9d0.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d5d4889d-1ddc-448b-9a3b-41d75289f9d0.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "negligible",
+        "estimatedLeverage": "medium",
+        "estimatedValue": "medium",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "verification",
+        "urgency": "the-sooner-the-better"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d5d4889d-1ddc-448b-9a3b-41d75289f9d0.json"
+}
