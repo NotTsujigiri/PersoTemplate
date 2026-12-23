@@ -1,0 +1,885 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8a2dfc49-ebca-4005-a7d0-45f1058fa9a6.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8a2dfc49-ebca-4005-a7d0-45f1058fa9a6.json#planning%3Aannotation",
+      "properties": {
+        "comment": "urn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\n[#3 · Instant State Saves + Visible `state` Worktree & Explicit Git Control (6ac35dae + 0dab5dae + e0e3bd9b)] Verified the exact bottleneck in code: `PersistentGraphRuntime.#save()` (`DecentralizedPersistence/Impl/graph.ts:785-816`) already writes changed `<sha256>.json` entity/relation files atomically to disk in `<2ms`, WITHOUT running Git! What makes acknowledging 10 items take seconds is `state-branch.ts:251-287` spawning 4–5 Windows `git.exe` subprocesses (`rev-parse`, `status`, `add`, `commit`) synchronously on every single click — while `Repositories` hides the `state/<Repo>` checkout completely (`e0e3bd9b`).\n\nUnified fix solving all 3 backlog items at once:\n1. **Decouple durable disk save (`<2ms`, always immediate on every mutation so zero data is ever lost on crash/restart) from Git `commit` on `state`:** Clicking/dragging 10 items to `Acknowledged` writes the JSON files instantaneously (plus batch multi-selection `Acknowledge` in 1 request), leaving uncommitted changes visible on the `state` worktree instead of blocking every click on `git commit` (with an optional policy: manual commit vs. debounced/checkpoint commit).\n2. **Surface `state/<Repo>` as a first-class persisted graph/worktree entry in `Repositories` & `Git` (plus an uncommitted/unpushed `state` badge on Activity Board):** You see the actual changed entity/relation records (resolved to human entity titles + diffs rather than raw `<sha256>.json` hashes alone!) and use our standard Git operations (`Commit`, `Fetch`, `Pull`, `Push`, `Branch`) directly on `state`.\n\nQuestion: For `state` Git commits, do you want **100% manual commit/push** (like code repos, with disk saves still instant and crash-safe), or **manual push + an optional debounced auto-commit** (e.g. on clean shutdown / explicit checkpoint)?\n[Attachments: Backlog · 6ac35dae (Fast acknowledge + manual state branch commit/push/fetch), Backlog · 0dab5dae (Control state branch commit/push/branching), Backlog · e0e3bd9b (Make decentralized graph persistence of Activity entries visible), Broccoli · SystemEngineering/Impl/state-branch.ts:251-287]\n\nhuman:user:\ni have a hard time visualizing the ui part and where it integrate, can you show me with pin where you want to put changes + rexplain what you want to show ?\n[Attachments: [#3 · Instant State Saves + Visible `state` Worktree & Explicit Git Control (6ac]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nAdded **3 clickable UI pins (`↗`)** on this message so you can jump directly to each spot:\n\n### What Happens Under the Hood First (Why Multi-Acknowledge Becomes Instant)\n- Right now, clicking `Acknowledge` on 10 cards spawns `git.exe` 40–50 times (`git add` + `git commit` synchronously on every single click in `state-branch.ts`).\n- Instead: every edit / `Acknowledge` (including multi-select `Acknowledge`) writes the JSON files to disk immediately (`<2ms`, crash-safe, zero data loss on restart), leaving those edits as **normal uncommitted Git changes** on the `state` worktree until you commit them — just like editing source files.\n\n### Where It Integrates in the UI (Follow Pins 1 → 3 via `↗`)\n1. **`Pin 1` — `Repositories` tree (`area=repositories`, left panel):**\n   - Today `Repositories` lists `Broccoli`, `BtrTemplate`, and `PersoTemplate`, while hiding `state/PersoTemplate` completely.\n   - We add **`PersoTemplate (state)`** as a visible row right under the `PersoTemplate` buildspace root, using the **exact same `Git` status column** (`4M`, `+1`, `↑2` unpushed, `↓1` behind) and **right-click `OperationContextMenu`** (`Commit`, `Fetch / Pull`, `Push`, `Create / switch branch`) as code repositories — zero new custom Git UI.\n2. **`Pin 2` — Existing `Git` view in `Details` (`area=repositories`, right panel):**\n   - Clicking the `Git` cell on `PersoTemplate (state)` opens our **existing `Git` view** (`Working tree changes` + `Commit history` + `Changed files`).\n   - Only upgrade inside `Changed files`: instead of showing an unreadable list of raw UUID/SHA filenames (`entries/7b6531c3….json`), persisted graph entity/relation files display their **resolved kind + human title** (e.g. `Task · Replace Alt splitter panel` — `entries/7b6531c3….json`), and clicking one shows its property/JSON diff.\n3. **`Pin 3` — `Activity board` top toolbar (`area=timeline`, optional convenience shortcut):**\n   - Since you spend most triage time on `Activity board` without `Repositories` open, we *can* put one compact toolbar button/badge on the right of the `Activity view` toolbar showing `state` dirty/unpushed status (e.g. `4M · ↑1`) with 1-click / right-click `Commit state`, `Push state`, `Fetch state`, or `Open in Git`.\n\n**Two quick calls for you:**\n1. Keep **`Pin 3`** on the `Activity board` toolbar for quick `Commit / Push` without leaving the board, or keep all Git actions strictly in `Repositories` (`Pin 1` + `Pin 2`)?\n2. Pure **manual commit/push** (like code repos, with `<2ms` disk saves always automatic), or also auto-commit uncommitted `state` edits on clean server stop?\n[Attachments: Pin 1 · Repositories tree: show State worktree row under buildspace, Pin 2 · Git view (Details): inspect state commits & changed entities by title, Pin 3 · Activity board toolbar: compact state status & quick Commit/Push button]\n\nhuman:user:\npin 13 and 14 are not visible and pin 14 is not reachable with goto it. I also can't toggle visibility by pin which is annoying. Can you queue a task to fix that.\n\nFor pin 13 i am not too hot. In the past we added more thing in repositories and it was too charged and nesting is already pretty heavy there so i am not too hot going that way.\n\nPin 14, i like that git diff view is showing the exact reality i am not too happy either of mixing reality and augomented reality in the same view.\n\npin 15 was more what i had in mind. In activity board we have space for a compact set of ui component yet to be agreed on to give us observability on our state branch. Which btw might benefit from a rename honestly because state is a bit vauge.\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nQueued the annotation pin/goto/per-pin visibility fix (`ASAP` — found all 3 root causes in `overlay.ts:307`, `url-navigation.ts:100`, and `draft-workspace.ts`).\n\nTotally aligned on **dropping Pin 13 and Pin 14** — keeping `Repositories` strictly for code repos and keeping `Git` diff 100% raw ground-truth without \"augmented reality\" is much cleaner.\n\nHere is a concrete proposal for **1) the rename** and **2) the compact `Activity board` toolbar UI (`Pin 15`)**:\n\n### 1. Renaming `\"state\"` (`state` branch & `buildspaces/<Name>/state/`)\nChecked `state-branch.ts:13-49` on disk: that orphan branch currently holds `activity/` (tasks, inputs, reviews, annotations, evidence, attention) plus buildspace `definition/` & `mounted/`. Calling it `state` collides constantly with UI state / state-machine state. Three crisp alternatives:\n- **`project` (Recommended umbrella):** Clear contrast with code worktrees (`project` branch vs. code branches), covers both `activity/` and buildspace `definition/`, and makes immediate sense to a non-dev user.\n- **`activity`:** 1:1 match with `Activity board` (best if we view it purely as the board's history, or eventually move `definition/` fully into `.buildspace/`).\n- **`planning`:** Matches our internal `planning_*` domain, though narrower than `project` / `activity` for inputs & feedback.\n\n### 2. Compact Component Set on `Activity board` Top Toolbar (`Pin 15`, zero new UI primitives)\nRight now `Activity board`'s `ViewToolbar` (`activity-board.ts:689`) has: `[Query bar] [New / Later / Acknowledged filter] [Priority weights]`.\nRight beside `Priority weights`, we reuse existing `RelationalUi` components:\n1. **Branch & sync status `DropdownElement` chip** (same compact 20px `.repo-worktree-dropdown` chip used in `Repositories`):\n   - Label shows branch + live status at a glance: e.g. `⎇ project · 4M ↑1` (or `⎇ project` when clean & synced; `4M` = uncommitted disk saves, `↑1` = unpushed commits, `↓2` = remote commits to pull).\n   - Opening its `MenuElement` (or right-click `OperationContextMenu`) gives:\n     - **`Commit…`** (opens our standard `ModalElement` commit prompt when dirty, or 1-click quick commit)\n     - **`Push`** (enabled when `↑N > 0`)\n     - **`Fetch / Pull`** (1-click sync to pull remote board/feedback updates, e.g. from your father's GitHub repo)\n     - **`Switch / Create branch…`** (switches between e.g. `project` and `project-prep/...`)\n2. **Raw ground-truth `Git` view in `Activity view ▾` (left side of the same toolbar):**\n   - Today `Activity view ▾` switches between `Activity board` and `Timeline`. Adding **`Git`** as a third view option mounts our **exact unmodified `repositoryGit` view** pointed at the `project`/`activity` worktree — so whenever you want to inspect raw commits or file diffs, it's 1 click away without touching `Repositories` or altering `Git` diff!\n\nHow do **`project` (vs. `activity`)**, the **toolbar `DropdownElement` chip**, and **`Activity view ▾ → Git`** feel to you? (And for commits: **100% manual `Commit…`** like code repos, with `<2ms` disk saves always automatic?)\n\nhuman:user:\nhow about buildspace ? buildspace something maybe ? looking at what in there it feel like the best bet. it all buildspace related info grouped by folder.\n\nWe could renamed definition to actors and any system that interface with buildspace has a place to put things ? Maybe we will need more branch in the future for more flexibility in which case we cand do buildspace_<suffix> ?\n[Attachments: Queued the annotation pin/goto/per-pin visibility fix (`ASAP` — found all 3 root]\n\nhuman:user:\ni don't like that much what we have in repositories honestly. (i haven't tested it at all though so maybe for no reason) but it feel like i am missing some info and the relation between that and git for perso template feel tenous honestly.\n\nit also feel like its viewed from PersoTemplate angle instead of buildspace angle (even if its true persoTemplate is the buildspace we have imagine if the buildspace is something composed of other repositories with their own buildspace without depenencecies between them, a flat list of repo per say).\n[Attachments: Queued the annotation pin/goto/per-pin visibility fix (`ASAP` — found all 3 root]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nBoth of those instincts hit something real in the underlying architecture — checked `buildspaces/PersoTemplate/state/` on disk and `buildspace-entities.ts` to verify:\n\n### 1. Branch Name (`buildspace` / `buildspace_<suffix>`) & Folder Layout\n- **`buildspace` + `buildspace_<suffix>` is spot-on** — and using `_` (`buildspace_<suffix>`) instead of `/` avoids a classic Git ref trap (`refs/heads/buildspace` blocks creating `refs/heads/buildspace/foo`, whereas `refs/heads/buildspace_foo` works everywhere!).\n- **One factual catch on `definition/` (`buildspace-entities.ts:267`):**\n  - `definition/` does **not** hold actors today — it holds the **`planning:buildspace` composition manifest** (which repositories + locked commits compose the buildspace). Actors currently live inside `activity/entities/actor-*.json`.\n  - So each repo's `buildspace` branch naturally becomes a clean folder-per-subsystem namespace:\n    - `composition/` (renamed from `definition/` — which repos compose this buildspace)\n    - `activity/` (tasks, inputs, reviews, annotations, evidence, attention)\n    - `actors/` (either extracted here so every `buildspace` subsystem shares actor identities, or kept in `activity/` until a second subsystem needs it)\n    - `<future-subsystem>/` whenever another system persists buildspace-scoped data.\n\n### 2. Why Single-Chip Felt \"PersoTemplate-Centric\" — And the True Buildspace-Angle UI\nYou put your finger on the real flaw: **a buildspace is a set of `1..N` repositories** (even on disk right now, `buildspaces/PersoTemplate/state/` actually has **3 separate checkouts**: `Broccoli`, `BtrTemplate`, and `PersoTemplate` — and another buildspace could be a flat list of 4 independent repos `[MusicApp, SynthLib, Samples, PersoTemplate]` with zero dependencies between them!). A single `PersoTemplate`-looking Git chip hides *which* repo has uncommitted edits, incoming remote feedback (`↓`), or unpushed commits (`↑`).\n\n**Clean Buildspace-angle UI on `Activity board` toolbar (`Pin 15`, zero new primitives):**\n1. **Compact toolbar trigger button:** Shows aggregate status across the buildspace's repositories — e.g. `⎇ buildspace` when all repos are clean & synced, or `⎇ buildspace · 2 dirty · ↑1 ↓3` (or `⎇ mixed`) when attention/sync is needed.\n2. **Anchored popover (`AnchoredSurface` + flat `DataTableElement`, 1 equal row per repository in the buildspace):**\n   - Columns: **`Repository` | `Branch` (`buildspace` / `buildspace_<suffix>`) | `Uncommitted` (`4M`) | `Remote` (`↑1 ↓3`) | quick/right-click operations (`Commit`, `Fetch / Pull`, `Push`, `Open raw Git`)**.\n   - Plus buildspace-wide bulk actions in the popover header / multi-selection context menu: **`Commit all dirty`**, **`Fetch / Pull all`**, **`Push all`**, **`Create / switch buildspace_<suffix>`**.\n   - Scales identically whether a buildspace has 1 repo, a 3-repo dependency chain, or 5 completely independent flat repos (e.g. pulling `↓2` new feedback items from your father's repo while committing `4M` on yours).\n\nDoes **`buildspace` / `buildspace_<suffix>`** + **that flat per-repository `DataTable` popover on the `Activity board` toolbar** click? (And should we include the `state` → `buildspace` branch/folder migration in `#3` right away, or split **#3a: `<2ms` decoupled saves + `Activity board` per-repo `DataTable` Git popover** and **#3b: `state` → `buildspace` + `definition` → `composition` rename** as two child tasks?)\n\nhuman:user:\nokay interesting find, if i understand correctly actor in state branch is not used and just leftover. \n\ni think its a left over of when i said actor identity is composable. Putting it into the repo however thinking about it might not be the best idea honestly considering i think git seems to have a sort of identiyty system considering commit have pseudo and things like that.\n\nMaybe exposing that \"git identity\" through a contributor to the actor system as a facet of an actor identity would make more sense ?\n[Attachments: Both of those instincts hit something real in the underlying architecture — chec]\n\nhuman:user:\ni have a hard time vizualizing again but it feel like its better. I propose we return to advancing the ui editor since the first iteration completed.\n[Attachments: Both of those instincts hit something real in the underlying architecture — chec]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\n1. **Git identity as an `Actor` facet (`actor-contributor` + `Systems/Git`):** Spot-on. `activity/` only needs stable canonical actor URIs as relation endpoints (`creator` / `updater` / `attention`), not duplicate profile data per repo. Contributing a **`git:identity` component facet** (`{ name, email }`) onto `RelationalEngineApplication`'s composable `Actor` unifies Git commit authors, local `git config`, Better Auth user, and Activity Board / Annotation avatars under one `Actor` — so `buildspace` only needs `composition/` and `activity/` (no `actors/` folder).\n2. **Pausing `#3` here until we mock it in UI Editor:** Completely agree — this `Activity board` toolbar chip + per-repo `DataTable` popover is the exact kind of layout that's 10x easier to judge as a live `mock://` prototype than in prose. Let's advance UI Editor (posted 4 Iteration 2 proposals in `Annotations` `✎`, and triggered `:43130` hot-restart so Iteration 1 + `#6` + the multi-pin fix go live now) and use `#3` as one of our first live mocks!\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nBuilt the interactive mock we parked `#3` for (`mock/`) — use the 3 `↗` scenario links above:\n\n- **Scenario 1 (`Per-repository Buildspace Git popover` over 4 flat independent repos):** Shows `[AudioEngine, MusicStudio, PersoTemplate, SamplePacks]` as equal rows in the `Activity board` toolbar popover (`Repository | Branch | Uncommitted (<2ms disk) | Remote | Namespaces`), with `Branch: buildspace / buildspace_<suffix>` switcher, bulk `Commit` / `Pull (↓3)` / `Push (↑1)`, and per-repo right-click actions.\n- **Scenario 2 (`Activity view ▾ -> Buildspace Git`):** Mounts the **100% raw ground-truth `Git` view** (with a repository dropdown for the buildspace's checkouts, TortoiseGit SVG lane graph showing `buildspace` + `buildspace_first-user-prep`, and unmodified `composition/buildspace.json` + `activity/entries/*.json` diffs).\n- **Scenario 3 (`Actor · git:identity` facet):** Shows `Systems/Git` contributing `git:identity` (`name`, `email`) directly onto `RelationalEngineApplication`'s composable `Actor`, leaving only `composition/` and `activity/` inside each repo's `buildspace` branch.\n[Attachments: Mocking task · Mock #3 Buildspace Git Popover & Actor Facet, Mock · Scenario 1: Activity Board + Open Per-Repository Buildspace Git Popover (4 Flat Repos), Mock · Scenario 2: Activity View ▾ -> Buildspace Git (100% Raw Ground-Truth Log & JSON Diff), Mock · Scenario 3: Composable Actor git:identity Facet (No Duplicate actors/ Folder)]\n\nhuman:user:\ndoesn't look like i can access repositories'smock from those task.\n[Attachments: Mock #4 · Actionable Check Descriptions (Flags / Why / Instead) & .buildspace Po]\n\nhuman:user:\nwhy not use the actual activity board component with task card and such ?\n[Attachments: Activity board entries across 4-repository buildspace, Activity board entries across 4-repository buildspace]\n\nhuman:user:\n2ms click in the header is unecessary you can get ride of it. same for in cells that mention it.\n\nDon't know what namespaces is honestly.\n\ni would add as a last column a way to access the git view  probably in a modal for each repo. \n\nI would also make each cell of branch a dropdown so you can switch easily / create new branch / worktree...\n\nup / down arrow icons feel off for push fetch. Also fetch / pull so we might need both.\n\nSave alone doesn't make sense because it mean auto save is not possible. So you need to rework to handle auto save / manual save + resotre.\n\nIs the dropdown to switch / create multiple branch in one go ? how does it work if not all repo have the same branch name ?\n\nbuildspace_<suffix> was for the case where we need more branch than for planning then we can do buildspace_<suffix>\n\ni think i would probably use buildspace/ as the suggested pattern. buildspace_<suffix>/ could then be used if we need <suffix> in the future.\n[Attachments: Branch: buildspaceBuildspace repositories (4 flat repos): Equal per-repository v, Branch: buildspaceBuildspace repositories (4 flat repos): Equal per-repository v]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nUpdated `mock/buildspace-git-activity` (`2063e63d9`) across all of your feedback — jump to each state via the `↗` attachments above:\n\n1. **Real `ActivityBoardElement` (`↗` Scenario 1):** Replaced the stand-in table with the actual `<broccoli-activity-board>` (real `Inputs`, `Backlog`, `Active`, and `Closed` columns & task/input cards) and mounted the Buildspace Git trigger + popover directly on its toolbar.\n2. **Popover & column cleanup (`↗` Scenario 1 & `↗` Scenario 3):**\n   - Stripped all `2ms` text from headers/cells (`Uncommitted`: `Clean`, `1 modified`, `4 modified`) and dropped `Namespaces`.\n   - **Per-row `Branch` cell dropdowns:** Each repo row has an interactive `DropdownElement` to switch or create `buildspace/<name>` branches/worktrees individually.\n   - **`Auto-commit` + `Commit` + `Restore`:** Replaced the lone `Save` floppy icon with an **`Auto-commit`** toggle (`On` = non-blocking background batch commits; `Off` = working-tree edits wait on disk until you **`Commit`** or **`Restore`** back to `HEAD`).\n   - **Separate `Fetch`, `Pull`, and `Push` controls** (no up/down list-move arrows).\n   - **Last column = `Git` modal button (`↗` Scenario 3):** Opens that repository's raw ground-truth `Git` view inside a large `ModalElement` right over the Activity Board.\n3. **Answers to your questions:**\n   - **Top bulk `Branch` dropdown & mixed branches (`↗` Scenario 2):** Yes — the top dropdown switches or creates a `buildspace/<name>` branch across all repos in one go. When all repos share one branch, it displays `Branch: buildspace/main`; when repos diverge (e.g. `PersoTemplate` on `buildspace/first-user-prep`), it displays **`Branch: Mixed (2)`** (with per-repo breakdown in tooltip) and offers 1-click **`Align all 4 repos to <branch>`** or **`+ Create buildspace/<name> across all 4 repos…`**.\n   - **Branch naming convention:** Switched everything to **`buildspace/<branch>`** (`buildspace/main`, `buildspace/first-user-prep`), keeping `buildspace_<domain>/<branch>` strictly in reserve if a future domain ever needs an independent branch family.\n   - **Accessing mocks from mocking tasks on Activity Board:** Added backlog task `a3aaaf7c` (*Open mock in UI editor directly from mocking tasks on Activity Board and Entity Editor*) so `stage: 'mocking'` task cards get a direct `Open mock in UI editor` jump.\n[Attachments: Mock v2 · Scenario 1: Real ActivityBoardElement + Buildspace Git Popover (Auto-commit, Commit/Restore, Fetch/Pull/Push), Mock v2 · Scenario 2: Mixed Branches Across Repos (Branch: Mixed (2) + 1-click Align All), Mock v2 · Scenario 3: Per-Repository Raw Git Modal Open Over Activity Board, Backlog · a3aaaf7c (Open mock in UI editor directly from mocking tasks)]\n\nhuman:user:\noverall with the other annotation accounted for the only thing left i am not convinced is the mixed management. In particular choice beeing to either align all. Maybe you start by branching one and you realize the thing reworked can be split on another repo and so you want to align only that other one ? Anyway i don't know yet exactly how i want it but current iteration doesn't feel complete (we might have the same discussion for code repositories and task later down the road so i thing treating this a blueprint is worth our time to discuss around.\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nUpdated the mock (`690b5d85c`, see `↗` Scenario 1 & Scenario 2 above) for `#8`, `#10`, `#16`, and `#17`, and mocked a concrete **Multi-Repo Mixed-Branch Blueprint** for the exact `1 -> 2 of N` workflow you described:\n\n1. **Underlying model — Sparse branch slice (`1..K` of `N` repos, never forced `All N`):**\n   - A cross-repo workstream (`buildspace/<topic>` or `task/<topic>`) only branches the `1..K` repositories that actually participate; the untouched `N - K` repos stay cleanly on their base branch (`buildspace/main` / `master`) instead of spawning empty placeholder branches across every repo.\n2. **Two orthogonal UI affordances (live in `↗` Scenario 2) that eliminate the `\"1 repo vs. Align all N\"` binary:**\n   - **Fast incremental expansion (`Join <sibling>` in each row's `Branch` dropdown):** When you start on 1 repo (`PersoTemplate` on `buildspace/first-user-prep`) and realize `MusicStudio` also needs changes, opening `MusicStudio`'s `Branch` cell offers **`buildspace/first-user-prep (join PersoTemplate)`** at the top — 1 click adds `MusicStudio` to that branch while leaving `AudioEngine` and `SamplePacks` untouched.\n   - **Arbitrary `K`-of-`N` subset selection (`DataTableElement` `multiple: true`):** `Ctrl/Shift-click` any subset of rows (`{MusicStudio, PersoTemplate}` -> toolbar displays **`2 selected · Mixed`**). Switching/creating a branch from the top dropdown — as well as `Commit`, `Restore`, `Pull`, and `Push` (or right-click row operations) — acts **specifically on the `K` selected repos** rather than all `4`.\n3. **Why this works as a single blueprint across all 3 surfaces:**\n   - **Buildspace Git (`Activity Board`):** Sparse `buildspace/<topic>` branches across `1..K` data repos.\n   - **Code Repositories:** Multi-select `{Broccoli, PersoTemplate}` (leaving `BtrTemplate` untouched) to branch, commit, or push a 2-repo feature slice together.\n   - **Tasks / Subagent Worktrees:** Start a task worktree in 1 repo and lazily join a 2nd repo onto the task branch only if the change crosses the boundary.\n\nDoes **sparse slices + per-row `Join` + multi-row subset targeting** feel complete, or do you also want explicit \"branch membership\" grouping (e.g. seeing at a glance which `K` repos belong to `first-user-prep` and acting on that branch cohort without manual `Ctrl-click`)?\n[Attachments: Mock v3 · Scenario 1: Fit-Content Popover & Uniform Icon Buttons, Mock v3 · Scenario 2: Sparse Mixed-Branch Slice (2 of 4 Selected + Join Sibling Branch)]\n\nhuman:user:\nthose to got to don't work and show a warning.\n[Attachments: Pin 39 Mock v3 · Scenario 1: Fit-Content Popover & Uniform Icon Buttons ↗]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nFound the exact two bugs breaking `↗` on `Pin 39` and `Pin 40` (`draft-controller.ts:207` & `context-protocol.ts:344`) and queued an **ASAP** fix right now:\n\n1. **`defaultSamePage()` ignored `branch`, `file`, `viewer`, `scenario`, `mock`, and `entity`:** When you were already inside `area=repositories` (e.g. viewing Scenario 2), clicking `↗` on Scenario 1 wrongly concluded you were already on the same page and skipped navigating to `?scenario=popover-flat-buildspace`.\n2. **Page-level `html` links without an element `selector` always returned `false`:** `revealAttachmentInDocument()` treated missing `selector`/`quote` as an unresolved target and flashed `\"Could not locate target … on this page\"`.\n\nUntil Reviewer hot-deploys that fix in a few minutes, you can switch between **`Activity Board + Buildspace Git Popover`** and **`Mixed Branches · Subset Selection & Join Sibling Branch`** via the `Scenario` dropdown at the top of `Render`. Keeping `#3` open so you can check Scenario 2 and tell me how the sparse-slice + `Join` + multi-row subset blueprint feels!\n\nhuman:user:\nbit unclear what i am supsoed to look in the two scenario honestly coming back to this one. Will need more explaining to what you are trying to show me because i don't understand and i don't understand your text explanation either.\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nMy bad — both my previous message (too much abstract jargon) and the mock scenarios (all menus closed, plus 1 row pre-selected by mistake in Scenario 1) hid a very simple idea. Here it is in plain English on one concrete example:\n\nSay your buildspace has **4 repos**, all starting on `buildspace/main`:\n`AudioEngine`, `MusicStudio`, `PersoTemplate`, `SamplePacks`.\n\n**The exact workflow you brought up:**\n1. You switch **only `PersoTemplate`** to a new branch `buildspace/prep`.\n2. Halfway through, you realize **`MusicStudio` also needs changes** for `buildspace/prep`, while `AudioEngine` and `SamplePacks` have nothing to do with it and should stay on `buildspace/main`.\n3. Later, you want to **Commit, Push, or switch back to `buildspace/main`** on **just those 2 repos (`PersoTemplate` + `MusicStudio`)** together without touching the other 2.\n\n**How the UI handles that with two simple rules:**\n1. **Adding the 2nd repo (`MusicStudio`) takes 1 click in its row dropdown:** When you open `MusicStudio`'s `Branch` dropdown, any branch currently checked out by a sibling repo (`buildspace/prep — used by PersoTemplate`) appears right at the top — 1 click puts `MusicStudio` on `buildspace/prep` too without retyping or touching the other repos.\n2. **Top toolbar (`Branch` dropdown, `Commit`, `Restore`, `Pull`, `Push`) follows row selection:**\n   - **No rows selected:** top toolbar applies to **all 4 repos**.\n   - **2 rows selected (`Ctrl-click` `MusicStudio` + `PersoTemplate`):** top toolbar applies **only to those 2 selected repos** (committing, pushing, or switching branch on just those 2 while leaving `AudioEngine` and `SamplePacks` alone).\n\n**The one real question:**\nIs `Ctrl-click`ing those 2 rows when you want to commit / push / switch them together good enough, **or** when you come back the next day do you also want a 1-click shortcut in the top `Branch` menu (like `Select repos on buildspace/prep (2)` or `Switch buildspace/prep (2 repos) -> buildspace/main`) so you don't have to scan the table and `Ctrl-click` manually?\n\nhuman:user:\nok for the first part, second part if feel need a last clarification and you are right to take selection into consideration.\n\nselection allow you to create branch for multiple repo + also show you the branch that are in common to all selected branch. If there is no selection it look for branches with the same name on all repo.\n\nMight need some more work when we try to include task split between multiple repo but buildspace branch where we don't want context leak downard from upper task with the branch name but its a first step in the right direction if what you said match what i said and not incompatible with what i highlighted come next.\n[Attachments: 2. **Top toolbar (`Branch` dropdown, `Commit`, `Restore`, `Pull`, `Push`) follow]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\n100% aligned — your rule states it even more cleanly than mine:\n\n- **Target scope:** the **selected repository rows** when `>= 1` rows are selected, or **all repositories in the buildspace** when `0` rows are selected.\n- **Top `Branch` dropdown on that scope:**\n  1. **Switch existing branch:** lists **only branch names that exist in common across every repo in the target scope** (common branches across the selected repos; or branches sharing the same name across all buildspace repos when nothing is selected).\n  2. **Create branch:** creates & checks out the new `buildspace/<name>` branch across every repo in the target scope at once.\n- **Compatibility with future multi-repo task splitting:** Completely compatible — keeping this layer purely mechanical over an explicit set of repos avoids hardcoding any `\"task hierarchy = shared branch name\"` assumption, so when we tackle multi-repo / child task splitting later, each task/subagent worktree can bind explicit `(repo, branch)` pairs in the graph without leaking upper-task context downward through branch names.\n\nWe're ready to queue **`#3`** (*Buildspace Git popover on Activity Board, `Auto-commit` + manual `Commit`/`Restore` + `Fetch`/`Pull`/`Push`, per-row & selection-intersection `Branch` dropdowns, per-repo `Git` modal, and `git:identity` facet on `Actor`*) whenever you give the word.\n\nhuman:user:\nqueue",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "excerpt": "acknowledging multiple task is slow because each acknowledge trigger save + commit. We need way to manually trigger commit / push / branching / fetching on state branch",
+            "id": "cfdb3ac9-028f-4e81-91e7-3468f9f06d83",
+            "kind": "uri",
+            "label": "Backlog · 6ac35dae (Fast acknowledge + manual state branch commit/push/fetch)",
+            "pageUrl": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6ac35dae-461f-4ce5-9ab1-3940bd75ae3c.json",
+            "selector": "",
+            "tag": "uri",
+            "uri": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6ac35dae-461f-4ce5-9ab1-3940bd75ae3c.json",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "excerpt": "Control state branch commit / push / branching behavior",
+            "id": "ea12cda1-79ea-4078-841a-ef23c23b5be1",
+            "kind": "uri",
+            "label": "Backlog · 0dab5dae (Control state branch commit/push/branching)",
+            "pageUrl": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0dab5dae-732c-4d85-8f0d-b17d81312461.json",
+            "selector": "",
+            "tag": "uri",
+            "uri": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0dab5dae-732c-4d85-8f0d-b17d81312461.json",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "excerpt": "Opaque decentralized graph persistence of Activity Board entries",
+            "id": "b1b7a013-a515-457c-8b46-d727ffbd7a17",
+            "kind": "uri",
+            "label": "Backlog · e0e3bd9b (Make decentralized graph persistence of Activity entries visible)",
+            "pageUrl": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e0e3bd9b-2ee2-421b-b147-9895b7979c3c.json",
+            "selector": "",
+            "tag": "uri",
+            "uri": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e0e3bd9b-2ee2-421b-b147-9895b7979c3c.json",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "anchor": {
+              "endLine": 287,
+              "kind": "line",
+              "line": 251
+            },
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "excerpt": "commitStateBranchScope runs git identity + changedPaths + git commit synchronously on every planning mutation",
+            "id": "2ac2856d-bc3b-4a06-9b29-ae4a4d2ca6a6",
+            "kind": "uri",
+            "label": "Broccoli · SystemEngineering/Impl/state-branch.ts:251-287",
+            "pageUrl": "repo://Broccoli/Systems/SystemEngineering/Impl/state-branch.ts#L251-L287",
+            "selector": "",
+            "tag": "uri",
+            "uri": "repo://Broccoli/Systems/SystemEngineering/Impl/state-branch.ts#L251-L287",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "bounds": {
+              "height": 308.125,
+              "width": 846.9500122070312,
+              "x": 210.65000915527344,
+              "y": 273.5500183105469
+            },
+            "classes": [
+              "draft-message-body"
+            ],
+            "crop": {
+              "height": 352,
+              "width": 903,
+              "x": 183,
+              "y": 252
+            },
+            "id": "539ee519-4cd5-43e0-9515-f56a7c048be7",
+            "kind": "html",
+            "label": "[#3 · Instant State Saves + Visible `state` Worktree & Explicit Git Control (6ac",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=repositories&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F71c448a7-ccc7-443e-8f75-f1f577cc3b41.json&entityView=entity",
+            "pointerPct": {
+              "x": 12.181616832779623,
+              "y": 66.47727272727273
+            },
+            "screenshot": {
+              "hash": "7b9b0bdb7c1f72ebe14bb4287e850b6fb995a5d098392deba04980c7adcd0035",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/7b9b0bdb7c1f72ebe14bb4287e850b6fb995a5d098392deba04980c7adcd0035",
+              "mime": "image/png",
+              "size": 45003
+            },
+            "selector": "p.draft-message-body",
+            "tag": "p",
+            "targetPointPct": {
+              "x": 9.72312293025821,
+              "y": 68.94928411828093
+            },
+            "textExcerpt": "[#3 · Instant State Saves + Visible `state` Worktree & Explicit Git Control (6ac35dae + 0dab5dae + e0e3bd9b)] Verified the exact bottleneck in code: `PersistentGraphRuntime.#save()` (`DecentralizedPersistence/Impl/graph.ts:785-816`) already",
+            "viewport": {
+              "height": 818,
+              "width": 1098
+            }
+          },
+          {
+            "ariaLabel": "Repositories",
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "86bd419c-b864-4fb2-8fe7-dd276c38911e",
+            "kind": "html",
+            "label": "Pin 1 · Repositories tree: show State worktree row under buildspace",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=repositories",
+            "selector": "[aria-label=\"Repositories\"] relational-ui-data-table",
+            "tag": "relational-ui-data-table",
+            "targetPointPct": {
+              "x": 82,
+              "y": 14
+            },
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "ariaLabel": "Commits or file diff",
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "83f2f8b2-770a-4500-97b1-b80ada6945a1",
+            "kind": "html",
+            "label": "Pin 2 · Git view (Details): inspect state commits & changed entities by title",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=repositories&file=PersoTemplate%3A%3A&viewer=git",
+            "selector": "div.repository-git",
+            "tag": "div",
+            "targetPointPct": {
+              "x": 85,
+              "y": 14
+            },
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "ariaLabel": "Activity view",
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "aac81d86-3129-4e5d-bcb6-47707562f6ce",
+            "kind": "html",
+            "label": "Pin 3 · Activity board toolbar: compact state status & quick Commit/Push button",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline",
+            "selector": "broccoli-activity-board > relational-ui-view-toolbar",
+            "tag": "relational-ui-view-toolbar",
+            "targetPointPct": {
+              "x": 90,
+              "y": 50
+            },
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "bounds": {
+              "height": 634.375,
+              "width": 794.2000122070312,
+              "x": 159.40000915527344,
+              "y": 225.0500030517578
+            },
+            "classes": [
+              "draft-message-body"
+            ],
+            "crop": {
+              "height": 678,
+              "width": 850,
+              "x": 131,
+              "y": 140
+            },
+            "id": "ed7c9d4a-e883-40e9-b0b3-cbef15e8a420",
+            "kind": "html",
+            "label": "Queued the annotation pin/goto/per-pin visibility fix (`ASAP` — found all 3 root",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline",
+            "pointerPct": {
+              "x": 14.352941176470587,
+              "y": 45.42772861356932
+            },
+            "screenshot": {
+              "hash": "84092af90b28bb68d20868696a7fd2fbe634a1f7124be8f0afc14a3c473d5859",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/84092af90b28bb68d20868696a7fd2fbe634a1f7124be8f0afc14a3c473d5859",
+              "mime": "image/png",
+              "size": 84695
+            },
+            "selector": "article.draft-message:nth-of-type(5) > p.draft-message-body",
+            "tag": "p",
+            "targetPointPct": {
+              "x": 11.785443138513452,
+              "y": 35.14482710514162
+            },
+            "textExcerpt": "Queued the annotation pin/goto/per-pin visibility fix (`ASAP` — found all 3 root causes in `overlay.ts:307`, `url-navigation.ts:100`, and `draft-workspace.ts`).\n\nTotally aligned on **dropping Pin 13 and Pin 14** — keeping `Repositories` str",
+            "viewport": {
+              "height": 818,
+              "width": 994
+            }
+          },
+          {
+            "bounds": {
+              "height": 634.375,
+              "width": 794.2000122070312,
+              "x": 159.40000915527344,
+              "y": 121.05000305175781
+            },
+            "classes": [
+              "draft-message-body"
+            ],
+            "crop": {
+              "height": 678,
+              "width": 850,
+              "x": 131,
+              "y": 99
+            },
+            "id": "900a53a6-5f29-40d2-bb20-2cef2ac7896c",
+            "kind": "html",
+            "label": "Queued the annotation pin/goto/per-pin visibility fix (`ASAP` — found all 3 root",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline",
+            "pointerPct": {
+              "x": 20.235294117647058,
+              "y": 58.99705014749262
+            },
+            "screenshot": {
+              "hash": "e28be3755f54a125d5c11a9fe826daf6b3ff15d9924dd4cb4aa1146cfd929e84",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/e28be3755f54a125d5c11a9fe826daf6b3ff15d9924dd4cb4aa1146cfd929e84",
+              "mime": "image/png",
+              "size": 89735
+            },
+            "selector": "article.draft-message:nth-of-type(5) > p.draft-message-body",
+            "tag": "p",
+            "targetPointPct": {
+              "x": 18.081086456505,
+              "y": 59.578324642087445
+            },
+            "textExcerpt": "Queued the annotation pin/goto/per-pin visibility fix (`ASAP` — found all 3 root causes in `overlay.ts:307`, `url-navigation.ts:100`, and `draft-workspace.ts`).\n\nTotally aligned on **dropping Pin 13 and Pin 14** — keeping `Repositories` str",
+            "viewport": {
+              "height": 818,
+              "width": 994
+            }
+          },
+          {
+            "bounds": {
+              "height": 706.875,
+              "width": 683.0875244140625,
+              "x": 270.51251220703125,
+              "y": 386.20001220703125
+            },
+            "classes": [
+              "draft-message-body"
+            ],
+            "crop": {
+              "height": 751,
+              "width": 739,
+              "x": 243,
+              "y": 67
+            },
+            "id": "65543c48-cba0-43a7-b3d1-8e6561ceef66",
+            "kind": "html",
+            "label": "Both of those instincts hit something real in the underlying architecture — chec",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline&uiSource=Broccoli%3A%3ASystems%2FRelationalUi%2FApi%2FAttentionPill%2Fattention-pill.ts",
+            "pointerPct": {
+              "x": 19.215155615696887,
+              "y": 65.37949400798935
+            },
+            "screenshot": {
+              "hash": "fa08da613f792a2e920016afb482ba5dfa0878b17f944e5bb3ad822f83716a9a",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/fa08da613f792a2e920016afb482ba5dfa0878b17f944e5bb3ad822f83716a9a",
+              "mime": "image/png",
+              "size": 73868
+            },
+            "selector": "article.draft-message:nth-of-type(8) > p.draft-message-body",
+            "tag": "p",
+            "targetPointPct": {
+              "x": 16.760295525990408,
+              "y": 24.30415388759947
+            },
+            "textExcerpt": "Both of those instincts hit something real in the underlying architecture — checked `buildspaces/PersoTemplate/state/` on disk and `buildspace-entities.ts` to verify:\n\n### 1. Branch Name (`buildspace` / `buildspace_<suffix>`) & Folder Layou",
+            "viewport": {
+              "height": 818,
+              "width": 994
+            }
+          },
+          {
+            "bounds": {
+              "height": 706.875,
+              "width": 683.0875244140625,
+              "x": 270.51251220703125,
+              "y": 32.60000228881836
+            },
+            "classes": [
+              "draft-message-body"
+            ],
+            "crop": {
+              "height": 751,
+              "width": 739,
+              "x": 243,
+              "y": 11
+            },
+            "id": "d4ef896c-7d42-4a4b-95fc-6cee3530bdb4",
+            "kind": "html",
+            "label": "Both of those instincts hit something real in the underlying architecture — chec",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline&uiSource=Broccoli%3A%3ASystems%2FRelationalUi%2FApi%2FAttentionPill%2Fattention-pill.ts",
+            "pointerPct": {
+              "x": 19.621109607577807,
+              "y": 73.10252996005326
+            },
+            "screenshot": {
+              "hash": "1d589789feab05f9bc11534c73d5eb6e23eb159f7fadaff3b00ca012893db003",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/1d589789feab05f9bc11534c73d5eb6e23eb159f7fadaff3b00ca012893db003",
+              "mime": "image/png",
+              "size": 77696
+            },
+            "selector": "article.draft-message:nth-of-type(8) > p.draft-message-body",
+            "tag": "p",
+            "targetPointPct": {
+              "x": 17.199477899079906,
+              "y": 74.61007925180289
+            },
+            "textExcerpt": "Both of those instincts hit something real in the underlying architecture — checked `buildspaces/PersoTemplate/state/` on disk and `buildspace-entities.ts` to verify:\n\n### 1. Branch Name (`buildspace` / `buildspace_<suffix>`) & Folder Layou",
+            "viewport": {
+              "height": 818,
+              "width": 994
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "a7efc24a-97b8-4e55-ad49-fa2a334a18c6",
+            "kind": "uri",
+            "label": "Mocking task · Mock #3 Buildspace Git Popover & Actor Facet",
+            "pageUrl": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3ef41248-9a33-4813-95c8-29d7a0de748c.json",
+            "selector": "",
+            "tag": "uri",
+            "uri": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3ef41248-9a33-4813-95c8-29d7a0de748c.json",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "bounds": {
+              "height": 800,
+              "width": 1280,
+              "x": 0,
+              "y": 0
+            },
+            "crop": {
+              "height": 800,
+              "width": 1280,
+              "x": 0,
+              "y": 0
+            },
+            "id": "ce569e50-8256-459e-906d-764d0bdc794a",
+            "kind": "html",
+            "label": "Mock · Scenario 1: Activity Board + Open Per-Repository Buildspace Git Popover (4 Flat Repos)",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=repositories&branch=mock%2Fbuildspace-git-activity&file=Broccoli%3A%3ASystems%2FSystemEngineering%2FApi%2FBrowser%2Fmocks%2Fbuildspace-git-activity.mock.ts&viewer=preview&scenario=popover-flat-buildspace&uiTheme=dark",
+            "screenshot": {
+              "hash": "99468d15a887c5f631db7424b9a4b5cd5ade28c8091c03fd5e603eeb8998f3bc",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/99468d15a887c5f631db7424b9a4b5cd5ade28c8091c03fd5e603eeb8998f3bc",
+              "mime": "image/png",
+              "size": 68484
+            },
+            "selector": "",
+            "tag": "element",
+            "viewport": {
+              "height": 800,
+              "width": 1280
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "captureError": "page.waitForFunction: Timeout 20000ms exceeded.",
+            "id": "756ffdd3-d293-4c0a-a1a4-ef13b8c22bce",
+            "kind": "html",
+            "label": "Mock · Scenario 2: Activity View ▾ -> Buildspace Git (100% Raw Ground-Truth Log & JSON Diff)",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=repositories&branch=mock%2Fbuildspace-git-activity&file=Broccoli%3A%3ASystems%2FSystemEngineering%2FApi%2FBrowser%2Fmocks%2Fbuildspace-git-activity.mock.ts&viewer=preview&scenario=raw-buildspace-git-view&uiTheme=dark",
+            "selector": "",
+            "tag": "element",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "captureError": "page.waitForFunction: Timeout 20000ms exceeded.",
+            "id": "3b679f23-f32e-4bb8-ad49-e64a07837f09",
+            "kind": "html",
+            "label": "Mock · Scenario 3: Composable Actor git:identity Facet (No Duplicate actors/ Folder)",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=repositories&branch=mock%2Fbuildspace-git-activity&file=Broccoli%3A%3ASystems%2FSystemEngineering%2FApi%2FBrowser%2Fmocks%2Fbuildspace-git-activity.mock.ts&viewer=preview&scenario=actor-git-identity-facet&uiTheme=dark",
+            "selector": "",
+            "tag": "element",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "bounds": {
+              "height": 270.0000114440918,
+              "width": 379.3000183105469,
+              "x": 4,
+              "y": 107.80000305175781
+            },
+            "classes": [
+              "activity-card-branch"
+            ],
+            "crop": {
+              "height": 314,
+              "width": 435,
+              "x": 0,
+              "y": 86
+            },
+            "id": "3fcddd34-f86f-4675-8c70-13567b3c0afc",
+            "kind": "html",
+            "label": "Mock #4 · Actionable Check Descriptions (Flags / Why / Instead) & .buildspace Po",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F32f73df2-3b26-4bb6-827d-3a9172a10bae.json&community=private",
+            "pointerPct": {
+              "x": 87.65517662311423,
+              "y": 7.579618806292297
+            },
+            "screenshot": {
+              "hash": "0693a78a9ab0c56ddd50be1cca4033fbb88c825dee4898351f7c8ca6c1a61439",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/0693a78a9ab0c56ddd50be1cca4033fbb88c825dee4898351f7c8ca6c1a61439",
+              "mime": "image/png",
+              "size": 27428
+            },
+            "selector": "div.activity-card-branch:nth-of-type(1)",
+            "siblingRange": {
+              "count": 5,
+              "endSelector": "div.activity-card-branch:nth-of-type(5)"
+            },
+            "tag": "div",
+            "textExcerpt": "Mock #4 · Actionable Check Descriptions (Flags / Why / Instead) & .buildspace PolicyNeed-analysisMockingPlanningDesignImplementationVerificationReviewBacklogQueuedIn progressWaitingCompletedAbandoned2.75 / 34h · Mock #5 · Single-Declaration",
+            "viewport": {
+              "height": 818,
+              "width": 1211
+            }
+          },
+          {
+            "ariaLabel": "Activity board entries across 4-repository buildspace",
+            "bounds": {
+              "height": 467.7089814914856,
+              "width": 664.3593139648438,
+              "x": 9,
+              "y": 148.16052721879387
+            },
+            "classes": [
+              "dt-table"
+            ],
+            "crop": {
+              "height": 600,
+              "width": 800,
+              "x": 0,
+              "y": 0
+            },
+            "elementId": "element:13983",
+            "id": "ede5b498-c6d5-4530-a04c-b11a105acaa7",
+            "kind": "html",
+            "label": "Activity board entries across 4-repository buildspace",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=repositories&branch=mock%2Fbuildspace-git-activity&file=Broccoli%3A%3ASystems%2FSystemEngineering%2FApi%2FBrowser%2Fmocks%2Fbuildspace-git-activity.mock.ts&viewer=preview&uiTheme=dark",
+            "pointerPct": {
+              "x": 96.2125015258789,
+              "y": 57.23750305175781
+            },
+            "screenshot": {
+              "hash": "f29fc6ed37779b13e708c9920a26e8d0c3685aca0c01ca46aad175631c00fe3b",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/f29fc6ed37779b13e708c9920a26e8d0c3685aca0c01ca46aad175631c00fe3b",
+              "mime": "image/png",
+              "size": 17400
+            },
+            "selector": "broccoli-mock-buildspace-git-activity >>> div.sub-host:nth-of-type(1) > relational-ui-data-table.dt-table",
+            "tag": "relational-ui-data-table",
+            "targetPointPct": {
+              "x": 96.2125015258789,
+              "y": 54.44336158159946
+            },
+            "textExcerpt": "Kind▾Item▾Group▾Attention▾Buildspace repo↑▾INPVST host buffer size drops frames under 128 samplesInputs · UnprocessedNew (↓ MusicStudio)MusicStudioTSKDecouple <2ms disk saves from synchronous git.exe commitActive · QueuedAcknowledgedPersoTe",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "elementId": "element:13983",
+            "excerpt": "Kind▾Item▾Group▾Attention▾Buildspace repo↑▾INPVST host buffer size drops frames under 128 samplesInputs · UnprocessedNew (↓ MusicStudio)MusicStudioTSKDecouple <2ms disk saves from synchronous git.exe commitActive · QueuedAcknowledgedPersoTe",
+            "id": "c32865c2-9cba-4792-9f85-d01b6500fe0f",
+            "kind": "ui",
+            "label": "Activity board entries across 4-repository buildspace",
+            "pageUrl": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/mocks/buildspace-git-activity.mock.ts",
+            "selector": "broccoli-mock-buildspace-git-activity >>> div.sub-host:nth-of-type(1) > relational-ui-data-table.dt-table",
+            "surface": "ui-editor",
+            "tag": "ui-editor",
+            "targetUri": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/mocks/buildspace-git-activity.mock.ts",
+            "theme": "dark",
+            "viewer": "preview",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "bounds": {
+              "height": 120.5740033976237,
+              "width": 384.990695846558,
+              "x": 40.17333404541016,
+              "y": 137.6399984741211
+            },
+            "classes": [
+              "git-popover-wrap"
+            ],
+            "crop": {
+              "height": 261,
+              "width": 748,
+              "x": 28,
+              "y": 14
+            },
+            "elementId": "element:13983",
+            "id": "d361534c-1f3e-41b3-a8f5-25acf42fd761",
+            "kind": "html",
+            "label": "Branch: buildspaceBuildspace repositories (4 flat repos): Equal per-repository v",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=repositories&branch=mock%2Fbuildspace-git-activity&file=Broccoli%3A%3ASystems%2FSystemEngineering%2FApi%2FBrowser%2Fmocks%2Fbuildspace-git-activity.mock.ts&viewer=preview&uiTheme=dark",
+            "pointerPct": {
+              "x": 96.16309997232203,
+              "y": 64.83716708946959
+            },
+            "screenshot": {
+              "hash": "d06da7368eb1a9aee42d8758cc2c3816ebc10db9d61fcdfa7f28f5d22799090e",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/d06da7368eb1a9aee42d8758cc2c3816ebc10db9d61fcdfa7f28f5d22799090e",
+              "mime": "image/png",
+              "size": 14285
+            },
+            "selector": "broccoli-mock-buildspace-git-activity >>> div.git-popover-wrap",
+            "tag": "div",
+            "targetPointPct": {
+              "x": 99.9566152671722,
+              "y": 67.97091502996317
+            },
+            "textExcerpt": "Branch: buildspaceBuildspace repositories (4 flat repos): Equal per-repository view across any 1..N repository buildspace — zero PersoTemplate-only bias. Repository↑▾Branch▾Uncommitted (<2ms disk)▾Remote▾Namespaces▾AudioEnginebuildspaceclea",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "elementId": "element:13983",
+            "excerpt": "Branch: buildspaceBuildspace repositories (4 flat repos): Equal per-repository view across any 1..N repository buildspace — zero PersoTemplate-only bias. Repository↑▾Branch▾Uncommitted (<2ms disk)▾Remote▾Namespaces▾AudioEnginebuildspaceclea",
+            "id": "c269018c-45ae-44f3-b4de-4509d99976a7",
+            "kind": "ui",
+            "label": "Branch: buildspaceBuildspace repositories (4 flat repos): Equal per-repository v",
+            "pageUrl": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/mocks/buildspace-git-activity.mock.ts",
+            "selector": "broccoli-mock-buildspace-git-activity >>> div.git-popover-wrap",
+            "surface": "ui-editor",
+            "tag": "ui-editor",
+            "targetUri": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/mocks/buildspace-git-activity.mock.ts",
+            "theme": "dark",
+            "viewer": "preview",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "bounds": {
+              "height": 800,
+              "width": 1280,
+              "x": 0,
+              "y": 0
+            },
+            "crop": {
+              "height": 800,
+              "width": 1280,
+              "x": 0,
+              "y": 0
+            },
+            "id": "5ee34d7e-e140-4fc0-bfdf-bef3c22a6a9e",
+            "kind": "html",
+            "label": "Mock v2 · Scenario 1: Real ActivityBoardElement + Buildspace Git Popover (Auto-commit, Commit/Restore, Fetch/Pull/Push)",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=repositories&branch=mock%2Fbuildspace-git-activity&file=Broccoli%3A%3ASystems%2FSystemEngineering%2FApi%2FBrowser%2Fmocks%2Fbuildspace-git-activity.mock.ts&viewer=preview&scenario=popover-flat-buildspace&uiTheme=dark",
+            "screenshot": {
+              "hash": "94048046528a3dac170a715f42e7b335c6ee2b55fe1cf570cafd61f5ec2c0778",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/94048046528a3dac170a715f42e7b335c6ee2b55fe1cf570cafd61f5ec2c0778",
+              "mime": "image/png",
+              "size": 70485
+            },
+            "selector": "",
+            "tag": "element",
+            "viewport": {
+              "height": 800,
+              "width": 1280
+            }
+          },
+          {
+            "bounds": {
+              "height": 800,
+              "width": 1280,
+              "x": 0,
+              "y": 0
+            },
+            "crop": {
+              "height": 800,
+              "width": 1280,
+              "x": 0,
+              "y": 0
+            },
+            "id": "e7f2a360-845d-4086-b797-87cb301655ad",
+            "kind": "html",
+            "label": "Mock v2 · Scenario 2: Mixed Branches Across Repos (Branch: Mixed (2) + 1-click Align All)",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=repositories&branch=mock%2Fbuildspace-git-activity&file=Broccoli%3A%3ASystems%2FSystemEngineering%2FApi%2FBrowser%2Fmocks%2Fbuildspace-git-activity.mock.ts&viewer=preview&scenario=popover-mixed-branches&uiTheme=dark",
+            "screenshot": {
+              "hash": "0f02b584866399a974efc3ea647770fcd0feef657c5324240ad8e79039d45e86",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/0f02b584866399a974efc3ea647770fcd0feef657c5324240ad8e79039d45e86",
+              "mime": "image/png",
+              "size": 70244
+            },
+            "selector": "",
+            "tag": "element",
+            "viewport": {
+              "height": 800,
+              "width": 1280
+            }
+          },
+          {
+            "bounds": {
+              "height": 800,
+              "width": 1280,
+              "x": 0,
+              "y": 0
+            },
+            "crop": {
+              "height": 800,
+              "width": 1280,
+              "x": 0,
+              "y": 0
+            },
+            "id": "805c68a0-af3e-4e20-bbaa-40f0373f8927",
+            "kind": "html",
+            "label": "Mock v2 · Scenario 3: Per-Repository Raw Git Modal Open Over Activity Board",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=repositories&branch=mock%2Fbuildspace-git-activity&file=Broccoli%3A%3ASystems%2FSystemEngineering%2FApi%2FBrowser%2Fmocks%2Fbuildspace-git-activity.mock.ts&viewer=preview&scenario=raw-buildspace-git-view&uiTheme=dark",
+            "screenshot": {
+              "hash": "857577d3d4a75241a595e29e441f7e90187046e1681d80a854310e49e71d2481",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/857577d3d4a75241a595e29e441f7e90187046e1681d80a854310e49e71d2481",
+              "mime": "image/png",
+              "size": 70834
+            },
+            "selector": "",
+            "tag": "element",
+            "viewport": {
+              "height": 800,
+              "width": 1280
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "19b97915-04e1-4cf0-bfc9-a3232b3a552d",
+            "kind": "uri",
+            "label": "Backlog · a3aaaf7c (Open mock in UI editor directly from mocking tasks)",
+            "pageUrl": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a3aaaf7c-d520-4845-ab70-fcb868bdc35a.json",
+            "selector": "",
+            "tag": "uri",
+            "uri": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a3aaaf7c-d520-4845-ab70-fcb868bdc35a.json",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "bounds": {
+              "height": 800,
+              "width": 1280,
+              "x": 0,
+              "y": 0
+            },
+            "crop": {
+              "height": 800,
+              "width": 1280,
+              "x": 0,
+              "y": 0
+            },
+            "id": "5f137007-7b21-472f-a4d3-111dd6ad351b",
+            "kind": "html",
+            "label": "Mock v3 · Scenario 1: Fit-Content Popover & Uniform Icon Buttons",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=repositories&branch=mock%2Fbuildspace-git-activity&file=Broccoli%3A%3ASystems%2FSystemEngineering%2FApi%2FBrowser%2Fmocks%2Fbuildspace-git-activity.mock.ts&viewer=preview&scenario=popover-flat-buildspace&uiTheme=dark",
+            "screenshot": {
+              "hash": "8823fa84f45a41496ee046c7898d377bd29eb2f5a3acf6f9e0cf7f6e9c370023",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/8823fa84f45a41496ee046c7898d377bd29eb2f5a3acf6f9e0cf7f6e9c370023",
+              "mime": "image/png",
+              "size": 67988
+            },
+            "selector": "",
+            "tag": "element",
+            "viewport": {
+              "height": 800,
+              "width": 1280
+            }
+          },
+          {
+            "bounds": {
+              "height": 800,
+              "width": 1280,
+              "x": 0,
+              "y": 0
+            },
+            "crop": {
+              "height": 800,
+              "width": 1280,
+              "x": 0,
+              "y": 0
+            },
+            "id": "e24fa569-0eb5-4e43-ac04-f19f538f53f8",
+            "kind": "html",
+            "label": "Mock v3 · Scenario 2: Sparse Mixed-Branch Slice (2 of 4 Selected + Join Sibling Branch)",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=repositories&branch=mock%2Fbuildspace-git-activity&file=Broccoli%3A%3ASystems%2FSystemEngineering%2FApi%2FBrowser%2Fmocks%2Fbuildspace-git-activity.mock.ts&viewer=preview&scenario=popover-mixed-branches&uiTheme=dark",
+            "screenshot": {
+              "hash": "87c121670818c33a8dbf468f1170ec7bbf3246f379ac1af7084d497286df4bfc",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/87c121670818c33a8dbf468f1170ec7bbf3246f379ac1af7084d497286df4bfc",
+              "mime": "image/png",
+              "size": 115840
+            },
+            "selector": "",
+            "tag": "element",
+            "viewport": {
+              "height": 800,
+              "width": 1280
+            }
+          },
+          {
+            "bounds": {
+              "height": 68.80000305175781,
+              "width": 546.5625,
+              "x": 439.8374938964844,
+              "y": 639
+            },
+            "classes": [
+              "draft-message-attachments"
+            ],
+            "crop": {
+              "height": 113,
+              "width": 603,
+              "x": 412,
+              "y": 616
+            },
+            "id": "26085e6e-f0d4-4c8f-af6c-83a054cc627c",
+            "kind": "html",
+            "label": "Pin 39 Mock v3 · Scenario 1: Fit-Content Popover & Uniform Icon Buttons ↗",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=repositories&branch=mock%2Fbuildspace-git-activity&file=Broccoli%3A%3ASystems%2FSystemEngineering%2FApi%2FBrowser%2Fmocks%2Fbuildspace-git-activity.mock.ts&viewer=preview&scenario=popover-flat-buildspace&uiTheme=dark",
+            "pointerPct": {
+              "x": 11.475955589889097,
+              "y": 21.592941959347346
+            },
+            "screenshot": {
+              "hash": "7b0cbd00a2257cd29a8985af347c941a7762be8cf184f3ee1ec24da4acd34b87",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/7b0cbd00a2257cd29a8985af347c941a7762be8cf184f3ee1ec24da4acd34b87",
+              "mime": "image/png",
+              "size": 12084
+            },
+            "selector": "article.draft-message:nth-of-type(18) > div.draft-message-attachments:nth-of-type(2)",
+            "tag": "div",
+            "targetPointPct": {
+              "x": 7.5677563518439115,
+              "y": 2.0349191162233966
+            },
+            "textExcerpt": "Pin 39\n              Mock v3 · Scenario 1: Fit-Content Popover & Uniform Icon Buttons\n              \n            \n\n            \n              \n                    \n                      ↗\n                    \n                  \n            ",
+            "viewport": {
+              "height": 818,
+              "width": 1026
+            }
+          },
+          {
+            "bounds": {
+              "height": 89.29998779296875,
+              "width": 593.4500122070312,
+              "x": 576.4249877929688,
+              "y": 519.3250122070312
+            },
+            "classes": [
+              "draft-message-body"
+            ],
+            "id": "e7e1795c-f83c-4493-979d-d7b1c71c9fb7",
+            "kind": "html",
+            "label": "2. **Top toolbar (`Branch` dropdown, `Commit`, `Restore`, `Pull`, `Push`) follow",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F285e055c-7470-480d-b3fd-c00b6575f108.json",
+            "quote": "2. **Top toolbar (`Branch` dropdown, `Commit`, `Restore`, `Pull`, `Push`) follows row selection:**\n   - **No rows selected:** top toolbar applies to **all 4 repos**.\n   - **2 rows selected (`Ctrl-click` `MusicStudio` + `PersoTemplate`):** top toolbar applies **only to those 2 selected repos** (committing, pushing, or switching branch on just those 2 while leaving `AudioEngine` and `SamplePacks` alone).",
+            "ranges": [
+              {
+                "coordinateSpace": "rendered-text",
+                "end": 1653,
+                "start": 1248,
+                "text": "2. **Top toolbar (`Branch` dropdown, `Commit`, `Restore`, `Pull`, `Push`) follows row selection:**\n   - **No rows selected:** top toolbar applies to **all 4 repos**.\n   - **2 rows selected (`Ctrl-click` `MusicStudio` + `PersoTemplate`):** top toolbar applies **only to those 2 selected repos** (committing, pushing, or switching branch on just those 2 while leaving `AudioEngine` and `SamplePacks` alone)."
+              }
+            ],
+            "selector": "article.draft-message:nth-of-type(1) > p.draft-message-body",
+            "tag": "p",
+            "viewport": {
+              "height": 818,
+              "width": 1219
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8a2dfc49-ebca-4005-a7d0-45f1058fa9a6.json"
+}

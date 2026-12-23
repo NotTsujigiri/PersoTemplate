@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/62d86a67-56f1-4f39-9500-01738cfcc280.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/62d86a67-56f1-4f39-9500-01738cfcc280.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459867,
+        "description": "human:user:\nwe need to address that considering how fast ui is shifting, having to right click each new icon to learn what it is is sooooooooooo annoyuing.\n\nI think we can leverage the attention system once again by having our attention component in tooltip where i can acknowedge icon i know to not have the tooltip anymore unless i click show tolltip from right click / it connect wiht help in some way honestly again.\n\nwe probably need a way to reset news at different granularity if you need reminder for view or icon you use less often + later down the road maybe ways to decide to have icon only / icon + text for some button we use less often.\n\nHow do you want us to handle that to address the immediate issue fast and develop the idea further by taking the time to refine it ?\n\nAlso i don't think its applicable to all tooltip, there is clearly different kind. For example hovering a task title card that abreviated, it doesn't make sense to be able to acknowledge it honestly because tooltip doesn't fullfill the same purpose in those cases.\n[Attachments: Show tooltip]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nSpot-on distinction — treating all tooltips the same was the root mistake:\n\n1. **Two distinct tooltip kinds:**\n   - **Overflow / value preview tooltips** (truncated task card titles, truncated column headers like `Attention tracking` in `#16`, truncated file paths): **always open on hover** (only when visually truncated), **no `Attention` pill**.\n   - **Control / operation explanation tooltips** (icon-only buttons, toggles, view switchers — bound to graphed `Operation` entities):\n     - **While `New` or `Later`:** **auto-open on hover** with an inline `AttentionPill` (`Later` | `✓ Acknowledge`) right inside the tooltip so you learn new icons immediately with zero right-clicking.\n     - **Once `✓ Acknowledged`:** hover stays quiet (zero popup spam on controls you already know), while right-click -> `Show tooltip` (and `#7` `Help`) remains available on demand.\n\n2. **How to deliver fast relief now and refine cleanly:**\n   - **Phase 1 (fast, ready to queue immediately):** Split `overflow` vs `operation` tooltips in `RelationalUi`, auto-open `New`/`Later` control tooltips on hover with an inline `AttentionPill` (keyed per actor to `operationId`), and add a quick `\"Reset acknowledged tooltips\"` action (current view / all) so reminders are 1 click away.\n   - **Phase 2 (refine alongside `#7` Contextual Help & Settings):** Link control tooltips directly into `#7`'s contextual Help scenarios, granular reset by view/contributor, and per-operation `Icon only` vs `Icon + label` preferences for rarely used buttons.\n\nGood to queue **Phase 1** right away while we design **Phase 2** with `#7`?\n\nhuman:user:\ni like value preview as a category of tooltip.\n[Attachments: Overflow / value preview tooltips]\n\nhuman:user:\nbetter than control but not fully onboard with the name. As long as you don't use control i am fine with it for now. You are right that like icon its linked to operation, don't know if its exactly the same relation(s) though.\n[Attachments: Control / operation explanation tooltips, operation explanation tooltips]\n\nhuman:user:\ngranular reset i would split it in its own task and put it in backlog because i feel we have to discuss it at the very least in more detail in how we integrate that into UI(s). I would say the link with help might be a bit tenuous on my part in how it apply so it depend on how confident you are in your capacity to logicaly design by yourself the interpretation of the idea in an actual coherent feature if you queue it.\n\nImmediate relief we can do that.\n[Attachments: granular reset by view/contributor, and per-operation `Icon only` vs `Icon + lab]",
+        "title": "we need to address that considering how fast ui is shifting, having to right click each new icon to learn what it is is sooooooooooo annoyuing."
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/62d86a67-56f1-4f39-9500-01738cfcc280.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/62d86a67-56f1-4f39-9500-01738cfcc280.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-23T03:20:21.939Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-23T03:20:22.021Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/62d86a67-56f1-4f39-9500-01738cfcc280.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/62d86a67-56f1-4f39-9500-01738cfcc280.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/62d86a67-56f1-4f39-9500-01738cfcc280.json"
+}

@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0c3221a0-c6a2-4f66-a4e0-639d4f7721c4.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0c3221a0-c6a2-4f66-a4e0-639d4f7721c4.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459867,
+        "description": "human:user:\nokay i though i would have a proper new view but its catastrophic and also very empty if we consider it should be filled based on our automated browser checks. Is that the only checks we have or is it because the rework of checks so the ones that make sense to expose are exposed here is not done ?\n\nHelp view ui is also clearly not a clean slate and rethough  from scratch with all the new context and our overall approach to ui we have. Not saying there is no reedeming quality but its underwhelming and non standard comparered to other views.\n\nAlso i don't think assuming people will alway access it by the top right and search what they are looking for directly through the left is the sane expectation. Quite often they will want to do right click on something and be directly forwarded to the scenarios that make sense based on what they want explained.\n\nCould be how a control work, how a view work, ... Help is clearly a graph and should feel as such instead of bei ng a list or a bush (i mean in term of contextual help, i don't want it exposed as a 2d / 3d graph in ui it will be unpractical and not space efficient).\n[Attachments: Help scenarios … Help · Workflow trace walkthrough]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nCompletely fair critique — looking at `ev-6e177e67.png` and `help-player.ts`, three things went wrong:\n\n1. **Why it only showed 1 scenario:** No, that is **not** our only browser check — we have dozens of Playwright `.spec.ts` suites and component `UiScenario`s. `40c72bd07` only built the player plumbing with 1 synthetic sample trace and hasn't converted our real browser checks into `UiScenario` traces yet.\n2. **Why the UI feels non-standard / stitched together:** `help-player.ts` invented a custom search `<input>`, custom filter pills (`All 1 / New 1 / ...`), custom `<h2>` cards, and a permanent footer banner instead of composing our standard `ViewPanel`, `DataTableElement` (which already owns filtering, sorting, and `Attention tracking`!), and `EntityEditor` / `Render` stage panes.\n3. **Help is a relational graph entered contextually (`Right-click -> Help` anywhere), not a top-right list silo:**\n   - `View`s, `Control`s, `Operation`s, and playable `UiScenario`s / `Check`s already form a graph.\n   - Right-clicking any button, column header, splitter, or view and clicking **`Help`** should jump directly to that target's Help entity — showing its authoritative contract doc (same source as `#6`'s tooltip), **navigable relations** (`Operations`, `Controls`, `Used in views` in standard tables/panes — not a 2D/3D node canvas), and **playable `UiScenario` walkthroughs** that exercise that exact target.\n\n**Proposed next step:** Instead of piling another blind code pass onto `help-player.ts`, let's **mock the clean-slate relational `Help` view + `Right-click -> Help` contextual jump in `UI Editor` first** (100% standard components), align on it together, and then replace `help-player.ts` + convert our real browser check scenarios into it. Sound right?\n\nhuman:user:\ni don't want to spend time mocking it because its low value for me high value for others right now since i am the only user and doing the dev so i don't need the help and i want to focus on high value for me until i reach a point where i become a other at which point it will be high value for everyone including me. You have the right overall intuition i just want a good enough baseline while the iron is hot instead of leaving help so far behind compared to the rest of the ui. Queue work based on my feedback and your answer.\n[Attachments: **Proposed next step:** Instead of piling another blind code pass onto `help-pla]",
+        "title": "okay i though i would have a proper new view but its catastrophic and also very empty if we consider it should be filled based on our automated browser checks. "
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0c3221a0-c6a2-4f66-a4e0-639d4f7721c4.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0c3221a0-c6a2-4f66-a4e0-639d4f7721c4.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-23T03:20:21.946Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-23T03:20:22.021Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0c3221a0-c6a2-4f66-a4e0-639d4f7721c4.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0c3221a0-c6a2-4f66-a4e0-639d4f7721c4.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0c3221a0-c6a2-4f66-a4e0-639d4f7721c4.json"
+}
