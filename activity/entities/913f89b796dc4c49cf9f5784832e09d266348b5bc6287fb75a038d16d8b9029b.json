@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c78a2c48-6a97-4d9c-a385-a24e9600c224.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c78a2c48-6a97-4d9c-a385-a24e9600c224.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459868,
+        "description": "for text selection this button and the button below both don't send you back to the actual selected text with the same selection when clicked.\n\nSide note but i can't annotate the button below in this same annotation because our annotation system mix currently viewed and attach to currently composed overlap but i have no solution in mind to fix it so i would probably make it a backlog task on that specific side note.\n\nFirst part you can queue a task for it.",
+        "title": "for text selection this button and the button below both don't send you back to the actual selected text with the same selection when clicked."
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c78a2c48-6a97-4d9c-a385-a24e9600c224.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c78a2c48-6a97-4d9c-a385-a24e9600c224.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-23T03:20:45.590Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-23T03:20:45.651Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c78a2c48-6a97-4d9c-a385-a24e9600c224.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c78a2c48-6a97-4d9c-a385-a24e9600c224.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c78a2c48-6a97-4d9c-a385-a24e9600c224.json"
+}

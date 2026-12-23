@@ -1,0 +1,60 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c9aa95b0-4ad8-42cd-8f10-384299fc001d.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c9aa95b0-4ad8-42cd-8f10-384299fc001d.json#planning%3Aannotation",
+      "properties": {
+        "comment": "for text selection this button and the button below both don't send you back to the actual selected text with the same selection when clicked.\n\nSide note but i can't annotate the button below in this same annotation because our annotation system mix currently viewed and attach to currently composed overlap but i have no solution in mind to fix it so i would probably make it a backlog task on that specific side note.\n\nFirst part you can queue a task for it.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "ariaLabel": "Navigate to Pin 64 2. Picking a view first (e.g. **`UI Editor`**) opens that view on the right **an",
+            "bounds": {
+              "height": 20,
+              "width": 20,
+              "x": 1130.800048828125,
+              "y": 553.7000122070312
+            },
+            "classes": [
+              "rui-icon-btn",
+              "mini"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 180,
+              "x": 1039,
+              "y": 528
+            },
+            "id": "43ee37d2-05d2-4e6a-8cea-4b9822197497",
+            "kind": "html",
+            "label": "Navigate to Pin 64 2. Picking a view first (e.g. **`UI Editor`**) opens that vie",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F285e055c-7470-480d-b3fd-c00b6575f108.json",
+            "pointerPct": {
+              "x": 56.44443088107639,
+              "y": 52.77777777777778
+            },
+            "screenshot": {
+              "hash": "1ad7b50b080dd6c862f50f489cf81e811058c82c5406de4d429a3ee6205e6051",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/1ad7b50b080dd6c862f50f489cf81e811058c82c5406de4d429a3ee6205e6051",
+              "mime": "image/png",
+              "size": 1343
+            },
+            "selector": "article.draft-message:nth-of-type(1) > div.draft-message-attachments:nth-of-type(2) > div.context-strip > div.context-bush-node.context-pin-node > div.context-chip.context-pin-chip:nth-of-type(1) > div.context-chip-head > div.context-chip-tools > button.rui-icon-btn.mini:nth-of-type(1)",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 48.9996337890625,
+              "y": 61.49993896484375
+            },
+            "textExcerpt": "↗",
+            "viewport": {
+              "height": 818,
+              "width": 1219
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c9aa95b0-4ad8-42cd-8f10-384299fc001d.json"
+}

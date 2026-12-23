@@ -1,0 +1,83 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/287a7ccf-b727-47f2-b1f5-d6c6f4af957f.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/287a7ccf-b727-47f2-b1f5-d6c6f4af957f.json#planning%3Aannotation",
+      "properties": {
+        "comment": "human:user:\nwe still have some remanent of our old ui editor system where we didn't have a dedicate view in the ui editor to see elements. Get ride of it.\n\nAlso couldn't see acitivty-board, is it normal or a bug ?\n[Attachments: render · line 446 … slot, Broccoli::Systems/SystemEngineering/Api/Browser/activity-board.ts#composition:template:27079]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nConfirmed **both**:\n\n1. **Legacy remnant in `Repositories` tree:** `repositories-view.ts:1327` (`detailOutline` / `#composition:template:...`) still injects old template/element sub-rows under the file inside the `Repositories` tree when `UI Editor` is open — pure dead weight now that `UI Editor` has its own `Composition` pane. Will remove completely.\n2. **Blank `activity-board.ts` in `UI Editor` is a real bug:** `ActivityBoardElement.render()` (`activity-board.ts:446`) is just `html\\`<slot></slot>\\`` and builds its columns/cards only inside the imperative `ActivityBoardElement.create(options)` factory, with no exported `scenarios` on `activity-board.ts` — so mounting `<broccoli-activity-board>` directly renders only an empty 28px toolbar. Fix: wire `<broccoli-activity-board>` + exported `scenarios` (backed by an isolated `RelationalEngine` planning slice) so opening `activity-board.ts` (and auditing other `.create()`-based view elements) renders the live component immediately in `UI Editor`.\n\nReady to queue (can split into 2 focused tasks).\n\nhuman:user:\nqueue the whole thing organized as you see fit.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 48,
+              "width": 399.88751220703125,
+              "x": 1,
+              "y": 310.8000183105469
+            },
+            "classes": [
+              "dt-row"
+            ],
+            "crop": {
+              "height": 92,
+              "width": 456,
+              "x": 0,
+              "y": 289
+            },
+            "id": "feb9c27b-0ed7-4e13-9940-3a185a35fb67",
+            "kind": "html",
+            "label": "render · line 446 … slot",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=repositories&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F092fa120-06e2-4859-9ced-f1416e7dab26.json&entityView=entity&file=Broccoli%3A%3ASystems%2FSystemEngineering%2FApi%2FBrowser%2Factivity-board.ts&viewer=visual",
+            "pointerPct": {
+              "x": 83.64035623115406,
+              "y": 34.13042814835258
+            },
+            "screenshot": {
+              "hash": "7d385952cfe44c19b74966118d7fd34d1208b955dbf7ee5900859a337307ee19",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/7d385952cfe44c19b74966118d7fd34d1208b955dbf7ee5900859a337307ee19",
+              "mime": "image/png",
+              "size": 4637
+            },
+            "selector": "div.dt-row:nth-of-type(39)",
+            "siblingRange": {
+              "count": 2,
+              "endSelector": "div.dt-row:nth-of-type(40)"
+            },
+            "tag": "div",
+            "targetPointPct": {
+              "x": 95.12675760105267,
+              "y": 19.99994913736979
+            },
+            "textExcerpt": "render · line 446 · slot",
+            "viewport": {
+              "height": 818,
+              "width": 1219
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "d105ce87-17c5-4289-b898-ecba4da3dc55",
+            "kind": "ui",
+            "label": "Broccoli::Systems/SystemEngineering/Api/Browser/activity-board.ts#composition:template:27079",
+            "pageUrl": "",
+            "rowId": "Broccoli::Systems/SystemEngineering/Api/Browser/activity-board.ts#composition:template:27079",
+            "selector": "",
+            "surface": "data-table",
+            "tableId": "Repositories",
+            "tag": "data-table",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/287a7ccf-b727-47f2-b1f5-d6c6f4af957f.json"
+}

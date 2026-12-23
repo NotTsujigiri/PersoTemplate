@@ -1,0 +1,181 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c0efc5d1-62cc-49c4-8d1e-a7e0481336fa.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c0efc5d1-62cc-49c4-8d1e-a7e0481336fa.json#planning%3Aannotation",
+      "properties": {
+        "comment": "human:user:\nwe need to address that considering how fast ui is shifting, having to right click each new icon to learn what it is is sooooooooooo annoyuing.\n\nI think we can leverage the attention system once again by having our attention component in tooltip where i can acknowedge icon i know to not have the tooltip anymore unless i click show tolltip from right click / it connect wiht help in some way honestly again.\n\nwe probably need a way to reset news at different granularity if you need reminder for view or icon you use less often + later down the road maybe ways to decide to have icon only / icon + text for some button we use less often.\n\nHow do you want us to handle that to address the immediate issue fast and develop the idea further by taking the time to refine it ?\n\nAlso i don't think its applicable to all tooltip, there is clearly different kind. For example hovering a task title card that abreviated, it doesn't make sense to be able to acknowledge it honestly because tooltip doesn't fullfill the same purpose in those cases.\n[Attachments: Show tooltip]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nSpot-on distinction — treating all tooltips the same was the root mistake:\n\n1. **Two distinct tooltip kinds:**\n   - **Overflow / value preview tooltips** (truncated task card titles, truncated column headers like `Attention tracking` in `#16`, truncated file paths): **always open on hover** (only when visually truncated), **no `Attention` pill**.\n   - **Control / operation explanation tooltips** (icon-only buttons, toggles, view switchers — bound to graphed `Operation` entities):\n     - **While `New` or `Later`:** **auto-open on hover** with an inline `AttentionPill` (`Later` | `✓ Acknowledge`) right inside the tooltip so you learn new icons immediately with zero right-clicking.\n     - **Once `✓ Acknowledged`:** hover stays quiet (zero popup spam on controls you already know), while right-click -> `Show tooltip` (and `#7` `Help`) remains available on demand.\n\n2. **How to deliver fast relief now and refine cleanly:**\n   - **Phase 1 (fast, ready to queue immediately):** Split `overflow` vs `operation` tooltips in `RelationalUi`, auto-open `New`/`Later` control tooltips on hover with an inline `AttentionPill` (keyed per actor to `operationId`), and add a quick `\"Reset acknowledged tooltips\"` action (current view / all) so reminders are 1 click away.\n   - **Phase 2 (refine alongside `#7` Contextual Help & Settings):** Link control tooltips directly into `#7`'s contextual Help scenarios, granular reset by view/contributor, and per-operation `Icon only` vs `Icon + label` preferences for rarely used buttons.\n\nGood to queue **Phase 1** right away while we design **Phase 2** with `#7`?\n\nhuman:user:\ni like value preview as a category of tooltip.\n[Attachments: Overflow / value preview tooltips]\n\nhuman:user:\nbetter than control but not fully onboard with the name. As long as you don't use control i am fine with it for now. You are right that like icon its linked to operation, don't know if its exactly the same relation(s) though.\n[Attachments: Control / operation explanation tooltips, operation explanation tooltips]\n\nhuman:user:\ngranular reset i would split it in its own task and put it in backlog because i feel we have to discuss it at the very least in more detail in how we integrate that into UI(s). I would say the link with help might be a bit tenuous on my part in how it apply so it depend on how confident you are in your capacity to logicaly design by yourself the interpretation of the idea in an actual coherent feature if you queue it.\n\nImmediate relief we can do that.\n[Attachments: granular reset by view/contributor, and per-operation `Icon only` vs `Icon + lab]",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "ariaLabel": "Show tooltip",
+            "bounds": {
+              "height": 26.850000381469727,
+              "width": 210.52500915527344,
+              "x": 593.7999877929688,
+              "y": 83.6500015258789
+            },
+            "classes": [
+              "menu-item"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 267,
+              "x": 566,
+              "y": 61
+            },
+            "id": "b333bbcb-f2f0-4385-be8a-2a50a3b734cc",
+            "kind": "html",
+            "label": "Show tooltip",
+            "linkLabel": "Show tooltip",
+            "linkRef": "relational-engine:frontend%3Aac6cc733-dc18-48dc-8ddc-71f9ab1922dc:operation-definition:relational-ui:relational-ui.show-tooltip",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline",
+            "pointerPct": {
+              "x": 26.591760299625467,
+              "y": 47.22222222222222
+            },
+            "screenshot": {
+              "hash": "6d4a42e1233784b15d32a49e326a200b07205ea9c14c8a2f4a3e0a24c00c0032",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/6d4a42e1233784b15d32a49e326a200b07205ea9c14c8a2f4a3e0a24c00c0032",
+              "mime": "image/png",
+              "size": 4454
+            },
+            "selector": "button.menu-item:nth-of-type(2)",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 20.52013315680178,
+              "y": 42.27187453581635
+            },
+            "textExcerpt": "Show tooltip",
+            "viewport": {
+              "height": 818,
+              "width": 970
+            }
+          },
+          {
+            "bounds": {
+              "height": 16.79998779296875,
+              "width": 181.73751831054688,
+              "x": 456.7375183105469,
+              "y": 474.9250183105469
+            },
+            "classes": [
+              "draft-message-body"
+            ],
+            "id": "c3544b87-d9d2-40d4-aa06-f3566fadde31",
+            "kind": "html",
+            "label": "Overflow / value preview tooltips",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F285e055c-7470-480d-b3fd-c00b6575f108.json",
+            "quote": "Overflow / value preview tooltips",
+            "ranges": [
+              {
+                "coordinateSpace": "rendered-text",
+                "end": 151,
+                "start": 118,
+                "text": "Overflow / value preview tooltips"
+              }
+            ],
+            "selector": "article.draft-message:nth-of-type(1) > p.draft-message-body",
+            "tag": "p",
+            "viewport": {
+              "height": 818,
+              "width": 1219
+            }
+          },
+          {
+            "bounds": {
+              "height": 16.79998779296875,
+              "width": 219.08749389648438,
+              "x": 456.7375183105469,
+              "y": 843.8500366210938
+            },
+            "classes": [
+              "draft-message-body"
+            ],
+            "id": "f0838a58-3c52-4a47-a5ad-c7afe9f7d456",
+            "kind": "html",
+            "label": "Control / operation explanation tooltips",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F285e055c-7470-480d-b3fd-c00b6575f108.json",
+            "quote": "Control / operation explanation tooltips",
+            "ranges": [
+              {
+                "coordinateSpace": "rendered-text",
+                "end": 396,
+                "start": 356,
+                "text": "Control / operation explanation tooltips"
+              }
+            ],
+            "selector": "article.draft-message:nth-of-type(2) > p.draft-message-body",
+            "tag": "p",
+            "viewport": {
+              "height": 818,
+              "width": 1219
+            }
+          },
+          {
+            "bounds": {
+              "height": 16.79998779296875,
+              "width": 166.3125,
+              "x": 509.51251220703125,
+              "y": 618.375
+            },
+            "classes": [
+              "draft-message-body"
+            ],
+            "id": "c01bd11b-5a80-4de7-94e2-88ab4b2ee90f",
+            "kind": "html",
+            "label": "operation explanation tooltips",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F285e055c-7470-480d-b3fd-c00b6575f108.json",
+            "quote": "operation explanation tooltips",
+            "ranges": [
+              {
+                "coordinateSpace": "rendered-text",
+                "end": 396,
+                "start": 366,
+                "text": "operation explanation tooltips"
+              }
+            ],
+            "selector": "article.draft-message:nth-of-type(2) > p.draft-message-body",
+            "tag": "p",
+            "viewport": {
+              "height": 818,
+              "width": 1219
+            }
+          },
+          {
+            "bounds": {
+              "height": 16.79998779296875,
+              "width": 644.862548828125,
+              "x": 427.625,
+              "y": 579.3250122070312
+            },
+            "classes": [
+              "draft-message-body"
+            ],
+            "id": "c01cf4cb-f670-47f5-92c2-1d62e785ddf1",
+            "kind": "html",
+            "label": "granular reset by view/contributor, and per-operation `Icon only` vs `Icon + lab",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F285e055c-7470-480d-b3fd-c00b6575f108.json",
+            "quote": "granular reset by view/contributor, and per-operation `Icon only` vs `Icon + label` preferences for rarely used buttons.",
+            "ranges": [
+              {
+                "coordinateSpace": "rendered-text",
+                "end": 1526,
+                "start": 1406,
+                "text": "granular reset by view/contributor, and per-operation `Icon only` vs `Icon + label` preferences for rarely used buttons."
+              }
+            ],
+            "selector": "article.draft-message:nth-of-type(3) > p.draft-message-body",
+            "tag": "p",
+            "viewport": {
+              "height": 818,
+              "width": 1219
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c0efc5d1-62cc-49c4-8d1e-a7e0481336fa.json"
+}
