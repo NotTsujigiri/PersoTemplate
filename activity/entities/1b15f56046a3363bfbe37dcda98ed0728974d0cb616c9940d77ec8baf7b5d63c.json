@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/30010b05-213f-4725-9026-f5b6d9759714.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/30010b05-213f-4725-9026-f5b6d9759714.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459927,
+        "description": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5987c4e3-ed6f-4ce0-8c19-593c634fd056.json\nhuman:user:\ntried to create a task from an error message and i realized that i couldn't edit the task description to give more detail because activity board entry is not among the listed component.\n\nI understand that some of the property / field don't make sense to edit as they are computed on creation by other systems but description is not one of them so i should be able to edit it.\nMade me realize also that while modal are open i can't annotate the modal if it overaly the annotation draft + annotation editor and i have to close the modal to finish the annotation which is really annoying\n[Attachments: Create tasks from 2 notices]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nVerified both issues in code:\n\n1. **Missing `Activity board entry` & uneditable `description` in `EntityClusterCreationModal`:**\n   - `draft-cluster-proposal.ts:100-121` synthesizes a single flattened `'Task'` component instead of using the real **`Activity board entry`** (`title`, `description`) + **`Task`** / **`Input`** component split, and `annotations.ts:446` (`EXCLUDED_TASK_CREATE_FIELDS`) explicitly blacklisted `'description'` (overwriting it from raw notice/annotation text on submit).\n   - **Fix (`13A`):** Expose the real **`Activity board entry`** component (`title` + pre-populated, editable `description`) above **`Task`** / **`Input`** in `EntityClusterCreationModal` (excluding only system/audit fields like `id`, `created*`, `updated*`, `computedPriority`), and preserve user edits to `description` on creation.\n\n2. **Cannot annotate an open `ModalElement` or use the `Annotation` dock while a modal is open:**\n   - `Modal/modal.ts:69` calls native `dialog.showModal()`, which places `<dialog>` in the browser's Top Layer across `100vw` (visually covering the right-hand `Annotation` dock) and enforces browser-level **modal inertness** on everything outside `<dialog>` — locking out `Annotation drafts` and `Annotation inspector` until you close the modal.\n   - **Fix (`13B`):** Render `ModalElement` as an **in-page workspace-scoped modal** (applying its scrim, `inert`, and focus containment only to the main application workspace while leaving the right-hand `Annotation` dock + capture overlay live and sizing the modal within the non-dock workspace column when the dock is open). That lets you right-click / pin elements inside any open modal and write/finish the annotation side-by-side without closing the modal.\n\nReady to split and queue both `13A` and `13B` whenever you confirm!\n[Attachments: Broccoli · EngineeringHarness/annotations.ts:442-455, Broccoli · draft-cluster-proposal.ts:100-121, Broccoli · Modal/modal.ts:53-70]\n\nhuman:user:\nside though but i wonder if instead of a read only for property we devised long ago a concept of actor authority would not be interesting to dig. Might be related to a permission system we will potentially need in the future.  Backlog a task to discuss it.\n[Attachments: Fix (13A): Expose the real Activity board entry component (title + pre-populated]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nBacklogged that discussion task (attached below) — modeling mutability around **which actor or system authority owns writing/deriving a property** rather than a static UI `readOnly` flag ties form editability, self-only attention mutation, and future permissions into one coherent contract.\n\nIn the meantime, want me to queue **`13A`** right away (exposing `Activity board entry` with editable `description` in `EntityClusterCreationModal`) while we settle the modal annotation behavior in the next thread?\n[Attachments: Backlog · 2fe7427a (Discuss actor/system authority vs static readOnly)]\n\nhuman:user:\nyep for 13A, we will finish the annotation modal discussion in #9 because i think we have it in duplicate here and in #9 unless i am mistaken and correct me if its the case.",
+        "title": "EntityClusterCreationModal: expose Activity board entry component with editable description on task and input creation"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/30010b05-213f-4725-9026-f5b6d9759714.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/30010b05-213f-4725-9026-f5b6d9759714.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-23T08:54:06.857Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-23T08:54:06.911Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/30010b05-213f-4725-9026-f5b6d9759714.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/30010b05-213f-4725-9026-f5b6d9759714.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "low",
+        "estimatedLeverage": "medium",
+        "estimatedValue": "high",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/30010b05-213f-4725-9026-f5b6d9759714.json"
+}

@@ -1,0 +1,180 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5987c4e3-ed6f-4ce0-8c19-593c634fd056.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5987c4e3-ed6f-4ce0-8c19-593c634fd056.json#planning%3Aannotation",
+      "properties": {
+        "comment": "human:user:\ntried to create a task from an error message and i realized that i couldn't edit the task description to give more detail because activity board entry is not among the listed component.\n\nI understand that some of the property / field don't make sense to edit as they are computed on creation by other systems but description is not one of them so i should be able to edit it.\nMade me realize also that while modal are open i can't annotate the modal if it overaly the annotation draft + annotation editor and i have to close the modal to finish the annotation which is really annoying\n[Attachments: Create tasks from 2 notices]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nVerified both issues in code:\n\n1. **Missing `Activity board entry` & uneditable `description` in `EntityClusterCreationModal`:**\n   - `draft-cluster-proposal.ts:100-121` synthesizes a single flattened `'Task'` component instead of using the real **`Activity board entry`** (`title`, `description`) + **`Task`** / **`Input`** component split, and `annotations.ts:446` (`EXCLUDED_TASK_CREATE_FIELDS`) explicitly blacklisted `'description'` (overwriting it from raw notice/annotation text on submit).\n   - **Fix (`13A`):** Expose the real **`Activity board entry`** component (`title` + pre-populated, editable `description`) above **`Task`** / **`Input`** in `EntityClusterCreationModal` (excluding only system/audit fields like `id`, `created*`, `updated*`, `computedPriority`), and preserve user edits to `description` on creation.\n\n2. **Cannot annotate an open `ModalElement` or use the `Annotation` dock while a modal is open:**\n   - `Modal/modal.ts:69` calls native `dialog.showModal()`, which places `<dialog>` in the browser's Top Layer across `100vw` (visually covering the right-hand `Annotation` dock) and enforces browser-level **modal inertness** on everything outside `<dialog>` — locking out `Annotation drafts` and `Annotation inspector` until you close the modal.\n   - **Fix (`13B`):** Render `ModalElement` as an **in-page workspace-scoped modal** (applying its scrim, `inert`, and focus containment only to the main application workspace while leaving the right-hand `Annotation` dock + capture overlay live and sizing the modal within the non-dock workspace column when the dock is open). That lets you right-click / pin elements inside any open modal and write/finish the annotation side-by-side without closing the modal.\n\nReady to split and queue both `13A` and `13B` whenever you confirm!\n[Attachments: Broccoli · EngineeringHarness/annotations.ts:442-455, Broccoli · draft-cluster-proposal.ts:100-121, Broccoli · Modal/modal.ts:53-70]\n\nhuman:user:\nside though but i wonder if instead of a read only for property we devised long ago a concept of actor authority would not be interesting to dig. Might be related to a permission system we will potentially need in the future.  Backlog a task to discuss it.\n[Attachments: Fix (13A): Expose the real Activity board entry component (title + pre-populated]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nBacklogged that discussion task (attached below) — modeling mutability around **which actor or system authority owns writing/deriving a property** rather than a static UI `readOnly` flag ties form editability, self-only attention mutation, and future permissions into one coherent contract.\n\nIn the meantime, want me to queue **`13A`** right away (exposing `Activity board entry` with editable `description` in `EntityClusterCreationModal`) while we settle the modal annotation behavior in the next thread?\n[Attachments: Backlog · 2fe7427a (Discuss actor/system authority vs static readOnly)]\n\nhuman:user:\nyep for 13A, we will finish the annotation modal discussion in #9 because i think we have it in duplicate here and in #9 unless i am mistaken and correct me if its the case.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 20,
+              "width": 1098,
+              "x": 31.80000114440918,
+              "y": 66.0875015258789
+            },
+            "classes": [
+              "modal-title"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 1154,
+              "x": 4,
+              "y": 40
+            },
+            "elementId": "modal-1",
+            "id": "235a475a-760e-464f-a2d3-47208ce62b4a",
+            "kind": "html",
+            "label": "Create tasks from 2 notices",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&file=Broccoli%3A%3ASystems%2FSystemEngineering%2FImpl%2Fui-editor-workspace.ts&viewer=code&line=104#L104-L114",
+            "pointerPct": {
+              "x": 31.369150779896017,
+              "y": 45.83333333333333
+            },
+            "screenshot": {
+              "hash": "1770476aaa6bd3ace31dd68cbca3475ff1e8af2ddf06b45ae6b101d61d3b0514",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/1770476aaa6bd3ace31dd68cbca3475ff1e8af2ddf06b45ae6b101d61d3b0514",
+              "mime": "image/png",
+              "size": 10781
+            },
+            "selector": "#modal-1",
+            "tag": "h2",
+            "targetPointPct": {
+              "x": 30.437158365718652,
+              "y": 34.56249237060547
+            },
+            "textExcerpt": "Create tasks from 2 notices",
+            "viewport": {
+              "height": 818,
+              "width": 1190
+            }
+          },
+          {
+            "anchor": {
+              "endLine": 455,
+              "kind": "line",
+              "line": 442
+            },
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "excerpt": "EXCLUDED_TASK_CREATE_FIELDS explicitly excludes 'description' on task creation",
+            "id": "7d2f8631-3094-4f48-8258-5e8f5ef41a1f",
+            "kind": "uri",
+            "label": "Broccoli · EngineeringHarness/annotations.ts:442-455",
+            "pageUrl": "repo://Broccoli/Systems/EngineeringHarness/Api/Browser/annotations.ts#L442-L455",
+            "selector": "",
+            "tag": "uri",
+            "uri": "repo://Broccoli/Systems/EngineeringHarness/Api/Browser/annotations.ts#L442-L455",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "anchor": {
+              "endLine": 121,
+              "kind": "line",
+              "line": 100
+            },
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "excerpt": "buildEntityDefinition synthesizes a flat 'Task' component omitting 'Activity board entry'",
+            "id": "69fc0326-cd06-4517-8262-cb6fee9f606e",
+            "kind": "uri",
+            "label": "Broccoli · draft-cluster-proposal.ts:100-121",
+            "pageUrl": "repo://Broccoli/Systems/RelationalUi/Api/Annotation/draft-cluster-proposal.ts#L100-L121",
+            "selector": "",
+            "tag": "uri",
+            "uri": "repo://Broccoli/Systems/RelationalUi/Api/Annotation/draft-cluster-proposal.ts#L100-L121",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "anchor": {
+              "endLine": 70,
+              "kind": "line",
+              "line": 53
+            },
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "excerpt": "ModalElement calls dialog.showModal(), covering 100vw and making the Annotation dock browser-inert",
+            "id": "2729bb6e-0af0-4eeb-b5fd-01eae7cb03ea",
+            "kind": "uri",
+            "label": "Broccoli · Modal/modal.ts:53-70",
+            "pageUrl": "repo://Broccoli/Systems/RelationalUi/Api/Modal/modal.ts#L53-L70",
+            "selector": "",
+            "tag": "uri",
+            "uri": "repo://Broccoli/Systems/RelationalUi/Api/Modal/modal.ts#L53-L70",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "bounds": {
+              "height": 73.57498168945312,
+              "width": 556.2625122070312,
+              "x": 546.4750366210938,
+              "y": 402.0500183105469
+            },
+            "id": "50f0bf7b-044e-4aa7-9115-c9b6f8328028",
+            "kind": "html",
+            "label": "Fix (13A): Expose the real Activity board entry component (title + pre-populated",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&file=Broccoli%3A%3ASystems%2FSystemEngineering%2FApi%2FBrowser%2Fui-editor.ts&viewer=code&line=2618#L2618-L2640",
+            "quote": "Fix (13A): Expose the real Activity board entry component (title + pre-populated, editable description) above Task / Input in EntityClusterCreationModal (excluding only system/audit fields like id, created*, updated*, computedPriority), and preserve user edits to description on creation.",
+            "ranges": [
+              {
+                "coordinateSpace": "rendered-text",
+                "end": 288,
+                "start": 0,
+                "text": "Fix (13A): Expose the real Activity board entry component (title + pre-populated, editable description) above Task / Input in EntityClusterCreationModal (excluding only system/audit fields like id, created*, updated*, computedPriority), and preserve user edits to description on creation."
+              }
+            ],
+            "selector": "article.draft-message:nth-of-type(2) > relational-ui-markdown.draft-message-body >>> li:nth-of-type(1) > ul > li:nth-of-type(2)",
+            "tag": "li",
+            "viewport": {
+              "height": 818,
+              "width": 1156
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "973a2fce-914f-4d66-92b2-b11040a65b12",
+            "kind": "uri",
+            "label": "Backlog · 2fe7427a (Discuss actor/system authority vs static readOnly)",
+            "pageUrl": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2fe7427a-83c6-4d11-b283-c453bde34d50.json",
+            "selector": "",
+            "tag": "uri",
+            "uri": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2fe7427a-83c6-4d11-b283-c453bde34d50.json",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5987c4e3-ed6f-4ce0-8c19-593c634fd056.json"
+}
