@@ -7,7 +7,7 @@
         "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
         "createdRevision": 1796880459868,
         "description": "human:user:\nwe still have some remanent of our old ui editor system where we didn't have a dedicate view in the ui editor to see elements. Get ride of it.\n\nAlso couldn't see acitivty-board, is it normal or a bug ?\n[Attachments: render · line 446 … slot, Broccoli::Systems/SystemEngineering/Api/Browser/activity-board.ts#composition:template:27079]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nConfirmed **both**:\n\n1. **Legacy remnant in `Repositories` tree:** `repositories-view.ts:1327` (`detailOutline` / `#composition:template:...`) still injects old template/element sub-rows under the file inside the `Repositories` tree when `UI Editor` is open — pure dead weight now that `UI Editor` has its own `Composition` pane. Will remove completely.\n2. **Blank `activity-board.ts` in `UI Editor` is a real bug:** `ActivityBoardElement.render()` (`activity-board.ts:446`) is just `html\\`<slot></slot>\\`` and builds its columns/cards only inside the imperative `ActivityBoardElement.create(options)` factory, with no exported `scenarios` on `activity-board.ts` — so mounting `<broccoli-activity-board>` directly renders only an empty 28px toolbar. Fix: wire `<broccoli-activity-board>` + exported `scenarios` (backed by an isolated `RelationalEngine` planning slice) so opening `activity-board.ts` (and auditing other `.create()`-based view elements) renders the live component immediately in `UI Editor`.\n\nReady to queue (can split into 2 focused tasks).\n\nhuman:user:\nqueue the whole thing organized as you see fit.",
-        "title": "we still have some remanent of our old ui editor system where we didn't have a dedicate view in the ui editor to see elements. Get ride of it."
+        "title": "ActivityBoardElement: render live board with exported isolated-engine UiScenarios when opened directly in UI Editor"
       },
       "typeId": "planning:identity"
     },
@@ -17,7 +17,7 @@
       "properties": {
         "createdAt": "2026-12-23T03:20:45.588Z",
         "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
-        "updatedAt": "2026-12-23T03:20:45.651Z",
+        "updatedAt": "2026-12-23T03:22:09.150Z",
         "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
       },
       "typeId": "provenance"
