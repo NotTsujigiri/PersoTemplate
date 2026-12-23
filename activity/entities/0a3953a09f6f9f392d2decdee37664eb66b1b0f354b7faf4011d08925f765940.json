@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bec8eae4-1913-4242-a91c-20271e4fbef9.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bec8eae4-1913-4242-a91c-20271e4fbef9.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459932,
+        "description": "Wire context-panel triggers (`DropdownElement`, `BuildspaceGitPopover`, and operation menu/popover triggers in `Systems/RelationalUi` and `Systems/SystemEngineering`) onto `f156fab7`'s `nestedAttention` tooltip facet so attention on controls inside a context panel rolls up (`new > later > acknowledged`) to the trigger that opens it and supports intentional batch disposition:\n\n1. **Containment attention registration & rollup (`new > later > acknowledged`):**\n   - Allow a trigger opening a context panel (`DropdownElement`, `RelationalUiAnchoredSurfaceElement` / `MenuElement` / `BuildspaceGitPopover`) to declare or collect the bound operation IDs (and attention-tracked targets) contained inside its context panel so nested attention state is computable even before the panel has been opened in the DOM.\n   - Compute rolled-up nested attention (`'new'` if any nested operation/target is `'new'`, else `'later'` if any is `'later'`, else `'acknowledged'`).\n2. **Composed trigger tooltip (`nestedAttention`) & batch disposition:**\n   - Surface `nestedAttention` (`label: \"Inside panel\"`, rolled-up `state`, and batch `onSelect`) on the trigger's composed tooltip whenever nested attention is `'new'` or `'later'` (and when opened via right-click `Show tooltip`).\n   - Selecting `Acknowledge` or `Later` on the `Inside panel` rollup pill applies batch disposition across the nested operations inside that context panel (matching draft-row rollup behavior: `Acknowledge` marks nested `'new'`/`'later'` operations `'acknowledged'`; `Later` transitions `'new'` nested operations to `'later'`, or all to `'later'` when all were `'acknowledged'`), keeping the trigger's own `operation` attention distinct from its `nestedAttention` rollup.\n3. **Verification:** Add deterministic unit and Playwright tests verifying (a) a trigger whose own operation is `'acknowledged'` still auto-surfaces `Inside panel [New]` on hover when an operation inside its closed context panel is `'new'`, (b) batch `Acknowledge` / `Later` from the trigger tooltip updates the nested operations cleanly, and (c) truncated dynamic trigger labels (`BuildspaceGitPopover`) compose `valuePreview + operation + nestedAttention` cleanly.",
+        "title": "Tooltips & context panels: roll up nested operation attention (new > later > acknowledged) onto triggers with batch disposition"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bec8eae4-1913-4242-a91c-20271e4fbef9.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bec8eae4-1913-4242-a91c-20271e4fbef9.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-23T09:21:11.224Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-23T09:21:11.281Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bec8eae4-1913-4242-a91c-20271e4fbef9.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bec8eae4-1913-4242-a91c-20271e4fbef9.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "blocked",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "the-sooner-the-better"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bec8eae4-1913-4242-a91c-20271e4fbef9.json"
+}

@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0ece2bb7-cc94-4b85-a5e4-4fff2ddfaa05.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0ece2bb7-cc94-4b85-a5e4-4fff2ddfaa05.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459932,
+        "description": "Fix `uiComponentSource` (`Systems/SystemEngineering/Impl/ui-editor-workspace.ts:104-114`) so opening a discovered UI component in UI Editor resolves its owning `tsconfig*.json` via the project-ownership authority (`findOwningTsConfigForFile` from `@broccoli/project-tools/projects`) rather than walking parent directories for a hardcoded `\"tsconfig.json\"` filename:\n\n1. **Root cause:** In multi-target systems (`Systems/Harness`, `Systems/SystemEngineering`, `Systems/EngineeringHarness`), `tsconfig.json` is the Node/server target (omitting `\"DOM\"` and excluding browser UI folders such as `Systems/Harness/Impl/ChatView/**`), while `tsconfig.browser.json` owns browser custom elements (`agent-row.ts`, `composer.ts`, etc.). Component discovery resolves `tsconfig.browser.json`, whereas `uiComponentSource` hardcoded `\"tsconfig.json\"`, causing `inspectWebComponent` to run without `HTMLElement` in scope and falsely display `\"This source does not export a UI component or register a custom element.\"`\n2. **Fix:** Resolve the owning `tsconfig*.json` in `uiComponentSource` using the same owning-project lookup authority used by component inventory discovery (`findOwningTsConfigForFile(file, root)`).\n3. **Verification:** Add deterministic regression tests opening `Systems/Harness/Impl/ChatView/agent-row.ts` (and browser-target components across multi-tsconfig systems) through `uiComponentSource` + `inspectWebComponent` and in UI Editor, verifying visual/preview rendering succeeds.",
+        "title": "UI Editor: resolve owning tsconfig*.json in uiComponentSource so browser-target components (ChatView, etc.) inspect and render cleanly"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0ece2bb7-cc94-4b85-a5e4-4fff2ddfaa05.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0ece2bb7-cc94-4b85-a5e4-4fff2ddfaa05.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-23T09:21:11.224Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-23T09:21:11.280Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0ece2bb7-cc94-4b85-a5e4-4fff2ddfaa05.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0ece2bb7-cc94-4b85-a5e4-4fff2ddfaa05.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "low",
+        "estimatedLeverage": "medium",
+        "estimatedValue": "high",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0ece2bb7-cc94-4b85-a5e4-4fff2ddfaa05.json"
+}
