@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/db8459aa-8d33-4bfb-938b-247076ed5e3c.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/db8459aa-8d33-4bfb-938b-247076ed5e3c.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459872,
+        "description": "human:user:\nthose feel out of place, i suggest we merge them and use the same pin operation icon or pin to current one or the other. I also suggest we get ride of in the right click the two range option considering click + drag already allow us to move from single element to range ergonomicly it is clutter. Being able to add to new or current comment is enough.\n[Attachments: +⌖ Element + Selection]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nClear on both:\n1. Merge `+⌖ Element` and `+ Selection` in `.composer-footer-left` (`draft-workspace.ts:3569`) into **one icon-only `Pin to current annotation` (`⌖`) button** (capturing an active text selection if present, or entering click / click-drag element picking).\n2. Remove the two `\"Select sibling range…\"` items from the right-click context menu (since click + drag already selects contiguous ranges ergonomically), keeping just **New annotation** and **Add to current annotation**.\n\nReady to queue.\n\nhuman:user:\nwould not be the same symbol used in other place, considering i queue earlier a task asking you to associate icon to operation so we avoid those kind of issue, i would double check that the work is actually done correctly. Button icon should come from the operation they trigger, not from the button component itself.\n[Attachments: ⌖]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nGood call asking me to verify — I audited `6d1410d1e` (`IconButton/icon-button.ts`, `IconToggleButton/index.ts`, `ThemeBindings/icon-button-colors.ts`, and `Annotation/draft-workspace.ts`) and **your suspicion is 100% right — `6d1410d1e` left two holes**:\n\n1. **Buttons still allow per-button icon overrides (`#explicitIcon`):** `RelationalUiIconButtonElement.create({ icon?, operation })` and `themedIconButtonOptions({ icon? })` kept `icon` on the button as an override over `#operationController.deriveIcon()`, and `IconToggleButtonElement` wasn't wired to `deriveIcon()` at all (`accessor icon: IconId = 'check'`).\n2. **Call sites (including `draft-workspace.ts`) weren't migrated:** `draft-workspace.ts` still defines `const TRASH_ICON`, `CREATE_TASK_ICON`, etc. and renders raw `<button class=\"rui-icon-btn\">` / inline `<svg>` (including `+⌖ Element`) instead of deriving icons solely from their bound `Operation`.\n\n**To fix both `#15` and the root cause permanently:**\n1. **Enforce Operation-owned icons:** Remove per-button `icon` overrides on operation-bound button controls (`RelationalUiIconButtonElement`, `IconToggleButtonElement`), migrate `draft-workspace.ts` and remaining call sites so every operation button derives its glyph exclusively from its `Operation`, and add a **check** banning per-button icon overrides / inline `<svg>` on operation-bound buttons.\n2. **`#15` cleanup:** Bind both the top toolbar pin action and the merged composer-footer `Pin to current annotation` button to their canonical `Operation`-owned icons (zero `+⌖ Element` / `+ Selection` text pills) and drop the two `\"Select sibling range…\"` items from the right-click menu.\n\nGood to queue both together?\n\nhuman:user:\nqueue.",
+        "title": "those feel out of place, i suggest we merge them and use the same pin operation icon or pin to current one or the other. I also suggest we get ride of in the ri"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/db8459aa-8d33-4bfb-938b-247076ed5e3c.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/db8459aa-8d33-4bfb-938b-247076ed5e3c.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-23T03:33:12.366Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-23T03:33:12.451Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/db8459aa-8d33-4bfb-938b-247076ed5e3c.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/db8459aa-8d33-4bfb-938b-247076ed5e3c.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "high",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/db8459aa-8d33-4bfb-938b-247076ed5e3c.json"
+}

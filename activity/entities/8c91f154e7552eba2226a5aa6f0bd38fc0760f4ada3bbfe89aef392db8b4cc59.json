@@ -1,0 +1,120 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/057fcb47-3c79-463e-95ae-58255308b334.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/057fcb47-3c79-463e-95ae-58255308b334.json#planning%3Aannotation",
+      "properties": {
+        "comment": "human:user:\ni think there is an opportunity there of picking a view before we select what we want to see in it so i don't have too look myself in repository or filtering it to find the item i can work with with a view.\n\nIt might be an idea that is applicable in more location than just this view but it will have immediate value for me to make it easier to review some of the completed tasks at least.\n[Attachments: Details]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nHigh-value flip — turning the dead `\"Select one repository item to inspect it\"` empty slab into **`ViewPicker` upfront (`Pick view -> scope items`)** solves \"hunting for compatible files\" cleanly:\n\n1. When `0` items are selected in `Repositories`, the right pane shows **`ViewPicker`** listing all views available in the buildspace (`UI Editor`, `Code`, `Checks`, `Coverage`, `Git`, etc.).\n2. Picking a view first (e.g. **`UI Editor`**) opens that view on the right **and activates an explicit view-compatibility filter on the left `Repositories` tree** so only items compatible with `UI Editor` (custom elements, `.mock.ts`, scenario files + their ancestor folders) remain listed — ready to click or `Ctrl-click` into gallery mode (`#10`).\n3. Surfacing that active view lens as a clearable filter state on the left `Repositories` table ensures non-matching files never look mysteriously missing (and returning to `ViewPicker` or clearing the filter restores the full tree).\n\nDoes surfacing the active view-compatibility lens as a 1-click clearable filter on the left table match how you picture it? Ready to queue for `Repositories` first if so.\n\nhuman:user:\nthat the part where i am a bit unsure, its space efficient but is it what we want or instead we list the element / entity ? compatible with the view in the context the view is part of ?\n\nMight end up with something pretty similar to the left view but we avoid complication of applying a filter directly without asking the user. We can maybe however keep the option to apply a filter to the repositories view which i feel could be desirable but i would not make it an automatic change.\n[Attachments: 2. Picking a view first (e.g. **`UI Editor`**) opens that view on the right **an]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nThat is **much** cleaner than mutating the left `Repositories` tree behind your back:\n\n1. **No automatic filter on the left `Repositories` tree:** When `0` items are selected on the left, the right pane shows `ViewPicker` (all views available in the buildspace).\n2. **Opening a view with `0` selected items lists its compatible items inside the view itself (at buildspace context scope):**\n   - Picking **`UI Editor`** opens `UI Editor` directly, and its `Composition` bush (when no file is pre-selected) lists the UI components / mocks / scenarios available in the current buildspace so you can click or multi-select them right inside `UI Editor` (just like `Checks` already lists all checks in the buildspace when opened with nothing selected!).\n3. **Optional explicit filter (never automatic):** Keep an explicit user-triggered operation (`Filter Repositories to compatible items`) if you *choose* to narrow the left tree, without ever mutating the left tree unprompted.\n\nThat completely avoids surprise state coupling between the right and left panes while making every view immediately useful before selecting a file. Ready to queue with that design?\n\nhuman:user:\nput that in the view operation panel. The view that list entities (i assume its that but if its not entity whatever we list) is clearly a reusable view shared by all view concretly. When you define a view you tell what you can open with it among other thing. By doing that it allow to do the opposite and express a list of entities compatible with a view.\n\nCould have many application so create a dedicate view component with its own icon like we did with view picker.\n[Attachments: **Optional explicit filter (never automatic):** Keep an explicit user-triggered]\n\nhuman:user:\nyou can queue accounting my last feedback in how you execute (planning and implementation wise) the thing.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "ariaLabel": "Details",
+            "bounds": {
+              "height": 782.4000244140625,
+              "width": 315.7375183105469,
+              "x": 260.2875061035156,
+              "y": 36
+            },
+            "classes": [
+              "source-detail"
+            ],
+            "crop": {
+              "height": 818,
+              "width": 372,
+              "x": 232,
+              "y": 0
+            },
+            "elementId": "pane-19",
+            "id": "27dbab69-83a4-4db3-887e-bfef0eb51c44",
+            "kind": "html",
+            "label": "Details",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=repositories",
+            "pointerPct": {
+              "x": 58.87096774193549,
+              "y": 21.271393643031786
+            },
+            "screenshot": {
+              "hash": "bdb9e1e052407e4dc8bfb7c9f11c9ed88de5c0b653b23d18db1f1b1f801397a2",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/bdb9e1e052407e4dc8bfb7c9f11c9ed88de5c0b653b23d18db1f1b1f801397a2",
+              "mime": "image/png",
+              "size": 9090
+            },
+            "selector": "#pane-19",
+            "tag": "div",
+            "targetPointPct": {
+              "x": 60.40222743149173,
+              "y": 17.638036259437477
+            },
+            "textExcerpt": "No available viewSelect one repository item to inspect it.",
+            "viewport": {
+              "height": 818,
+              "width": 1219
+            }
+          },
+          {
+            "bounds": {
+              "height": 71.17498779296875,
+              "width": 589.4000854492188,
+              "x": 576.4249877929688,
+              "y": 524.7750244140625
+            },
+            "classes": [
+              "draft-message-body"
+            ],
+            "id": "5f86b563-91ec-4aae-b6ee-2357b0989f07",
+            "kind": "html",
+            "label": "2. Picking a view first (e.g. **`UI Editor`**) opens that view on the right **an",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F285e055c-7470-480d-b3fd-c00b6575f108.json",
+            "quote": "2. Picking a view first (e.g. **`UI Editor`**) opens that view on the right **and activates an explicit view-compatibility filter on the left `Repositories` tree** so only items compatible with `UI Editor` (custom elements, `.mock.ts`, scenario files + their ancestor folders) remain listed — ready to click or `Ctrl-click` into gallery mode (`#10`).",
+            "ranges": [
+              {
+                "coordinateSpace": "rendered-text",
+                "end": 740,
+                "start": 390,
+                "text": "2. Picking a view first (e.g. **`UI Editor`**) opens that view on the right **and activates an explicit view-compatibility filter on the left `Repositories` tree** so only items compatible with `UI Editor` (custom elements, `.mock.ts`, scenario files + their ancestor folders) remain listed — ready to click or `Ctrl-click` into gallery mode (`#10`)."
+              }
+            ],
+            "selector": "article.draft-message:nth-of-type(1) > p.draft-message-body",
+            "tag": "p",
+            "viewport": {
+              "height": 818,
+              "width": 1219
+            }
+          },
+          {
+            "bounds": {
+              "height": 34.92498779296875,
+              "width": 751.3250732421875,
+              "x": 427.625,
+              "y": 659.9500122070312
+            },
+            "classes": [
+              "draft-message-body"
+            ],
+            "id": "168206b1-b9c5-47fb-b525-066240ecb44e",
+            "kind": "html",
+            "label": "**Optional explicit filter (never automatic):** Keep an explicit user-triggered",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F285e055c-7470-480d-b3fd-c00b6575f108.json",
+            "quote": "**Optional explicit filter (never automatic):** Keep an explicit user-triggered operation (`Filter Repositories to compatible items`) if you *choose* to narrow the left tree, without ever mutating the left tree unprompted.",
+            "ranges": [
+              {
+                "coordinateSpace": "rendered-text",
+                "end": 973,
+                "start": 751,
+                "text": "**Optional explicit filter (never automatic):** Keep an explicit user-triggered operation (`Filter Repositories to compatible items`) if you *choose* to narrow the left tree, without ever mutating the left tree unprompted."
+              }
+            ],
+            "selector": "article.draft-message:nth-of-type(1) > p.draft-message-body",
+            "tag": "p",
+            "viewport": {
+              "height": 818,
+              "width": 1219
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/057fcb47-3c79-463e-95ae-58255308b334.json"
+}
