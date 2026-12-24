@@ -1,0 +1,88 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e2becae2-5a68-4006-9055-52d103f9fa48.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e2becae2-5a68-4006-9055-52d103f9fa48.json#planning%3Aannotation",
+      "properties": {
+        "comment": "human:user:\nI don't think your mock really hold, its confusing and i feel like you are trying to convey to much info through text instead of showing through layout or styling or more generaly any other UI can allow.\n[Attachments: Mock BuildspaceGitPopover in Repositories mode with coordinated worktree switchi]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nAgreed — reviewing `repositories-git-popover.mock.ts`, it tried to explain `.buildspace/config.json` through **walls of text** (a fake `\"Broccoli ← BtrTemplate ← PersoTemplate\"` toolbar chip, an explanatory backdrop table, a `280px` `\"Policy\"` prose column, and a `\"Merge buildspace…\"` text button) instead of expressing structure and state visually.\n\nHere is a much cleaner visual way to re-mock `BuildspaceGitPopover` for `Repositories` with **zero extra prose columns**:\n1. **Show `.buildspace/config.json` dependencies through `DataTableElement` bush hierarchy (`tree: true`):** Nest dependencies directly in the `Repository` tree column (`PersoTemplate` → `BtrTemplate` → `Broccoli`), keeping the exact same 5 compact columns as `Activity Board` (`Repository | Branch | Uncommitted | Remote | Git`) and dropping the `\"Policy\"` text column and fake backdrop table completely.\n2. **Show compatibility through styling & constrained controls:** Use subtle warning styling on a child dependency row / `Branch` cell when its upstream commit moved ahead of the parent's `.buildspace/config.json` pin (keeping commit details in hover tooltips), disable/dim incompatible choices inside `Branch` dropdowns, and use a compact **`Merge` icon button** beside `Commit / Push / Pull`.\n\nDoes expressing the repo DAG via the `Repository` bush + warning styling on out-of-sync edges match the direction you want re-mocked on `488fb6ed`?\n\nhuman:user:\nIn reality it is not a bush though it is a directlect on acyclic graph. PersoTemplate / BtrTemplate / Broccoli is a triangle for example.\n\nWe do lose info by showing it as a bush but do we have alternative that scale elegently with high number of repositories ?\n[Attachments: Show .buildspace/config.json dependencies through DataTableElement bush hierarch]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nSpot-on — `PersoTemplate → { BtrTemplate, Broccoli }` + `BtrTemplate → Broccoli` is already a **triangle DAG**, and unrolling a DAG into a bush duplicates shared upstream repos ($O(\\text{paths})$, which blows up fast at 15–50 repositories and breaks `1 row = 1 worktree`).\n\nTwo visual ways that keep **`1 row = 1 repository` ($O(N)$ scaling)** with zero prose columns:\n1. **Topological flat table + hover/select upstream/downstream highlight:** Sort rows in topological tier order (`Broccoli`, `BtrTemplate`, `PersoTemplate`). Hovering or selecting any repo highlights its direct upstream dependencies and downstream consumers right on the row gutter (with an amber accent on any edge where downstream `.buildspace/config.json` pins an older commit than upstream `HEAD`), plus a 1-click button to open the full node-link DAG graph view when inspecting complex graphs.\n2. **Compact `git log --graph`-style mini DAG lane in the left gutter of `Repository`:** Draw thin vertical/branching dependency wires beside the repo names (`Broccoli ──┬── BtrTemplate ── PersoTemplate`), coloring a wire segment amber when that specific `.buildspace/config.json` pin is behind upstream `HEAD` *(super readable up to ~12–15 repos, though Option 1 scales cleaner to 30–50+ repos)*.\n\nWhich of those two (or Option 1 in the compact popover + a true DAG graph view for deep inspection) feels right to mock next?\n\nhuman:user:\ncan you mock both so i can see how it look ?",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 53.60000228881836,
+              "width": 476,
+              "x": 4,
+              "y": 107.80000305175781
+            },
+            "classes": [
+              "activity-card",
+              "selected"
+            ],
+            "crop": {
+              "height": 98,
+              "width": 532,
+              "x": 0,
+              "y": 86
+            },
+            "id": "0d740de2-fc6b-43db-ae69-27f835ea8efa",
+            "kind": "html",
+            "label": "Mock BuildspaceGitPopover in Repositories mode with coordinated worktree switchi",
+            "linkLabel": "Mock BuildspaceGitPopover in Repositories mode with coordinated worktree switching and .buildspace/config.json policy compatibility",
+            "linkRef": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/488fb6ed-74ef-4a17-9969-f0ec2ea09e58.json",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline",
+            "pointerPct": {
+              "x": 65.2631601892916,
+              "y": 24.489795918367346
+            },
+            "screenshot": {
+              "hash": "9cba59987026514183540224d3a5bd52b673af70ca020b3534dffb764c950f54",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/9cba59987026514183540224d3a5bd52b673af70ca020b3534dffb764c950f54",
+              "mime": "image/png",
+              "size": 10081
+            },
+            "selector": "article.activity-card.selected",
+            "tag": "article",
+            "targetPointPct": {
+              "x": 72.10084290063682,
+              "y": 4.104471743093815
+            },
+            "textExcerpt": "Mock BuildspaceGitPopover in Repositories mode with coordinated worktree switching and .buildspace/config.json policy compatibilityNeed-analysisMockingPlanningDesignImplementationVerificationReviewBacklogQueuedIn progressWaitingCompletedAba",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "bounds": {
+              "height": 92.49996948242188,
+              "width": 574.4500122070312,
+              "x": 415,
+              "y": 459.3000183105469
+            },
+            "id": "5071efb7-1d5f-4a3f-bfbd-82dc903c985d",
+            "kind": "html",
+            "label": "Show .buildspace/config.json dependencies through DataTableElement bush hierarch",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline",
+            "quote": "Show .buildspace/config.json dependencies through DataTableElement bush hierarchy (tree: true): Nest dependencies directly in the Repository tree column (PersoTemplate → BtrTemplate → Broccoli), keeping the exact same 5 compact columns as Activity Board (Repository | Branch | Uncommitted | Remote | Git) and dropping the \"Policy\" text column and fake backdrop table completely.",
+            "ranges": [
+              {
+                "coordinateSpace": "rendered-text",
+                "end": 378,
+                "start": 0,
+                "text": "Show .buildspace/config.json dependencies through DataTableElement bush hierarchy (tree: true): Nest dependencies directly in the Repository tree column (PersoTemplate → BtrTemplate → Broccoli), keeping the exact same 5 compact columns as Activity Board (Repository | Branch | Uncommitted | Remote | Git) and dropping the \"Policy\" text column and fake backdrop table completely."
+              }
+            ],
+            "selector": "article.draft-message:nth-of-type(2) > relational-ui-markdown.draft-message-body >>> li:nth-of-type(1)",
+            "tag": "li",
+            "viewport": {
+              "height": 818,
+              "width": 1042
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e2becae2-5a68-4006-9055-52d103f9fa48.json"
+}

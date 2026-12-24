@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/eeeedcc4-577c-4342-ba14-469dce734856.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/eeeedcc4-577c-4342-ba14-469dce734856.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459968,
+        "description": "Rework the `BuildspaceGitPopover` (`Repositories` mode) UI Editor mock on `mock/repositories-git-popover` (`Systems/SystemEngineering/Api/Browser/mocks/repositories-git-popover.mock.ts`) so the user can compare **both** scalable `1 row = 1 repository` ($O(N)$) zero-prose DAG options side-by-side via UI Editor's `Scenario` dropdown:\n\n1. **Remove all prose & fake chrome from the previous mock:**\n   - Remove the `280px` `\"Policy\"` prose column, remove the fake toolbar dependency-chain chip, and compose over real `RelationalUi` components (`DataTableElement` inside `BuildspaceGitPopover`, zero fake stand-in backdrop tables).\n2. **Expose both visual DAG representations across scenarios (for both our 3-repo triangle DAG `PersoTemplate -> { BtrTemplate, Broccoli }` + `BtrTemplate -> Broccoli` AND a larger ~12-repo multi-tier DAG to evaluate scaling):**\n   - **Option 1 — Topological 1-row-per-repository table + hover/select upstream & downstream gutter highlight:** Rows sorted in topological tier order (`Broccoli`, `BtrTemplate`, `PersoTemplate`, …). Hovering or selecting any repository highlights its direct upstream dependencies and downstream consumers right on the row gutter, with an amber stale-pin indicator when downstream `.buildspace/config.json` pins an older commit than upstream `HEAD` (plus contextual tooltip naming the exact lagging pin edge).\n   - **Option 2 — Compact `git log --graph`-style mini SVG DAG lane in the left gutter of `Repository`:** Same `1 row = 1 repository` compact columns (`Repository | Branch | Status | Ahead / Behind | Actions`), adding thin vertical/branching dependency wires in the left gutter of `Repository` that color lagging `.buildspace/config.json` edges amber.\n3. **Verification:** Confirm `Open mock in UI editor` opens `mock/repositories-git-popover` on 1st click in a live Playwright browser, right-click `Annotate` works inside the preview, and visually inspect dark & light Playwright screenshots for all scenarios.",
+        "title": "Mock both 1-row-per-repository DAG options (topological hover highlight vs left-gutter mini DAG wires) in BuildspaceGitPopover (Repositories mode)"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/eeeedcc4-577c-4342-ba14-469dce734856.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/eeeedcc4-577c-4342-ba14-469dce734856.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-24T00:11:35.228Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-24T00:12:26.582Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/eeeedcc4-577c-4342-ba14-469dce734856.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/eeeedcc4-577c-4342-ba14-469dce734856.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "blocked",
+        "purpose": "design",
+        "stage": "mocking",
+        "urgency": "the-sooner-the-better"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/eeeedcc4-577c-4342-ba14-469dce734856.json"
+}

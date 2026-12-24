@@ -1,0 +1,179 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7a7d540e-7c65-449d-92ca-dd9b1880cf94.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7a7d540e-7c65-449d-92ca-dd9b1880cf94.json#planning%3Aannotation",
+      "properties": {
+        "comment": "human:user:\nfor some reason tooltip has a duplicate sentence on this one. Screenshot is also incorrect i clicked the up arrow icon button but pin and highlight isn't showing that.\n[Attachments: Move message by You to new annotation, Move to new annotation]\n\nhuman:user:\ncould it be because switching to the new comment is triggered before the screenshot is done and as such the capture is done on a transition to the new layout rendered frame instead of before it start or such timing issue don't make sense ?\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nVerified both issues (and inspected your captured PNG directly):\n\n1. **Duplicate tooltip sentence (`draft-workspace.ts:3161-3167`):** `UI_ANNOTATION_EXTRACT_MESSAGE_OP` already owns `description: \"Move this message into a new standalone annotation draft.\"`, and `#opBinding` passed that exact sentence a second time as `tooltipSuffix` (same bug on `edit-message` and `delete-message` right below it).\n2. **Why the screenshot highlight missed `[↑]` by `21px`:** Your transition-timing theory made total sense to check! Looking at the PNG and `web-capture.ts:2580`, `snapshotDomSurface` *did* clone the DOM synchronously **before** switching drafts (`[↑] [✏] [🗑]` are visible in the bottom half of your screenshot, `21px` below the green highlight box!). The `21px` downward shift happened when `AnnotationCapture/capture.ts` re-rendered the static HTML snapshot with `javaScriptEnabled: false`, where un-upgraded elements above Message 3 laid out `21px` taller than in the live app while the highlight box used live `y = 473.4`. Marking the target element with `data-capture-target` during `snapshotDomSurface` so `capture.ts` aligns crop/highlight/pin directly to the target's rendered box in Playwright (and fixing the static height drift) eliminates that offset completely.\n\nReady to queue both fixes `ASAP` whenever you confirm!\n[Attachments: Broccoli · draft-workspace.ts:3160-3168, Broccoli · AnnotationCapture/capture.ts:205-236]\n\nhuman:user:\ndo we have to rerender it when annotation is done from the browser ? Is rerendering done serverside ?\n[Attachments: AnnotationCapture/capture.ts re-rendered the static HTML snapshot with javaScrip]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\n**Yes — today it is re-rendered server-side:** `draft-controller.ts:879` serializes the live DOM + Shadow DOM HTML and sends it to `annotation-capture.capture` on the Node server, which renders it in a headless Playwright page (`javaScriptEnabled: false`) to produce the PNG.\n\n**Why we don't just grab pixels directly in the browser tab today:** Browser security deliberately blocks page JavaScript from reading its own rendered screen pixels (to prevent cross-site pixel-stealing); the only native browser pixel-capture API (`navigator.mediaDevices.getDisplayMedia`) triggers a browser *\"Choose what to share with localhost:43130\"* permission prompt and a *\"Sharing this tab\"* banner.\n\nThat gives us two options:\n- **Path A (zero browser permission prompts):** Keep silent snapshot capture, fix the duplicate tooltip sentence now, and freeze live element boxes / `data-capture-target` during `snapshotDomSurface` so server-side capture never drifts by `21px`.\n- **Path B (true live browser pixels, zero server re-render):** Use an opt-in `getDisplayMedia({ preferCurrentTab: true })` tab-capture stream (one browser permission prompt per session, then instant native pixel crops directly in the browser).\n\nDo you prefer **Path A** (silent, zero prompts) or **Path B** (live browser pixel stream)?\n\nhuman:user:\nadd that as a backlog task because its interesting to be able to that frontend side with browser permission and not have to go server side when privacy matter for user.\n\nPath A is a bugfix to fix server side rendering which is usefull for other purpose aswell so we can queue it right now.\n[Attachments: Path B (true live browser pixels, zero server re-render): Use an opt-in getDispl]",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "ariaLabel": "Move message by You to new annotation",
+            "bounds": {
+              "height": 20,
+              "width": 20,
+              "x": 1416,
+              "y": 473.3999938964844
+            },
+            "crop": {
+              "height": 72,
+              "width": 180,
+              "x": 1336,
+              "y": 447
+            },
+            "id": "3c519c31-cb45-4b92-87a5-e94e0de00cca",
+            "kind": "html",
+            "label": "Move message by You to new annotation",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F8871df0d-512f-4169-857e-1d14f663dbc3.json&entityView=entity",
+            "pointerPct": {
+              "x": 49.33336046006944,
+              "y": 49.72224765353733
+            },
+            "screenshot": {
+              "hash": "a91228c01fec247bfa87542a0575870edb688b04f2d5b8a657fa82c5a2fa3890",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/a91228c01fec247bfa87542a0575870edb688b04f2d5b8a657fa82c5a2fa3890",
+              "mime": "image/png",
+              "size": 1506
+            },
+            "selector": "article.draft-message:nth-of-type(3) > div.draft-message-head:nth-of-type(1) > div.draft-message-actions > relational-ui-icon-button.mini:nth-of-type(1) >>> button",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 44.000244140625,
+              "y": 47.0001220703125
+            },
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "3cca20d3-d071-4a74-ad4a-88382593f0bc",
+            "kind": "ui",
+            "label": "Move to new annotation",
+            "operationId": "relational-ui.annotation-extract-message",
+            "pageUrl": "",
+            "selector": "",
+            "surface": "operation",
+            "tag": "operation",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "anchor": {
+              "endLine": 3168,
+              "kind": "line",
+              "line": 3160
+            },
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "excerpt": "#opBinding passes full operation description as tooltipSuffix, duplicating UI_ANNOTATION_EXTRACT_MESSAGE_OP.description",
+            "id": "8ace7a2d-5424-4d70-a98f-521d5aba3679",
+            "kind": "uri",
+            "label": "Broccoli · draft-workspace.ts:3160-3168",
+            "pageUrl": "repo://Broccoli/Systems/RelationalUi/Api/Annotation/draft-workspace.ts#L3160-L3168",
+            "selector": "",
+            "tag": "uri",
+            "uri": "repo://Broccoli/Systems/RelationalUi/Api/Annotation/draft-workspace.ts#L3160-L3168",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "anchor": {
+              "endLine": 236,
+              "kind": "line",
+              "line": 205
+            },
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "excerpt": "AnnotationCapture static page re-renders snapshot with javaScriptEnabled:false using recorded live highlightBox coordinates",
+            "id": "bcb1ce9e-ca64-4ae0-a88d-44428f2847c4",
+            "kind": "uri",
+            "label": "Broccoli · AnnotationCapture/capture.ts:205-236",
+            "pageUrl": "repo://Broccoli/Systems/RelationalUi/Api/AnnotationCapture/capture.ts#L205-L236",
+            "selector": "",
+            "tag": "uri",
+            "uri": "repo://Broccoli/Systems/RelationalUi/Api/AnnotationCapture/capture.ts#L205-L236",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "bounds": {
+              "height": 92.5,
+              "width": 572.7875366210938,
+              "x": 415,
+              "y": 557.7999877929688
+            },
+            "id": "05349d2f-bf94-4baf-bc7c-07feb3cbd18b",
+            "kind": "html",
+            "label": "AnnotationCapture/capture.ts re-rendered the static HTML snapshot with javaScrip",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline",
+            "quote": "AnnotationCapture/capture.ts re-rendered the static HTML snapshot with javaScriptEnabled: false, where un-upgraded elements above Message 3 laid out 21px taller than in the live app while the highlight box used live y = 473.4. Marking the target element with data-capture-target during snapshotDomSurface so capture.ts aligns crop/highlight/pin directly to the target's rendered box in Playwright (and fixing the static height drift) eliminates that offset completely.",
+            "ranges": [
+              {
+                "coordinateSpace": "rendered-text",
+                "end": 834,
+                "start": 366,
+                "text": "AnnotationCapture/capture.ts re-rendered the static HTML snapshot with javaScriptEnabled: false, where un-upgraded elements above Message 3 laid out 21px taller than in the live app while the highlight box used live y = 473.4. Marking the target element with data-capture-target during snapshotDomSurface so capture.ts aligns crop/highlight/pin directly to the target's rendered box in Playwright (and fixing the static height drift) eliminates that offset completely."
+              }
+            ],
+            "selector": "article.draft-message:nth-of-type(3) > relational-ui-markdown.draft-message-body >>> li:nth-of-type(2)",
+            "tag": "li",
+            "viewport": {
+              "height": 818,
+              "width": 1042
+            }
+          },
+          {
+            "bounds": {
+              "height": 54.6500244140625,
+              "width": 519.2999877929688,
+              "x": 537.5125122070312,
+              "y": 583.9249877929688
+            },
+            "id": "90231bf1-831b-46d0-bfb5-122df22eb5d9",
+            "kind": "html",
+            "label": "Path B (true live browser pixels, zero server re-render): Use an opt-in getDispl",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F05d1ac46-907e-44cf-8e6a-3e74126d501d.json&area=timeline",
+            "quote": "Path B (true live browser pixels, zero server re-render): Use an opt-in getDisplayMedia({ preferCurrentTab: true }) tab-capture stream (one browser permission prompt per session, then instant native pixel crops directly in the browser).",
+            "ranges": [
+              {
+                "coordinateSpace": "rendered-text",
+                "end": 236,
+                "start": 0,
+                "text": "Path B (true live browser pixels, zero server re-render): Use an opt-in getDisplayMedia({ preferCurrentTab: true }) tab-capture stream (one browser permission prompt per session, then instant native pixel crops directly in the browser)."
+              }
+            ],
+            "selector": "article.draft-message:nth-of-type(5) > relational-ui-markdown.draft-message-body >>> li:nth-of-type(2)",
+            "tag": "li",
+            "viewport": {
+              "height": 818,
+              "width": 1106
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7a7d540e-7c65-449d-92ca-dd9b1880cf94.json"
+}

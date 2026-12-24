@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9caea1f9-9229-41a9-a333-eb52fd76d21d.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9caea1f9-9229-41a9-a333-eb52fd76d21d.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459970,
+        "description": "Design and support an opt-in frontend-only annotation screenshot capture path in the browser (`Path B` from `#8`) using `navigator.mediaDevices.getDisplayMedia({ preferCurrentTab: true })` (one browser tab-share permission grant per session, cropping live rendered tab frames directly onto an in-browser `<canvas>`) so privacy-sensitive users/deployments can capture exact live browser pixels locally without sending serialized DOM HTML to the server for headless Playwright re-rendering.",
+        "title": "Support opt-in client-side browser annotation screenshot capture via getDisplayMedia({ preferCurrentTab: true }) without server-side re-rendering"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9caea1f9-9229-41a9-a333-eb52fd76d21d.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9caea1f9-9229-41a9-a333-eb52fd76d21d.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-24T00:12:26.495Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-24T00:12:26.583Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9caea1f9-9229-41a9-a333-eb52fd76d21d.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9caea1f9-9229-41a9-a333-eb52fd76d21d.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "medium",
+        "estimatedValue": "medium",
+        "placement": "backlog",
+        "purpose": "design",
+        "stage": "design",
+        "urgency": "whenever"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9caea1f9-9229-41a9-a333-eb52fd76d21d.json"
+}

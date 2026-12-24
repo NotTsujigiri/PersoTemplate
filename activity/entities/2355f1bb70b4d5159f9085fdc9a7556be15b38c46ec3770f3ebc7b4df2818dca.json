@@ -1,0 +1,138 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ab06ee57-bb9f-4ef8-a3b8-f4a36fc3560f.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ab06ee57-bb9f-4ef8-a3b8-f4a36fc3560f.json#planning%3Aannotation",
+      "properties": {
+        "comment": "can't access both of those tasks mock. (not the same effect though when i click between both).",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "ariaLabel": "Open mock in UI editor",
+            "bounds": {
+              "height": 22,
+              "width": 22,
+              "x": 787.9125366210938,
+              "y": 168.1999969482422
+            },
+            "crop": {
+              "height": 72,
+              "width": 180,
+              "x": 709,
+              "y": 143
+            },
+            "id": "776980b3-c6ea-4a57-a55f-90fc886ac5b4",
+            "kind": "html",
+            "label": "Open mock in UI editor",
+            "linkLabel": "Mock per-comment Reply, comment bush vs multi-comment quote references, and selective auto-acknowledge in Annotation inspector",
+            "linkRef": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f21497db-9b39-481e-8077-88f1da28913c.json",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline",
+            "pointerPct": {
+              "x": 49.33336046006944,
+              "y": 47.50001695421007
+            },
+            "screenshot": {
+              "hash": "270d892fb1825df9b4e2c7ee9409830dddf6400cff3ec3f781496ad07a9a949b",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/270d892fb1825df9b4e2c7ee9409830dddf6400cff3ec3f781496ad07a9a949b",
+              "mime": "image/png",
+              "size": 4378
+            },
+            "selector": "article.activity-card.selected > div.activity-card-title:nth-of-type(1) > relational-ui-icon-button.activity-card-mock-btn >>> button",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 44.9432373046875,
+              "y": 40.90916026722301
+            },
+            "viewport": {
+              "height": 818,
+              "width": 1146
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "5baec2df-d2ca-4289-864b-50040dd346c8",
+            "kind": "ui",
+            "label": "Open mock in UI editor",
+            "operationId": "planning.open-mock-editor",
+            "pageUrl": "",
+            "selector": "",
+            "surface": "operation",
+            "tag": "operation",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "ariaLabel": "Open mock in UI editor",
+            "bounds": {
+              "height": 22,
+              "width": 22,
+              "x": 787.9125366210938,
+              "y": 111.5999984741211
+            },
+            "crop": {
+              "height": 72,
+              "width": 180,
+              "x": 709,
+              "y": 87
+            },
+            "id": "0f956ae6-b5e3-4a01-a67a-dc133df5a892",
+            "kind": "html",
+            "label": "Open mock in UI editor",
+            "linkLabel": "Mock #2 · Rebuild Task-Commit Relation & Deployed Liveness mock on real ActivityBoardElement and EntityEditorElement",
+            "linkRef": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7cf350a4-0ba0-486e-8945-2e919ccdc85b.json",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline",
+            "pointerPct": {
+              "x": 46.666666666666664,
+              "y": 55.27778201633029
+            },
+            "screenshot": {
+              "hash": "613c03b262c09e958f5ae6e46f3d04770479b97b6241e23090e6db8a1ab93a40",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/613c03b262c09e958f5ae6e46f3d04770479b97b6241e23090e6db8a1ab93a40",
+              "mime": "image/png",
+              "size": 3950
+            },
+            "selector": "div.activity-card-branch:nth-of-type(1) > article.activity-card > div.activity-card-title:nth-of-type(1) > relational-ui-icon-button.activity-card-mock-btn >>> button",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 23.124833540482957,
+              "y": 69.09092989834872
+            },
+            "viewport": {
+              "height": 818,
+              "width": 1146
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "8333e1b7-657e-4109-925a-0be01c15f304",
+            "kind": "ui",
+            "label": "Open mock in UI editor",
+            "operationId": "planning.open-mock-editor",
+            "pageUrl": "",
+            "selector": "",
+            "surface": "operation",
+            "tag": "operation",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ab06ee57-bb9f-4ef8-a3b8-f4a36fc3560f.json"
+}

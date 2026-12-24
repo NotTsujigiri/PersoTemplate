@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7ae6c334-7292-400e-a279-4159b80608e1.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7ae6c334-7292-400e-a279-4159b80608e1.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459969,
+        "description": "Fix both annotation issues surfaced on `#8` (**Path A** — silent server-side snapshot capture accuracy + operation tooltip deduplication):\n\n1. **Eliminate duplicate operation tooltip descriptions (`Systems/RelationalUi/Api/Annotation/draft-workspace.ts` & `#opBinding` callers):**\n   - Audit every `#opBinding(...)` and `Operation.bind(...)` call in `draft-workspace.ts` (including `extract-message`, `edit-message`, `delete-message`, and `row-remove` passing `removeLabel` as both `labelOverride` and `tooltipSuffix`) so `tooltipSuffix` is omitted whenever it repeats `labelOverride` or `operation.descriptor.description` (and harden `OperationBinding` tooltip assembly so identical consecutive lines are never rendered twice).\n2. **Eliminate vertical/layout drift (`~21px` shift) in static server-side `annotation-capture.capture` (`Systems/RelationalUi/Api/Annotation/web-capture.ts` & `Systems/AnnotationCapture`):**\n   - Stamp the exact captured DOM element (and sibling-range end element when present) with a transient/cloned `data-capture-target` marker and freeze live layout dimensions / scroll offsets during `snapshotDomSurface` so headless `javaScriptEnabled: false` Playwright rendering resolves the exact live target bounding box (eliminating drift when custom elements or flex/splitter ancestors differ slightly without JS).\n3. **Verification:** Add deterministic regression tests covering both deduplicated operation tooltips and 1:1 `data-capture-target` highlight/pin/crop alignment in `annotation-capture.capture`.",
+        "title": "Fix duplicate annotation operation tooltip descriptions and eliminate static DOM re-layout drift in server-side screenshot capture"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7ae6c334-7292-400e-a279-4159b80608e1.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7ae6c334-7292-400e-a279-4159b80608e1.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-24T00:11:47.042Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-24T00:14:09.801Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7ae6c334-7292-400e-a279-4159b80608e1.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7ae6c334-7292-400e-a279-4159b80608e1.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "running",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7ae6c334-7292-400e-a279-4159b80608e1.json"
+}

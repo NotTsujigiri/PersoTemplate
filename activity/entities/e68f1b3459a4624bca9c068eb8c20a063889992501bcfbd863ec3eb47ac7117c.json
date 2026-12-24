@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b8b48abc-06a6-405b-9a48-34ddc781a644.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b8b48abc-06a6-405b-9a48-34ddc781a644.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459969,
+        "description": "Fix both failure modes that prevented `Open mock in UI editor` from opening completed `stage: 'mocking'` tasks (`7cf350a4` and `f21497db`):\n\n1. **Stop auto-deleting `mock/*` branches & worktrees when a `stage: 'mocking'` task transitions to `completed` (`Systems/SystemEngineering/Impl/buildspace-git.ts`):**\n   - `createMockTaskCleanupObserver` and `cleanupMockBranchesForTasks` previously used `isClosedPlacement(placement)` (`'completed' || 'abandoned'`), which destroyed `7cf350a4`'s worktree and `refs/heads/mock/task-commit-liveness` the instant the mocking task finished (`completed`) — right before the user clicked `Open mock in UI editor` (`\"No active mock/* branch found for this task\"`).\n   - Completing a `stage: 'mocking'` task means the mock is ready for user inspection in UI Editor! Restrict automatic observer cleanup on `stage: 'mocking'` tasks strictly to **`placement === 'abandoned'`** (explicitly discarded), leaving explicit `buildspace-git.cleanup-mock-branch` available for manual/post-replacement cleanup.\n2. **Resolve remote-tracking `origin/mock/*` branches & self-heal incomplete mock worktrees (`buildspace-git.ts` & `Repositories` worktree loading):**\n   - Update `resolveMockTarget` and `resolveMockBranchForTask` to inspect both local `refs/heads/mock/*` and remote-tracking `refs/remotes/origin/mock/*` refs (normalizing `remotes/origin/mock/<slug>` / `origin/mock/<slug>` -> `mock/<slug>`) so pushed mocks whose local ref was absent (like `origin/mock/task-commit-liveness` `138f6984c` for `7cf350a4`) still resolve cleanly.\n   - Ensure opening/loading a `mock/*` branch worktree (via `Open mock in UI editor` / `ensureMockWorktree` / `Repositories` branch load) provisions the worktree via `createBuildspaceWorktree(..., { activate: false, linkPackages: true })` if missing on disk, **and** repairs missing `node_modules` links / seeded `Systems/*/dist` across all sibling composition repositories (`Broccoli`, `BtrTemplate`, `PersoTemplate`) if an existing `worktree/mock--<slug>` directory was partially initialized (fixing `f21497db`'s `mock--annotation-comment-bush` failure where `BtrTemplate` and `PersoTemplate` lacked `node_modules` and threw `Cannot find type definition file for 'node'`).\n3. **End-to-end verification:** Add unit/integration tests for both mechanisms and verify in Playwright against live `:43130` that clicking `Open mock in UI editor` on **both** `f21497db` and `7cf350a4` opens and renders their interactive mock previews cleanly without notices or compile errors.",
+        "title": "Fix Open mock in UI editor on completed mocking tasks: preserve completed mock/* branches, resolve origin/mock/*, and self-heal worktree package links"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b8b48abc-06a6-405b-9a48-34ddc781a644.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b8b48abc-06a6-405b-9a48-34ddc781a644.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-24T00:11:47.057Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-24T00:14:09.801Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b8b48abc-06a6-405b-9a48-34ddc781a644.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b8b48abc-06a6-405b-9a48-34ddc781a644.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "running",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b8b48abc-06a6-405b-9a48-34ddc781a644.json"
+}

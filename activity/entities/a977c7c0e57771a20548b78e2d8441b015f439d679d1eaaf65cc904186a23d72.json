@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bb0bbf33-b6b9-41c2-aca8-34b4f9c5a3a9.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bb0bbf33-b6b9-41c2-aca8-34b4f9c5a3a9.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459970,
+        "description": "Fix `Go to` navigation failing with `\"Could not resolve URI attachment: ...\"` when clicking `kind: \"uri\"` (`graph://planning-...`) pins in Annotation drafts / Annotation inspector (reported on `#2` for `05d1ac46`, `3c9a3551`, and `7cf350a4`):\n\n1. **Root causes identified in `Systems/SystemEngineering/Api/Browser/planning.ts` and `Systems/RelationalUi/Api/EntityEditor/index.ts`:**\n   - `planning.ts` (`entityView`, line 2280) calls `entityEditor.configure(...)` without passing `entityUri` (even when `n.id` is a canonical `graph://...` URI), leaving `EntityEditorElement.#entityUri === undefined` so `EntityEditorElement.#revealContext` (`EntityEditor/index.ts:337`) unconditionally returns `false` for every `kind: \"uri\"` attachment!\n   - When `uri.resolve` navigates to `?area=timeline&entity=graph://...` without `#property` or `entityView=entity`, `PlanningSurfaceElement` opens the right detail pane on `ViewPicker` (`view = VIEW_PICKER_VIEW_ID`) while selecting the card on `ActivityBoardElement`, and neither `PlanningSurfaceElement` nor `ActivityBoardElement` registers a `registerContextRevealHandler` — so `revealAttachmentInDocument` (`context-protocol.ts:792-805`) navigates via `navigateUri`, finds zero claiming reveal handlers after `maxMountFrames`, and emits `\"Could not resolve URI attachment: ...\"`.\n2. **Fix:**\n   - Pass canonical `entityUri` (`validContextUri(n.id)`) into `entityEditor.configure(...)` in `planning.ts` (and allow `EntityEditorElement.#revealContext` to fall back to `validContextUri(this.#entityId)` when `#entityUri` matches `#entityId`).\n   - Register a `registerContextRevealHandler` on `PlanningSurfaceElement` (and/or `ActivityBoardElement`) for `kind: \"uri\"` (`graph://...` / `planning://entity/...`) planning entity attachments so clicking `Go to`:\n     - selects the entity in `PlanningSurfaceElement` (opening `entity` view directly when a property anchor is targeted, or revealing & pulsing the card on `ActivityBoardElement` — including expanding/revealing items inside `Closed` — and pulsing the detail view), and returns `true` deterministically once revealed.\n3. **Verification:** Add deterministic regression tests (unit + browser) verifying `Go to` on `kind: \"uri\", uri: \"graph://planning-...\"` pins from both `Repositories` and `Timeline` (including `completed` tasks in `Closed`) navigates, reveals, and pulses the task with zero warning notices.",
+        "title": "Fix annotation Go to navigation for graph:// planning entity URI pins across Activity board (including Closed) and Entity editor"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bb0bbf33-b6b9-41c2-aca8-34b4f9c5a3a9.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bb0bbf33-b6b9-41c2-aca8-34b4f9c5a3a9.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-24T00:12:26.499Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-24T00:14:09.802Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bb0bbf33-b6b9-41c2-aca8-34b4f9c5a3a9.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bb0bbf33-b6b9-41c2-aca8-34b4f9c5a3a9.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "low",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "running",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bb0bbf33-b6b9-41c2-aca8-34b4f9c5a3a9.json"
+}
