@@ -1,0 +1,128 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2d9e4a83-9db8-4fc2-9806-43be349e2d51.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2d9e4a83-9db8-4fc2-9806-43be349e2d51.json#planning%3Aannotation",
+      "properties": {
+        "comment": "human:user:\ndon't like it and you don't reuse existing components for example like attachements ones.\n[Attachments: Open mock in UI editor, Open mock in UI editor]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nCompletely fair critique — inspecting `annotation-comment-bush.mock.ts`, the worker wrote a **2,575-line bespoke re-implementation** of comment cards and fake HTML attachment rows instead of mounting the real `AnnotationDraftsWorkspaceElement` and its existing `DataTableElement` attachment pin bush (`ui-antipatterns` violation).\n\nBefore we touch `mock/annotation-comment-bush` again, let's align on what to keep vs. drop when composing strictly from our real components (`AnnotationDraftsWorkspaceElement` + `DataTableElement` + `ViewToolbarElement`):\n1. **Component reuse:** Mount the **real `AnnotationDraftsWorkspaceElement` inspector pane** directly so attachment pins, avatars, attention pills, markdown bodies, composer, and `ViewToolbar` are 100% the real components.\n2. **UX direction (\"don't like it\"):** Setting aside the fake bespoke UI, which part of the proposed concept itself didn't work for you?\n   - **(a)** Indenting replies into a **comment bush tree** (vs. keeping the comment feed **flat chronological** with lightweight clickable reply/quote pills),\n   - **(b)** Having two separate `Reply` and `Quote` action buttons on every message, or\n   - **(c)** Extra buttons added to the inspector `ViewToolbar`?\n[Attachments: Broccoli · draft-workspace.ts (real AnnotationDraftsWorkspaceElement)]\n\nhuman:user:\nsaid don't like it because they were too many thing visually i didn't like. But considering a part was due to not reusing its hard to comment until this is solve so show me a mock with existing component potentially adjusted so they work with our additional needs and then i will comment.\n[Attachments: UX direction (\"don't like it\"): Setting aside the fake bespoke UI, which part of]",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "ariaLabel": "Open mock in UI editor",
+            "bounds": {
+              "height": 22,
+              "width": 22,
+              "x": 408.70001220703125,
+              "y": 111.5999984741211
+            },
+            "crop": {
+              "height": 73,
+              "width": 181,
+              "x": 330,
+              "y": 87
+            },
+            "id": "37615274-c099-43ca-a678-25d5e791055a",
+            "kind": "html",
+            "label": "Open mock in UI editor",
+            "linkLabel": "Include Annotation inspector ViewToolbar operation bar in mock/annotation-comment-bush",
+            "linkRef": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b58b3bb2-6a00-4860-afdb-b7df13a65f30.json",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Fb58b3bb2-6a00-4860-afdb-b7df13a65f30.json&entityView=entity",
+            "pointerPct": {
+              "x": 50.05005894444924,
+              "y": 51.78084700074914
+            },
+            "screenshot": {
+              "hash": "5e27595b36e60ec7b55db36b5bca9c099e9413d15d34a4fde4a3705519a982c6",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/5e27595b36e60ec7b55db36b5bca9c099e9413d15d34a4fde4a3705519a982c6",
+              "mime": "image/png",
+              "size": 4152
+            },
+            "selector": "relational-ui-icon-button.activity-card-mock-btn >>> button",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 53.18173495205966,
+              "y": 58.18190141157671
+            },
+            "viewport": {
+              "height": 818,
+              "width": 1150
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "92379daf-ae25-4f73-b00a-cf561a6be8c5",
+            "kind": "ui",
+            "label": "Open mock in UI editor",
+            "operationId": "planning.open-mock-editor",
+            "pageUrl": "",
+            "selector": "",
+            "surface": "operation",
+            "tag": "operation",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "anchor": {
+              "endLine": 60,
+              "kind": "line",
+              "line": 1
+            },
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "92076d9e-2087-4f9d-b47c-3a15dee7441c",
+            "kind": "uri",
+            "label": "Broccoli · draft-workspace.ts (real AnnotationDraftsWorkspaceElement)",
+            "pageUrl": "repo://Broccoli/Systems/RelationalUi/Api/Annotation/draft-workspace.ts#L1-L60",
+            "selector": "",
+            "tag": "uri",
+            "uri": "repo://Broccoli/Systems/RelationalUi/Api/Annotation/draft-workspace.ts#L1-L60",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "bounds": {
+              "height": 71.9749755859375,
+              "width": 834.875,
+              "x": 319.5249938964844,
+              "y": 562.9000244140625
+            },
+            "id": "1a6a4540-e379-40b2-835b-6b42e7013a54",
+            "kind": "html",
+            "label": "UX direction (\"don't like it\"): Setting aside the fake bespoke UI, which part of",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F7a4262fe-5b17-497f-86fa-0a5da452e52e.json",
+            "quote": "UX direction (\"don't like it\"): Setting aside the fake bespoke UI, which part of the proposed concept itself didn't work for you?\n\n(a) Indenting replies into a comment bush tree (vs. keeping the comment feed flat chronological with lightweight clickable reply/quote pills),\n(b) Having two separate Reply and Quote action buttons on every message, or\n(c) Extra buttons added to the inspector ViewToolbar?",
+            "ranges": [
+              {
+                "coordinateSpace": "rendered-text",
+                "end": 403,
+                "start": 0,
+                "text": "UX direction (\"don't like it\"): Setting aside the fake bespoke UI, which part of the proposed concept itself didn't work for you?\n\n(a) Indenting replies into a comment bush tree (vs. keeping the comment feed flat chronological with lightweight clickable reply/quote pills),\n(b) Having two separate Reply and Quote action buttons on every message, or\n(c) Extra buttons added to the inspector ViewToolbar?"
+              }
+            ],
+            "selector": "article.draft-message:nth-of-type(2) > relational-ui-markdown.draft-message-body >>> ol > li:nth-of-type(2)",
+            "tag": "li",
+            "viewport": {
+              "height": 818,
+              "width": 1194
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2d9e4a83-9db8-4fc2-9806-43be349e2d51.json"
+}
