@@ -1,0 +1,58 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e2ff6723-a68d-4176-a931-375f7c7fe2a8.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e2ff6723-a68d-4176-a931-375f7c7fe2a8.json#planning%3Aannotation",
+      "properties": {
+        "comment": "a mock was selected and loading and yet we have this label. Also it doesn't make sense to show this label because editor shouldn't be able to be opened in this ambiguous situation. Get ride of it.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 16.25,
+              "width": 335.5375061035156,
+              "x": 9,
+              "y": 80.80000305175781
+            },
+            "classes": [
+              "ui-preview-message"
+            ],
+            "crop": {
+              "height": 73,
+              "width": 392,
+              "x": 0,
+              "y": 53
+            },
+            "id": "eb8a936a-f946-4610-9ea3-ec230e81af01",
+            "kind": "html",
+            "label": "Select a repository web component to inspect or edit.",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=repositories&branch=mock%2Frepositories-git-popover&file=Broccoli%3A%3ASystems%2FSystemEngineering%2FApi%2FBrowser%2Fmocks%2Frepositories-git-popover.mock.ts&viewer=preview",
+            "pointerPct": {
+              "x": 49.131781346359155,
+              "y": 53.15068911199701
+            },
+            "screenshot": {
+              "hash": "c7bbd0b456571ec41932d80db7ba5e8697a41c0c263df6e3049568fcf86fd355",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/c7bbd0b456571ec41932d80db7ba5e8697a41c0c263df6e3049568fcf86fd355",
+              "mime": "image/png",
+              "size": 5560
+            },
+            "selector": "p.ui-preview-message",
+            "tag": "p",
+            "targetPointPct": {
+              "x": 54.71817688448628,
+              "y": 66.46155724158653
+            },
+            "textExcerpt": "Select a repository web component to inspect or edit.",
+            "viewport": {
+              "height": 818,
+              "width": 1219
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e2ff6723-a68d-4176-a931-375f7c7fe2a8.json"
+}

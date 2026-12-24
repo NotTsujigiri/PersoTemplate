@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/df59c914-3757-4f1c-ac0b-bc7f2b7df74a.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/df59c914-3757-4f1c-ac0b-bc7f2b7df74a.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460045,
+        "description": "**Symptom (`ev-55128198`):** In `Systems/SystemEngineering/Api/Browser/buildspace-git-popover.ts`:\n1. Controls in `.buildspace-git-toolbar` have non-uniform heights (`.buildspace-git-scope` ~22px, `DropdownElement` 28px, `.buildspace-git-group` ~34px from `2px` padding + `1px` border around 28px icon buttons, `.buildspace-git-sync-trigger` 28px).\n2. The `DataTableElement` inside `.buildspace-git-panel` has `10px` margin/padding around its left, right, and bottom edges instead of sitting flush.\n3. `.buildspace-git-status-msg` (`errorBanner`, lines 521 & 967) shows localized restarting/warning/error messages below `.buildspace-git-toolbar`.\n\n**Scope & acceptance criteria:**\n1. Make all controls and button groups in `.buildspace-git-toolbar` share a single uniform height (`28px`, aligned to `--relational-ui-icon-button-size`).\n2. Remove left, right, and bottom margin/padding around the `DataTableElement` inside `.buildspace-git-panel` so the table sits flush edge-to-edge against the left, right, and bottom of the popover.\n3. Delete `.buildspace-git-status-msg` / `errorBanner` completely from `BuildspaceGitPopover` (no localized restarting/info/warning/error message row inside the popover; route actionable action errors via `onNotice`).\n4. Verify with deterministic browser tests and inspect dark & light Playwright screenshots.",
+        "title": "Unify BuildspaceGitPopover toolbar height, make DataTable flush to edges, and remove inline status row"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/df59c914-3757-4f1c-ac0b-bc7f2b7df74a.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/df59c914-3757-4f1c-ac0b-bc7f2b7df74a.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-24T03:06:17.244Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-24T03:30:24.683Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/df59c914-3757-4f1c-ac0b-bc7f2b7df74a.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/df59c914-3757-4f1c-ac0b-bc7f2b7df74a.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "low",
+        "estimatedLeverage": "medium",
+        "estimatedValue": "medium",
+        "placement": "completed",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/df59c914-3757-4f1c-ac0b-bc7f2b7df74a.json"
+}

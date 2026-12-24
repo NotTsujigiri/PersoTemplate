@@ -1,0 +1,61 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/02bf10c0-66fb-442f-b6aa-2b530d7d8ea1.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/02bf10c0-66fb-442f-b6aa-2b530d7d8ea1.json#planning%3Aannotation",
+      "properties": {
+        "comment": "i'd like the mock to include the annotation inspector view operation panel so i can see how collapse all among others fit in the whole picture.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 53.60000228881836,
+              "width": 531.7999877929688,
+              "x": 4,
+              "y": 508.3999938964844
+            },
+            "classes": [
+              "activity-card",
+              "selected"
+            ],
+            "crop": {
+              "height": 99,
+              "width": 588,
+              "x": 0,
+              "y": 490
+            },
+            "id": "4b175320-9561-4a62-a541-ba1d0e18e82c",
+            "kind": "html",
+            "label": "Mock per-comment Reply, comment bush vs multi-comment quote references, and sele",
+            "linkLabel": "Mock per-comment Reply, comment bush vs multi-comment quote references, and selective auto-acknowledge in Annotation inspector",
+            "linkRef": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f21497db-9b39-481e-8077-88f1da28913c.json",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline",
+            "pointerPct": {
+              "x": 85.16957659582187,
+              "y": 25.656307533329187
+            },
+            "screenshot": {
+              "hash": "6a63bfc75e578eedab0276f662783d398589b2866872613083d38d8c0d8eb698",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/6a63bfc75e578eedab0276f662783d398589b2866872613083d38d8c0d8eb698",
+              "mime": "image/png",
+              "size": 9201
+            },
+            "selector": "article.activity-card.selected",
+            "tag": "article",
+            "targetPointPct": {
+              "x": 93.41858400041042,
+              "y": 4.477657297718391
+            },
+            "textExcerpt": "Mock per-comment Reply, comment bush vs multi-comment quote references, and selective auto-acknowledge in Annotation inspectorNeed-analysisMockingPlanningDesignImplementationVerificationReviewBacklogQueuedIn progressWaitingCompletedAbandone",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/02bf10c0-66fb-442f-b6aa-2b530d7d8ea1.json"
+}

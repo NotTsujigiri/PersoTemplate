@@ -1,0 +1,59 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d0bee521-5ae3-43db-bef0-d11dc1b3c32d.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d0bee521-5ae3-43db-bef0-d11dc1b3c32d.json#planning%3Aannotation",
+      "properties": {
+        "comment": "those settings don't seem to be persisted correctly. I was on auto commit disabled / push on commit enabled and post restart it was back to auto commit true push on commit false. Can you check and if it is indead the case queue a task.\n\nAlso add a fetch / pull frequency setting.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "ariaLabel": "Sync policy",
+            "bounds": {
+              "height": 334.75,
+              "width": 340,
+              "x": 201,
+              "y": 121
+            },
+            "classes": [
+              "buildspace-git-policy-panel"
+            ],
+            "crop": {
+              "height": 379,
+              "width": 396,
+              "x": 173,
+              "y": 99
+            },
+            "id": "51d7f75d-4d69-4d19-a37c-95bc03302a36",
+            "kind": "html",
+            "label": "Sync policy",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline",
+            "pointerPct": {
+              "x": 91.0101071752683,
+              "y": 22.95514511873351
+            },
+            "screenshot": {
+              "hash": "94cfa086267e896010ed41241319334a2de84cbefe5ae4780e28e3cce30b3a63",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/94cfa086267e896010ed41241319334a2de84cbefe5ae4780e28e3cce30b3a63",
+              "mime": "image/png",
+              "size": 28143
+            },
+            "selector": "div.buildspace-git-policy-panel",
+            "tag": "div",
+            "targetPointPct": {
+              "x": 97.76471306295956,
+              "y": 19.41747572815534
+            },
+            "textExcerpt": "Mixed policies across selected repositories. Changing a setting updates all in scope.OutboundLocal → RemoteAuto-commitAutomatically commits local state changes.Push on commitPushes automatically whenever a commit lands (manual or auto-commi",
+            "viewport": {
+              "height": 818,
+              "width": 1219
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d0bee521-5ae3-43db-bef0-d11dc1b3c32d.json"
+}

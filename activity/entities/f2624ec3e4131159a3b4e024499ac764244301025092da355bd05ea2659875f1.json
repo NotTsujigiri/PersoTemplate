@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6a976482-4036-42fd-9a4f-3f4d7910f0fc.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6a976482-4036-42fd-9a4f-3f4d7910f0fc.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460045,
+        "description": "**Symptom (`ev-e4c13f48`):** While a selected mock/component is loading in UI Editor, `Systems/SystemEngineering/Api/Browser/ui-editor.ts:3040-3045` renders `Select a repository web component to inspect or edit.`. In addition, UI Editor should never be openable in an ambiguous state where no UI component target exists.\n\n**Scope & acceptance criteria:**\n1. Remove the `'Select a repository web component to inspect or edit.'` fallback label/state from `ui-editor.ts` completely; while an active target is loading/compiling, keep the preview stage clean and surface loading state solely via `ViewToolbar.busy`.\n2. Gate opening `UI editor` (`preview` / `visual`) so it can only be opened on files/targets that resolve to inspectable UI components/mocks (never openable without a valid target).\n3. Remove/update obsolete test assertions for that removed string and verify clean loading & view gating with deterministic tests and Playwright screenshots.",
+        "title": "Remove 'Select a repository web component to inspect or edit.' from UI Editor and gate view opening"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6a976482-4036-42fd-9a4f-3f4d7910f0fc.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6a976482-4036-42fd-9a4f-3f4d7910f0fc.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-24T03:06:17.256Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-24T03:55:53.158Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6a976482-4036-42fd-9a4f-3f4d7910f0fc.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6a976482-4036-42fd-9a4f-3f4d7910f0fc.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "low",
+        "estimatedLeverage": "medium",
+        "estimatedValue": "medium",
+        "placement": "completed",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6a976482-4036-42fd-9a4f-3f4d7910f0fc.json"
+}

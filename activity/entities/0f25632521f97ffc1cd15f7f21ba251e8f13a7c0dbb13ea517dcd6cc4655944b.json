@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cd6ffbff-87a4-486e-90f0-55b029990e54.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cd6ffbff-87a4-486e-90f0-55b029990e54.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460046,
+        "description": "**Symptom (`ev-b2823273`):** When composing or editing a long message in `AnnotationDraftsWorkspaceElement` (`.draft-message-edit-textarea` and `.comment-textarea` in `Systems/RelationalUi/Api/Annotation/draft-workspace-styles.ts`, backed by headless `Systems/RelationalUi/Api/TextEditor/index.ts`), once the text reaches the maximum allowed height of the composition area, no vertical scrollbar is shown and overflow scrolling is clipped/unavailable.\n\n**Scope & acceptance criteria:**\n1. Preserve the existing `max-height` cap on `.draft-message-edit-textarea` and `.comment-textarea` (do NOT expand the composer beyond its max-height budget), and fix the height / `overflow-y: auto` delegation between `AnnotationDraftsWorkspaceElement` and headless `TextEditorElement` (`.cm-editor` / `.cm-scroller`) so a visible themed vertical scrollbar appears as soon as content exceeds `max-height`, mouse-wheel and keyboard scrolling work smoothly, and typing keeps the caret scrolled into view.\n2. Add a deterministic browser regression test verifying scrollbar visibility and caret/scroll behavior at `max-height` in both new-reply composition and existing-message editing, and inspect dark & light Playwright screenshots.",
+        "title": "Show vertical scrollbar and keep caret visible at max height when composing or editing in AnnotationDraftsWorkspace"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cd6ffbff-87a4-486e-90f0-55b029990e54.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cd6ffbff-87a4-486e-90f0-55b029990e54.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-24T03:09:54.837Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-24T03:55:53.159Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cd6ffbff-87a4-486e-90f0-55b029990e54.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cd6ffbff-87a4-486e-90f0-55b029990e54.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "low",
+        "estimatedLeverage": "medium",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cd6ffbff-87a4-486e-90f0-55b029990e54.json"
+}

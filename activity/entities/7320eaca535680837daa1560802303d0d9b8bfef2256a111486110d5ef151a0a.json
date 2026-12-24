@@ -1,0 +1,75 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/707a0510-33a3-4637-b4ef-7674b2be9c72.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/707a0510-33a3-4637-b4ef-7674b2be9c72.json#planning%3Aannotation",
+      "properties": {
+        "comment": "when moving button between this button and the one on the right without leaving the overall ui component  the tooltip is not kept up to date. Same behavior independent of the direction the first shown is the one that stay displayed.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "ariaLabel": "Fit",
+            "bounds": {
+              "height": 28,
+              "width": 28,
+              "x": 197.6875,
+              "y": 40
+            },
+            "crop": {
+              "height": 72,
+              "width": 181,
+              "x": 122,
+              "y": 18
+            },
+            "id": "76ab6fc9-d918-4464-8bf7-f0cdf6557b8b",
+            "kind": "html",
+            "label": "Fit",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=repositories&branch=mock%2Frepositories-git-popover&file=Broccoli%3A%3ASystems%2FSystemEngineering%2FApi%2FBrowser%2Fmocks%2Frepositories-git-popover.mock.ts&viewer=visual",
+            "pointerPct": {
+              "x": 48.16816129737138,
+              "y": 56.666665607028534
+            },
+            "screenshot": {
+              "hash": "c78687cbea630f38d72af23c526235d24d99ca19cb5771ae94847d95a6fad4f0",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/c78687cbea630f38d72af23c526235d24d99ca19cb5771ae94847d95a6fad4f0",
+              "mime": "image/png",
+              "size": 4962
+            },
+            "selector": "div.view-tools > relational-ui-zoom-control.zoom-control >>> relational-ui-icon-button:nth-of-type(1) >>> button",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 37.54463195800781,
+              "y": 67.14285441807338
+            },
+            "viewport": {
+              "height": 818,
+              "width": 1122
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "e8a214d6-4300-4356-899e-9e861b229a87",
+            "kind": "ui",
+            "label": "Fit",
+            "operationId": "system-engineering.fit-viewport",
+            "pageUrl": "",
+            "selector": "",
+            "surface": "operation",
+            "tag": "operation",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/707a0510-33a3-4637-b4ef-7674b2be9c72.json"
+}

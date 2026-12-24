@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b58b3bb2-6a00-4860-afdb-b7df13a65f30.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b58b3bb2-6a00-4860-afdb-b7df13a65f30.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460045,
+        "description": "**Context (`ev-b484511a`):** Follow-up to `f21497db-9b39-481e-8077-88f1da28913c` on preserved mock branch `mock/annotation-comment-bush`.\n\n**Scope & acceptance criteria:**\n1. Rebase `mock/annotation-comment-bush` onto latest `master` and update `Systems/RelationalUi/Api/Annotation/mocks/annotation-comment-bush.mock.ts` so the mocked inspector mounts the real `Annotation inspector` `ViewPanelElement` / `ViewToolbarElement` operation bar at the top of the panel (including `Collapse all`, bush disclosure controls, attention filter/disposition controls, and `Create input` / `Create task` operations).\n2. Wire `Collapse all` and disclosure operations live against both the comment bush and nested attachment pin bushes across the mock scenarios so the user can directly evaluate how `Collapse all` and the view toolbar operations fit into the whole workspace.\n3. Verify in `UI editor` (`viewer=preview` and `viewer=visual`) in dark & light themes via Playwright screenshots and push `mock/annotation-comment-bush` to `origin` (preserve the branch on completion; do NOT merge into `master`).",
+        "title": "Include Annotation inspector ViewToolbar operation bar in mock/annotation-comment-bush"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b58b3bb2-6a00-4860-afdb-b7df13a65f30.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b58b3bb2-6a00-4860-afdb-b7df13a65f30.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-24T03:06:17.267Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-24T03:55:53.158Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b58b3bb2-6a00-4860-afdb-b7df13a65f30.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b58b3bb2-6a00-4860-afdb-b7df13a65f30.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "low",
+        "estimatedLeverage": "medium",
+        "estimatedValue": "medium",
+        "placement": "running",
+        "purpose": "design",
+        "stage": "mocking",
+        "urgency": "the-sooner-the-better"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b58b3bb2-6a00-4860-afdb-b7df13a65f30.json"
+}

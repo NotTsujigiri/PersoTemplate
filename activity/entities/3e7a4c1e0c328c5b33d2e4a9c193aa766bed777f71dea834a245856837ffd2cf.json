@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8011fec2-8224-45ae-9b27-7bf4a9c79efc.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8011fec2-8224-45ae-9b27-7bf4a9c79efc.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460045,
+        "description": "**Symptom (`ev-ac574294`):** Hovering the `Inspect elements on click` (`<relational-ui-icon-toggle-button>`) toggle in UI Editor (`viewer=visual`) renders a plain non-interactive tooltip without an attention-tracking pill, and right-clicking the tooltip cannot annotate it.\n\n**Root cause:** `Systems/SystemEngineering/Api/Browser/ui-editor.ts:853-862` (`syncInspectTooltip`) pierces `inspectToggle.shadowRoot` and calls `setThemedTooltip` on `inspectToggle`, `innerIconButton`, and `innerButton` with an untyped tooltip spec lacking `operation`. Because `resolveTooltipForElement` (`Systems/RelationalUi/Api/Tooltip/tooltip-controller.ts:839`) checks delegated `configuredTooltips` before `getAttachedRelationalUiTooltip` (`TooltipAttachment`), it shadows `IconToggleButtonElement`'s operation-bound tooltip (`system-engineering.toggle-ui-inspect-mode`), stripping its `AttentionPill` and `pointer-events: auto` interactivity.\n\n**Scope & acceptance criteria:**\n1. Remove the manual `setThemedTooltip` override in `syncInspectTooltip` (`ui-editor.ts:853-862`) and drive `IconToggleButtonElement`'s operation-bound `TooltipAttachment` directly so its `operation` section (`AttentionPill`, description, and interactive hover) stays intact.\n2. Audit `IconToggleButtonElement` and any remaining `setThemedTooltip` overrides on operation-bound buttons across `ui-editor.ts` and `RelationalUi` so operation tooltips are never shadowed by untyped tooltip specs.\n3. Verify and ensure right-clicking inside an open interactive `<relational-ui-tooltip>` opens `OperationContextMenu` with `Annotate` (`web-capture.ts`) cleanly rather than being swallowed or falling back to the native browser menu.\n4. Add deterministic unit/browser regression tests and inspect dark & light Playwright screenshots.",
+        "title": "Restore operation tooltip attention tracking and right-click annotation on UI Editor Inspect toggle"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8011fec2-8224-45ae-9b27-7bf4a9c79efc.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8011fec2-8224-45ae-9b27-7bf4a9c79efc.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-24T03:06:17.213Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-24T03:55:53.157Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8011fec2-8224-45ae-9b27-7bf4a9c79efc.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8011fec2-8224-45ae-9b27-7bf4a9c79efc.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "low",
+        "estimatedLeverage": "medium",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8011fec2-8224-45ae-9b27-7bf4a9c79efc.json"
+}

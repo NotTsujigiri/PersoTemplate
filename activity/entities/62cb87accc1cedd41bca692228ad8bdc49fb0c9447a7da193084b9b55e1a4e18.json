@@ -1,0 +1,75 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/964c98fc-3931-4083-8c84-848070c9f72b.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/964c98fc-3931-4083-8c84-848070c9f72b.json#planning%3Aannotation",
+      "properties": {
+        "comment": "this button tooltip is not annotable and has no attention tracking.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "ariaLabel": "Inspect elements on click",
+            "bounds": {
+              "height": 28,
+              "width": 28,
+              "x": 56.60000228881836,
+              "y": 40
+            },
+            "crop": {
+              "height": 72,
+              "width": 181,
+              "x": 0,
+              "y": 18
+            },
+            "id": "6dba4df5-52d5-4793-ae1f-1c82376cf5ae",
+            "kind": "html",
+            "label": "Inspect elements on click",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=repositories&branch=mock%2Frepositories-git-popover&file=Broccoli%3A%3ASystems%2FSystemEngineering%2FApi%2FBrowser%2Fmocks%2Frepositories-git-popover.mock.ts&viewer=visual",
+            "pointerPct": {
+              "x": 40.552484923304775,
+              "y": 43.333329094780815
+            },
+            "screenshot": {
+              "hash": "809259cbe42b1bcb1e77d543b7dc78943beecf45179880b642d2db16becd6a61",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/809259cbe42b1bcb1e77d543b7dc78943beecf45179880b642d2db16becd6a61",
+              "mime": "image/png",
+              "size": 4502
+            },
+            "selector": "div.view-tools > relational-ui-icon-toggle-button:nth-of-type(1) >>> relational-ui-icon-button >>> button",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 58.57142039707729,
+              "y": 32.85713195800781
+            },
+            "viewport": {
+              "height": 818,
+              "width": 1122
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "fadf2ade-79b5-4967-a785-45a49f33d0ba",
+            "kind": "ui",
+            "label": "Inspect elements on click",
+            "operationId": "system-engineering.toggle-ui-inspect-mode",
+            "pageUrl": "",
+            "selector": "",
+            "surface": "operation",
+            "tag": "operation",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/964c98fc-3931-4083-8c84-848070c9f72b.json"
+}

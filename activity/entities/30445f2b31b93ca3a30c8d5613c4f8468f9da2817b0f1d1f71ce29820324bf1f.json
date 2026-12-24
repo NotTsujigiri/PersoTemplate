@@ -1,0 +1,58 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/84523444-10eb-4d53-b28e-cfaf75c0ab4d.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/84523444-10eb-4d53-b28e-cfaf75c0ab4d.json#planning%3Aannotation",
+      "properties": {
+        "comment": "ui component height isn't uniform when it should. table shouldn't have any margin on its left right and bottom.\n\nWhen engine is restarting there is a message below this row i don't want that, i don't want localized error / warning / info messages until we devised a scalable strategy for them.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 33.60000228881836,
+              "width": 522,
+              "x": 18.80000114440918,
+              "y": 83.80000305175781
+            },
+            "classes": [
+              "buildspace-git-toolbar"
+            ],
+            "crop": {
+              "height": 79,
+              "width": 579,
+              "x": 0,
+              "y": 62
+            },
+            "id": "e2e7781f-b931-4d29-b499-5d3f950a6366",
+            "kind": "html",
+            "label": "All (3)state→→Sync1 on",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline",
+            "pointerPct": {
+              "x": 28.04836115071193,
+              "y": 49.869321181508525
+            },
+            "screenshot": {
+              "hash": "52727b0b35f734065a393954302c6b3c601c5ca378618e23ee12a2e0ce73a2e9",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/52727b0b35f734065a393954302c6b3c601c5ca378618e23ee12a2e0ce73a2e9",
+              "mime": "image/png",
+              "size": 7473
+            },
+            "selector": "div.buildspace-git-toolbar",
+            "tag": "div",
+            "targetPointPct": {
+              "x": 27.47126648709235,
+              "y": 51.785715299398646
+            },
+            "textExcerpt": "All (3)state→→Sync1 on",
+            "viewport": {
+              "height": 818,
+              "width": 1219
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/84523444-10eb-4d53-b28e-cfaf75c0ab4d.json"
+}

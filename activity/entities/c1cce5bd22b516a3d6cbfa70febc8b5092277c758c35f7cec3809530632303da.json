@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bbba071c-60bd-4689-9dff-b648a03a8afc.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bbba071c-60bd-4689-9dff-b648a03a8afc.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460046,
+        "description": "**Symptom (`ev-956a5c68`):** In UI Editor's `Component composition bush` (`Systems/SystemEngineering/Api/Browser/ui-editor.ts:388-415, 1404-1425`):\n1. Inline `<relational-ui-dropdown>` cells (`.scenario-inline-dropdown`, `.prop-inline-dropdown`) have visible cell margins/padding around the trigger instead of filling the table cell flush edge-to-edge.\n2. `.scenario-inline-dropdown` is a `<relational-ui-dropdown>`, yet wheeling over it when collapsed does not step scenarios (unlike `.prop-inline-dropdown` at `ui-editor.ts:1732-1748`).\n3. When collapsed and truncated with ellipsis, `.scenario-inline-dropdown` does not show the full cropped value in a tooltip (investigate `tooltip: displayText` at `ui-editor.ts:1407` vs `DropdownElement.syncTriggerTooltip` at `Systems/RelationalUi/Api/Dropdown/index.ts:323-336` and `ShadowRoot` tooltip resolution).\n\n**Scope & acceptance criteria:**\n1. Style inline cell `<relational-ui-dropdown>` instances in `DataTableElement` / `ui-editor.ts` (`.scenario-inline-dropdown`, `.prop-inline-dropdown`) so the dropdown trigger fills the cell flush edge-to-edge with zero outer margin/inset.\n2. Wire collapsed wheel-stepping on `.scenario-inline-dropdown` cleanly (consistent with `.prop-inline-dropdown`).\n3. Ensure collapsed `<relational-ui-dropdown>` triggers inside `ShadowRoot` table cells reliably display the full selected option label in a themed tooltip whenever the label is cropped (`scrollWidth > clientWidth`), without duplicating tooltips when uncropped.\n4. Add deterministic unit/browser tests and inspect dark & light Playwright screenshots.",
+        "title": "Make inline DataTable cell dropdowns flush without margin, add wheel stepping on Scenario dropdown, and restore cropped-value tooltip"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bbba071c-60bd-4689-9dff-b648a03a8afc.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bbba071c-60bd-4689-9dff-b648a03a8afc.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-24T03:09:54.836Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-24T03:55:53.159Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bbba071c-60bd-4689-9dff-b648a03a8afc.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bbba071c-60bd-4689-9dff-b648a03a8afc.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "low",
+        "estimatedLeverage": "medium",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bbba071c-60bd-4689-9dff-b648a03a8afc.json"
+}
