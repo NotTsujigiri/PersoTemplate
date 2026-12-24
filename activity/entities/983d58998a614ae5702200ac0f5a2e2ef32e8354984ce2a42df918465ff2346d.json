@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e7c377fb-9d46-493f-ba26-adb1d03c6ecf.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e7c377fb-9d46-493f-ba26-adb1d03c6ecf.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460059,
+        "description": "**Observed during `ee6db067` (`mock/wheel-scroll-arbitration`) verification:**\nIn `Systems/RelationalUi/Impl/DataTable/styles.ts:7-9`, broad descendant selectors `.dt-row button` and `.dt-row button:hover` set the CSS `background` shorthand (`background: transparent` and `background: var(--relational-ui-surface-active)`), matching inner Light DOM component `<button>` elements inside table cells (such as `<relational-ui-dropdown>`'s `button.dropdown-trigger`) and clearing `background-image` (hiding the dropdown chevron on hover unless locally worked around).\n\n**Fix:** Scope `DataTable`'s button reset/hover styles to `DataTable`-owned buttons (or exclude nested `RelationalUi` control triggers / use `background-color` without clobbering child component styles), remove any local `.dt-row` chevron workarounds, and add a browser regression test verifying `DropdownElement` chevron visibility on hover inside `DataTableElement` rows.",
+        "title": "Prevent DataTable .dt-row button shorthand background rules from clearing nested DropdownElement hover chevrons"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e7c377fb-9d46-493f-ba26-adb1d03c6ecf.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e7c377fb-9d46-493f-ba26-adb1d03c6ecf.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-24T04:44:43.849Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-24T04:44:43.907Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e7c377fb-9d46-493f-ba26-adb1d03c6ecf.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e7c377fb-9d46-493f-ba26-adb1d03c6ecf.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "low",
+        "estimatedLeverage": "medium",
+        "estimatedValue": "medium",
+        "placement": "backlog",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "the-sooner-the-better"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e7c377fb-9d46-493f-ba26-adb1d03c6ecf.json"
+}
