@@ -6,8 +6,8 @@
       "properties": {
         "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
         "createdRevision": 1796880459977,
-        "description": "Don't want those two buttons there remove them context panel button are enough.",
-        "title": "Don't want those two buttons there remove them context panel button are enough."
+        "description": "Remove the two inline top-banner promotion icon buttons (`.notice-banner-create-input` `\"Create input from notice…\"` and `.notice-banner-create-task` `\"Create task from notice…\"`) from `RelationalUiNoticeBarElement` (`Systems/RelationalUi/Api/NoticeBar/notice-bar.ts`):\n\n1. **Clean removal (`AGENTS.md` no dead code):**\n   - Remove the two `.notice-action-button` (`notice-banner-create-input` and `notice-banner-create-task`) buttons from `.notice-banner` in `Systems/RelationalUi/Api/NoticeBar/notice-bar.ts` along with their unused banner bindings (`createInputBannerBinding`, `createTaskBannerBinding`) and dead `.notice-action-button` CSS rules.\n   - Keep the `Create input…` and `Create task…` actions inside the open `.notice-popover` context panel toolbar (`.notice-toolbar-actions`) and row right-click `OperationContextMenu`.\n2. **Verification:** Update `NoticeBar` unit and browser tests to reflect that promotion buttons live exclusively in the notice context panel / context menu, and verify dark & light header rendering in Playwright.",
+        "title": "Remove inline Create input and Create task buttons from top-bar NoticeBar banner (keep context panel buttons only)"
       },
       "typeId": "planning:identity"
     },
@@ -17,7 +17,7 @@
       "properties": {
         "createdAt": "2026-12-24T01:24:10.153Z",
         "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
-        "updatedAt": "2026-12-24T01:24:10.249Z",
+        "updatedAt": "2026-12-24T01:24:52.645Z",
         "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
       },
       "typeId": "provenance"
@@ -27,12 +27,12 @@
       "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7a4d5309-b856-43ff-b933-c278e45f0a40.json#planning%3Atask",
       "properties": {
         "estimatedComplexity": "low",
-        "estimatedLeverage": "medium",
+        "estimatedLeverage": "low",
         "estimatedValue": "medium",
-        "placement": "backlog",
+        "placement": "queued",
         "purpose": "development",
         "stage": "implementation",
-        "urgency": "the-sooner-the-better"
+        "urgency": "asap"
       },
       "typeId": "planning:task"
     }
