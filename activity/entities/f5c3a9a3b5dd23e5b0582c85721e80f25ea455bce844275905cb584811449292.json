@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5e491e66-12c3-4e85-93d0-4ac57559c581.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5e491e66-12c3-4e85-93d0-4ac57559c581.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460060,
+        "description": "**Forensic diagnosis from `notices.jsonl`, `app.jsonl`, and `browser.jsonl` (`2026-12-24T05:54Z..05:57Z`):**\n\nThree cascading failures fired while the user reviewed `mock/*` branches in `Repositories` / `UI editor`:\n\n1. **Premature 30-second worktree lease eviction while the user is actively viewing `?branch=mock/...` (`15× \"Workspace scope not found.\"` + `24× \"Unknown repository root.\"`):**\n   - `buildspace-git.load-worktree` (`Systems/SystemEngineering/Impl/buildspace-git.ts:1158-1159`) starts a 30s inactivity lease whenever `activate === false`, **but neither the browser views (`Systems/EngineeringHarness/Api/Browser/hub.ts:1206`, `Systems/SystemEngineering/Api/Browser/current-repositories.ts:155`, `Systems/SystemEngineering/Api/Browser/ui-editor.ts`) nor server-side read operations (`checks.definitions`, `git.working-tree-summary`, `filesystem.*`, `ui_editor`) ever renew that lease while the user stays on that branch**.\n   - Worse, `hub.ts:1202`, `current-repositories.ts:173`, and `ui-editor.ts:3291` fire `buildspace-git.unload-worktree` directly on local re-render/cleanup without reference counting across sibling panes viewing the same `?branch=...`.\n   - After 30s on `mock/annotation-comment-bush` and `mock/task-commit-liveness`, `BuildspaceCatalog` (`Systems/SystemEngineering/Impl/buildspace-catalog.ts:114`) unloaded the scope out from under the open tab, causing 15 consecutive `\"Workspace scope not found.\"` error notices and 24 `\"Unknown repository root.\"` failures!\n\n2. **Unserialized concurrent `buildspace-git.load-worktree` race (`index.lock: File exists` -> dangling `prunable` worktree -> wedged `\"already checked out\"`):**\n   - Opening `mock/wheel-scroll-arbitration` triggered two concurrent `buildspace-git.load-worktree` RPCs (`05:56:47.333Z` from `Timeline` and `05:56:47.497Z`) before any worktree existed on disk.\n   - Because `load-worktree` / `createBuildspaceWorktree` (`buildspace-git.ts:498, 1154`) has **no single-flight in-progress mutex per `(spaceId, branch)`**, both requests concurrently ran `git worktree add .../mock--wheel-scroll-arbitration/Broccoli`, colliding on `.git/worktrees/Broccoli9/index.lock`, rolling back `mock--wheel-scroll-arbitration/Broccoli` on disk while leaving `Broccoli9` registered as `prunable` in `TheBroccoli`, and permanently wedging subsequent opens with `Branch \"mock/wheel-scroll-arbitration\" in Broccoli is already checked out at ...`.\n\n3. **Missing `@types/node` / `@broccoli/*` resolution in sibling template repos of `mock/*` worktrees (`\"The checks could not be listed: PersoTemplate/.buildspace/tsconfig.json:1: Cannot find type definition file for 'node'...\"`):**\n   - When a `mock/*` worktree is created/repaired (`installAndLinkCompositionPackages` / `repairMockWorktree` in `buildspace-git.ts`), `.buildspace/tsconfig.json` in `PersoTemplate` / `BtrTemplate` / `Broccoli` needs third-party `@types/node` and workspace `@broccoli/*` package links intact across all 3 repos in the worktree so `Checks` listing never emits module-resolution errors.\n\n**Required fixes & acceptance criteria:**\n1. **Single-flight `load-worktree` / `createBuildspaceWorktree` + `git worktree prune` + partial-worktree self-healing (`buildspace-git.ts` & `buildspace-catalog.ts`):**\n   - Coalesce concurrent `load-worktree` / `create-worktree` calls for the same `(spaceId, branch)` behind one single-flight `Map<string, Promise<...>>` mutex.\n   - Run `sourceGit.git(['worktree', 'prune'])` before `worktreeList()` in `createBuildspaceWorktree`, and self-heal partially created multi-repo worktrees (where 1 repo exists or was pruned and sibling repos are missing) instead of throwing `\"already checked out\"` or `\"folder already exists\"`.\n   - Repair/prune the currently wedged `mock--wheel-scroll-arbitration` worktree on disk so all `mock/*` branches open cleanly on `:43130`.\n2. **Keep active browser branch leases alive & stop sibling-pane premature `unload-worktree` (`hub.ts`, `current-repositories.ts`, `ui-editor.ts`, `buildspace-catalog.ts`, `runtime.ts`):**\n   - Renew the inactive worktree lease periodically (`buildspace-git.renew-worktree-lease`, e.g. every `10s` while any mounted browser view has `?branch=...`) **and** touch/renew any leased `WorkspaceScope` automatically on server-side scope/root reads so active inspection never expires after 30s.\n   - Replace eager `unload-worktree` calls in `hub.ts` / `current-repositories.ts` / `ui-editor.ts` (which yank the scope away from sibling views or re-renders on the same `?branch=...`) with lease renewal / short grace lease expiry after leaving the branch (or ref-counted client lease tokens), so co-mounted views never evict each other's `WorkspaceScope`.\n3. **Ensure `repairMockWorktree` / `createBuildspaceWorktree` links `@types/node` and `@broccoli/*` cleanly across all 3 worktree repositories (`Broccoli`, `BtrTemplate`, `PersoTemplate`)** so listing `Checks` on a loaded `mock/*` worktree never fails with `Cannot find type definition file for 'node'` or `Cannot find module '@broccoli/...'`.\n4. **Follow `bug-fixing`:** Add deterministic concurrency & lease-retention regression tests reproducing (a) parallel `load-worktree` calls on an unmaterialized `mock/*` branch (`Promise.all([load, load])`), (b) recovery from a `prunable` / partial git worktree, and (c) active branch inspection surviving past `worktreeLeaseTtlMs` without `\"Workspace scope not found.\"` or `\"Unknown repository root.\"`.",
+        "title": "Fix concurrent load-worktree git lock race, premature 30s inactive-branch lease eviction, prunable worktree recovery, and mock worktree check-listing links"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5e491e66-12c3-4e85-93d0-4ac57559c581.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5e491e66-12c3-4e85-93d0-4ac57559c581.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-24T06:01:29.331Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-24T06:01:29.440Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5e491e66-12c3-4e85-93d0-4ac57559c581.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5e491e66-12c3-4e85-93d0-4ac57559c581.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "now"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5e491e66-12c3-4e85-93d0-4ac57559c581.json"
+}
