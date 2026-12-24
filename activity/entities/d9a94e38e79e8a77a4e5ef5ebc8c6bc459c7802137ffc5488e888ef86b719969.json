@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/10c5a13f-733d-426d-abb7-717e423d67f4.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/10c5a13f-733d-426d-abb7-717e423d67f4.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460078,
+        "description": "**Root cause verified via `ui_editor(command: \"inspect\")` on `mock/task-commit-liveness` and `mock/repositories-git-popover`:**\n- `mock--repositories-git-popover` failed with: `No matching export in \".../Systems/RelationalUi/dist/Api/ViewDiscovery/index.js\" for import \"defineView\"`.\n- `mock--task-commit-liveness` failed with: `No matching export in \".../Systems/SystemEngineering/dist/Api/Contracts/buildspace-git-state.js\" for import \"formatInboundInterval\"` / `\"INBOUND_INTERVAL_OPTIONS\"`.\n- **Why:**\n  1. `ui-editor` / `component-preview`'s `esbuild` bundler resolves `@broccoli/*` package exports via `package.json` `\"exports\"` (`./dist/Api/.../*.js`) inside the worktree instead of mapping to the worktree's live authored `./Api/.../*.ts` source when present.\n  2. `seedMissingMockDist` / `repairMockWorktree` (`Systems/SystemEngineering/Impl/buildspace-git.ts:595, 1163`) only copied `Systems/*/dist` when `!existsSync(targetDist)` — so whenever an existing `mock/*` worktree was rebased onto a newer `master`, its untracked `Systems/*/dist/*.js` files stayed frozen at an outdated build!\n\n**Scope & acceptance criteria:**\n1. **Resolve `@broccoli/*` workspace imports to live `.ts` source in UI Editor `esbuild` preview bundling:** Whenever a resolved `./dist/<subpath>.js` target inside a workspace package has a corresponding `./<subpath>.ts` source file in that worktree, resolve `esbuild` directly to the `.ts` source file so `UI editor` never breaks on stale `dist/*.js` and reflects worktree `.ts` changes immediately without requiring `tsc` emit.\n2. **Refresh stale `Systems/*/dist` in `seedMissingMockDist` / `repairMockWorktree` (`buildspace-git.ts`):** When syncing donor `dist/` into `mock/*` worktrees (for `tsc` / check listing `.d.ts` resolution), overwrite/sync stale files when donor `dist/` is newer or differs rather than skipping whenever `existsSync(targetDist)` is true.\n3. Verify via `ui_editor(command: \"inspect\", captureScreenshots: true)` and live `:43130` browser verification that `mock/task-commit-liveness`, `mock/repositories-git-popover`, `mock/wheel-scroll-arbitration`, and `mock/annotation-comment-bush` all bundle and render with **0 errors**.",
+        "title": "Fix UI Editor mock build errors caused by stale worktree dist/ artifacts and resolve @broccoli/* preview imports to live .ts source"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/10c5a13f-733d-426d-abb7-717e423d67f4.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/10c5a13f-733d-426d-abb7-717e423d67f4.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-24T07:25:01.827Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-24T07:39:27.790Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/10c5a13f-733d-426d-abb7-717e423d67f4.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/10c5a13f-733d-426d-abb7-717e423d67f4.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "low",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "now"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/10c5a13f-733d-426d-abb7-717e423d67f4.json"
+}

@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/174077ce-b5cc-451c-be78-0c151288e4bb.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/174077ce-b5cc-451c-be78-0c151288e4bb.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460079,
+        "description": "**User feedback & forensic root causes in `Systems/SystemEngineering/Api/Browser/buildspace-git-popover.ts` (`ev-fcca4daa`, `ev-f2dda2bb`):**\n\n1. **Low-frequency disabled/enabled flickering blocking Sync policy settings (`ev-fcca4daa`):**\n   - Background `refresh()` (`line 1549`) sets `loading = true; syncControls();`, and `line 1353` treats `loading` as `busyReason` (`\"Refreshing Git status...\"`), which disables `syncPolicyTrigger` (`line 1368`), all policy checkboxes/radios/interval dropdown inside the open Sync policy panel (`lines 1401-1419`), `topBranchDropdown` (`line 1339`), and every toolbar action button every time a background status poll runs!\n   - **Fix:** Background `refresh()` (`loading`) must **NEVER** disable controls or flicker disabled state in `BuildspaceGitPopover`! Keep the existing `snapshot` interactive during background reads; only an explicit user-triggered write `runAction` (`busy`) should guard conflicting Git mutations, and opening the Sync policy panel must never flicker disabled.\n2. **Replace `Sync | 2 on | v` pill button with a `28×28` Settings cog `<relational-ui-icon-button>`:**\n   - Replace `.buildspace-git-sync-trigger` (`Sync`, `2 on` badge, chevron) with a standard `28×28` `<relational-ui-icon-button>` using the `'settings'` cog icon bound to `BUILDSPACE_GIT_SYNC_POLICY_OP` (no pre-panel policy summary badge clutter).\n3. **Symmetric Outbound & Inbound group styling + remove small auto-dots:**\n   - Give `.buildspace-git-group.is-outbound` a green tint/border (`--relational-ui-success-border` / `color-mix` with `--relational-ui-success-surface`) matching `.buildspace-git-policy-section.is-outbound`, just as `.buildspace-git-group.is-inbound` matches `.buildspace-git-policy-section.is-inbound` in blue (`--relational-ui-info-*`).\n   - Remove the small `.buildspace-git-action-slot::after` (`is-auto`) indicator dots on Commit, Push, Fetch, and Pull completely.\n4. **Strictly uniform `28px` control & icon button height across `.buildspace-git-toolbar` (`ev-f2dda2bb`):**\n   - Remove `--relational-ui-icon-button-size: 24px` shrinking inside `.buildspace-git-group` (`lines 286-289`); ensure every button, group, scope pill, branch dropdown, and settings cog icon button in `.buildspace-git-toolbar` has the exact same `28px` height (`box-sizing: border-box`) and uniform `16px` icon sizing across the row.\n5. Add deterministic unit/browser tests (including verifying background `refresh()` never disables `syncPolicyTrigger` or open policy inputs, and asserting `28px` height equality across all toolbar controls) and visually inspect dark & light Playwright screenshots.",
+        "title": "Fix BuildspaceGitPopover background-refresh disabled flickering, switch Sync trigger to settings cog, match Outbound group color, drop auto-dots, and enforce uniform 28px row height"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/174077ce-b5cc-451c-be78-0c151288e4bb.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/174077ce-b5cc-451c-be78-0c151288e4bb.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-24T07:25:40.404Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-24T07:41:48.084Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/174077ce-b5cc-451c-be78-0c151288e4bb.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/174077ce-b5cc-451c-be78-0c151288e4bb.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "low",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/174077ce-b5cc-451c-be78-0c151288e4bb.json"
+}

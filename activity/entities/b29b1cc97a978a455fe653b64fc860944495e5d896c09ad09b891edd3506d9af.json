@@ -1,0 +1,58 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1146e000-7b9d-404f-8dfd-4255b629f1be.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1146e000-7b9d-404f-8dfd-4255b629f1be.json#planning%3Aannotation",
+      "properties": {
+        "comment": "icon heigh in the row isn't uniform. it should be uniform.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 44.79999923706055,
+              "width": 522,
+              "x": 8.800000190734863,
+              "y": 74.80000305175781
+            },
+            "classes": [
+              "buildspace-git-toolbar"
+            ],
+            "crop": {
+              "height": 90,
+              "width": 579,
+              "x": 0,
+              "y": 53
+            },
+            "id": "e1e8691a-ecca-4cd7-8622-9b08162f473b",
+            "kind": "html",
+            "label": "All (3)state→→Sync2 on",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F7a4262fe-5b17-497f-86fa-0a5da452e52e.json",
+            "pointerPct": {
+              "x": 35.33679174841583,
+              "y": 64.44165494702146
+            },
+            "screenshot": {
+              "hash": "0be3ffc564f2a1c81fb1fd014f26f5baca689f6581e32e3fd8a1197fc1e86bdd",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/0be3ffc564f2a1c81fb1fd014f26f5baca689f6581e32e3fd8a1197fc1e86bdd",
+              "mime": "image/png",
+              "size": 10668
+            },
+            "selector": "div.buildspace-git-toolbar",
+            "tag": "div",
+            "targetPointPct": {
+              "x": 37.47126900830031,
+              "y": 80.35714422561688
+            },
+            "textExcerpt": "All (3)state→→Sync2 on",
+            "viewport": {
+              "height": 818,
+              "width": 1150
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1146e000-7b9d-404f-8dfd-4255b629f1be.json"
+}

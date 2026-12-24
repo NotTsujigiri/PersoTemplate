@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6e21ac39-1435-4865-a5c0-84d8da44340c.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6e21ac39-1435-4865-a5c0-84d8da44340c.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460080,
+        "description": "**User requirement (`ev-d981df45`):**\n*\"acknowledge of tooltip is per operation not by ui composition. I don't want to have to acknowledge the sort column tooltip on everytable of every view and thats probably applicable to many things.\"*\n\n**Root causes identified in code:**\n1. **`configureOperationTooltipAttention` was never wired to durable per-actor storage in the live application:**\n   - `createStorageOperationTooltipAttentionStore` (`Systems/RelationalUi/Api/Tooltip/tooltip-attention.ts:172, 268`) was only wired in unit/Playwright tests — never in `Systems/EngineeringHarness/Api/Browser/app.ts` / `DefaultTemplate` (nor bridged into `UI editor` preview iframes)! Consequently, the running app used the ephemeral in-memory fallback (`createMemoryOperationTooltipAttentionStore`), losing every acknowledged operation tooltip (`relational-ui.table-sort`, etc.) across reloads, tabs, and `UI editor` previews.\n2. **Duplicate per-view / per-composition `defineUiControlOperation` IDs for shared conceptual operations:**\n   - Several generic operations across views/components minted view-specific `operationId`s instead of sharing the canonical `Operation` ID (for example `UI_ANNOTATION_COLLAPSE_ALL_OP` vs `UI_COMPOSITION_COLLAPSE_ALL` vs `RELATIONAL_UI_TABLE_COLLAPSE_TOP_LEVEL_OPERATION`, or per-view filter/search/refresh/copy operations), forcing the user to acknowledge the same operation separately per view/composition.\n3. **Also verify `DataTableElement` (`Systems/RelationalUi/Api/DataTable/index.ts:1967-1984`) and `ColumnHeadingElement` (`Systems/RelationalUi/Impl/DataTable/column-heading.ts:46-50`):**\n   - Confirm that acknowledging `relational-ui.table-sort` on **any** column header of **any** `DataTableElement` immediately suppresses the `relational-ui.table-sort` hover tooltip across **every** column of **every** `DataTableElement` in **every** view (unless the column heading text itself is visually truncated, in which case only a pill-free `valuePreview` overflow tooltip for the truncated label should show — never re-opening the acknowledged sort operation explanation!), while `Show tooltip` from the right-click context menu still reveals it on demand.\n\n**Scope & acceptance criteria:**\n1. Wire `configureOperationTooltipAttention` at application startup (`app.ts` / `DefaultTemplate`) backed by durable per-actor storage (`createStorageOperationTooltipAttentionStore` + `storage` cross-tab sync, keyed by authenticated/active actor ID), and propagate/sync that store into `UI editor` preview iframes so acknowledged operation tooltips stay acknowledged across every view, table, reload, tab, and preview.\n2. Audit `ui-control-operations.ts` and view-local `defineUiControlOperation` declarations across `RelationalUi` and `SystemEngineering`, consolidating duplicate per-view operation IDs onto single shared canonical `Operation` IDs whenever the operation semantics are the same (`table-sort`, `table-filter`, `tree-collapse-all`, etc.).\n3. Add deterministic multi-table / multi-view + reload persistence browser regression tests proving that acknowledging `relational-ui.table-sort` once on Table A suppresses hover sort tooltips on Table B in another view and survives page reload.",
+        "title": "Persist operation tooltip acknowledgement per Operation across all tables, views, reloads, and UI Editor previews and deduplicate per-view operation IDs"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6e21ac39-1435-4865-a5c0-84d8da44340c.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6e21ac39-1435-4865-a5c0-84d8da44340c.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-24T07:25:55.077Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-24T07:39:27.790Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6e21ac39-1435-4865-a5c0-84d8da44340c.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6e21ac39-1435-4865-a5c0-84d8da44340c.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "running",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6e21ac39-1435-4865-a5c0-84d8da44340c.json"
+}

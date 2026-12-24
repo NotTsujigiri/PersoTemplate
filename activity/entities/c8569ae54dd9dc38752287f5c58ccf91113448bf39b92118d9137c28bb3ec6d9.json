@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/536650b4-f7c1-4c0b-a240-6650ec3a4522.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/536650b4-f7c1-4c0b-a240-6650ec3a4522.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460081,
+        "description": "**Context (`draft-f4b8cfe6` — Concern B of 4 composable navigation & layouting mocks):**\nViews like `TextEditor` (and `EntityEditor`, `UI editor`, `Diff`, etc.) benefit hugely from keeping multiple items open and pinning important ones, **without** paying the classic 36px extra tab-bar vertical space tax or cluttering narrow panes.\n\n**Goal:** Build an interactive UI Editor mock on branch `mock/space-efficient-tabs` (`Systems/RelationalUi/Api/ViewToolbar/mocks/space-efficient-tabs.mock.ts`), **strictly composing real `ViewPanelElement`, `ViewToolbarElement`, `TextEditorElement`, `EntityEditorElement`, `DropdownElement`, and `RelationalUiIconButtonElement` (transparent outer backdrop, zero fake re-implemented editors)**, comparing 4 distinct space-efficient multi-item & pinning concepts across both `TextEditor` (multiple files) and `EntityEditor` (multiple tasks/entities):\n1. **Approach 1 — Zero-Extra-Row Inline `ViewToolbar` Item Strip + Pin Icons:** Open/pinned items live directly inside the existing `28px` `ViewToolbarElement` row (between the view-picker icon and `.view-tools`), collapsing unpinned overflow into a compact `+N` dropdown while pinned chips stay anchored at compact width.\n2. **Approach 2 — Active Item Pill + `Hold-Left + Wheel` / Instant MRU Switcher:** Zero tab strip clutter — shows only tiny pinned dot/icon badges + active item pill in `ViewToolbar`; `Hold-Left + Wheel` (or 1 click) cycles open/pinned items with a live heads-up stack preview.\n3. **Approach 3 — Ultra-Slim Vertical Pin Rail (`24px` gutter):** Zero vertical height cost; compact vertical icon/monogram rail on the pane edge for 1-click pinned files/entities, expanding label tooltip on hover.\n4. **Approach 4 — Exotic \"Stacked Deck / Peek Headers\" or Split-on-Pin:** Pinned items park as micro-collapsed `22px` peek spines or side-by-side snap cards that expand in-place on click without losing scroll/caret state.\n\nVerify in `UI editor` (`viewer=preview` & `viewer=visual`) in dark & light themes via Playwright screenshots, and push `mock/space-efficient-tabs` to `origin` (preserve branch on `completed`; do NOT merge into `master`).",
+        "title": "Mock B · Space-efficient tabs, pins, and multi-item switching alternatives across TextEditor and EntityEditor (mock/space-efficient-tabs)"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/536650b4-f7c1-4c0b-a240-6650ec3a4522.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/536650b4-f7c1-4c0b-a240-6650ec3a4522.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-24T07:27:21.380Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-24T07:50:13.440Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/536650b4-f7c1-4c0b-a240-6650ec3a4522.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/536650b4-f7c1-4c0b-a240-6650ec3a4522.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "running",
+        "purpose": "design",
+        "stage": "mocking",
+        "urgency": "the-sooner-the-better"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/536650b4-f7c1-4c0b-a240-6650ec3a4522.json"
+}

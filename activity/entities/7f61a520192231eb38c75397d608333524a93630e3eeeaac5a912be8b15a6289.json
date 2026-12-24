@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/df3dd6ca-da1c-48b3-9533-f17905158266.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/df3dd6ca-da1c-48b3-9533-f17905158266.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460081,
+        "description": "**Context (`draft-f4b8cfe6` & `97f85c3a` — Concern C of 4 composable navigation & layouting mocks):**\nDecouple `ViewDefinition`s from hardcoded multi-pane composite \"views\" (`Timeline`, `Repositories`, `UI editor`) so the user can freely lay out any views in any arrangement, using the user's **provenance-established selection linking** rule:\n> *\"for me selection linking is established when you open a view from another. That way if you want to open something in a new view the selection connect can be made without having people configure it each time. Long term we can image a section graph where we can easily connect / disconnect selection relation between view for example but i would put that part as a second step but you are free to experiment with it in the mock we are doing maybe i would like it.\"*\n\n**Goal:** Build an interactive UI Editor mock on branch `mock/freeform-view-layout` (`Systems/RelationalUi/Api/ViewToolbar/mocks/freeform-view-layout.mock.ts`), **composing real `MultiPaneSplitter`, `ViewPanelElement`, `ViewToolbarElement`, `DataTableElement`, `EntityEditorElement`, and `TextEditorElement` (transparent outer backdrop)**, comparing approaches for freeform view layouting + selection linking:\n1. **Scenario 1 — Provenance-Established Selection Linking (Zero-Config Default):** Opening a target in a new split/pane *from* Pane A (e.g. opening `EntityEditor` or `TextEditor` alongside a `DataTable` / `Repositories` tree) automatically links `Pane A ──selection──▶ Pane B` (with a subtle 1-click link/unlink badge in `Pane B`'s `ViewToolbar` so you can freeze/pin `Pane B` anytime while opening a second independent `Pane C`).\n2. **Scenario 2 — Interactive Selection-Link Overlay / Mini Graph (Step-2 Experiment):** Holding a quick inspect toggle (or clicking the link badge) reveals clean visual `Pane A ──▶ Pane B` selection wires across panes so you can connect, redirect, or disconnect selection flow between any two compatible views in 1 drag/click.\n3. **Scenario 3 — Named Workspace Layout Presets & Reset (`Reset to default` / `Save layout`):** Switching between saved user layouts and built-in starting presets without views themselves owning fixed compositions.\n\nVerify in `UI editor` (`viewer=preview` & `viewer=visual`) in dark & light themes via Playwright screenshots, and push `mock/freeform-view-layout` to `origin` (preserve branch on `completed`; do NOT merge into `master`).",
+        "title": "Mock C · Freeform view layouting, provenance-established selection linking, and selection-graph experiment (mock/freeform-view-layout)"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/df3dd6ca-da1c-48b3-9533-f17905158266.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/df3dd6ca-da1c-48b3-9533-f17905158266.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-24T07:27:21.380Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-24T07:27:21.502Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/df3dd6ca-da1c-48b3-9533-f17905158266.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/df3dd6ca-da1c-48b3-9533-f17905158266.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "queued",
+        "purpose": "design",
+        "stage": "mocking",
+        "urgency": "the-sooner-the-better"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/df3dd6ca-da1c-48b3-9533-f17905158266.json"
+}

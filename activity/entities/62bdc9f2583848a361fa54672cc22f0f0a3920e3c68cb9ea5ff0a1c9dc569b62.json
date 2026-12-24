@@ -1,0 +1,79 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/91c79a15-50d3-4d2a-9874-a45bb50942eb.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/91c79a15-50d3-4d2a-9874-a45bb50942eb.json#planning%3Aannotation",
+      "properties": {
+        "comment": "acknowledge of tooltip is per operation not by ui composition. I don't want to have to acknowledge the sort column tooltip on everytable of every view and thats probably applicable to many things.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "ariaLabel": "Sort by Comment",
+            "bounds": {
+              "height": 25,
+              "width": 259.20001220703125,
+              "x": 696.6000366210938,
+              "y": 72.80000305175781
+            },
+            "classes": [
+              "dt-heading-label"
+            ],
+            "crop": {
+              "height": 73,
+              "width": 316,
+              "x": 668,
+              "y": 49
+            },
+            "id": "4a193a11-765e-459b-8ffd-af5768f1318a",
+            "kind": "html",
+            "label": "Sort by Comment",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F7a4262fe-5b17-497f-86fa-0a5da452e52e.json",
+            "pointerPct": {
+              "x": 80.82866613819316,
+              "y": 44.383563734080695
+            },
+            "screenshot": {
+              "hash": "3496954271736a77530a3dbcae24044a1ce46cc8846d3becb97c3213cce7be6d",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/3496954271736a77530a3dbcae24044a1ce46cc8846d3becb97c3213cce7be6d",
+              "mime": "image/png",
+              "size": 5744
+            },
+            "selector": "div.draft-stack-table-pane:nth-of-type(1) > relational-ui-data-table.dt-table > div.dt-headers:nth-of-type(1) > div.dt-band > relational-ui-column-heading.dt-heading:nth-of-type(2) > button.dt-heading-label:nth-of-type(1)",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 87.57715636937853,
+              "y": 33.600006103515625
+            },
+            "textExcerpt": "Comment↑",
+            "viewport": {
+              "height": 818,
+              "width": 1150
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "81c6ea86-662e-4b36-a89b-e2027db192f7",
+            "kind": "ui",
+            "label": "Sort by Comment",
+            "operationId": "relational-ui.table-sort",
+            "pageUrl": "",
+            "selector": "",
+            "surface": "operation",
+            "tag": "operation",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/91c79a15-50d3-4d2a-9874-a45bb50942eb.json"
+}

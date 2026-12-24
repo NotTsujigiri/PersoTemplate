@@ -1,0 +1,77 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1473cbaf-2f08-47ad-8718-e6576b39e404.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1473cbaf-2f08-47ad-8718-e6576b39e404.json#planning%3Aannotation",
+      "properties": {
+        "comment": "error in the ui editor rendering area when i try to open this one.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "ariaLabel": "Open mock in UI editor",
+            "bounds": {
+              "height": 22,
+              "width": 22,
+              "x": 501,
+              "y": 111.5999984741211
+            },
+            "crop": {
+              "height": 73,
+              "width": 181,
+              "x": 422,
+              "y": 87
+            },
+            "id": "2e73e897-980f-4df0-a84e-c0daf28a13f2",
+            "kind": "html",
+            "label": "Open mock in UI editor",
+            "linkLabel": "Update mock/task-commit-liveness (Iteration 2): branching-agnostic running-template ancestry, confidence tiers & link repair, and Template breadcrumb update popover",
+            "linkRef": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f3d31530-3255-410c-95f2-0896eb1588f4.json",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline",
+            "pointerPct": {
+              "x": 50.04835602986878,
+              "y": 50.68493150684932
+            },
+            "screenshot": {
+              "hash": "5874c0242ae3304c37e7b8ad602c2d02f93619a4fb77e78be1986d28056ee326",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/5874c0242ae3304c37e7b8ad602c2d02f93619a4fb77e78be1986d28056ee326",
+              "mime": "image/png",
+              "size": 4522
+            },
+            "selector": "div.activity-card-branch:nth-of-type(1) > article.activity-card > div.activity-card-title:nth-of-type(1) > relational-ui-icon-button.activity-card-mock-btn >>> button",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 51.81829279119318,
+              "y": 54.54545454545454
+            },
+            "viewport": {
+              "height": 818,
+              "width": 1150
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "d915383d-609c-4aed-b58e-53776ecbc25f",
+            "kind": "ui",
+            "label": "Open mock in UI editor",
+            "operationId": "planning.open-mock-editor",
+            "pageUrl": "",
+            "selector": "",
+            "surface": "operation",
+            "tag": "operation",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1473cbaf-2f08-47ad-8718-e6576b39e404.json"
+}

@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/65c13f39-0a18-4c7c-a472-fd0a37922a18.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/65c13f39-0a18-4c7c-a472-fd0a37922a18.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460080,
+        "description": "**User feedback (`ev-dc0d20ea`):**\n1. **Mock backdrop still opaque on `mock/annotation-comment-bush` (and other mocks painting root canvas backgrounds):**\n   - Even after `65ba9b36` made the preview `<iframe>` and inner `<html>`/`<body>` transparent, `relational-ui-mock-annotation-comment-bush` (`annotation-comment-bush.mock.ts:217-221`) and similar mock outer stage wrappers set `width: 100%; min-height: 100%; background: var(--relational-ui-canvas)`, covering the entire `800×600` stage with an opaque slab!\n   - **Fix:** Ensure outer mock stage wrappers (`background: transparent`) do not paint an opaque full-bleed canvas background behind non-full-bleed components (update `mock/annotation-comment-bush`, `mock/repositories-git-popover`, `mock/wheel-scroll-arbitration`, etc. where outer stage wrappers painted opaque backgrounds).\n2. **Explicit viewport rendering boundary border in `UI editor` (`Systems/SystemEngineering/Api/Browser/ui-editor.ts`):**\n   - While keeping the stage backdrop transparent, render a clear, unmistakable **viewport boundary border** around `.ui-component-preview-stage` / `.ui-preview-frame` (e.g. a crisp `1px dashed` or dual-contrast viewport frame outline using `outline` / border outside the inner layout box so it clearly shows the `800×600` / preset viewport bounds against the checkerboard in both dark and light themes without shifting inner component layout).\n3. **Larger, more enjoyable checkerboard squares (`×1.25–×1.5`):**\n   - In `ui-editor.ts:299`, `.stage-canvas` currently uses `repeating-conic-gradient(...) 0 0 / 16px 16px` (`8px × 8px` squares). Increase the tile size by `×1.375–×1.5` to **`24px 24px`** (`12px × 12px` squares = `1.5×` of `8px`) with subtle, pleasant contrast in both dark and light themes.\n4. Verify with deterministic browser tests and inspect dark & light Playwright screenshots.",
+        "title": "UI Editor stage: add clear viewport boundary border, enlarge checkerboard squares (x1.5), and keep mock outer stage wrappers transparent"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/65c13f39-0a18-4c7c-a472-fd0a37922a18.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/65c13f39-0a18-4c7c-a472-fd0a37922a18.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-24T07:25:55.062Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-24T07:39:27.790Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/65c13f39-0a18-4c7c-a472-fd0a37922a18.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/65c13f39-0a18-4c7c-a472-fd0a37922a18.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "low",
+        "estimatedLeverage": "medium",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/65c13f39-0a18-4c7c-a472-fd0a37922a18.json"
+}

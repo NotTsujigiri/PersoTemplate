@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/82f40719-9b12-4e6a-a95b-0ce75c0de6a7.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/82f40719-9b12-4e6a-a95b-0ce75c0de6a7.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460081,
+        "description": "**Context (`draft-f4b8cfe6` — Concern A of 4 composable navigation & layouting mocks):**\nCurrent `Alt` mode on nested `MultiPaneSplitter` trees often surfaces intermediate binary/nested wrapper levels that carry zero semantic value for the user, increasing cognitive load, click count, and mouse travel.\n\n**Goal:** Build an interactive UI Editor mock on branch `mock/splitter-flat-manipulation` (`Systems/RelationalUi/Api/MultiPaneSplitter/mocks/splitter-flat-manipulation.mock.ts`), **composing real `MultiPaneSplitter`, `ViewPanelElement`, `ViewToolbarElement`, `DataTableElement`, and `TextEditorElement` (with transparent outer mock backdrop per `ui-antipatterns`)**, exploring 3 distinct low-motion approaches to pane & splitter manipulation:\n1. **Approach 1 — Flattened Semantic Grid / N-ary Rail Model (Zero Intermediate `Alt` Levels):** Automatic flattening of nested colinear/wrapper splits so `Alt` (or rail hover) operates directly on visible leaf panes and their shared intersections (including 4-way `+` corner intersections resizing two axes in one drag!) with zero wrapper-depth hunting.\n2. **Approach 2 — Direct Edge/Corner Hot-Zone & Divider Pill (No `Alt` Key Required):** Low-travel hover affordances right on splitter rails and `ViewToolbar` corners (1-click collapse/swap/split-right/split-below + double-click rail reset, drag `ViewToolbar` to swap/split).\n3. **Approach 3 — Radial / Compass Flick Gesture on Rail or Pane Header (`<= 20px` pointer motion):** Hold/middle-click flick in 4 cardinal directions to split, collapse, or maximize a leaf pane with near-zero mouse travel.\n\nVerify in `UI editor` (`viewer=preview` & `viewer=visual`) across dark & light themes via Playwright screenshots, and push `mock/splitter-flat-manipulation` to `origin` (preserve branch on `completed`; do NOT merge into `master`).",
+        "title": "Mock A · Splitter hierarchy flattening and low-motion pane manipulation alternatives (mock/splitter-flat-manipulation)"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/82f40719-9b12-4e6a-a95b-0ce75c0de6a7.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/82f40719-9b12-4e6a-a95b-0ce75c0de6a7.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-24T07:27:21.379Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-24T07:50:13.440Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/82f40719-9b12-4e6a-a95b-0ce75c0de6a7.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/82f40719-9b12-4e6a-a95b-0ce75c0de6a7.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "design",
+        "stage": "mocking",
+        "urgency": "the-sooner-the-better"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/82f40719-9b12-4e6a-a95b-0ce75c0de6a7.json"
+}

@@ -1,0 +1,79 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b6bc5c12-013c-4a59-8e82-6a4384553dbe.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b6bc5c12-013c-4a59-8e82-6a4384553dbe.json#planning%3Aannotation",
+      "properties": {
+        "comment": "human:user:\nfor some reason this bad is flickering at low frequency between a kind of disabled state and enabled and it is preventing to swinch outbound / inbound settings when disabled and it is sooooooooooooooo fucking annoying.\n\nI don't want that.\n[Attachments: Sync2 on, Sync policy]\n\nhuman:user:\nalso a settings cog icon button honestly would be enough, i don't need a detail of my settings before i open the setting panel.  and you have blue for inbound that match the inbound operations icon button group but you don't have the same thing for outbound.\n\nsmall dot also don't bring much value on fetch and push don't bring much value either get ride of them.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 28,
+              "width": 112.01250457763672,
+              "x": 408.7875061035156,
+              "y": 82.80000305175781
+            },
+            "classes": [
+              "buildspace-git-sync-trigger"
+            ],
+            "crop": {
+              "height": 73,
+              "width": 181,
+              "x": 376,
+              "y": 61
+            },
+            "disabled": true,
+            "id": "c3282ee6-4888-40e0-9038-a7bae459baff",
+            "kind": "html",
+            "label": "Sync2 on",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F7a4262fe-5b17-497f-86fa-0a5da452e52e.json",
+            "pointerPct": {
+              "x": 74.14263618679392,
+              "y": 45.47944787430437
+            },
+            "screenshot": {
+              "hash": "3da2ac9ecabcfb18cd8a0c4f53b0997fc92339c9b4b63665f124b03bae5214a8",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/3da2ac9ecabcfb18cd8a0c4f53b0997fc92339c9b4b63665f124b03bae5214a8",
+              "mime": "image/png",
+              "size": 2845
+            },
+            "selector": "button.buildspace-git-sync-trigger",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 89.64401473044373,
+              "y": 39.99998910086496
+            },
+            "textExcerpt": "Sync2 on",
+            "viewport": {
+              "height": 818,
+              "width": 1150
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "e9cd403d-618a-48b6-8742-1b719db180a8",
+            "kind": "ui",
+            "label": "Sync policy",
+            "operationId": "git.configure-buildspace-sync-policy",
+            "pageUrl": "",
+            "selector": "",
+            "surface": "operation",
+            "tag": "operation",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b6bc5c12-013c-4a59-8e82-6a4384553dbe.json"
+}

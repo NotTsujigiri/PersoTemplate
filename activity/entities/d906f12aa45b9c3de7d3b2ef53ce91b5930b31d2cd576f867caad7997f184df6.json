@@ -1,0 +1,79 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8747967e-7d81-43e6-9f39-f6bfeda5096d.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8747967e-7d81-43e6-9f39-f6bfeda5096d.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460083,
+        "description": "i am under the impression than tooltip acknowledge isn't persisted.",
+        "title": "i am under the impression than tooltip acknowledge isn't persisted."
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8747967e-7d81-43e6-9f39-f6bfeda5096d.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8747967e-7d81-43e6-9f39-f6bfeda5096d.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-24T07:31:12.475Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-24T07:31:12.589Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8747967e-7d81-43e6-9f39-f6bfeda5096d.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8747967e-7d81-43e6-9f39-f6bfeda5096d.json#planning%3Ainput",
+      "properties": {
+        "capture": {
+          "annotationId": "draft-5c3e1a91-3a76-4302-b80b-d1545473e42e",
+          "context": {
+            "contexts": [
+              {
+                "bounds": {
+                  "height": 28,
+                  "width": 28,
+                  "x": 795.2000122070312,
+                  "y": 40
+                },
+                "id": "f647f582-dc08-48ad-b5fa-08b82100ad7b",
+                "kind": "html",
+                "label": "Toggle all pins",
+                "page": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F7a4262fe-5b17-497f-86fa-0a5da452e52e.json",
+                "pointer": {
+                  "x": 52.7037225375518,
+                  "y": 52.222230699327255
+                },
+                "selector": "div.draft-workspace-actions > relational-ui-icon-toggle-button >>> relational-ui-icon-button >>> button",
+                "url": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F7a4262fe-5b17-497f-86fa-0a5da452e52e.json",
+                "viewport": {
+                  "height": 818,
+                  "width": 1150
+                }
+              },
+              {
+                "id": "2739e1a7-2b89-4d6b-a5f2-26d1665c0977",
+                "kind": "ui",
+                "label": "Toggle all pins"
+              }
+            ],
+            "feedback": [
+              {
+                "kind": "fix",
+                "text": "i am under the impression than tooltip acknowledge isn't persisted."
+              }
+            ],
+            "kind": "annotation"
+          },
+          "spaceId": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+          "status": "open"
+        },
+        "meaning": "issue",
+        "processing": "unprocessed"
+      },
+      "typeId": "planning:input"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8747967e-7d81-43e6-9f39-f6bfeda5096d.json"
+}

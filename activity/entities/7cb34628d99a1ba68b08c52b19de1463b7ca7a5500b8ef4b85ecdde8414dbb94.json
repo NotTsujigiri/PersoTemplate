@@ -1,0 +1,62 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0fc296f1-594c-4df6-9aa1-88c46b2a0706.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0fc296f1-594c-4df6-9aa1-88c46b2a0706.json#planning%3Aannotation",
+      "properties": {
+        "comment": "backdrop is not transparent with the mock task right below.\n\nAlso made me think that while i want the backdrop to be transparent i want  to see the rendering size border in a way that make it clear its the viewport borders.\n\nALso i you could make the checkerboard square a bit bigger like x1.25-x1.5 i think it would be more enjoyable.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 108.20000839233398,
+              "width": 503.0874938964844,
+              "x": 4,
+              "y": 107.80000305175781
+            },
+            "classes": [
+              "activity-card-branch"
+            ],
+            "crop": {
+              "height": 153,
+              "width": 559,
+              "x": 0,
+              "y": 86
+            },
+            "id": "abc5f2b2-3a60-4513-9728-f49000c1b3dd",
+            "kind": "html",
+            "label": "Make UI Editor preview iframe and inner document backdrop transparent instead of",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline",
+            "pointerPct": {
+              "x": 77.92343998891847,
+              "y": 15.822224034817381
+            },
+            "screenshot": {
+              "hash": "a7a69dcf29540c81078bff0a0541e194e4da9908d0dfb8b687ecb051e53db9fd",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/a7a69dcf29540c81078bff0a0541e194e4da9908d0dfb8b687ecb051e53db9fd",
+              "mime": "image/png",
+              "size": 18130
+            },
+            "selector": "div.activity-card-branch:nth-of-type(1)",
+            "siblingRange": {
+              "count": 2,
+              "endSelector": "div.activity-card-branch:nth-of-type(2)"
+            },
+            "tag": "div",
+            "targetPointPct": {
+              "x": 85.79025962181406,
+              "y": 2.0332687408534973
+            },
+            "textExcerpt": "Make UI Editor preview iframe and inner document backdrop transparent instead of opaque blackNeed-analysisMockingPlanningDesignImplementationVerificationReviewBacklogQueuedIn progressWaitingCompletedAbandoned3.00 / 32h · Include Annotation ",
+            "viewport": {
+              "height": 818,
+              "width": 1150
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0fc296f1-594c-4df6-9aa1-88c46b2a0706.json"
+}
