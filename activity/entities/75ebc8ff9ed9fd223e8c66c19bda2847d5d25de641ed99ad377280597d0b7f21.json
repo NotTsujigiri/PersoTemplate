@@ -1,0 +1,83 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ed56a755-c488-4694-b122-993e18f91353.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ed56a755-c488-4694-b122-993e18f91353.json#planning%3Aannotation",
+      "properties": {
+        "comment": "Don't want those two buttons there remove them context panel button are enough.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "ariaLabel": "Create input from notice…",
+            "bounds": {
+              "height": 26,
+              "width": 51,
+              "x": 948.2000122070312,
+              "y": 4.599999904632568
+            },
+            "classes": [
+              "notice-action-button",
+              "notice-banner-create-input"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 181,
+              "x": 883,
+              "y": 0
+            },
+            "id": "af2dbb34-8991-4ad7-9c98-a6f7c1f93792",
+            "kind": "html",
+            "label": "Create input from notice… … Create task from notice…",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&community=private&branch=mock%2Ftask-commit-liveness&file=Broccoli%3A%3ASystems%2FSystemEngineering%2FApi%2FBrowser%2Fmocks%2Ftask-commit-liveness.mock.ts&viewer=preview",
+            "pointerPct": {
+              "x": 43.7500674421616,
+              "y": 25.972226593229507
+            },
+            "screenshot": {
+              "hash": "dc6cf225fe51dabc7f84e2e53bc565bdb0f91421adb55553f10c3f82cff78e0b",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/dc6cf225fe51dabc7f84e2e53bc565bdb0f91421adb55553f10c3f82cff78e0b",
+              "mime": "image/png",
+              "size": 3660
+            },
+            "selector": "relational-ui-notice-bar >>> button.notice-action-button.notice-banner-create-input:nth-of-type(2)",
+            "siblingRange": {
+              "count": 2,
+              "endSelector": "relational-ui-notice-bar >>> button.notice-action-button.notice-banner-create-task:nth-of-type(3)"
+            },
+            "tag": "button",
+            "targetPointPct": {
+              "x": 27.451219745710787,
+              "y": 54.61539671971247
+            },
+            "viewport": {
+              "height": 818,
+              "width": 1187
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "b88e4501-ed29-4023-89a0-34bb952b01f0",
+            "kind": "ui",
+            "label": "Create input from notice…",
+            "operationId": "relational-ui.notice-create-input",
+            "pageUrl": "",
+            "selector": "",
+            "surface": "operation",
+            "tag": "operation",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ed56a755-c488-4694-b122-993e18f91353.json"
+}

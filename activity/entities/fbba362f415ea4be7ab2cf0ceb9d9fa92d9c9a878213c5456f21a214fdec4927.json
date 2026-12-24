@@ -1,0 +1,137 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1c30ca48-c755-4cdc-86f0-3d39261c357d.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1c30ca48-c755-4cdc-86f0-3d39261c357d.json#planning%3Aannotation",
+      "properties": {
+        "comment": "human:user:\ncould be a 4x4 and reuse icon min size / collapse on each side and instead communicate with layout + styling for which side is which button duo. Position could help most of the time as long as we have space to center the context panel over the edge but you need other visual cue over.\n[Attachments: Set Activity board to Min (fit Entity editor) … Collapse Entity editor (expand A]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nLove this direction — right now `MultiPaneSplitter` renders a flat `1×4` strip in interleaved order (`[Min-L, Min-R, Collapse-L, Collapse-R]`) using 4 custom box-arrow icons (`CONFLICT_ICON_SHAPES`), and anchors `\"start\"`/`\"end\"` instead of centering over the rail.\n\nGrouping into **two 2-button side duos** that reuse the existing universal **`Min` (`fit`)** and **`Collapse` (`hidden`)** glyphs (`SPLITTER_PANE_MODE_GLYPHS`) across a structural splitter-axis divider (`┃` for `columns`, `━` for `rows`) makes the boundary itself the layout:\n- **When space permits:** Center the panel's internal `┃` / `━` rail divider directly collinear with the real splitter rail so each duo physically sits over its own pane.\n- **When clamped near a viewport edge (and always as reinforcement):** The central `┃` / `━` rail bar + mirrored outward button order (`[Collapse, Min] ┃ [Min, Collapse]` or stacked `2×2` `[Min / Collapse] ┃ [Min / Collapse]`) + directional anchor tick pointing to the real rail keeps side ownership unmistakable even when shifted off-center.\n\nTwo quick checks before we mock/build it:\n1. By `\"4x4\"`, did you mean **4 buttons total (`2 sides × 2 actions`, arranged either `2×2` stacked or mirrored `[Collapse, Min] ┃ [Min, Collapse]`)**, or were you also thinking of a 2D `columns × rows` 4-pane intersection?\n2. Want a quick UI Editor mock comparing centered vs viewport-edge-clamped placement (and `2×2` vs mirrored `1×2 | 1×2`)?\n[Attachments: Broccoli · context-icons.ts:15-34 (current 4 bespoke directional conflict icons vs SPLITTER_PANE_MODE_GLYPHS)]\n\nhuman:user:\na sqare of 4 icon button :\n- top left -> collapse left\n- bottom left -> min left\n- top right -> collapse right\n- bottom right -> min right\n[Attachments: By \"4x4\", did you mean 4 buttons total (2 sides × 2 actions, arranged either 2×2]\n\nhuman:user:\nnop you can queue in prod directly.\n[Attachments: Want a quick UI Editor mock comparing centered vs viewport-edge-clamped placemen]",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "ariaLabel": "Set Activity board to Min (fit Entity editor)",
+            "bounds": {
+              "height": 28,
+              "width": 126,
+              "x": 369.8000183105469,
+              "y": 537.7999877929688
+            },
+            "classes": [
+              "splitter-context-choice",
+              "splitter-context-choice--icon"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 182,
+              "x": 342,
+              "y": 516
+            },
+            "id": "44493a6a-f841-4863-b8a1-960ef2554dc3",
+            "kind": "html",
+            "label": "Set Activity board to Min (fit Entity editor) … Collapse Entity editor (expand A",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F05d1ac46-907e-44cf-8e6a-3e74126d501d.json&area=timeline",
+            "pointerPct": {
+              "x": 83.40660346733345,
+              "y": 33.05553860134548
+            },
+            "screenshot": {
+              "hash": "961cc000f3cd382421e5bdf26b7396e9678d05ea3c4690c8e5d412c53b29b953",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/961cc000f3cd382421e5bdf26b7396e9678d05ea3c4690c8e5d412c53b29b953",
+              "mime": "image/png",
+              "size": 2902
+            },
+            "selector": "div.planning-body > relational-ui-multi-pane-splitter >>> button.splitter-context-choice.splitter-context-choice--icon:nth-of-type(1)",
+            "siblingRange": {
+              "count": 4,
+              "endSelector": "div.planning-body > relational-ui-multi-pane-splitter >>> button.splitter-context-choice.splitter-context-choice--icon:nth-of-type(4)"
+            },
+            "tag": "button",
+            "viewport": {
+              "height": 818,
+              "width": 1106
+            }
+          },
+          {
+            "anchor": {
+              "endLine": 34,
+              "kind": "line",
+              "line": 15
+            },
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "ad7aa171-e05d-4eb2-b491-8b4e7257c130",
+            "kind": "uri",
+            "label": "Broccoli · context-icons.ts:15-34 (current 4 bespoke directional conflict icons vs SPLITTER_PANE_MODE_GLYPHS)",
+            "pageUrl": "repo://Broccoli/Systems/RelationalUi/Impl/SplitterSystem/context-icons.ts#L15-L34",
+            "selector": "",
+            "tag": "uri",
+            "uri": "repo://Broccoli/Systems/RelationalUi/Impl/SplitterSystem/context-icons.ts#L15-L34",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "bounds": {
+              "height": 54.64996337890625,
+              "width": 548.1374816894531,
+              "x": 502.9624938964844,
+              "y": 542.9000244140625
+            },
+            "id": "3c9583f8-bad7-485f-b460-144605aa9b4d",
+            "kind": "html",
+            "label": "By \"4x4\", did you mean 4 buttons total (2 sides × 2 actions, arranged either 2×2",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F7cf350a4-0ba0-486e-8945-2e919ccdc85b.json&community=private",
+            "quote": "By \"4x4\", did you mean 4 buttons total (2 sides × 2 actions, arranged either 2×2 stacked or mirrored [Collapse, Min] ┃ [Min, Collapse]), or were you also thinking of a 2D columns × rows 4-pane intersection?",
+            "ranges": [
+              {
+                "coordinateSpace": "rendered-text",
+                "end": 206,
+                "start": 0,
+                "text": "By \"4x4\", did you mean 4 buttons total (2 sides × 2 actions, arranged either 2×2 stacked or mirrored [Collapse, Min] ┃ [Min, Collapse]), or were you also thinking of a 2D columns × rows 4-pane intersection?"
+              }
+            ],
+            "selector": "article.draft-message:nth-of-type(2) > relational-ui-markdown.draft-message-body >>> ol > li:nth-of-type(1)",
+            "tag": "li",
+            "viewport": {
+              "height": 818,
+              "width": 1106
+            }
+          },
+          {
+            "bounds": {
+              "height": 35.725006103515625,
+              "width": 549.6374816894531,
+              "x": 502.9624938964844,
+              "y": 501.2749938964844
+            },
+            "id": "abe9fdd3-6240-448b-ae05-04b8fbd64608",
+            "kind": "html",
+            "label": "Want a quick UI Editor mock comparing centered vs viewport-edge-clamped placemen",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F7cf350a4-0ba0-486e-8945-2e919ccdc85b.json&community=private",
+            "quote": "Want a quick UI Editor mock comparing centered vs viewport-edge-clamped placement (and 2×2 vs mirrored 1×2 | 1×2)?",
+            "ranges": [
+              {
+                "coordinateSpace": "rendered-text",
+                "end": 114,
+                "start": 0,
+                "text": "Want a quick UI Editor mock comparing centered vs viewport-edge-clamped placement (and 2×2 vs mirrored 1×2 | 1×2)?"
+              }
+            ],
+            "selector": "article.draft-message:nth-of-type(2) > relational-ui-markdown.draft-message-body >>> ol > li:nth-of-type(2)",
+            "tag": "li",
+            "viewport": {
+              "height": 818,
+              "width": 1106
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1c30ca48-c755-4cdc-86f0-3d39261c357d.json"
+}

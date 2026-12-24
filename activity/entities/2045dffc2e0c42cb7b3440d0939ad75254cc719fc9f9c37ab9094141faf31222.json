@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6cccf53e-49a1-404c-a1e0-b43cb863a6af.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6cccf53e-49a1-404c-a1e0-b43cb863a6af.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880459977,
+        "description": "human:user:\ncould be a 4x4 and reuse icon min size / collapse on each side and instead communicate with layout + styling for which side is which button duo. Position could help most of the time as long as we have space to center the context panel over the edge but you need other visual cue over.\n[Attachments: Set Activity board to Min (fit Entity editor) … Collapse Entity editor (expand A]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nLove this direction — right now `MultiPaneSplitter` renders a flat `1×4` strip in interleaved order (`[Min-L, Min-R, Collapse-L, Collapse-R]`) using 4 custom box-arrow icons (`CONFLICT_ICON_SHAPES`), and anchors `\"start\"`/`\"end\"` instead of centering over the rail.\n\nGrouping into **two 2-button side duos** that reuse the existing universal **`Min` (`fit`)** and **`Collapse` (`hidden`)** glyphs (`SPLITTER_PANE_MODE_GLYPHS`) across a structural splitter-axis divider (`┃` for `columns`, `━` for `rows`) makes the boundary itself the layout:\n- **When space permits:** Center the panel's internal `┃` / `━` rail divider directly collinear with the real splitter rail so each duo physically sits over its own pane.\n- **When clamped near a viewport edge (and always as reinforcement):** The central `┃` / `━` rail bar + mirrored outward button order (`[Collapse, Min] ┃ [Min, Collapse]` or stacked `2×2` `[Min / Collapse] ┃ [Min / Collapse]`) + directional anchor tick pointing to the real rail keeps side ownership unmistakable even when shifted off-center.\n\nTwo quick checks before we mock/build it:\n1. By `\"4x4\"`, did you mean **4 buttons total (`2 sides × 2 actions`, arranged either `2×2` stacked or mirrored `[Collapse, Min] ┃ [Min, Collapse]`)**, or were you also thinking of a 2D `columns × rows` 4-pane intersection?\n2. Want a quick UI Editor mock comparing centered vs viewport-edge-clamped placement (and `2×2` vs mirrored `1×2 | 1×2`)?\n[Attachments: Broccoli · context-icons.ts:15-34 (current 4 bespoke directional conflict icons vs SPLITTER_PANE_MODE_GLYPHS)]\n\nhuman:user:\na sqare of 4 icon button :\n- top left -> collapse left\n- bottom left -> min left\n- top right -> collapse right\n- bottom right -> min right\n[Attachments: By \"4x4\", did you mean 4 buttons total (2 sides × 2 actions, arranged either 2×2]\n\nhuman:user:\nnop you can queue in prod directly.\n[Attachments: Want a quick UI Editor mock comparing centered vs viewport-edge-clamped placemen]",
+        "title": "could be a 4x4 and reuse icon min size / collapse on each side and instead communicate with layout + styling for which side is which button duo. Position could "
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6cccf53e-49a1-404c-a1e0-b43cb863a6af.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6cccf53e-49a1-404c-a1e0-b43cb863a6af.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-24T01:24:10.141Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-24T01:24:10.248Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6cccf53e-49a1-404c-a1e0-b43cb863a6af.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6cccf53e-49a1-404c-a1e0-b43cb863a6af.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "low",
+        "estimatedLeverage": "medium",
+        "estimatedValue": "medium",
+        "placement": "backlog",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "the-sooner-the-better"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6cccf53e-49a1-404c-a1e0-b43cb863a6af.json"
+}
