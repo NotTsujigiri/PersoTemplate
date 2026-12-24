@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/17191e43-0845-48f0-9386-41e178f6d03b.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/17191e43-0845-48f0-9386-41e178f6d03b.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460051,
+        "description": "**User direction (`draft-fcee37ee` on `eeeedcc4`):**\n- Replace `90°` orthogonal T-junction branches/merges in the `BuildspaceGitPopover` (`Repositories` mode) left-gutter mini DAG with **`git log --graph`-style smooth cubic Bézier fork/merge S-curves** and clear commit/repo node dots on the owning lane.\n- **Color rule:** Use **one color per disconnected dependency cluster**, applied **strictly to the graph dots and edges** (never row backgrounds, badges, or repository text; intra-cluster parallel lanes share their cluster's single color since smooth `git log` curves disambiguate branches, while out-of-sync `.buildspace/config.json` pin edges still surface clearly).\n- **Scale scenarios:** Update scenarios on preserved branch `mock/repositories-git-popover` (`Systems/SystemEngineering/Api/Browser/mocks/repositories-git-popover.mock.ts`, rebased onto latest `master` so it also inherits the uniform `28px` toolbar, flush `0`-margin `DataTable`, and transparent preview frame!) to demonstrate:\n  1. **3-repo single-cluster buildspace** (`PersoTemplate -> BtrTemplate -> Broccoli` diamond/triangle in 1 cluster hue, plus an out-of-sync pin state scenario),\n  2. **Multi-cluster buildspace at realistic scale (~14–16 repositories across 3–4 disconnected dependency clusters):** e.g., a 7-repo Core Application DAG cluster (branching & merging across depths), a 4-repo Independent CLI/Tooling cluster, a 3-repo Docs/Design-System cluster, and 1–2 standalone single-repo utilities — scrollable inside the flush popover `DataTableElement` with topological hover highlighting so the user can evaluate both `git log` S-curve readability inside a cluster and cluster-color separation across clusters.\n\nVerify in `UI editor` (`viewer=preview` and `viewer=visual`) in dark & light themes via Playwright screenshots, and push `mock/repositories-git-popover` to `origin` (preserve branch on `completed`; do NOT merge into `master`).",
+        "title": "Update mock/repositories-git-popover (Iteration 2): smooth git-log Bézier DAG curves and 1-color-per-cluster scale scenarios"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/17191e43-0845-48f0-9386-41e178f6d03b.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/17191e43-0845-48f0-9386-41e178f6d03b.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-24T04:05:32.695Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-24T04:06:51.075Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/17191e43-0845-48f0-9386-41e178f6d03b.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/17191e43-0845-48f0-9386-41e178f6d03b.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "low",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "queued",
+        "purpose": "design",
+        "stage": "mocking",
+        "urgency": "the-sooner-the-better"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/17191e43-0845-48f0-9386-41e178f6d03b.json"
+}

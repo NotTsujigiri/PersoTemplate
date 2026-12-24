@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/65ba9b36-e4c6-4046-b781-e9afa5938a1a.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/65ba9b36-e4c6-4046-b781-e9afa5938a1a.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460051,
+        "description": "**User confirmation (`draft-61e30953`, `ev-dbd2f0c9`):** *\"yep edge case seems coherent, the real issue is not that there is a frame. Its that its opaque. Queue it.\"*\n\n**Root cause:** In `Systems/SystemEngineering/Api/Browser/ui-editor.ts` (and the generated preview HTML document rendered inside `.ui-preview-frame`), the preview `<iframe>` and its inner `<html>`/`<body>` paint an opaque dark background across the entire `800×600` stage frame, creating an undesirable solid black rectangle behind any component smaller than `800×600` (such as popovers, toolbars, cards, or buttons).\n\n**Scope & acceptance criteria:**\n1. Keep the preview `<iframe>` reference frame (so `width: 100%; height: 100%` fluid components continue to have a coherent viewport container), **but make the `<iframe>` element (`allowtransparency=\"true\"`, `background: transparent`) and its inner preview document (`html, body { background: transparent !important; }`) completely transparent** so the host UI Editor stage background shows seamlessly around components of any intrinsic size in both dark and light themes (`uiTheme=dark` and `uiTheme=light`).\n2. Ensure component surfaces that rely on theme tokens (`--relational-ui-surface`, etc.) still receive all theme CSS custom properties on `:root` inside the preview iframe without forcing an opaque root `background-color` on `html` or `body`.\n3. Verify in both `viewer=preview` and `viewer=visual` across dark & light themes (including `mock/repositories-git-popover` or narrow popover/button components and full-bleed fluid components) with deterministic browser tests and visually inspected Playwright screenshots.",
+        "title": "Make UI Editor preview iframe and inner document backdrop transparent instead of opaque black"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/65ba9b36-e4c6-4046-b781-e9afa5938a1a.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/65ba9b36-e4c6-4046-b781-e9afa5938a1a.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-24T04:05:32.562Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-24T04:21:33.418Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/65ba9b36-e4c6-4046-b781-e9afa5938a1a.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/65ba9b36-e4c6-4046-b781-e9afa5938a1a.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "low",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/65ba9b36-e4c6-4046-b781-e9afa5938a1a.json"
+}

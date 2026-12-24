@@ -1,0 +1,145 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d48307dd-1cba-429c-8a2a-704cae01f161.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d48307dd-1cba-429c-8a2a-704cae01f161.json#planning%3Aannotation",
+      "properties": {
+        "comment": "human:user:\ncolor don't scale that well, dag seem promising but the fact its branch and merge at 90° make it hard to read compared to a git graph. Is it possible to have a git like graph.\n\nColor while they might not scale for many repoare still interesting only for the graph. I was thinking one color per dependency cluster ? What your though on that ?\n[Attachments: Mock both 1-row-per-repository DAG options (topological hover highlight vs left-]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nYes — replacing the `90°` orthogonal T-junctions with `git log --graph`-style **smooth cubic Bézier fork/merge S-curves** (with commit/repo dots directly on the owning lane) will make branch/join flow immediately readable.\n\nOn **one color per dependency cluster**:\n- **Where it shines:** When a buildspace has genuinely disconnected sub-stacks (e.g. an independent tooling/docs repo vs. the runtime stack), cluster coloring separates unrelated worlds at a glance.\n- **The catch:** Whenever repositories share at least one common foundation (like `Broccoli` in our 3-repo triangle `PersoTemplate -> BtrTemplate -> Broccoli`, or a shared `Core` repo in a larger stack), the entire DAG collapses into **1 connected component (= 1 single color across all parallel lanes)**.\n\n**Proposed hybrid:** Assign distinct hue families per disconnected cluster, **and** within a cluster use a small **4-color active-lane interval palette** (recycling colors across non-overlapping vertical spans just like `git log --graph`, so even 50 repos never exceed ~3–4 lane colors), reserving semantic amber strictly for out-of-sync `.buildspace/config.json` pin edges.\n\nWant me to update `mock/repositories-git-popover` with smooth `git log` Bézier S-curves and this cluster + lane-interval coloring so you can judge it visually?\n[Attachments: Mock · 1-row-per-repository DAG options (mock/repositories-git-popover)]\n\nhuman:user:\ni agree but i don't think color bring much in the same cluster at this size. If you want a detail of the dependency graph for buildspace i think a dedicated view to show that make more sense.\n[Attachments: The catch: Whenever repositories share at least one common foundation (like Broc]\n\nhuman:user:\nnop, i stay with one color per cluster with color only on the graph dot and edge in the next mock iteration. Try to update scenarios so it give us a good idea how it work at scale with multiple cluster like you did. Let you make the call in what at scale is at this stage but i don't want to go too far even if in the future we might need to.\n[Attachments: Proposed hybrid: Assign distinct hue families per disconnected cluster, and with]",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 22,
+              "width": 331.20001220703125,
+              "x": 7.800000190734863,
+              "y": 220.8000030517578
+            },
+            "classes": [
+              "activity-card-title"
+            ],
+            "crop": {
+              "height": 73,
+              "width": 388,
+              "x": 0,
+              "y": 196
+            },
+            "id": "f8a0e486-7923-4c6a-9b92-6e7797dc699f",
+            "kind": "html",
+            "label": "Mock both 1-row-per-repository DAG options (topological hover highlight vs left-",
+            "linkLabel": "Mock both 1-row-per-repository DAG options (topological hover highlight vs left-gutter mini DAG wires) in BuildspaceGitPopover (Repositories mode)",
+            "linkRef": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/eeeedcc4-577c-4342-ba14-469dce734856.json",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline",
+            "pointerPct": {
+              "x": 63.70901113805112,
+              "y": 35.61643835616438
+            },
+            "screenshot": {
+              "hash": "02e34e79d58a97f2ae757f246898afa485c561c7a5dad6a3cf3857ab859291db",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/02e34e79d58a97f2ae757f246898afa485c561c7a5dad6a3cf3857ab859291db",
+              "mime": "image/png",
+              "size": 6792
+            },
+            "selector": "article.activity-card.selected > div.activity-card-title:nth-of-type(1)",
+            "tag": "div",
+            "targetPointPct": {
+              "x": 72.2222195027404,
+              "y": 0
+            },
+            "textExcerpt": "Mock both 1-row-per-repository DAG options (topological hover highlight vs left-gutter mini DAG wires) in BuildspaceGitPopover (Repositories mode)",
+            "viewport": {
+              "height": 818,
+              "width": 1219
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "f9a34fa6-858b-41bd-b174-c8da4a4ce3e1",
+            "kind": "uri",
+            "label": "Mock · 1-row-per-repository DAG options (mock/repositories-git-popover)",
+            "pageUrl": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/eeeedcc4-577c-4342-ba14-469dce734856.json",
+            "selector": "",
+            "tag": "uri",
+            "uri": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/eeeedcc4-577c-4342-ba14-469dce734856.json",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "bounds": {
+              "height": 54.649993896484375,
+              "width": 662.3499755859375,
+              "x": 508.8125,
+              "y": 511.6750183105469
+            },
+            "id": "3cf40eab-4123-401b-b00a-6acb6bf71c16",
+            "kind": "html",
+            "label": "The catch: Whenever repositories share at least one common foundation (like Broc",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Ff21497db-9b39-481e-8077-88f1da28913c.json",
+            "quote": "The catch: Whenever repositories share at least one common foundation (like Broccoli in our 3-repo triangle PersoTemplate -> BtrTemplate -> Broccoli, or a shared Core repo in a larger stack), the entire DAG collapses into 1 connected component (= 1 single color across all parallel lanes).",
+            "ranges": [
+              {
+                "coordinateSpace": "rendered-text",
+                "end": 289,
+                "start": 0,
+                "text": "The catch: Whenever repositories share at least one common foundation (like Broccoli in our 3-repo triangle PersoTemplate -> BtrTemplate -> Broccoli, or a shared Core repo in a larger stack), the entire DAG collapses into 1 connected component (= 1 single color across all parallel lanes)."
+              }
+            ],
+            "selector": "article.draft-message:nth-of-type(2) > relational-ui-markdown.draft-message-body >>> li:nth-of-type(2)",
+            "tag": "li",
+            "viewport": {
+              "height": 818,
+              "width": 1219
+            }
+          },
+          {
+            "bounds": {
+              "height": 55.97500228881836,
+              "width": 710.3875122070312,
+              "x": 468.8125,
+              "y": 406.5500183105469
+            },
+            "crop": {
+              "height": 101,
+              "width": 767,
+              "x": 441,
+              "y": 386
+            },
+            "id": "444f3bc2-69c7-4c11-b716-10bf60ddb984",
+            "kind": "html",
+            "label": "Proposed hybrid: Assign distinct hue families per disconnected cluster, and with",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Ff21497db-9b39-481e-8077-88f1da28913c.json",
+            "pointerPct": {
+              "x": 24.406821538011886,
+              "y": 56.27404601072279
+            },
+            "screenshot": {
+              "hash": "6b502e0525ba7dfc25ab1b6586ac3bf910178aef9243d1359fa06644eb0bd131",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/6b502e0525ba7dfc25ab1b6586ac3bf910178aef9243d1359fa06644eb0bd131",
+              "mime": "image/png",
+              "size": 13694
+            },
+            "selector": "article.draft-message:nth-of-type(2) > relational-ui-markdown.draft-message-body >>> p:nth-of-type(3)",
+            "tag": "p",
+            "targetPointPct": {
+              "x": 22.40854424727096,
+              "y": 61.545297509232796
+            },
+            "textExcerpt": "Proposed hybrid: Assign distinct hue families per disconnected cluster, and within a cluster use a small 4-color active-lane interval palette (recycling colors across non-overlapping vertical spans just like git log --graph, so even 50 repo",
+            "viewport": {
+              "height": 818,
+              "width": 1219
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/d48307dd-1cba-429c-8a2a-704cae01f161.json"
+}

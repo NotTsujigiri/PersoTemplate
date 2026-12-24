@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/53817c85-ea53-40d0-aa84-38113b1557c5.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/53817c85-ea53-40d0-aa84-38113b1557c5.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460051,
+        "description": "**User decision (`draft-92ea8c91`, `ev-30d07646`):** *\"28px for now. queue it.\"*\n\n**Structural root cause:** `ViewToolbarElement` (`Systems/RelationalUi/Api/ViewToolbar/index.ts`) renders its left view-picker `<relational-ui-dropdown>` at `--relational-ui-icon-button-size` (`28px`), while multiple views (such as `AnnotationDraftsWorkspaceElement`, `Checks`, `Repositories`, `UI editor`, etc.) applied `.mini` (`24px`) or bespoke heights (`22px` / `26px` / `34px`) inside `.view-tools` or sub-toolbars, causing visibly mismatched control heights on the same toolbar row.\n\n**Scope & acceptance criteria:**\n1. Define and enforce a single row-level `28px` control height token on `ViewToolbarElement` (e.g. `--relational-ui-control-height: 28px` / `--relational-ui-icon-button-size: 28px`) inherited uniformly by the view-picker `<relational-ui-dropdown>`, `.view-tools` icon buttons, toggle buttons, segmented/grouped button clusters (including border-box sizing so bordered groups still total `28px` outer block-size!), inline dropdowns, and compact toolbar inputs/pills.\n2. Audit all views composing `ViewToolbarElement` across `RelationalUi` and `SystemEngineering` (starting with `AnnotationDraftsWorkspaceElement` in `Systems/RelationalUi/Api/Annotation/draft-workspace-styles.ts` and checking `UI editor`, `Repositories`, `Checks`, `EntityEditor`, `ActivityBoard`, `GraphEditor`, etc.) and remove `.mini` (`24px`) or bespoke control-height overrides inside `.view-tools` / view toolbars so every control in a toolbar row measures `28px` tall.\n3. Add a deterministic check / test assertion verifying uniform `28px` control `offsetHeight` / `getBoundingClientRect().height` across `ViewToolbarElement` children so mixed toolbar heights cannot regress.\n4. Inspect dark & light Playwright screenshots across `Annotation drafts` and sibling views.",
+        "title": "Enforce uniform 28px control height across ViewToolbarElement and all view toolbars"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/53817c85-ea53-40d0-aa84-38113b1557c5.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/53817c85-ea53-40d0-aa84-38113b1557c5.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-24T04:05:32.609Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-24T04:07:38.175Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/53817c85-ea53-40d0-aa84-38113b1557c5.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/53817c85-ea53-40d0-aa84-38113b1557c5.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "running",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/53817c85-ea53-40d0-aa84-38113b1557c5.json"
+}

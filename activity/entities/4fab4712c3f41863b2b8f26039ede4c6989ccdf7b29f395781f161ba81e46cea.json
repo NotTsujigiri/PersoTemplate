@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f3d31530-3255-410c-95f2-0896eb1588f4.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f3d31530-3255-410c-95f2-0896eb1588f4.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460051,
+        "description": "**User direction (`draft-ad93e198` on `7cf350a4`):**\n1. **Drop branching-strategy assumptions (`\"Merged · deploy needed\"` / `\"master\"`):** Templates must not impose a fixed Git branching or deployment convention. Frame commit inclusion strictly around **whether a task's (or input's) linked commits are reachable in the Git ancestry of the template version currently running** (`RUNNING_HEAD`).\n2. **Two-sided provenance (`state` relation `Task/Input -> Commit SHA` + commit-message trailer `Commit -> Task/Input`) & honest Confidence / Integrity tiers + Link Repair:**\n   - **Verified (`Exact SHA` in `RUNNING_HEAD`):** Both the `state`-branch relation SHA and commit-message reference match an ancestor of `RUNNING_HEAD` (with no subsequent `git revert` in `..RUNNING_HEAD`).\n   - **Likely included (`Rewritten SHA · repairable`):** Original `state` SHA was rewritten (e.g. rebase / cherry-pick / amend), *but* a reachable commit in `RUNNING_HEAD` carries the matching `Task:` / `Input:` message reference (and/or diff patch-id) — surfaced honestly with its confidence level and an explicit **Repair state link** operation (plus automatic `state` relation SHA update whenever Broccoli itself performs a history-rewriting Git operation).\n   - **Edge cases modeled cleanly across scenarios:**\n     - **Reverted in running template:** Ancestor commit was reverted by a later commit in `..RUNNING_HEAD`.\n     - **Multi-repo / multi-commit partial inclusion:** e.g. `2/3 repos in running template` (`Broccoli` + `BtrTemplate` included, `PersoTemplate` commit not yet in running process).\n     - **Not in running template:** Linked commits exist on another branch/worktree not reachable from `RUNNING_HEAD`.\n3. **Template Breadcrumb Commit & Update Popover:**\n   - Hovering/clicking the **Template breadcrumb** opens a compact popover built from `RelationalUi` components (`BuildspaceGitPopover` / `DataTableElement` / `ViewToolbar` patterns) showing each template repository's `Running SHA` vs `Checked-out / Remote HEAD` (plus dirty working-tree or stale browser-tab bundle `Reload tab` state), **Update template now** (on-demand), and **Auto-update** policy toggle.\n\nRebase preserved branch `mock/task-commit-liveness` onto latest `master`, update `Systems/SystemEngineering/Api/Browser/mocks/task-commit-liveness.mock.ts` composing real `ActivityBoardElement`, `EntityEditorElement`, and `DataTableElement`, verify dark & light Playwright screenshots in `UI editor`, and push `mock/task-commit-liveness` to `origin` (preserve branch on `completed`; do NOT merge into `master`).",
+        "title": "Update mock/task-commit-liveness (Iteration 2): branching-agnostic running-template ancestry, confidence tiers & link repair, and Template breadcrumb update popover"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f3d31530-3255-410c-95f2-0896eb1588f4.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f3d31530-3255-410c-95f2-0896eb1588f4.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-24T04:05:32.818Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-24T04:06:51.076Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f3d31530-3255-410c-95f2-0896eb1588f4.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f3d31530-3255-410c-95f2-0896eb1588f4.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "queued",
+        "purpose": "design",
+        "stage": "mocking",
+        "urgency": "the-sooner-the-better"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f3d31530-3255-410c-95f2-0896eb1588f4.json"
+}

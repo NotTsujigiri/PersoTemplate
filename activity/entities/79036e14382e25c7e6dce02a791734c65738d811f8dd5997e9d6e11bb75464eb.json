@@ -1,0 +1,101 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f0967fc2-b2f0-499b-a257-49fd7d914c68.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f0967fc2-b2f0-499b-a257-49fd7d914c68.json#planning%3Aannotation",
+      "properties": {
+        "comment": "human:user:\nnon uniform heigh issue is there also and in a few other view. Is there a structural reason we have those heigh disparencies ?\n[Attachments: Annotation drafts: Modeless collaborative annotation drafts. Use the Go to annot]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nYes — there is a concrete **structural cause** in how control-size CSS tokens are scoped:\n1. **`ViewToolbarElement` mixes two token scopes on the same row (`ev-30d07646`):** Its left view-picker `<relational-ui-dropdown>` uses the default `--relational-ui-icon-button-size` (`28px`), while `AnnotationDraftsWorkspace` (and several other views) applied `.mini` (`--relational-ui-icon-button-size: 24px`) **only inside `.view-tools`** on the right — placing a `28px` dropdown next to `24px` buttons inside the exact same `36px` toolbar.\n2. **Bespoke sub-bars wrap buttons without sharing row height (`ev-55128198`):** Custom bars like `BuildspaceGitPopover` wrapped `28px` icon buttons inside padded/bordered `.buildspace-git-group` containers (`34px` outer height) alongside `28px` dropdowns and `22px` scope pills.\n\nI queued the `BuildspaceGitPopover` fix (`df59c914`, attached). For the **cross-view structural fix**, `ViewToolbarElement` itself should define **one row-level `--relational-ui-control-height` token** inherited uniformly by the view picker, `.view-tools` buttons, button groups, and inline inputs (enforced by check so views never apply `.mini` unevenly inside `.view-tools`).\n\nDo you prefer **`24px` (compact)** or **`28px`** as the single standard `ViewToolbar` control height across all views so I can queue the cross-view sweep?\n[Attachments: Queued · Unify BuildspaceGitPopover toolbar height & flush DataTable, Broccoli · ViewToolbar/index.ts (view dropdown vs .view-tools sizing)]\n\nhuman:user:\n28px for now. queue it.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 36.79999923706055,
+              "width": 535.6749877929688,
+              "x": 984.3250122070312,
+              "y": 36
+            },
+            "classes": [
+              "view-toolbar"
+            ],
+            "crop": {
+              "height": 82,
+              "width": 592,
+              "x": 928,
+              "y": 12
+            },
+            "id": "bb8a675f-91fc-4798-ad04-8f2e527ef796",
+            "kind": "html",
+            "label": "Annotation drafts: Modeless collaborative annotation drafts. Use the Go to annot",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F1ee633e7-4e01-49a9-a204-b4bf5a201cc4.json&entityView=entity",
+            "pointerPct": {
+              "x": 61.35158830952997,
+              "y": 29.75605800810997
+            },
+            "screenshot": {
+              "hash": "9c8c44f1cbc666e6aa0db15fd3cc2de27537cc53d23866bfdc2119a8f792bde3",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/9c8c44f1cbc666e6aa0db15fd3cc2de27537cc53d23866bfdc2119a8f792bde3",
+              "mime": "image/png",
+              "size": 5897
+            },
+            "selector": "relational-ui-annotation-drafts-workspace > relational-ui-view-toolbar.view-toolbar",
+            "tag": "relational-ui-view-toolbar",
+            "targetPointPct": {
+              "x": 57.28754711873151,
+              "y": 1.0869606906841256
+            },
+            "textExcerpt": "Annotation drafts: Modeless collaborative annotation drafts. Use the Go to annotation (↗) icon (click = first, hold + wheel = cycle), drag to reorder, set attention disposition, or promote selected drafts via Create input / Create task.",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "366d5d2f-4885-4c7d-aaaf-8f58c68358f4",
+            "kind": "uri",
+            "label": "Queued · Unify BuildspaceGitPopover toolbar height & flush DataTable",
+            "pageUrl": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/df59c914-3757-4f1c-ac0b-bc7f2b7df74a.json",
+            "selector": "",
+            "tag": "uri",
+            "uri": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/df59c914-3757-4f1c-ac0b-bc7f2b7df74a.json",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "anchor": {
+              "endLine": 120,
+              "kind": "line",
+              "line": 60
+            },
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "1a313b53-7e2d-49bb-b68b-fcbd50bf9f12",
+            "kind": "uri",
+            "label": "Broccoli · ViewToolbar/index.ts (view dropdown vs .view-tools sizing)",
+            "pageUrl": "repo://Broccoli/Systems/RelationalUi/Api/ViewToolbar/index.ts#L60-L120",
+            "selector": "",
+            "tag": "uri",
+            "uri": "repo://Broccoli/Systems/RelationalUi/Api/ViewToolbar/index.ts#L60-L120",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f0967fc2-b2f0-499b-a257-49fd7d914c68.json"
+}

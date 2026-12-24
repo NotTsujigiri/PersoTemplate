@@ -1,0 +1,234 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7f22e968-7392-4cd5-be13-adc5e4a81e2f.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7f22e968-7392-4cd5-be13-adc5e4a81e2f.json#planning%3Aannotation",
+      "properties": {
+        "comment": "human:user:\nnot a fan and thinking about it more thouroughly directly exposing deployed / merged badge make an assumption on the git branching strategy.\n\nWe didn't define one for template and honestly i don't want to impose one for template concretly.\n\nOthers might have constraint we can't anticipate making deployment or integration something we can't propose an unified convention and assume everyone will be okay with it.\n\nWe might later provide system to configure a branching strategy through code but i don't want to put effort into that at this stage.\n[Attachments: Mock #2 · Rebuild Task-Commit Relation & Deployed Liveness mock on real Activity]\n\nhuman:user:\nhad to split this comment in two because when editing / composing no scrollbar is shown once you reach the maximum space you can displayed for the area allowed for the text composition area. I would however not make the\n[Attachments: You just now]\n\nhuman:user:\nSecond part :\nAs such we need to rethink the information we can show that allow me to know what i want to know.\n\nMy initial direction is thinking of it with does the template version i am running right now has the  task / bug / ... commits they are linked to through commit message in its branch.\n\nMight be some edge cases to find there like revert commit and such but  that the general idea.\n\nTemplate breadcrumb could bpotentially on hover or another way show which commit hash we are running + allow per template update on demand / auto update ...\nWe can mock that probably. There is probably edge cases to consider on this point aswell.\n[Attachments: You 1m ago]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nQueued the missing composition/edit scrollbar fix right away (attached) — keeping the existing `max-height` cap on the composition/edit area while ensuring headless `TextEditorElement` displays a vertical scrollbar and keeps the caret scrolled into view once text exceeds `max-height`.\n[Attachments: Queued · Show vertical scrollbar at max-height in AnnotationDraftsWorkspace, Broccoli · draft-workspace-styles.ts:455-490 (.draft-message-edit-textarea)]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\n100% agreed on dropping `\"Merged · deploy needed\"` — assuming a canonical `master`/`prod` branching strategy doesn't belong in the template contract.\n\nFraming everything strictly around **\"is this task's linked work reachable from the template commits currently running?\"** + a **Template breadcrumb commit & update popover** is completely branching-agnostic. Five concrete edge cases worth accounting for in that model & mock:\n\n1. **Revert commits (`git revert`):** Original task commit `A` *is* an ancestor of `RUNNING_HEAD`, **but** a later ancestor `R` in `A..RUNNING_HEAD` reverted `A` (`This reverts commit <A>` / `Reverts:` trailer) → must surface as **reverted in running version**, not included.\n2. **Rebase / cherry-pick (new SHA, same task reference):** If commits were cherry-picked or rebased onto whatever branch the template runs, original SHA `A` isn't an ancestor, so reachability should match **both** linked commit SHAs **and** `Task: <entityUri>` commit-message trailers reachable in `RUNNING_HEAD` ancestry.\n3. **Multi-repo / multi-commit partial inclusion:** When a task spans multiple template repositories (`PersoTemplate` + `BtrTemplate` + `Broccoli`) or multiple commits, show explicit partial reachability (e.g. `1/2 repos in running template`) rather than collapsing to yes/no.\n4. **Running process SHA vs. disk `HEAD` + dirty working tree (Template breadcrumb popover):** If `HEAD` moved on disk (or remote) *after* the running template server process booted — or has uncommitted local edits — the Template breadcrumb hover/popover can show per-repo `Running SHA` vs `Available HEAD` alongside **Update on demand** and **Auto-update** policy toggles.\n5. **Open browser tab bundle vs. running template server:** Even after the template server updates, an already-open tab can still be executing the prior client JS bundle (`Reload tab` indicator when `tabBundleHash !== runningServerHash`).\n\nWant me to queue reworking `mock/task-commit-liveness` around this branching-agnostic **Running Template Ancestry + Template Breadcrumb Commit/Update Popover** design?\n[Attachments: Mock #2 · Task-Commit Relation & Liveness (mock/task-commit-liveness)]\n\nhuman:user:\nrelated to linking task to commit through message + hash (?) over hash only honestly it could help give a maybe included sort of thing when we can't really guarantee historical integrity. Its a usefull first case but long term i know i want a confidence index where we can tell user what they can trust from what they can't based on technical realities.\n\nHaving relation in our currently named state branch for task / (input ?) -> hash + commit message -> task / (input ?) + having a git strategy to try to keeping both side accurate (for example, if we fast forward i assume hash change and we know it will maybe we could look at state or whatever its named in the future and see if there are updates we can do and also potentially repair link and all that good stuff).\n\nI propose you indead update the mock to show me a second iteration if my counting is right.\n[Attachments: Rebase / cherry-pick (new SHA, same task reference): If commits were cherry-pick]",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 53.60000228881836,
+              "width": 566.2999877929688,
+              "x": 4,
+              "y": 451.8000183105469
+            },
+            "classes": [
+              "activity-card",
+              "selected"
+            ],
+            "crop": {
+              "height": 99,
+              "width": 622,
+              "x": 0,
+              "y": 434
+            },
+            "id": "dceebc04-2171-4d4c-ac74-d20f8aa1c58a",
+            "kind": "html",
+            "label": "Mock #2 · Rebuild Task-Commit Relation & Deployed Liveness mock on real Activity",
+            "linkLabel": "Mock #2 · Rebuild Task-Commit Relation & Deployed Liveness mock on real ActivityBoardElement and EntityEditorElement",
+            "linkRef": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7cf350a4-0ba0-486e-8945-2e919ccdc85b.json",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline",
+            "pointerPct": {
+              "x": 73.82596625395793,
+              "y": 24.444166735156728
+            },
+            "screenshot": {
+              "hash": "e4eb2658b64e4ac4c5bd9e951a2cbf2a6fb5a759a139697486f48924c393a65f",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/e4eb2658b64e4ac4c5bd9e951a2cbf2a6fb5a759a139697486f48924c393a65f",
+              "mime": "image/png",
+              "size": 10697
+            },
+            "selector": "article.activity-card.selected",
+            "tag": "article",
+            "targetPointPct": {
+              "x": 80.38142716214324,
+              "y": 4.104443275204988
+            },
+            "textExcerpt": "Mock #2 · Rebuild Task-Commit Relation & Deployed Liveness mock on real ActivityBoardElement and EntityEditorElementNeed-analysisMockingPlanningDesignImplementationVerificationReviewBacklogQueuedIn progressWaitingCompletedAbandoned2.50 / 34",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "bounds": {
+              "height": 476.3500061035156,
+              "width": 302.875,
+              "x": 1189.925048828125,
+              "y": 205.5500030517578
+            },
+            "classes": [
+              "draft-message"
+            ],
+            "crop": {
+              "height": 521,
+              "width": 360,
+              "x": 1160,
+              "y": 184
+            },
+            "id": "1a504098-ed01-4dda-b10d-7f48bb2092c1",
+            "kind": "html",
+            "label": "You just now",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline",
+            "pointerPct": {
+              "x": 90.88802761501736,
+              "y": 47.36867546117466
+            },
+            "screenshot": {
+              "hash": "975e1e0a7dab8b44dda57eaa0541d28bfb2d371146d2e831959581ba6b397c7a",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/975e1e0a7dab8b44dda57eaa0541d28bfb2d371146d2e831959581ba6b397c7a",
+              "mime": "image/png",
+              "size": 34912
+            },
+            "selector": "div.draft-thread > article.draft-message",
+            "tag": "article",
+            "targetPointPct": {
+              "x": 98.15106047513413,
+              "y": 47.11871398600695
+            },
+            "textExcerpt": "You\n          just now\n          \n          \n                \n              \n          \n                \n                  \n                  \n                        \n                        \n                      \n                \n       ",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "bounds": {
+              "height": 476.3500061035156,
+              "width": 302.875,
+              "x": 1189.925048828125,
+              "y": 119.1500015258789
+            },
+            "classes": [
+              "draft-message"
+            ],
+            "crop": {
+              "height": 521,
+              "width": 360,
+              "x": 1160,
+              "y": 97
+            },
+            "id": "b11eb3e0-6ea6-449b-970a-b7843bd72576",
+            "kind": "html",
+            "label": "You 1m ago",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline",
+            "pointerPct": {
+              "x": 89.99911838107639,
+              "y": 52.435787707554006
+            },
+            "screenshot": {
+              "hash": "34bd7c45891c43292bd220e1490ace13c081db3ffe2fd41013ead11ef4e5ed32",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/34bd7c45891c43292bd220e1490ace13c081db3ffe2fd41013ead11ef4e5ed32",
+              "mime": "image/png",
+              "size": 35306
+            },
+            "selector": "div.draft-thread > article.draft-message:nth-of-type(1)",
+            "tag": "article",
+            "targetPointPct": {
+              "x": 97.09449481531159,
+              "y": 52.66085761728927
+            },
+            "textExcerpt": "You\n          1m ago\n          \n          \n                \n              \n          \n                \n                  \n                        \n                      \n                  \n                        \n                        \n ",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "f0cd6904-77c2-46cb-a15c-ae01f8ca6ca5",
+            "kind": "uri",
+            "label": "Queued · Show vertical scrollbar at max-height in AnnotationDraftsWorkspace",
+            "pageUrl": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cd6ffbff-87a4-486e-90f0-55b029990e54.json",
+            "selector": "",
+            "tag": "uri",
+            "uri": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cd6ffbff-87a4-486e-90f0-55b029990e54.json",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "anchor": {
+              "endLine": 490,
+              "kind": "line",
+              "line": 455
+            },
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "fffec76a-e7f3-4010-86aa-82d004b1d025",
+            "kind": "uri",
+            "label": "Broccoli · draft-workspace-styles.ts:455-490 (.draft-message-edit-textarea)",
+            "pageUrl": "repo://Broccoli/Systems/RelationalUi/Api/Annotation/draft-workspace-styles.ts#L455-L490",
+            "selector": "",
+            "tag": "uri",
+            "uri": "repo://Broccoli/Systems/RelationalUi/Api/Annotation/draft-workspace-styles.ts#L455-L490",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "93622c02-aae7-4b2b-a1b6-2f558130995c",
+            "kind": "uri",
+            "label": "Mock #2 · Task-Commit Relation & Liveness (mock/task-commit-liveness)",
+            "pageUrl": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7cf350a4-0ba0-486e-8945-2e919ccdc85b.json",
+            "selector": "",
+            "tag": "uri",
+            "uri": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7cf350a4-0ba0-486e-8945-2e919ccdc85b.json",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "bounds": {
+              "height": 53.8499755859375,
+              "width": 669.9124755859375,
+              "x": 508.8125,
+              "y": 364.0500183105469
+            },
+            "id": "25a584f0-5e18-4edf-a1d3-aa3c1b956461",
+            "kind": "html",
+            "label": "Rebase / cherry-pick (new SHA, same task reference): If commits were cherry-pick",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Ff21497db-9b39-481e-8077-88f1da28913c.json",
+            "quote": "Rebase / cherry-pick (new SHA, same task reference): If commits were cherry-picked or rebased onto whatever branch the template runs, original SHA A isn't an ancestor, so reachability should match both linked commit SHAs and Task: <entityUri> commit-message trailers reachable in RUNNING_HEAD ancestry.",
+            "ranges": [
+              {
+                "coordinateSpace": "rendered-text",
+                "end": 302,
+                "start": 0,
+                "text": "Rebase / cherry-pick (new SHA, same task reference): If commits were cherry-picked or rebased onto whatever branch the template runs, original SHA A isn't an ancestor, so reachability should match both linked commit SHAs and Task: <entityUri> commit-message trailers reachable in RUNNING_HEAD ancestry."
+              }
+            ],
+            "selector": "article.draft-message:nth-of-type(5) > relational-ui-markdown.draft-message-body >>> li:nth-of-type(2)",
+            "tag": "li",
+            "viewport": {
+              "height": 818,
+              "width": 1219
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7f22e968-7392-4cd5-be13-adc5e4a81e2f.json"
+}

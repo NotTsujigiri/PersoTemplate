@@ -1,0 +1,100 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1444ed56-e857-4c88-aa0e-b8bdede68bfc.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1444ed56-e857-4c88-aa0e-b8bdede68bfc.json#planning%3Aannotation",
+      "properties": {
+        "comment": "human:user:\ni don't think the black rectangle is part of the ui component and i observed the same issue on a non negligable amount of ui component. I assume its the ui editor itslef that add that and its undeseriable really. Any reason to keep it if my assumption is correct ?\n[Attachments: broccoli-mock-repositories-git-popover, broccoli-mock-repositories-git-popover]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nYour assumption is spot-on: `ui-editor.ts` hardcodes an `800×600` stage (`dimensions = { width: 800, height: 600 }`) with an opaque dark backdrop inside the preview `<iframe>`, which creates that dead black rectangle behind every popover, toolbar, button, or card smaller than `800×600`.\n\nThere is **no reason to keep that fixed black box by default**. The only case that needs a reference container size is a full-bleed fluid surface (`width: 100%; height: 100%`). We can:\n1. Make the preview `<iframe>` backdrop transparent (matching the host UI Editor stage seamlessly) and **auto-fit the frame to the component's intrinsic rendered bounds** by default, and\n2. Only use the available pane bounds (or explicit opt-in viewport presets for responsive testing) when a component stretches fluidly (`100%`).\n\nWant me to queue this cleanup right away?\n[Attachments: Broccoli · ui-editor.ts:640-646 (hardcoded 800×600 stage)]\n\nhuman:user:\nyep edge case seems coherent, the real issue is not that there is a frame. Its that its opaque. Queue it.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 354,
+              "width": 472,
+              "x": 9,
+              "y": 80.80000305175781
+            },
+            "crop": {
+              "height": 600,
+              "width": 800,
+              "x": 0,
+              "y": 0
+            },
+            "id": "65803611-3516-4edc-ab0e-b32ea482b13b",
+            "kind": "html",
+            "label": "broccoli-mock-repositories-git-popover",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=repositories&branch=mock%2Frepositories-git-popover&file=Broccoli%3A%3ASystems%2FSystemEngineering%2FApi%2FBrowser%2Fmocks%2Frepositories-git-popover.mock.ts&viewer=preview&uiTheme=dark",
+            "pointerPct": {
+              "x": 63.94069290161133,
+              "y": 80.33898417154947
+            },
+            "screenshot": {
+              "hash": "ffea742e4913240091e380cb560e378dd9365858f86c6fd65c1a10abaef3e8e6",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/ffea742e4913240091e380cb560e378dd9365858f86c6fd65c1a10abaef3e8e6",
+              "mime": "image/png",
+              "size": 22491
+            },
+            "selector": "broccoli-mock-repositories-git-popover",
+            "tag": "broccoli-mock-repositories-git-popover",
+            "targetPointPct": {
+              "x": 63.94069290161133,
+              "y": 80.33898417154947
+            },
+            "viewport": {
+              "height": 818,
+              "width": 1122
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "69002592-1eba-4886-a10a-d80f315ba53c",
+            "kind": "ui",
+            "label": "broccoli-mock-repositories-git-popover",
+            "pageUrl": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/mocks/repositories-git-popover.mock.ts",
+            "selector": "broccoli-mock-repositories-git-popover",
+            "surface": "ui-editor",
+            "tag": "ui-editor",
+            "targetUri": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/mocks/repositories-git-popover.mock.ts",
+            "theme": "dark",
+            "viewer": "preview",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "anchor": {
+              "endLine": 646,
+              "kind": "line",
+              "line": 640
+            },
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "1f12187d-0ed1-422f-a6d8-ac0e3fee1fb0",
+            "kind": "uri",
+            "label": "Broccoli · ui-editor.ts:640-646 (hardcoded 800×600 stage)",
+            "pageUrl": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/ui-editor.ts#L640-L646",
+            "selector": "",
+            "tag": "uri",
+            "uri": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/ui-editor.ts#L640-L646",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1444ed56-e857-4c88-aa0e-b8bdede68bfc.json"
+}

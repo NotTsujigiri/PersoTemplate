@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ee6db067-0aa8-4274-8a24-6106cb2cbe26.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ee6db067-0aa8-4274-8a24-6106cb2cbe26.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460051,
+        "description": "**User request (`draft-75c0aaf0`):** Build an interactive UI Editor mock on preserved branch `mock/wheel-scroll-arbitration` (`Systems/RelationalUi/Api/Dropdown/mocks/wheel-scroll-arbitration.mock.ts`, using real `RelationalUi` components: `DataTableElement`, `DropdownElement`, spinbox/numeric steppers) so the user can hands-on test reconciling vertical & horizontal container scrolling with per-component wheel stepping in `Interact` mode.\n\n**Scenarios to include in the mock:**\n1. **Scroll-Stream Lock + Deliberate Pointer Entry (Recommended):**\n   - Ancestor scroll stream lock (`~220ms` quiet timeout): once vertical or horizontal container wheel scrolling starts, controls passing under the cursor mid-scroll never steal wheel events or mutate values.\n   - Passive scroll-under guard: if a `Dropdown` / stepper landed under a stationary cursor because the container scrolled underneath it, subsequent wheel ticks keep scrolling the container until an explicit `pointermove` enters/moves over the control (or the control is focused).\n   - Axis separation: horizontal wheel (`|deltaX| > |deltaY|` or `Shift+Wheel`) always scrolls the container horizontally.\n   - Deliberate hover/focus stepping: moving pointer onto a resting control with no active scroll stream (or focusing it) steps the control cleanly.\n2. **Focus / Click-Armed Wheel Only (Comparison baseline):** Wheel always scrolls the container unless the control was clicked/focused first (zero hover-wheel stepping, higher click count).\n3. **Short Hover-Dwell Gate (`~180ms` stationary dwell after `pointermove` before wheel-arming):** Comparison variant showing subtle visual ready cue when armed.\n\nInclude a dense vertically + horizontally scrollable `DataTableElement` packed with inline `DropdownElement` cells and numeric steppers plus a compact live telemetry readout (showing scroll-lock state, passive-entry state, and mutation count so any accidental mid-scroll mutation is immediately visible). Verify in `UI editor` (`viewer=preview` and `viewer=visual`) in dark & light themes via Playwright screenshots, and push `mock/wheel-scroll-arbitration` to `origin` (preserve branch on `completed`; do NOT merge into `master`).",
+        "title": "Mock container scroll vs per-component Dropdown/Spinbox wheel arbitration in UI Editor (mock/wheel-scroll-arbitration)"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ee6db067-0aa8-4274-8a24-6106cb2cbe26.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ee6db067-0aa8-4274-8a24-6106cb2cbe26.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-24T04:05:32.639Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-24T04:06:51.075Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ee6db067-0aa8-4274-8a24-6106cb2cbe26.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ee6db067-0aa8-4274-8a24-6106cb2cbe26.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "low",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "queued",
+        "purpose": "design",
+        "stage": "mocking",
+        "urgency": "the-sooner-the-better"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ee6db067-0aa8-4274-8a24-6106cb2cbe26.json"
+}
