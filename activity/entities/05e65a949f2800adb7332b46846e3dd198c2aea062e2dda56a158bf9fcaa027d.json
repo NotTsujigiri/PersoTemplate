@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4364001b-5818-482b-b10e-d02b34d3739f.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4364001b-5818-482b-b10e-d02b34d3739f.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460089,
+        "description": "**User decision (`draft-77953e21`, `msg-a5a80aa0`):**\n*\"i use my left finger for mouse wheel so hold right click + mouse wheel to scroll spinbox and dropdown feel solid. We can even for dropdown show the items on right click hold and hide them on release. You can queue it in prod, no need for another mock round.\"*\n\n**Exact behavioral & event contract across `RelationalUi`:**\n1. **Plain `Wheel` (when Right Mouse Button is NOT held) ALWAYS scrolls the container:**\n   - Remove unclutched hover/closed wheel stepping from `DropdownElement` (`Systems/RelationalUi/Api/Dropdown/dropdown.ts`, `dropdown-wheel.ts`) and native `<select>` (`installDropdownWheel`), and prevent unclutched native browser wheel-stepping on focused `<input type=\"number\">` / spinboxes (`SchemaForm` / `RelationalUi` roots) so rolling plain `Wheel` or `Shift+Wheel` over any closed `Dropdown`, `<select>`, or `Spinbox` **always** scrolls the enclosing `DataTableElement` / panel / page with **zero accidental value mutations**.\n2. **Hold Right-Click (`button === 2`) + Mouse Wheel clutch (`DropdownElement`, `<select>`, and `<input type=\"number\">` / Spinbox):**\n   - **On `DropdownElement` (`<relational-ui-dropdown>`):**\n     - Pressing & holding Right Mouse Button (`pointerdown` with `button === 2`, after `~180ms` hold or immediately on the first `wheel` tick while right button is down) enters right-hold clutch mode and **expands/shows the dropdown items panel** while right-click remains held.\n     - Rolling `Wheel` while right-click is held steps cleanly through choices (`options.wheel()` / menu choices), updating the selected choice & highlighting/scrolling the active panel item into view live.\n     - Releasing right-click (`pointerup` / `pointercancel`) **automatically hides/closes the dropdown panel** (`close(false)`) and suppresses the trailing `contextmenu` event.\n   - **On `Spinbox` (`<input type=\"number\">` / numeric steppers in `RelationalUi` / `SchemaForm`) & native `<select>`:**\n     - Holding Right Mouse Button (`button === 2`) + rolling `Wheel` steps editable numeric inputs up/down by `step` (respecting `min`, `max`, `step`, float precision, and dispatching `input` + `change`) and steps `<select>` options, suppressing the trailing `contextmenu` event on release.\n3. **Clean coexistence with quick Right-Click `OperationContextMenu` / `Annotate` (`contextmenu`):**\n   - A quick right-click press + release (`< 180ms` **without** wheeling) does NOT trigger hold-open or suppress `contextmenu`, so standard right-click `OperationContextMenu` (`Annotate`, `Show tooltip`, `Help`, `Inspect operation`) continues to work identically on `DropdownElement`, `<select>`, and `<input type=\"number\">`.\n4. **Predecessor cleanup & verification:**\n   - Remove the superseded `mock/wheel-scroll-arbitration` branch/worktree once landed (`AGENTS.md` predecessor cleanup).\n   - Add deterministic unit + Playwright browser regression tests proving: (a) plain `Wheel` over closed/focused `DropdownElement`, `<select>`, and `<input type=\"number\">` inside a scrollable `DataTableElement` / form scrolls the container with 0 value mutations; (b) right-click hold opens `DropdownElement`'s panel, wheel steps options live, and releasing right-click hides the panel without opening `OperationContextMenu`; (c) right-click hold + wheel steps `<input type=\"number\">` cleanly; and (d) quick right-click tap still opens `OperationContextMenu`.",
+        "title": "Hold Right-Click + Mouse Wheel stepping on Dropdown and Spinbox (show Dropdown items on right-hold, hide on release, plain Wheel always scrolls)"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4364001b-5818-482b-b10e-d02b34d3739f.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4364001b-5818-482b-b10e-d02b34d3739f.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-24T07:58:50.891Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-24T07:58:51.019Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4364001b-5818-482b-b10e-d02b34d3739f.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4364001b-5818-482b-b10e-d02b34d3739f.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4364001b-5818-482b-b10e-d02b34d3739f.json"
+}

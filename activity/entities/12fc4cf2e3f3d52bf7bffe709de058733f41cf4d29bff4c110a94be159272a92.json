@@ -1,0 +1,87 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b98d80a8-07ad-4ff1-b61b-c03066488f16.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b98d80a8-07ad-4ff1-b61b-c03066488f16.json#planning%3Aannotation",
+      "properties": {
+        "comment": "human:user:\nnot happy with any of the the three mock. Any other idea to propose in text to see if its worth mocking ?\n[Attachments: Mock container scroll vs per-component Dropdown/Spinbox wheel arbitration in UI]\n\nurn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0:\nLooking honestly at why all three mocked policies fell flat: **invisible timing heuristics (`220ms` scroll-lock, `180ms` dwell)** make wheel behavior feel non-deterministic — looking at a cell, you can never be 100% sure whether spinning the wheel right now will scroll the table or mutate a value, while click-to-focus defeats closed-dropdown wheeling because clicking opens the menu.\n\nFour **timer-free, 100% deterministic** alternatives in text to see if any feels worth mocking:\n\n1. **One-handed Mouse Clutch (`Hold-Left + Wheel` — extending our existing `RelationalUi` convention):**\n   - Plain `Wheel` **always** scrolls vertically; `Shift+Wheel` / horizontal wheel **always** scrolls horizontally (zero accidental edits, ever).\n   - **Press-and-hold Left Mouse + `Wheel`** over any `Dropdown` or `Spinbox` steps its value directly (releasing without wheeling or moving cancels/toggles cleanly). We *already* use `Hold-Left + Wheel` on `DisclosureButton` level-stepping and `Go to annotation (↗)` pin cycling — extending it to `Dropdown` and `Spinbox` turns `Wheel = scroll, Hold + Wheel = step control` into one universal one-handed mouse law across the app.\n2. **Spatial Stepper Gutter (`⇅` trailing wheel zone on the control, zero timers):**\n   - Rolling `Wheel` over the **text/body** of a `Dropdown` or `Spinbox` cell always scrolls the table.\n   - Rolling `Wheel` specifically over a distinct trailing **`⇅` stepper zone** (which highlights crisply on pointer hover so you *see* wheel capture is armed before spinning) steps the control immediately with zero clicks and zero timers.\n3. **Vertical Press-and-Scrub Drag (Blender / Unreal / DAW style, leaving `Wheel` 100% for scrolling):**\n   - Press and drag vertically (`~5px` per step) on a `Dropdown` or `Spinbox` to scrub smoothly through options/numbers; simple click still opens the dropdown / focuses the input, and `Wheel` never mutates controls.\n4. **Modifier Clutch (`Alt + Wheel`):**\n   - `Wheel` always scrolls; `Alt + Wheel` over any steppable control steps it (100% deterministic, though two-handed unless `Alt` is on a mouse thumb button).\n\nDo any of **(1) `Hold + Wheel`**, **(2) trailing `⇅` wheel zone**, **(3) vertical press-and-scrub**, or **(4) `Alt + Wheel`** click with what you want?\n\nhuman:user:\ni use my left finger for mouse wheel so hold right click + mouse wheel to scroll spinbox and dropdown feel solid. We can even for dropdown show the items on right click hold and hide them on release. You can queue it in prod, no need for another mock round.\n[Attachments: One-handed Mouse Clutch (Hold-Left + Wheel — extending our existing RelationalUi]",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 53.60000228881836,
+              "width": 670,
+              "x": 4,
+              "y": 107.80000305175781
+            },
+            "classes": [
+              "activity-card"
+            ],
+            "crop": {
+              "height": 99,
+              "width": 726,
+              "x": 0,
+              "y": 85
+            },
+            "id": "b750f668-71e8-4344-b8aa-4300899b545f",
+            "kind": "html",
+            "label": "Mock container scroll vs per-component Dropdown/Spinbox wheel arbitration in UI",
+            "linkLabel": "Mock container scroll vs per-component Dropdown/Spinbox wheel arbitration in UI Editor (mock/wheel-scroll-arbitration)",
+            "linkRef": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ee6db067-0aa8-4274-8a24-6106cb2cbe26.json",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline",
+            "pointerPct": {
+              "x": 71.23967110289686,
+              "y": 24.646301231976423
+            },
+            "screenshot": {
+              "hash": "0b8b87c967a2d672c0c8205803cb877d15b647d29467d9c5208692d345760756",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/0b8b87c967a2d672c0c8205803cb877d15b647d29467d9c5208692d345760756",
+              "mime": "image/png",
+              "size": 10735
+            },
+            "selector": "div.activity-card-branch:nth-of-type(1) > article.activity-card",
+            "tag": "article",
+            "targetPointPct": {
+              "x": 76.5970167473181,
+              "y": 2.611943033761706
+            },
+            "textExcerpt": "Mock container scroll vs per-component Dropdown/Spinbox wheel arbitration in UI Editor (mock/wheel-scroll-arbitration)Need-analysisMockingPlanningDesignImplementationVerificationReviewBacklogQueuedIn progressWaitingCompletedAbandoned2.75 / ",
+            "viewport": {
+              "height": 818,
+              "width": 1150
+            }
+          },
+          {
+            "bounds": {
+              "height": 111.42498779296875,
+              "width": 834.875,
+              "x": 319.5249938964844,
+              "y": 456.32501220703125
+            },
+            "id": "9180238a-0f6c-4ef1-b2ab-6e9a9bf89994",
+            "kind": "html",
+            "label": "One-handed Mouse Clutch (Hold-Left + Wheel — extending our existing RelationalUi",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F7a4262fe-5b17-497f-86fa-0a5da452e52e.json",
+            "quote": "One-handed Mouse Clutch (Hold-Left + Wheel — extending our existing RelationalUi convention):\n\nPlain Wheel always scrolls vertically; Shift+Wheel / horizontal wheel always scrolls horizontally (zero accidental edits, ever).\nPress-and-hold Left Mouse + Wheel over any Dropdown or Spinbox steps its value directly (releasing without wheeling or moving cancels/toggles cleanly). We already use Hold-Left + Wheel on DisclosureButton level-stepping and Go to annotation (↗) pin cycling — extending it to Dropdown and Spinbox turns Wheel = scroll, Hold + Wheel = step control into one universal one-handed mouse law across the app.",
+            "ranges": [
+              {
+                "coordinateSpace": "rendered-text",
+                "end": 625,
+                "start": 0,
+                "text": "One-handed Mouse Clutch (Hold-Left + Wheel — extending our existing RelationalUi convention):\n\nPlain Wheel always scrolls vertically; Shift+Wheel / horizontal wheel always scrolls horizontally (zero accidental edits, ever).\nPress-and-hold Left Mouse + Wheel over any Dropdown or Spinbox steps its value directly (releasing without wheeling or moving cancels/toggles cleanly). We already use Hold-Left + Wheel on DisclosureButton level-stepping and Go to annotation (↗) pin cycling — extending it to Dropdown and Spinbox turns Wheel = scroll, Hold + Wheel = step control into one universal one-handed mouse law across the app."
+              }
+            ],
+            "selector": "article.draft-message:nth-of-type(2) > relational-ui-markdown.draft-message-body >>> ol > li:nth-of-type(1)",
+            "tag": "li",
+            "viewport": {
+              "height": 818,
+              "width": 1194
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b98d80a8-07ad-4ff1-b61b-c03066488f16.json"
+}
