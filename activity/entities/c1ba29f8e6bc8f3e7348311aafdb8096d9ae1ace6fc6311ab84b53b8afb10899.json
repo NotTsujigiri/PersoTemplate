@@ -26,13 +26,13 @@
       "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f9f3b37c-bd4b-4c25-a76c-568bd878fbb6.json",
       "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f9f3b37c-bd4b-4c25-a76c-568bd878fbb6.json#planning%3Atask",
       "properties": {
+        "estimatedComplexity": "negligible",
         "estimatedLeverage": "low",
         "estimatedValue": "high",
         "placement": "completed",
         "purpose": "development",
         "stage": "implementation",
-        "urgency": "now",
-        "estimatedComplexity": "negligible"
+        "urgency": "start-now"
       },
       "typeId": "planning:task"
     }

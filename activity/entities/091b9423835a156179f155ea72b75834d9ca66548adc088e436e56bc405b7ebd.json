@@ -26,6 +26,7 @@
       "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/014b3a5b-e1f6-43ca-9436-2e223ed7f16b.json",
       "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/014b3a5b-e1f6-43ca-9436-2e223ed7f16b.json#planning%3Atask",
       "properties": {
+        "estimatedComplexity": "negligible",
         "estimatedLeverage": "none",
         "estimatedValue": "high",
         "placement": "abandoned",
@@ -70,13 +71,13 @@
                     "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/17e6cd09-3aed-4838-b683-65a9864e8411.json",
                     "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/17e6cd09-3aed-4838-b683-65a9864e8411.json#planning%3Atask",
                     "properties": {
+                      "estimatedComplexity": "negligible",
                       "estimatedLeverage": "low",
                       "estimatedValue": "low",
                       "placement": "completed",
                       "purpose": "development",
                       "stage": "implementation",
-                      "urgency": "whenever",
-                      "estimatedComplexity": "negligible"
+                      "urgency": "whenever"
                     },
                     "typeId": "planning:task"
                   }
@@ -111,13 +112,13 @@
                     "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1a046091-46cb-4f5e-94a1-434b34d910ac.json",
                     "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1a046091-46cb-4f5e-94a1-434b34d910ac.json#planning%3Atask",
                     "properties": {
+                      "estimatedComplexity": "negligible",
                       "estimatedLeverage": "high",
                       "estimatedValue": "high",
                       "placement": "completed",
                       "purpose": "development",
                       "stage": "implementation",
-                      "urgency": "asap",
-                      "estimatedComplexity": "negligible"
+                      "urgency": "asap"
                     },
                     "typeId": "planning:task"
                   }
@@ -152,13 +153,13 @@
                     "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/264905f6-bff7-49ea-a749-44ddbfcd7539.json",
                     "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/264905f6-bff7-49ea-a749-44ddbfcd7539.json#planning%3Atask",
                     "properties": {
+                      "estimatedComplexity": "negligible",
                       "estimatedLeverage": "low",
                       "estimatedValue": "medium",
                       "placement": "completed",
                       "purpose": "development",
                       "stage": "implementation",
-                      "urgency": "the-sooner-the-better",
-                      "estimatedComplexity": "negligible"
+                      "urgency": "the-sooner-the-better"
                     },
                     "typeId": "planning:task"
                   }
@@ -193,13 +194,13 @@
                     "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4a00af3c-415b-4fa0-b876-6926f6c2c195.json",
                     "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4a00af3c-415b-4fa0-b876-6926f6c2c195.json#planning%3Atask",
                     "properties": {
+                      "estimatedComplexity": "negligible",
                       "estimatedLeverage": "high",
                       "estimatedValue": "high",
                       "placement": "completed",
                       "purpose": "development",
                       "stage": "implementation",
-                      "urgency": "asap",
-                      "estimatedComplexity": "negligible"
+                      "urgency": "asap"
                     },
                     "typeId": "planning:task"
                   }
@@ -234,13 +235,13 @@
                     "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/50e371ae-e4a2-41f5-8672-8f9ee8cb4793.json",
                     "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/50e371ae-e4a2-41f5-8672-8f9ee8cb4793.json#planning%3Atask",
                     "properties": {
+                      "estimatedComplexity": "negligible",
                       "estimatedLeverage": "high",
                       "estimatedValue": "high",
                       "placement": "completed",
                       "purpose": "development",
                       "stage": "implementation",
-                      "urgency": "asap",
-                      "estimatedComplexity": "negligible"
+                      "urgency": "asap"
                     },
                     "typeId": "planning:task"
                   }
@@ -275,13 +276,13 @@
                     "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/df5fccfc-57d3-4289-90ce-597bd3d7bbc1.json",
                     "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/df5fccfc-57d3-4289-90ce-597bd3d7bbc1.json#planning%3Atask",
                     "properties": {
+                      "estimatedComplexity": "negligible",
                       "estimatedLeverage": "high",
                       "estimatedValue": "high",
                       "placement": "completed",
                       "purpose": "development",
                       "stage": "implementation",
-                      "urgency": "asap",
-                      "estimatedComplexity": "negligible"
+                      "urgency": "asap"
                     },
                     "typeId": "planning:task"
                   }
@@ -296,8 +297,7 @@
         },
         "sessionIds": [],
         "stage": "review",
-        "urgency": "now",
-        "estimatedComplexity": "negligible"
+        "urgency": "start-now"
       },
       "typeId": "planning:task"
     }
