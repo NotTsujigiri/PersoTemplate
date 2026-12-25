@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9c8915c8-a22b-4979-95ac-fe73035c1a39.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9c8915c8-a22b-4979-95ac-fe73035c1a39.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460204,
+        "description": "Direct fix (root causes directly visible in Systems/RelationalUi/Impl/DataTable/styles.ts, column-heading.ts, Api/DataTable/index.ts, and buildspace-git-popover.ts), verified with deterministic unit/measurement tests and Playwright screenshot inspection.\n\n1. Full-height column guides/dividers across all rows (#12):\n- In BuildspaceGitPopover and scrollable DataTables, .dt-column-guides (Systems/RelationalUi/Impl/DataTable/styles.ts:47-50) uses position: sticky; top: 0; height: 100% inside .dt-table (grid-template-rows: auto minmax(0, 1fr); align-content: start), while inside relational-ui-anchored-surface (Systems/RelationalUi/Api/DataTable/index.ts:140) .dt-table sets height: fit-content alongside virtualized absolute rows. Vertical column guide borders consequently stop after row 1 in fit-content anchored popovers (e.g. between Depth and Graph on row 2 PersoTemplate) or fail to cover full scrolled content height.\n- Ensure vertical column dividers/guides and .dt-fill-height cells span 100% of the table body height across every rendered row in both intrinsic fit-content anchored popovers (including BuildspaceGitPopover) and vertically scrollable virtualized/non-virtualized DataTables.\n\n2. Symmetric left/right column heading label margins across all DataTable columns (#12):\n- In Systems/RelationalUi/Impl/DataTable/column-heading.ts:43-44, this.sort is 'none' (truthy!) on unsorted sortable columns, so <span class=\"dt-sort\"> (width: 1.9ch in styles.ts:34 + gap: 4px in styles.ts:31) always renders an empty 1.9ch box to the right of .dt-heading-text even when unsorted (and swallows .dt-heading-text early when a column is narrowed).\n- In addition, <span class=\"dt-heading-label\"> (padding: 5px 7px, compact 3px 6px) sits adjacent to the trailing column-options button ▾ (also padding: 5px 7px via .dt-heading button), doubling the space on the right of the label (14px vs 7px left), plus .dt-heading:last-child { padding-right: 6px }.\n- Fix across all DataTable columns: render .dt-sort only when actively sorted ('ascending' | 'descending') with intrinsic width (no phantom 1.9ch blank space), remove doubled inner padding between .dt-heading-label and trailing heading controls / column right edge so the label's right margin matches its left margin (7px regular, 6px compact), and align header auto-fit width measurement helpers and tests.",
+        "title": "Fix DataTable full-height column guides and symmetric left/right column heading label margins"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9c8915c8-a22b-4979-95ac-fe73035c1a39.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9c8915c8-a22b-4979-95ac-fe73035c1a39.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-25T20:59:33.564Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-25T21:47:00.405Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9c8915c8-a22b-4979-95ac-fe73035c1a39.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9c8915c8-a22b-4979-95ac-fe73035c1a39.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "low",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9c8915c8-a22b-4979-95ac-fe73035c1a39.json"
+}

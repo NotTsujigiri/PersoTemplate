@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c8a4f956-35e4-465a-8a19-58502d0b0294.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c8a4f956-35e4-465a-8a19-58502d0b0294.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460204,
+        "description": "Direct fix (causes directly visible in Systems/EngineeringHarness/Api/Browser/app.ts, url-navigation.ts, hub.ts, and Systems/RelationalUi/Api/Annotation/context-protocol.ts), verified with deterministic unit and Playwright end-to-end Go to navigation tests.\n\nRoot causes (#14):\nClicking Go to on kind: 'ui', surface: 'ui-editor' annotation pins (e.g. repo://Broccoli/.../task-commit-liveness.mock.ts?space=...&branch=mock/task-commit-liveness&viewer=preview&scenario=...) fails due to three bugs:\n1. Pre-navigation history.pushState clobber (Systems/EngineeringHarness/Api/Browser/app.ts:343-348 vs url-navigation.ts:140): navigateUri runs history.pushState(null, '', parsed) before calling applyBrowserUrl(parsed). When targetArea === deps.getTab() (already on area=repositories), applyBrowserUrlNavigation checks targetUrl.href !== deps.getLocationHref(), which is false because history.pushState already updated location.href, skipping renderWork(true) completely.\n2. Retained repositories work panel cache bypass (app.ts:178, 659-663 & hub.ts): Because 'repositories' is in retainedWorkViews, calling renderWork(true) when a repositories panel is already cached re-shows the existing panel without applying updated ?branch=...&file=...&viewer=...&scenario=... URL parameters to activeRepositoryView / UiEditorElement.\n3. Cold worktree preview reveal timeout (Systems/RelationalUi/Api/Annotation/context-protocol.ts:756, 827-839): revealAttachmentInDocument only waits maxFrames = 30 (~500ms), whereas mounting a cold branch worktree lease and compiling the preview bundle in UiEditorElement can take 1-3s before UiEditorElement is ready to reveal the pinned scenario/element.\n\nRequired behavior:\nNavigating via Go to to any repo:// or ui-editor pin (both cross-area from timeline and same-area inside repositories, across branches, files, viewers, and scenarios) updates the repositories view to the target branch/file/viewer/scenario and deterministically awaits UiEditorElement readiness (no sleeps or waitForTimeout) so the pinned scenario/element is revealed reliably.",
+        "title": "Fix annotation Go to navigation for cross-branch and same-area UI editor preview pins"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c8a4f956-35e4-465a-8a19-58502d0b0294.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c8a4f956-35e4-465a-8a19-58502d0b0294.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-25T20:59:33.567Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-25T21:42:42.872Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c8a4f956-35e4-465a-8a19-58502d0b0294.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c8a4f956-35e4-465a-8a19-58502d0b0294.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "low",
+        "estimatedLeverage": "medium",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c8a4f956-35e4-465a-8a19-58502d0b0294.json"
+}

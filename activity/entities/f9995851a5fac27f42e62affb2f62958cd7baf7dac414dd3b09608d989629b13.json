@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b41de655-ff88-43e1-89d1-eb58dc0f9f85.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b41de655-ff88-43e1-89d1-eb58dc0f9f85.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460204,
+        "description": "Clean-break adjustment per AGENTS.md following task 8b929d1f (#16).\n\nChanges required:\n1. In Systems/SystemEngineering/Api/Browser/view-discovery.ts:13, change the buildspace-workspace entity view entry from label: 'Buildspace', icon: 'buildspace' to label: 'Entity editor', icon: 'entity-editor'.\n2. Delete the obsolete 'buildspace' glyph from SYSTEM_ENGINEERING_ICON_GLYPHS in Systems/SystemEngineering/Api/Contracts/glyphs.ts:16-18 (clean break; verify zero remaining references across TheBroccoli, BtrTemplate, and PersoTemplate, and align any remaining 'Buildspace entity editor' / 'Configuration' view labels for the entity view in Systems/EngineeringHarness/Api/Browser/app.ts to 'Entity editor').\n3. Update view-discovery.test.ts and any affected unit/browser tests to assert label: 'Entity editor' and icon: 'entity-editor'.",
+        "title": "Replace legacy Buildspace view label and icon with Entity editor directly"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b41de655-ff88-43e1-89d1-eb58dc0f9f85.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b41de655-ff88-43e1-89d1-eb58dc0f9f85.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-25T20:59:33.568Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-25T21:22:34.065Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b41de655-ff88-43e1-89d1-eb58dc0f9f85.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b41de655-ff88-43e1-89d1-eb58dc0f9f85.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "negligible",
+        "estimatedLeverage": "low",
+        "estimatedValue": "medium",
+        "placement": "completed",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b41de655-ff88-43e1-89d1-eb58dc0f9f85.json"
+}

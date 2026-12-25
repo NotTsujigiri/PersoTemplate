@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4bfe13a2-1d6b-415a-9a4c-91a5cd27506a.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4bfe13a2-1d6b-415a-9a4c-91a5cd27506a.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460204,
+        "description": "Direct fix (deterministic lane-allocation bug directly visible in Systems/Git/Impl/commit-graph.ts:129-152 and Systems/SystemEngineering/Impl/Browser/git-commit-graph.ts), verified with deterministic commit-graph unit tests and Playwright visual inspection on Git commits.\n\nRoot cause (#13):\n- In computeCommitGraph (Systems/Git/Impl/commit-graph.ts:129-152), secondary merge parents (parents[1..]) unconditionally allocate newTrack at slot = insertAfter + 1 (to the right of commitLane), even when that merge parent is already tracked on an existing active lane to the left (existingLane < commitLane) — including when that parent commit sits on the immediately next row (e.g. 97c4e8607 on lane 2 merging 9c95ac4e6 already tracked on lane 0 on the next row). That bows the merge curve right (lane 2 -> lane 3) in the bottom half of the merge row and sweeps left (lane 3 -> lane 0) on the next row, crossing right back over lane 2's own vertical first-parent line.\n\nRequired behavior:\n1. When a merge parent P is already tracked on an active lane targetLane and sits on the immediately next commit row (commits[rowIndex + 1]?.id === P), connect commitLane monotonically toward targetLane across the row boundary without opening a throwaway outer right lane or crossing over commitLane (mirroring the clean monotonic curve used when branching).\n2. When P is >= 2 rows below and already tracked on an existing lane existingLane < commitLane (to the left of commitLane), allocate any dedicated merge segment on the existingLane-facing (left) side of commitLane rather than commitLane + 1 on the right so the merge curve never crosses over commitLane's first-parent line and comes back.",
+        "title": "Eliminate Git commits merge-line crossover when merging an active lane"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4bfe13a2-1d6b-415a-9a4c-91a5cd27506a.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4bfe13a2-1d6b-415a-9a4c-91a5cd27506a.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-25T20:59:33.566Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-25T21:40:18.108Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4bfe13a2-1d6b-415a-9a4c-91a5cd27506a.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4bfe13a2-1d6b-415a-9a4c-91a5cd27506a.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "low",
+        "estimatedLeverage": "medium",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4bfe13a2-1d6b-415a-9a4c-91a5cd27506a.json"
+}

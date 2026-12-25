@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a2eb1698-7056-4108-a391-73a005f02951.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a2eb1698-7056-4108-a391-73a005f02951.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460204,
+        "description": "UI enhancement and resolution fix in Systems/SystemEngineering/Api/Browser/component-authoring.ts, Systems/SystemEngineering/Api/Browser/ui-editor.ts, and Systems/SystemEngineering/Impl/WebComponents/browser-authoring.ts.\n\nRoot cause (#15 Part 1):\nIn UI editor's Component composition bush, the 'Defined in' column is populated only on the root custom element (or relative local imports) and is empty on scenario rows and nested elements because:\n1. Scenario rows (kind: 'scenario') leave definedIn blank instead of displaying the repository file path where that scenario is defined.\n2. resolveCustomElementFile (component-authoring.ts:129-168, 976-1003) only matches relative './' or '../' specifiers or exact path suffixes, failing on workspace package specifiers (e.g. @broccoli/relational-ui-contributor/entity-editor, @broccoli/relational-ui-contributor/data-table) and runtime-instantiated custom elements (new ActivityBoardElement(), new ViewPanelElement(), etc.) discovered in the preview DOM.\n3. MAX_COMPOSITION_NODES = 400 in browser-authoring.ts:151 counts every low-level internal HTML tag (div, span, svg, path) inside complex child components toward a single flat 400-node cap, starving sibling custom elements in later panes (such as relational-ui-entity-editor in the right pane).\n\nRequired behavior:\n1. Populate 'Defined in' with the repository file path at every level of Component composition bush — including every scenario level (root scenarios and nested component scenarios, showing the file where the scenario is defined) and every custom element level (resolving tag names across the workspace UI source catalog / package exports as well as local imports).\n2. Ensure browser-authoring.ts runtime composition discovery does not starve sibling custom elements in multi-pane views when an earlier custom element has a deep internal shadow DOM (e.g. prioritize/preserve custom element composition spine or per-shadow-root node budgets).\n3. Verify with deterministic unit tests and Playwright screenshot inspection of Component composition bush.",
+        "title": "Show scenario and component defining file path at every level in UI editor Component composition bush"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a2eb1698-7056-4108-a391-73a005f02951.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a2eb1698-7056-4108-a391-73a005f02951.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-25T20:59:33.568Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-25T21:47:00.405Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a2eb1698-7056-4108-a391-73a005f02951.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a2eb1698-7056-4108-a391-73a005f02951.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "low",
+        "estimatedLeverage": "medium",
+        "estimatedValue": "medium",
+        "placement": "completed",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/a2eb1698-7056-4108-a391-73a005f02951.json"
+}
