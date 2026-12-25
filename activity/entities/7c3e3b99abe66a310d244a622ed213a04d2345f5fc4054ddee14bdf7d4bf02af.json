@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/af2ca68d-f9de-4fdd-87f9-d93a57a5a1fb.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/af2ca68d-f9de-4fdd-87f9-d93a57a5a1fb.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460122,
+        "description": "Model discussions/conversations natively in `RelationalEngine` as a **general directed graph** (not restricted to a linear list, tree, or DAG) with switchable `ViewPanel` projections:\n\n1. **Entities & typed Relations in `RelationalEngine`:**\n   - Every message/comment is an `Entity` (markdown body, author actor, timestamp, per-actor `Attention`).\n   - Every conversational or domain link is a typed `Relation` (`replies-to`, `quotes` with char/property range anchor, `annotates` -> `uri`/`ui`/`html`/code-line/entity, `spawns` -> `Task`/`Input`, `resolves` / `reopens` / `supersedes`), supporting forward links, syntheses across branches, and explicit feedback cycles (`decision -> led-to -> observation -> reopens -> decision`).\n2. **Bounded graph-slice context for agents:**\n   - Replace monolithic linear transcript dumps with bounded relational neighborhood traversal (active branch + quoted/pinned/unresolved neighborhood).\n3. **Dual switchable `ViewPanel` views (`ui-antipatterns` faithful model access + ergonomic prose reading):**\n   - **Conversation Bush view** (ergonomic cycle-safe spanning-tree feed + cross-edge chips from Step 1) and **`GraphEditor` view** (faithful underlying directed graph showing branches, syntheses, open leaves, and cycles).",
+        "title": "Conversation convergence 2/4: Model Conversations as a general directed graph in RelationalEngine with dual Bush and GraphEditor views"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/af2ca68d-f9de-4fdd-87f9-d93a57a5a1fb.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/af2ca68d-f9de-4fdd-87f9-d93a57a5a1fb.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-25T01:56:06.898Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-25T01:56:06.993Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/af2ca68d-f9de-4fdd-87f9-d93a57a5a1fb.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/af2ca68d-f9de-4fdd-87f9-d93a57a5a1fb.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "backlog",
+        "purpose": "design",
+        "stage": "design",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/af2ca68d-f9de-4fdd-87f9-d93a57a5a1fb.json"
+}

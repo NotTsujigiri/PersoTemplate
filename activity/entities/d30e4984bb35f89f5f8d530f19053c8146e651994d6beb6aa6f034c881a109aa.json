@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/10427805-32ab-4ee4-981a-52f030d32c9d.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/10427805-32ab-4ee4-981a-52f030d32c9d.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460122,
+        "description": "Design and land `EntityEditor` (`DataTableElement` properties & relations) and **entity-attached `Conversations`** together as one cohesive experience across unattached drafts, `Task`s, `Input`s, and `Review`s (rather than reworking `EntityEditor` in isolation and bolting a discussion row onto it afterward):\n\n- **Cohesive `EntityEditor` + `Conversation` layout:** Pair `EntityEditor` (`9393d3c5`, properties & relations on `DataTableElement`) seamlessly with the entity's `Conversation` view (mountable side-by-side or via `ViewPanel` freeform view layout & provenance selection linking).\n- **Zero-loss draft -> entity continuity (`1b77d83b`):** Unattached conversations *are* today's `Annotation drafts`. Promoting/spawning a `Task` or `Input` links the live `Conversation` graph directly to the entity while keeping `Description` clean of chronological chat history, with unread (`new`) message attention rolling up onto the entity on Activity Board.\n- **Retire `Review`-only comment silo (`1b31dc7a`):** Replace `FeedbackRowsElement`, `AnnotationDiscussionElement`, and `planning_discuss` on `Review` entities with the exact same entity/diff-anchored `Conversation` graph and UI component.",
+        "title": "Conversation convergence 3/4: Cohesive EntityEditor (DataTable) + entity-attached Conversations across Drafts, Tasks, Inputs, and Reviews"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/10427805-32ab-4ee4-981a-52f030d32c9d.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/10427805-32ab-4ee4-981a-52f030d32c9d.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-25T01:56:06.901Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-25T01:56:06.994Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/10427805-32ab-4ee4-981a-52f030d32c9d.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/10427805-32ab-4ee4-981a-52f030d32c9d.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "high",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "backlog",
+        "purpose": "development",
+        "stage": "design",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/10427805-32ab-4ee4-981a-52f030d32c9d.json"
+}

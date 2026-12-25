@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2213f717-583e-4f95-a72a-c7426eb6d928.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2213f717-583e-4f95-a72a-c7426eb6d928.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460122,
+        "description": "Finalize the single reusable `RelationalUi` Conversation / Comment-Bush UI primitive (`AnnotationDraftsWorkspaceElement` evolution on `mock/annotation-comment-bush`, building on `c3e0d3ad`):\n\n- Multi-message / sub-thread bush rendering with per-message `uri` / `ui` / `html` context pins, headless markdown authoring, and per-message / per-actor `Attention` rollup.\n- Cycle-safe spanning-tree projection along primary reply edges, rendering cross-references, forward links, and feedback cycles as clickable inline quote/reference chips (never causing infinite DOM recursion).\n- Kept in `backlog` until hands-on mock iteration in the other session finishes, so background workers do not pick it up prematurely.",
+        "title": "Conversation convergence 1/4: Finalize foundational Conversation / Comment-Bush UI primitive"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2213f717-583e-4f95-a72a-c7426eb6d928.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2213f717-583e-4f95-a72a-c7426eb6d928.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-25T01:56:06.896Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-25T01:56:06.993Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2213f717-583e-4f95-a72a-c7426eb6d928.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2213f717-583e-4f95-a72a-c7426eb6d928.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "backlog",
+        "purpose": "design",
+        "stage": "mocking",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2213f717-583e-4f95-a72a-c7426eb6d928.json"
+}
