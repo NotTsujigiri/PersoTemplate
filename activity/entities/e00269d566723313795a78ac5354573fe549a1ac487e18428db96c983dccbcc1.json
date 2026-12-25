@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6c6136b4-8145-417f-921f-47a5735f597b.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6c6136b4-8145-417f-921f-47a5735f597b.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460189,
+        "description": "Promote the approved `BuildspaceGitPopover` upgrades from `mock/repositories-git-popover` (`695469a1b`) onto `master` (without bringing `mocks/repositories-git-popover.mock.ts` onto `master`), wire `Repositories` view (`repo://Broccoli/Systems/SystemEngineering/Api/Browser/repositories-view.ts`) onto `createBuildspaceGitPopover`, and clean-break delete `createWorktreeSwitcher` and `registerBuildspaceContextHost`:\n\n1. **`BuildspaceGitPopover` & `buildspace-git-state` production contract (`repo://Broccoli/Systems/SystemEngineering/Api/Contracts/buildspace-git-state.ts`, `repo://Broccoli/Systems/SystemEngineering/Api/Browser/buildspace-git-popover.ts`):**\n   - Column order: `Depth | Graph | Repository | Branch | Uncommitted | Remote | Git` (`Depth` strictly to the left of `Graph`; both hideable via standard `DataTable` column menu; cluster dots always rendered including 0-edge unlinked repos; dotted/dashed curve + hollow ring + `Graph` tooltip for lagging `.buildspace/config.json` pins; top-right `NoticeBar` error via `onError` on cyclic pins; algorithmic `hierarchicalColorPosition` + `readableAgainst` surface contrast via CSSOM `style.setProperty`, zero `setAttribute('style', ...)`).\n   - Simplify toolbar trigger pill (`formatBuildspaceGitTriggerLabel`) to strictly `<branch>` when all repositories share one branch or `Mixed` when branches differ (drop `(count)` and `• K dirty ↑A ↓B` from the button text; retain `.is-dirty` warning border and full summary in the hover tooltip).\n   - Remove the inline `<input> [+]` branch-creation footer (and `BUILDSPACE_GIT_CREATE_BRANCH_OP` UI binding) from `makeBranchDropdownMenu` so branch dropdowns strictly switch existing branches.\n   - Support read-only / manual sync mode for `Repositories`: per-row `Branch` cells render read-only branch text (while top `Branch` dropdown switches buildspace worktrees), and `Restore`, `Commit`, `Push`, `Fetch`, `Pull`, and `Sync policy` `[⚙]` show `Manual` and are disabled with a clear `disabledReason` tooltip (whereas `Activity board` retains full state-branch per-row switching, sync policy editing, and Outbound/Inbound mutations).\n\n2. **Backend code-repository Git & `.buildspace/config.json` pin status (`repo://Broccoli/Systems/SystemEngineering/Impl/buildspace-git.ts`):**\n   - Add a `buildspace-git` read operation (`repositories-status`, accepting optional `spaceId` and `branch` for `?branch=` viewed worktrees) that reads code-checkout Git status (`branch`, `branches`, `uncommittedCount`, `ahead`, `behind`, `hasRemote`, `headCommit`, and `.buildspace/config.json` upstream `pins` resolved against sibling buildspace repositories, with `Manual` sync policy) rather than `state/<Repo>` orphan worktrees.\n\n3. **Wire `Repositories` view & clean-break delete `createWorktreeSwitcher` (`repo://Broccoli/Systems/SystemEngineering/Api/Browser/repositories-view.ts`, `repo://Broccoli/Systems/SystemEngineering/Api/Browser/buildspace-actions.ts`, `repo://Broccoli/Systems/SystemEngineering/Api/Browser/buildspace-view.ts`):**\n   - Replace `createWorktreeSwitcher` + `registerBuildspaceContextHost` in `repositories-view.ts` with `createBuildspaceGitPopover`: top `Branch` dropdown lists buildspace worktrees (`buildspace-git.worktrees`) and switches via `buildspace-git.switch-worktree` (honoring `viewedWorktreeBranch` when viewing `?branch=...` and notifying `onSpaceChanged` / `BUILDSPACE_WORKTREE_CHANGED_EVENT`), per-row `Open Git view` mounts `repositoryGit` in the modal, and errors route to `reportNotice('error', message, 'Buildspace Git')`.\n   - Remove `ensureSwitcher` from `buildspace-view.ts`, and completely delete `createWorktreeSwitcher`, `WorktreeSwitcherController`, `registerBuildspaceContextHost`, and any exclusively owned operations/CSS from `buildspace-actions.ts` and `system-engineering-operations.ts`.\n   - Update unit and Playwright tests (`buildspace-git-popover.test.ts`, `repositories-t10.test.ts`, `repositories-t10-ui.spec.ts`) for the new trigger label, column order, branch-switching-only menu, and `Repositories` popover integration.",
+        "title": "Promote BuildspaceGitPopover DAG to master, wire Repositories view, and scrap createWorktreeSwitcher"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6c6136b4-8145-417f-921f-47a5735f597b.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6c6136b4-8145-417f-921f-47a5735f597b.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-25T10:25:54.288Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-25T10:25:54.379Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6c6136b4-8145-417f-921f-47a5735f597b.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6c6136b4-8145-417f-921f-47a5735f597b.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6c6136b4-8145-417f-921f-47a5735f597b.json"
+}
