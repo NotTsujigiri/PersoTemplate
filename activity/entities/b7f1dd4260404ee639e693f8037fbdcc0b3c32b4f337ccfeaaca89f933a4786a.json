@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b631dccf-d266-4cc8-b59d-478468f5a12e.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b631dccf-d266-4cc8-b59d-478468f5a12e.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460145,
+        "description": "Keep `RepositoriesViewElement.#right.toolbar` in its owning outer `ViewPanelElement` (`:scope > relational-ui-view-panel > relational-ui-view-toolbar`) instead of reparenting `options.toolbar` into inner child hosts in:\n1. `Systems/SystemEngineering/Api/Browser/repository-graph.ts:113` (`options.host.append(options.toolbar, viewport)` when `options.toolbar` is already mounted on the enclosing `ViewPanelElement`; only append `options.toolbar` when `options.toolbar.parentElement === null`).\n2. `Systems/SystemEngineering/Api/Browser/repository-git.ts:90` (`ViewPanelElement.create({ ..., toolbar })` steals `right.toolbar` into the nested `log` `ViewPanelElement` while `Git` is active instead of leaving `right.toolbar` mounted on `RepositoriesViewElement.#right`).\n\nSpotted during `c44bee2e` (`c4bcc1747`) review; `ensureRightToolbar()` in `RepositoriesViewElement.show()` already prevents permanent detachment on view leave, and fixing these two sites keeps the outer toolbar position and persistent wheel-clutch identity invariant while `graph`, `calls`, and `git` views are active too.",
+        "title": "Stop reparenting host ViewToolbarElement inside repository-graph.ts and repository-git.ts"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b631dccf-d266-4cc8-b59d-478468f5a12e.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b631dccf-d266-4cc8-b59d-478468f5a12e.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-25T04:30:02.479Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-25T04:30:02.557Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b631dccf-d266-4cc8-b59d-478468f5a12e.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b631dccf-d266-4cc8-b59d-478468f5a12e.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "low",
+        "estimatedLeverage": "low",
+        "estimatedValue": "medium",
+        "placement": "backlog",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "whenever"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b631dccf-d266-4cc8-b59d-478468f5a12e.json"
+}
