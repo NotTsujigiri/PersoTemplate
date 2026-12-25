@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8b929d1f-6805-4e62-9253-2ed57b2f79db.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8b929d1f-6805-4e62-9253-2ed57b2f79db.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460191,
+        "description": "Replace `createBuildspaceView` (`repo://Broccoli/Systems/SystemEngineering/Api/Browser/buildspace-view.ts`) with pure `PlanningSurfaceElement` `Entity editor` (`kind: 'buildspace'`) with **zero** buildspace-specific UI extensions, and clean-break delete `buildspace-view.ts` and `buildspace-actions.ts` (`repo://Broccoli/Systems/SystemEngineering/Api/Browser/buildspace-actions.ts`):\n\n1. **Pure `Entity editor` for `planning:buildspace` (`repo://Broccoli/Systems/EngineeringHarness/Api/Browser/hub.ts`):**\n   - Remove the custom `buildspace-view` wrapper and all buildspace-specific UI extensions bolted onto `Entity editor`: delete the `Worktrees & Buildspace Git` and `Mounted buildspaces` bottom-pane tables/sections, and delete the custom buildspace toolbar action buttons (`Resolve repositories`, `Apply composition`, `Open`, `Create independent buildspace`, and all `buildspace-actions.ts` modals).\n   - Mount `PlanningSurfaceElement` in `editor` mode (`kind: 'buildspace'`) directly for `Buildspaces` (`channel=buildspaces&area=spaces` and `entity` view if kept as pure `Entity editor`, or remove any custom `.buildspace-view` chrome), preserving standard `Entity editor` field editing/validation (`Save` / `Cancel`) and standard entity deletion/removal confirmation (`application-spaces.buildspace-removal` / `application-spaces.buildspace-remove` for applied buildspaces and draft `delete` for unapplied drafts).\n   - Keep all backend `buildspace-git.*`, `mounted-buildspaces.*`, and `application-spaces.*` engine `dataOperation`s intact (they exist independently of any UI component).\n\n2. **Clean-break removal of `buildspace-view.ts` & `buildspace-actions.ts` (`AGENTS.md`):**\n   - Move the tiny worktree event/response contract used by `ui-editor.ts`, `repository-composition.ts`, and `repositories-view.ts` (`readWorktreesResponse`, `BuildspaceWorktreeOverview`, `BUILDSPACE_WORKTREE_CHANGED_EVENT`, `emitBuildspaceWorktreeChanged`, `BuildspaceMutationResult`) into the owning `buildspace-git-state.ts` / `buildspace-git-popover.ts` module.\n   - Delete `Systems/SystemEngineering/Api/Browser/buildspace-view.ts` and `Systems/SystemEngineering/Api/Browser/buildspace-actions.ts` (and their package export entries + dead `SYS_ENG_BUILDSPACE_*` UI-only operation descriptors in `system-engineering-operations.ts`).\n   - Update `Systems/SystemEngineering/Impl/Browser/repositories-t10.test.ts` and `Systems/ApplicationTests` specs (`unified-buildspace-ui.spec.ts`, `composition-directory-ui.spec.ts`, `repositories-t10-ui.spec.ts`, `activity-entry-ui.spec.ts`, `view-input-scope-ui.spec.ts`) to assert the pure `Entity editor` behavior and remove tests that existed exclusively for the deleted `buildspace-view` / `buildspace-actions` modals and tables (keeping backend `mounted-buildspaces.test.ts` / `buildspace-lifecycle-dag.test.ts` operation coverage intact).",
+        "title": "Replace buildspace-view with pure Entity editor and delete buildspace-view.ts & buildspace-actions.ts"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8b929d1f-6805-4e62-9253-2ed57b2f79db.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8b929d1f-6805-4e62-9253-2ed57b2f79db.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-25T10:44:11.588Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-25T10:44:11.666Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8b929d1f-6805-4e62-9253-2ed57b2f79db.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8b929d1f-6805-4e62-9253-2ed57b2f79db.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "high",
+        "estimatedValue": "medium",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8b929d1f-6805-4e62-9253-2ed57b2f79db.json"
+}

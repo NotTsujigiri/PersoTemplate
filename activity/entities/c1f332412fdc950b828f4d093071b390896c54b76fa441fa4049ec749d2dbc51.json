@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0dd04ba8-4b0c-4ab5-a3b2-90594770c029.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0dd04ba8-4b0c-4ab5-a3b2-90594770c029.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460191,
+        "description": "Implement a simple, accurate pressure-driven RAM guard + top-bar observability/control popover replacing the blind `0s` view-leave / `30s` wall-clock worktree unload hotfix (`repo://Broccoli/Systems/SystemEngineering/Api/Browser/worktree-lease.ts`, `repo://Broccoli/Systems/SystemEngineering/Impl/buildspace-catalog.ts`):\n\n1. **Backend RAM Guard & Pressure-Driven LRU Eviction (`Systems/SystemEngineering` + `repo://Broccoli/Systems/Application/Api/runtime.ts`):**\n   - Persist `minFreeBytes` (default `4 GiB`, `0` = disabled; persisted in template store `ram-guard.json`) with a `+512 MiB` hysteresis cushion on eviction targets so sequential ~`400 MB` loads near the floor do not oscillate.\n   - Measure live OS free & total RAM (`os.freemem()` / `os.totalmem()`), server `process.memoryUsage().rss`, and currently mounted `WorkspaceScope`s / worktrees across all buildspaces (`spaceId`, `buildspaceName`, `branch`, `active`, `leasedByView`, `lastAccessedAt`).\n   - Stop blindly unloading inactive worktrees on view leave or a `30s` idle timer when RAM is plentiful: browser `worktree-lease.ts` heartbeats mark an inactive worktree as actively viewed (`leasedByView: true`, preventing eviction while open in a tab), and releasing the browser lease simply transitions that inactive worktree to `leasedByView: false` (idle/evictable LRU candidate) without forcing an immediate `unload-worktree` when `os.freemem() >= minFreeBytes`.\n   - **`ensureRamHeadroom(operationLabel)` on whitelisted heavy spawners ONLY** (`buildspace-git.load-worktree` when not already loaded, `buildspace-git.create-worktree`, new LSP server process spawn, headless Chromium launch, and `checks.run` / `checks.agent-run` — NEVER blocking UI reads, edits/saves, planning, annotations, switching to an already-loaded worktree, or `ram-guard.*` operations):\n     1. **Step 1 — Evict LRU idle first:** When `minFreeBytes > 0 && os.freemem() < minFreeBytes`, evict unheld, unlocked inactive worktrees across all buildspaces in LRU order (`unloadWorktree` -> `workspaces.remove(scope)`, ensuring associated child processes/LSP leases tear down) and any idle headless capture browser until `os.freemem() >= minFreeBytes + 512 MiB` or no evictable idle scopes remain. Report a concise `info` notice (`source: 'RAM Guard'`) when eviction runs.\n     2. **Step 2 — Gate + `NoticeBar` alert:** If `os.freemem() < minFreeBytes` still holds with zero evictable idle targets left, report a `warning` notice to `NoticeBar` / `Feed` (`source: 'RAM Guard'`, naming the blocked operation and `free GB` vs `min free GB` floor) and throw a clear error aborting the heavy spawn cleanly.\n   - Expose `ram-guard.status` (`read`), `ram-guard.configure` (`write`, updating `minFreeBytes` and immediately evicting idle scopes if `os.freemem() < minFreeBytes`), and `ram-guard.evict-idle` (`write`, manually unloading all unheld inactive worktrees across buildspaces).\n\n2. **Simple Top-Bar RAM Pill + Anchored Popover (`repo://Broccoli/Systems/EngineeringHarness/Api/Browser/app.ts` / `broccoli-application-tools`):**\n   - Add a compact top-bar button/pill beside the header tools showing live free RAM (e.g. `RAM 11.4 GB free`, warning-tinted near floor, danger-tinted below floor).\n   - Clicking opens a compact `RelationalUiAnchoredSurfaceElement` popover matching accurately what it controls underneath:\n     - `Free system RAM` (`X.X GB / Y.Y GB`) and `Server RSS` (`Z MB`),\n     - **`Min free RAM (GB)`** `SpinboxElement` (`0` to `totalGb`, step `0.5`, persisted via `ram-guard.configure`),\n     - Count/list of loaded worktrees (`Active` / `In view` vs `Idle`) + **`Evict idle (N)`** button (`ram-guard.evict-idle`).\n   - Add deterministic unit tests (injecting a fake `freemem` clock/reader to verify: no unload when `freemem >= floor`, LRU idle worktree eviction before blocking when `freemem < floor`, and `NoticeBar` warning + rejection only when `freemem < floor` with 0 evictable idle scopes) and focused browser verification.",
+        "title": "Barebone pressure-driven RAM guard (Min free RAM floor, LRU idle eviction, heavy-spawner gate, NoticeBar alerts & top-bar control)"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0dd04ba8-4b0c-4ab5-a3b2-90594770c029.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0dd04ba8-4b0c-4ab5-a3b2-90594770c029.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-25T10:44:11.591Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-25T10:44:11.667Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0dd04ba8-4b0c-4ab5-a3b2-90594770c029.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0dd04ba8-4b0c-4ab5-a3b2-90594770c029.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0dd04ba8-4b0c-4ab5-a3b2-90594770c029.json"
+}
