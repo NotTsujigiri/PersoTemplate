@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6f8a1674-ea67-4262-8ed0-04cd73796a54.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6f8a1674-ea67-4262-8ed0-04cd73796a54.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460180,
+        "description": "## Defect Surfaced During `#11` (`mock/repositories-git-popover` `7a93bb7e5`)\nWhen a background worker updates a `.mock.ts` component file on disk in a `mock/*` worktree via Git (`git merge --ff-only` / `git commit` outside `filesystem.write`), an already-open `UI editor` browser tab on that branch retains the stale `state.source` / `drafts.get(draftKey)` in memory (`Systems/SystemEngineering/Api/Browser/ui-editor.ts:3905-3931`):\n- Clicking an annotation `Go to` pin (`applyRevealTarget`) on the same branch/file calls `applyDeepLink(target.link)` against the stale in-memory `RootComponentState` without checking whether the clean (`!isRootDirty(state)`) file changed on disk, so newly added scenarios (like `unlinked-repos`) and updated component code do not appear until a manual browser page reload (`Ctrl+R`).\n\n## Required Fix\n- When `applyRevealTarget` / `applyDeepLink` targets an already-mounted clean (`!isRootDirty(state)`) component in `UiEditorElement` (and/or when external Git/worktree mutations update files in the mounted branch), re-check the file's hash/content from the filesystem service and reload/recompile `state.source` in-place whenever the on-disk hash changed, while strictly preserving dirty user edits (`isRootDirty(state)`).\n- Also ensure `Role: Reviewer` / `ui_editor` integration workflows always link `implements` (`gitCommitEntityId(originUrl, sha)` -> mocking task) so `Open mock in UI editor` on `Activity board` resolves immediately without relying on prose fallback.",
+        "title": "Refresh clean UI editor component drafts automatically when on-disk worktree files change"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6f8a1674-ea67-4262-8ed0-04cd73796a54.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6f8a1674-ea67-4262-8ed0-04cd73796a54.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-25T08:04:42.076Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-25T08:04:42.173Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6f8a1674-ea67-4262-8ed0-04cd73796a54.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6f8a1674-ea67-4262-8ed0-04cd73796a54.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "low",
+        "estimatedLeverage": "high",
+        "estimatedValue": "medium",
+        "placement": "backlog",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "the-sooner-the-better"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6f8a1674-ea67-4262-8ed0-04cd73796a54.json"
+}
