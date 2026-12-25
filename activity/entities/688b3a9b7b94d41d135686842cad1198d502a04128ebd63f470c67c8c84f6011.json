@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/fe0056e3-3f87-4a0f-b91c-a877631ca3d0.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/fe0056e3-3f87-4a0f-b91c-a877631ca3d0.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460141,
+        "description": "Fix all three failing annotation attachment `Go to` (`UI_ANNOTATION_GOTO_OP`) navigation/reveal paths exposed while reviewing `#9`, `#10`, and `#11`:\n\n1. **Same-branch `UI editor` scenario & theme deep-links (`Systems/EngineeringHarness/Api/Browser/hub.ts`, `Systems/SystemEngineering/Api/Browser/repository-composition.ts`, `Systems/SystemEngineering/Api/Browser/repositories-view.ts`):**\n   - `syncRepositoriesFromUrl()` (`hub.ts:2412`) currently checks only `loc.file === deepLink.id && loc.viewer === deepLink.viewer` and early-returns without applying `deepLink.scenario` or `deepLink.uiTheme`, so clicking Scenario 2/3/4 on the same `mock/*` branch is a complete no-op. Likewise, `workspace.openFile({ repository, path }, deepLink.viewer)` (`hub.ts:2427`) drops `deepLink.scenario` and `deepLink.uiTheme` when switching between two `.mock.ts` files on the same branch because `initialUiScenarioId`/`initialUiTheme` were captured only at initial `RepositoryCompositionElement.create(...)` time.\n   - Thread `scenario` and `uiTheme` through live `Repositories` deep-link synchronization into the mounted `UiEditorElement.applyDeepLink({ viewer, scenarioId, theme })` (both when already on the same file+viewer and when opening another UI component file in the same mounted workspace).\n\n2. **`repo://` (`kind: \"uri\"`) and branch-aware `ui-editor` (`kind: \"ui\"`) context reveal (`Systems/SystemEngineering/Api/Browser/ui-editor.ts`, `Systems/RelationalUi/Api/Annotation/context-protocol.ts`):**\n   - `UiEditorElement` currently registers `registerContextRevealHandler` only per mounted tile (`ui-editor.ts:2723`) and rejects anything except `attachment.kind === 'ui' && attachment.surface === 'ui-editor'`, so every `kind: \"uri\"` `repo://...?viewer=visual|preview&scenario=...` attachment fails `revealAttachmentInDocument` and emits `\"Could not resolve URI attachment: ...\"`.\n   - Register a root-level `registerContextRevealHandler` on `UiEditorElement` (`root`) that handles both `kind: \"ui\", surface: \"ui-editor\"` and `kind: \"uri\"` (`repo://<Repo>/<path>?...` when `viewer` is `visual`/`preview` or targets the active UI editor component):\n     - Verify branch compatibility when the attachment URI (`attachment.uri`) specifies `?branch=<branch>` against `options.branch` so an editor mounted on another branch returns `false` on the pre-navigation pass and lets `revealAttachmentInDocument` run `navigateUri` first.\n     - Wait deterministically inside the reveal handler for initial root source load / tile readiness when `UiEditorElement` has just been mounted by `navigateUri`, then apply `applyDeepLink({ viewer, scenarioId, theme })` and optional element/selector reveal, returning `true`.\n     - Ensure `revealAttachmentInDocument` (`context-protocol.ts:799`) does not prematurely exhaust its mutation budget during async worktree/UI-editor mount before `UiEditorElement` connects.\n\n3. **Cross-draft `annotation-drafts` row reveal (`Systems/RelationalUi/Api/Annotation/draft-workspace.ts`):**\n   - Clicking `Go to` on `{ kind: \"ui\", surface: \"data-table\", contributionId: \"annotation-drafts\", tableId: \"annotation-drafts\", rowId: \"draft-...\" }` currently triggers `DataTableElement.#revealContext` (which only scrolls and pulses the row in the left list) without selecting `rowId` in `AnnotationDraftsWorkspaceElement`, leaving the right-hand thread inspector pane stuck on the current draft.\n   - Select and open `attachment.rowId` in `AnnotationDraftsWorkspaceElement` when a matching `annotation-drafts` row attachment is revealed, pulsing the revealed draft and switching the thread inspector cleanly.\n\n4. **Verification (`bug-fixing` direct-fix path — causes directly visible in code):**\n   - Add deterministic unit and Playwright browser tests (zero sleeps / `waitForTimeout`) covering: (a) clicking multiple `repo://...?branch=mock/...&viewer=preview&scenario=...` pins on the same branch and across branches with zero `\"Could not resolve URI attachment\"` warning notices, and (b) clicking a cross-draft `annotation-drafts` pin and verifying the target draft becomes selected and displayed in the inspector pane.",
+        "title": "Fix annotation attachment Go-to for repo:// UI editor scenarios and cross-draft selection"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/fe0056e3-3f87-4a0f-b91c-a877631ca3d0.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/fe0056e3-3f87-4a0f-b91c-a877631ca3d0.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-25T04:03:25.055Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-25T04:03:25.135Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/fe0056e3-3f87-4a0f-b91c-a877631ca3d0.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/fe0056e3-3f87-4a0f-b91c-a877631ca3d0.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "low",
+        "estimatedLeverage": "medium",
+        "estimatedValue": "high",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "start-now"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/fe0056e3-3f87-4a0f-b91c-a877631ca3d0.json"
+}
