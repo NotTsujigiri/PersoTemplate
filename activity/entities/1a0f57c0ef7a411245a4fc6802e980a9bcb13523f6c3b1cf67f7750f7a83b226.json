@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1e21ebf2-8d65-43cc-af27-1f42a0ec805f.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1e21ebf2-8d65-43cc-af27-1f42a0ec805f.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460163,
+        "description": "## Defect (`#12` · `draft-690a8d3e-e39c-48dd-a669-fe5dbab547ee`)\nUser reported on `AnnotationDraftsWorkspaceElement`'s 5 column headings (`#`, `Comment`, `By`, `Attention tracking`, `Operations`):\n> \"can't click on header edge splitter to min them anymore because of styling i assume.\"\n\n## Root Causes\n1. **CSS specificity override on `<button class=\"dt-resize\">` (introduced in `13567564d`, compounded by compact & workspace rules):**\n   - `Systems/RelationalUi/Impl/DataTable/styles.ts:8-9`: `.dt-headers button:not(.dropdown-trigger):not(relational-ui-dropdown button):not(relational-ui-menu button)` has specificity `(0, 2, 5)` (`:hover` `(0, 3, 5)`), overriding `.dt-heading .dt-resize` (`styles.ts:40`, `(0, 2, 0)`) and `.dt-heading .dt-resize:hover` (`(0, 3, 0)`).\n   - `Systems/RelationalUi/Impl/DataTable/styles.ts:89`: `.dt-table[data-compact] .dt-headers button` (`(0, 3, 1)`) sets `padding: 3px 6px`.\n   - `Systems/RelationalUi/Api/Annotation/draft-workspace-styles.ts:180-185`: `.dt-table[data-compact] .dt-heading:has(> button[aria-label=\"... column options\"]) > button` (`(0, 4, 2)`) sets `padding: 3px 2px`.\n   - Together, these clobber `<button class=\"dt-resize\">` with `cursor: pointer` (losing `cursor: col-resize`), `padding: 5px 7px` / `3px 6px` / `3px 2px` + `border: 1px solid transparent` + `border-radius: 3px` (inflating the `11px` / `6px` splitter button box to `16px` and overlapping the `▾` options button), and `:hover { background: var(--relational-ui-surface-active) }` (replacing the `3px` accent splitter hover line with a wide button hover block).\n2. **Minimizing narrow/compact columns via splitter double-click & drag:**\n   - Verify `@dblclick` (`UI_TABLE_COLUMN_FIT_HEADER_OP` -> `#fitColumnScope(column, 'header')` & `#measureHeaderWidth` in `Systems/RelationalUi/Api/DataTable/index.ts:1578-1596, 1732-1744, 1792-1844`) shrinks wide columns cleanly to their intrinsic header width (including icon/empty-label columns like `Operations` where `label === ''`) without interference from `#resizeColumn`'s `pointerdown` capture or `.dt-resize` box width.\n   - Set explicit narrow `minWidth` values on `AnnotationDraftsWorkspaceElement` columns in `Systems/RelationalUi/Api/Annotation/draft-workspace.ts` (`createDraftColumns`: `#`, `Pin`, `By`, `Attention tracking`, `Comment`, `Operations`) and audit `DataTable`'s `column.minWidth ?? 65` fallback so dragging a `30px` or `44px` compact column's splitter never snaps it *up* to `65px` or blocks shrinking columns to compact width.\n\n## Required Fix & Verification (`bug-fixing` direct fix path)\n- Exclude `:not(.dt-resize)` from all `.dt-headers button` / `.dt-heading ... > button` selectors (`DataTable/styles.ts:8, 9, 89`, `draft-workspace-styles.ts:180-185`, and any other table header button rules across `Systems/`) and harden `.dt-heading > button.dt-resize` / `.dt-guide-col > button.dt-resize` with `box-sizing: border-box; min-width: 0`.\n- Verify and fix `dblclick` fit-to-header and drag-left min-sizing on `DataTable` & `AnnotationDraftsWorkspaceElement` headers (including `#`, `Comment`, `By`, `Attention tracking`, `Operations`).\n- Add deterministic Playwright regression coverage verifying computed styles (`cursor === 'col-resize'`, `paddingLeft === '0px'`, `borderTopWidth === '0px'`, `:hover` `3px` accent gradient), `dblclick` header fit, and drag-to-min in dark and light themes, and visually inspect recorded screenshots.",
+        "title": "Fix DataTable header resize splitter styling specificity and compact column min-sizing"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1e21ebf2-8d65-43cc-af27-1f42a0ec805f.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1e21ebf2-8d65-43cc-af27-1f42a0ec805f.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-25T06:44:39.813Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-25T06:46:52.672Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1e21ebf2-8d65-43cc-af27-1f42a0ec805f.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1e21ebf2-8d65-43cc-af27-1f42a0ec805f.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "low",
+        "estimatedLeverage": "medium",
+        "estimatedValue": "high",
+        "placement": "running",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1e21ebf2-8d65-43cc-af27-1f42a0ec805f.json"
+}

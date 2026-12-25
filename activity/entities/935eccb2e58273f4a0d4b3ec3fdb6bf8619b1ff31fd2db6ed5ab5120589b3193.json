@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bec10b98-d7d7-468a-aed1-3f928607e6db.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bec10b98-d7d7-468a-aed1-3f928607e6db.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460163,
+        "description": "## Defect (`#13` · `draft-034a3d78-ea9d-4a28-a51b-791dfed30304`)\nUser reported on `BuildspaceGitPopover` -> `Sync policy` (`area=timeline` on `:43130`):\n> \"settings are still not persisted\"\n\nConfirmed live smoking gun on disk:\n- `C:\\Users\\vince\\.Broccoli\\PersoTemplate\\data\\git-sync-policies.json` was **never created**.\n- Instead, the user's exact selection (`autoCommit: false, autoPush: true, inboundSync: \"auto-fetch\", inboundIntervalSeconds: 300`) was written to `%TEMP%\\broccoli-preview-Axzmf5\\runtime\\git-sync-policies.json`!\n\n## Root Cause\n`Systems/SystemEngineering/Impl/state-branch.ts:471-523` stores `activePolicyStore` and `activeInboundScheduler` as **process-global mutable module singletons**, and `EngineeringRuntime.init()` (`Systems/SystemEngineering/Api/engineering-runtime.ts:108-112`) unconditionally calls:\n```ts\nconst policyStore = configureStateBranchSyncPolicyStore({ filePath: path.join(this.store, STATE_SYNC_POLICY_FILENAME) });\nconfigureInboundSyncScheduler(scheduler);\n```\nWhenever `PreviewInstances.launch()` (`Systems/SystemEngineering/Impl/preview-instances.ts:34-43`) or any in-process `previewRuntime: true` `startApplication` boots a secondary `EngineeringRuntime` in the **same Node.js process** with `store = \"%TEMP%\\\\broccoli-preview-*\\\\runtime\"`, its `engineering.init()` **overwrites the global `activePolicyStore` and disposes/replaces the host's `activeInboundScheduler`**. As a result:\n1. Previously saved host policies immediately vanish in memory (reverting to `DEFAULT_BUILDSPACE_GIT_SYNC_POLICY`),\n2. Subsequent `state-set-sync-policy` writes go to `%TEMP%\\broccoli-preview-*\\runtime\\git-sync-policies.json`, which is deleted when the preview closes or lost on server restart!\n\n## Mandatory Procedure (`bug-fixing` Reproduce-first — Gates 1 & 2 before product fix)\nBecause this defect came back after an earlier fix and depends on multi-runtime initialization ordering:\n1. **Gates 1 & 2 on unchanged `master`:** Author deterministic simulated input booting a host `EngineeringRuntime` (`hostStore`) + an in-process secondary/preview `EngineeringRuntime` (`previewStore`), setting sync policy on the host runtime (`autoPush: true, inboundSync: 'auto-fetch', inboundIntervalSeconds: 300`), closing both, restarting the host `EngineeringRuntime` on `hostStore`, and persisting complete normalized recorded output after each step. Confirm exact comparison with the reviewed expected recording **fails** on unchanged `master` before changing product code.\n2. **Clean-break architectural fix (`AGENTS.md` — no global mutable singleton):**\n   - Eliminate process-global mutable `activePolicyStore` and `activeInboundScheduler` (and their global `configure*` / `getActive*` singleton mutators) from `Systems/SystemEngineering/Impl/state-branch.ts` and `Systems/SystemEngineering/Api/state-branch.ts`.\n   - Make `StateBranchSyncPolicyStore` and `InboundSyncScheduler` **instance-owned** by `EngineeringRuntime` (e.g. `readonly syncPolicyStore: StateBranchSyncPolicyStore`, passed explicitly through `BuildspaceGitServiceHost` / `Planning` / state-branch callers), so two `EngineeringRuntime` instances in one Node.js process are completely isolated and never clobber each other's store or timers.\n   - Ensure `previewRuntime: true` (`Systems/Application/Api/runtime.ts`) does not spin up periodic background `InboundSyncScheduler` remote git fetches.\n3. **Gate 7:** Re-run the identical simulated input and accept only when the complete normalized output matches the reviewed expected recording (`hostStore/git-sync-policies.json` durably persists and reloads the policy across in-process preview launches and host restarts).",
+        "title": "Scope StateBranchSyncPolicyStore and InboundSyncScheduler per EngineeringRuntime instead of process-global singletons"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bec10b98-d7d7-468a-aed1-3f928607e6db.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bec10b98-d7d7-468a-aed1-3f928607e6db.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-25T06:44:39.816Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-25T06:46:52.672Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bec10b98-d7d7-468a-aed1-3f928607e6db.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bec10b98-d7d7-468a-aed1-3f928607e6db.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "low",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "running",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bec10b98-d7d7-468a-aed1-3f928607e6db.json"
+}
