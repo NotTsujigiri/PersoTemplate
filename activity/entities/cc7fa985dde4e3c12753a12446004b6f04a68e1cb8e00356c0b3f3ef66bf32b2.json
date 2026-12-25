@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/fa9b9641-76fa-43da-89b8-26da3690792a.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/fa9b9641-76fa-43da-89b8-26da3690792a.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460121,
+        "description": "Replace `'now'` urgency with `'start-now'` and `'end-now'` across planning contracts, priority scoring, Activity Board badges, MCP agent instructions, and `EntityEditor` (`Systems/SystemEngineering/Api/Contracts/planning-model.ts`, `Systems/SystemEngineering/Impl/planning-contract.ts`, `Systems/SystemEngineering/Impl/planning-activity.ts`, `Systems/SystemEngineering/Impl/Browser/priority-weights-toolbar.ts`, `Systems/SystemEngineering/Api/Browser/activity-board.ts`, and tests):\n\n1. **Clean-break enum replacement (zero legacy `'now'` alias):**\n   - Replace `'now'` in `urgencies` with `'end-now'` and `'start-now'` (`['end-now', 'start-now', 'asap', 'the-sooner-the-better', 'whenever', 'when-bored']`, labels `'start-now': 'Start now'`, `'end-now': 'End now'`).\n   - Preemptive priority ordering: both `'end-now'` and `'start-now'` remain out-of-band preemptive (always outranking `'asap'..'when-bored'`), with `'end-now'` sorting ahead of `'start-now'`, and tie-breaking within each by the normalized non-urgency weighted score (`computedPriority`) then recency.\n\n2. **Computed priority badge (`Start` / `End` with existing `.is-now` styling):**\n   - Keep the exact `.is-now` priority badge styling used today, rendering **`\"Start\"`** when `urgency === 'start-now'` and **`\"End\"`** when `urgency === 'end-now'` (replacing `\"Now\"`), with matching priority tooltip breakdown lines.\n\n3. **Agent-facing MCP schema & field help (`planning-contract.ts` + UI field tooltip):**\n   - Document clearly for agents (in `planning_mutate`, `planning_read`, `planning_transfer` `urgency` schema descriptions and UI field metadata):\n     - `'start-now'`: Preemptive — start immediately and do it thoroughly and well; duration does not matter, quality does.\n     - `'end-now'`: Preemptive — finish as fast as possible even at the expense of quality; if you hack or take shortcuts to ship quickly, you **must** create a follow-up task in `backlog` tracking the hack/shortcut for proper cleanup.\n\n4. **Verify selected `Urgency` text rendering in `EntityEditor` (\"Side note text is not rendered\"):**\n   - Note: `f9226fd69` replaced raw `<select class=\"schema-control\">` in `SchemaForm/field-renderers.ts` with `DropdownElement`. Add/verify deterministic browser coverage confirming `EntityEditor`'s `Urgency` `DropdownElement` visibly renders the selected label text (`Start now`, `End now`, `ASAP`, etc.) in both dark and light themes.\n\n5. **Clean persisted data cutover on deployment:**\n   - Update all persisted task records currently storing `\"urgency\": \"now\"` (in fixtures and live buildspace planning store during deployment) to `\"start-now\"` so zero obsolete `\"now\"` data or backward-compatibility code remains.",
+        "title": "Replace 'now' urgency with 'start-now' and 'end-now' ('Start' / 'End' priority badges and agent contract)"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/fa9b9641-76fa-43da-89b8-26da3690792a.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/fa9b9641-76fa-43da-89b8-26da3690792a.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-25T01:54:18.600Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-25T01:54:18.690Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/fa9b9641-76fa-43da-89b8-26da3690792a.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/fa9b9641-76fa-43da-89b8-26da3690792a.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "low",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/fa9b9641-76fa-43da-89b8-26da3690792a.json"
+}

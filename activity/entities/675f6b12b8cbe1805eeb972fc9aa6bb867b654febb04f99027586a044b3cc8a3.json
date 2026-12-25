@@ -1,0 +1,108 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/25df1982-9b1d-4cb2-abe5-0caee40cd317.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/25df1982-9b1d-4cb2-abe5-0caee40cd317.json#planning%3Aannotation",
+      "properties": {
+        "comment": "i'd like a slight adjustment to be done for urgency.\n\nLets replace now by start now / end now.\n\nand it need to be explained in particular for agent, that start now mean i want it now but i want it well done and i don't care how long it take vs end now i want it done as fast as possible even at the depend of quality but if you hack your way around you need to create follow up task in backlog to keep track of that hacking around you did to make it happen.\n\ninstead of now on the computed priority badge use start / end as label with the same styling we have today.\n\nSide note text is not rendered.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "ariaLabel": "Urgency",
+            "bounds": {
+              "height": 28,
+              "width": 328.6625061035156,
+              "x": 324.1625061035156,
+              "y": 161.15000915527344
+            },
+            "classes": [
+              "schema-control"
+            ],
+            "crop": {
+              "height": 73,
+              "width": 386,
+              "x": 295,
+              "y": 199
+            },
+            "id": "ed7c3b01-2cc4-4c80-83b3-63c87faa133c",
+            "kind": "html",
+            "label": "Urgency",
+            "linkLabel": "Fix UI Editor preview duplicate customElements.define crash and mock/* worktree scope races",
+            "linkRef": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Faa52fcb0-d679-4767-a37e-6df4b2f34aca.json",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Faa52fcb0-d679-4767-a37e-6df4b2f34aca.json&entityView=entity",
+            "pointerPct": {
+              "x": 25.69751889556427,
+              "y": 50.20551289597602
+            },
+            "property": "urgency",
+            "screenshot": {
+              "hash": "43ec456e707be440839c174c29d622e64e13113141846034c1c9a954227fb3e5",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/43ec456e707be440839c174c29d622e64e13113141846034c1c9a954227fb3e5",
+              "mime": "image/png",
+              "size": 3726
+            },
+            "selector": "relational-ui-schema-field:nth-of-type(9) > div.schema-field-value > select.schema-control",
+            "tag": "select",
+            "targetPointPct": {
+              "x": 21.30985579518967,
+              "y": 48.750087193080354
+            },
+            "textExcerpt": "NowASAPThe sooner the betterWheneverWhen bored",
+            "viewport": {
+              "height": 818,
+              "width": 1103
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "field": "urgency",
+            "id": "2ac452ff-98b7-4833-910a-3e090c996cbf",
+            "kind": "ui",
+            "label": "Urgency",
+            "pageUrl": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/aa52fcb0-d679-4767-a37e-6df4b2f34aca.json",
+            "selector": "",
+            "surface": "entity-editor",
+            "tag": "entity-editor",
+            "uri": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/aa52fcb0-d679-4767-a37e-6df4b2f34aca.json",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "anchor": {
+              "end": 0,
+              "kind": "property",
+              "property": "urgency",
+              "start": 0
+            },
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "275fb50d-af2e-4855-a027-27c19629ba93",
+            "kind": "uri",
+            "label": "Urgency",
+            "pageUrl": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/aa52fcb0-d679-4767-a37e-6df4b2f34aca.json",
+            "selector": "",
+            "tag": "uri",
+            "uri": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/aa52fcb0-d679-4767-a37e-6df4b2f34aca.json",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/25df1982-9b1d-4cb2-abe5-0caee40cd317.json"
+}
