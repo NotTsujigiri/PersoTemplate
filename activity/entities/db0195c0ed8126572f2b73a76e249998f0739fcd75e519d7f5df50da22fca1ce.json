@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c6667f97-07a0-4741-9301-9ba6b2b9b9a4.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c6667f97-07a0-4741-9301-9ba6b2b9b9a4.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460183,
+        "description": "## Context (`#11` · `draft-ddd9dcb3-a4d0-4345-8812-06767ec66828`, comment 25)\nIn `BuildspaceGitPopover`'s `.buildspace/config.json` inter-repository dependency graph (`Graph` + `Depth` columns), accidental or temporary circular repository pins (`A → B → A`) leave finite DAG depth (`max(upstream) + 1`) undefined.\n\nFor V1 we surface a top-right `NoticeBarElement` error (`onError`) when a `.buildspace/config.json` cycle is detected.\n\n## Open Design Scope\nDesign clean first-class handling when `.buildspace/config.json` contains a dependency cycle:\n- Whether `.buildspace/config.json` pins must be enforced strictly acyclic by a domain check (like `system-engineering` system dependencies) or whether cross-repo mutual pins are ever legitimate during bootstrap/migration.\n- Topological row ordering, strongly-connected-component (SCC) grouping, back-edge curve rendering in `Graph`, and `Depth` representation when a cycle exists.",
+        "title": "Design clean Graph + Depth representation and validation policy for cyclic .buildspace/config.json repository pins"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c6667f97-07a0-4741-9301-9ba6b2b9b9a4.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c6667f97-07a0-4741-9301-9ba6b2b9b9a4.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-25T09:09:57.030Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-25T09:09:57.166Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c6667f97-07a0-4741-9301-9ba6b2b9b9a4.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c6667f97-07a0-4741-9301-9ba6b2b9b9a4.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "low",
+        "estimatedLeverage": "medium",
+        "estimatedValue": "medium",
+        "placement": "backlog",
+        "purpose": "design",
+        "stage": "design",
+        "urgency": "whenever"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c6667f97-07a0-4741-9301-9ba6b2b9b9a4.json"
+}

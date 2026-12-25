@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/aa2a7480-db8a-49a2-801d-c61169c0174e.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/aa2a7480-db8a-49a2-801d-c61169c0174e.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460183,
+        "description": "Target mock component: `repo://Broccoli/Systems/SystemEngineering/Api/Browser/mocks/repositories-git-popover.mock.ts` on branch `mock/repositories-git-popover`.\n\n## Agreed Design (`#11` · `draft-ddd9dcb3-a4d0-4345-8812-06767ec66828`, comments 21, 22, 25)\nUpdate `createBuildspaceGitPopover` (`Broccoli/Systems/SystemEngineering/Api/Browser/buildspace-git-popover.ts`, `Broccoli/Systems/SystemEngineering/Api/Browser/buildspace-git-dag.ts`, `Broccoli/Systems/SystemEngineering/Api/Contracts/buildspace-git-state.ts`) and `repo://Broccoli/Systems/SystemEngineering/Api/Browser/mocks/repositories-git-popover.mock.ts` on `mock/repositories-git-popover` (**NEVER merge `mock/*` into `master`**):\n\n1. **Dedicated `Graph` column + always-on cluster dots:**\n   - Move the SVG DAG out of `Repository` into its own dedicated **`Graph`** column (`key: \"graph\"`, `label: \"Graph\"`, `fillHeight: true`, `mode: \"fit\"`, hideable via `DataTable`'s standard column options `▾` instead of auto-hiding when `totalPinEdges === 0`).\n   - Always render every repository's cluster dot even when `totalPinEdges === 0` (in `unlinked-repos`, `3` unlinked repositories render as `3` standalone `1`-repo clusters, each in its own distinct contrast-solved cluster color; update `unlinked-repos` scenario label to `\"0 · Unlinked repos (3 standalone clusters)\"`).\n\n2. **Add `Depth` column (`0..N`, matching `Repositories` view `repositories-view.ts:406-420`):**\n   - Add a compact **`Depth`** column (`key: \"depth\"`, `label: \"Depth\"`, `mode: \"fit\"`, `width: 44`, `minWidth: 28`, `rule: \"natural\"`, tabular numerals, hideable via `DataTable` column options `▾`) showing computed dependency DAG depth (`0` for root repositories with no upstream `.buildspace/config.json` pins, `max(upstreamDepth) + 1` for downstream dependents).\n   - Final column order: `Graph` | `Depth` | `Repository` | `Branch` | `Uncommitted` | `Remote` | `Git`.\n\n3. **Clean-break removal of pin-mutation CRUD & `Uncommitted` / trigger-pill `outdated` text (`AGENTS.md` zero dead weight):**\n   - Outdated `.buildspace/config.json` pins are communicated **strictly via the dotted/dashed Bézier curve + hollow node ring in `Graph`** (with contextual tooltip on the `Graph` cell/wire/node naming the lagging upstream pins `upstream @ pinnedSHA (HEAD headSHA)`).\n   - Remove all pin-mutation CRUD artifacts added in `7a93bb7e5`: remove `BUILDSPACE_GIT_ADVANCE_PINS_OP` from `system-engineering-operations.ts` (and any glyph added exclusively for it in `glyphs.ts`), remove `advancePins` from `BuildspaceGitController`, remove the toolbar `Advance pins` button & divider, and remove the per-row `Advance pins` button in `Git` (leaving `Git` with strictly the single `Open Git view` button).\n   - Keep `Uncommitted` strictly local working-tree status (`Clean`, `2 modified`, etc. — remove `· K outdated` double-text from `Uncommitted` and from `formatBuildspaceGitTriggerLabel`, deleting unused `countOutdatedRepoPins` if no longer needed).\n\n4. **Cyclic `.buildspace/config.json` graph error notice top-right:**\n   - Detect any dependency cycle (`A → B → A`) in `buildspace-git-dag.ts` without infinite recursion: render `—` in `Depth` for repositories in/downstream of a cycle and invoke `onError?.(\"Dependency cycle detected in .buildspace/config.json: ...\")` (deduplicated per cycle signature so refreshes do not spam duplicate notices; in production `planning.ts:1113` already routes `onError` to the top-right `NoticeBarElement`!).\n   - In `repositories-git-popover.mock.ts`, mount the real `@broccoli/relational-ui-contributor/notice-bar` (`NoticeBarElement`) anchored top-right wired to `createBuildspaceGitPopover`'s `onError`, and add scenario `cyclic-pins-error` (`5 · Cyclic .buildspace pins (error notice)`) demonstrating a cyclic pin config surfacing the top-right error notice cleanly.\n\n5. **Verification & Live Worktree Sync:**\n   - Update unit + Playwright browser tests (under strict HTTP CSP `style-src 'self'; style-src-elem 'self' 'unsafe-inline'`, `0` CSP violations), visually inspect dark & light screenshots across all 6 scenarios (`unlinked-repos`, `single-cluster-synced`, `single-cluster-out-of-sync`, `multi-cluster-15repo`, `multi-cluster-15repo-hover`, `cyclic-pins-error`), link `implements` (`gitCommitEntityId` -> this task), push `origin mock/repositories-git-popover`, and fast-forward `C:\\Users\\vince\\.Broccoli\\PersoTemplate\\buildspaces\\PersoTemplate\\worktree\\mock--repositories-git-popover\\Broccoli`.",
+        "title": "Split BuildspaceGitPopover DAG into hideable Graph + Depth columns, drop pin CRUD to dotted-line observability, and surface cycle error notice"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/aa2a7480-db8a-49a2-801d-c61169c0174e.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/aa2a7480-db8a-49a2-801d-c61169c0174e.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-25T09:09:57.028Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-25T09:09:57.166Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/aa2a7480-db8a-49a2-801d-c61169c0174e.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/aa2a7480-db8a-49a2-801d-c61169c0174e.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "medium",
+        "estimatedValue": "high",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "mocking",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/aa2a7480-db8a-49a2-801d-c61169c0174e.json"
+}
