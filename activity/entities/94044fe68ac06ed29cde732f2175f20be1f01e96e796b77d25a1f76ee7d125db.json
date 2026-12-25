@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/64a032a2-db32-4062-9750-030f15e02938.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/64a032a2-db32-4062-9750-030f15e02938.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460148,
+        "description": "Update `Systems/SystemEngineering/Api/Browser/mocks/repositories-git-popover.mock.ts` on branch `mock/repositories-git-popover` (do NOT merge into `master`) to eliminate the hardcoded 6-token `CLUSTER_COLOR_TOKENS` palette and its dark/light contrast issues:\n\n1. **Algorithmic hue-circle subdivision + live surface contrast:**\n   - Replace `CLUSTER_COLOR_TOKENS` / `clusterColor(clusterIndex % 6)` with algorithmic hue subdivision using `hierarchicalColorPosition(clusterIndex)` (`[0, 1)` subdivided hierarchically without modulo collisions for arbitrary `0..∞` clusters) paired with perceptual lightness/chroma and a live WCAG relative-luminance contrast solver against the computed surface/row background (`--relational-ui-surface` / `--relational-ui-canvas` and `--relational-ui-text`).\n   - Guarantee `>= 3.5:1` contrast for active cluster dots and Bézier curves against both dark and light row backgrounds (including selected/hovered rows), and ensure non-hovered clusters during topological hover remain legible rather than vanishing into the background.\n   - Re-evaluate colors live when the preview theme toggles between `dark` and `light` (`data-theme` / `MutationObserver` or theme CSS variables).\n\n2. **Verification:**\n   - Verify all 4 scenarios on `mock/repositories-git-popover` (`single-cluster-synced`, `single-cluster-out-of-sync`, `multi-cluster-15repo`, `multi-cluster-15repo-hover`) in both dark and light themes via unit/scenario tests and Playwright screenshots (`>= 3.5:1` contrast verified across all 4 clusters in dark and light themes).",
+        "title": "Use algorithmic hue subdivision and live surface contrast for cluster colors in mock/repositories-git-popover"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/64a032a2-db32-4062-9750-030f15e02938.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/64a032a2-db32-4062-9750-030f15e02938.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-25T05:17:11.875Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-25T05:17:12.003Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/64a032a2-db32-4062-9750-030f15e02938.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/64a032a2-db32-4062-9750-030f15e02938.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "low",
+        "estimatedLeverage": "low",
+        "estimatedValue": "high",
+        "placement": "queued",
+        "purpose": "design",
+        "stage": "mocking",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/64a032a2-db32-4062-9750-030f15e02938.json"
+}

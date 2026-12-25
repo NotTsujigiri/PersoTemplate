@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/954183d9-36cd-4ba4-81cd-96229d7e49f6.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/954183d9-36cd-4ba4-81cd-96229d7e49f6.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460148,
+        "description": "Unify `RelationalUi`'s two separate algorithmic color mechanisms into one first-class, theme-agnostic perceptual color-division and contrast-guarantee API:\n\n1. **Current split (`Systems/RelationalUi/`):**\n   - `Api/Theme/nesting-colors.ts` (`nestingHeaderColors`, `disclosureColumnColor`): divides a bounded 2-endpoint CSS token range (`0..count-1`) via linear `color-mix(in srgb, ...)`.\n   - `Impl/GraphPalette/palette.ts` (`hierarchicalColorPosition`, `createRelationalPalette`, `readableAgainst`, `accessibleMix`): subdivides an unbounded categorical `[0, 1)` hue circle (`0..∞`), currently seeding via non-uniform `hslToHex(hue, 68, 52)` and mixing in sRGB toward text/surface to hit a minimum WCAG contrast ratio.\n\n2. **Target unified design:**\n   - Provide one `RelationalUi` public color-division & contrast contract operating in a perceptually uniform space (e.g. OKLCH) that supports both:\n     - **Bounded ordinal range division (`0..count-1`)** between two arbitrary theme endpoints, and\n     - **Unbounded categorical subdivision (`0..∞`)** with perceptually uniform lightness/chroma across hues.\n   - Enforce guaranteed minimum contrast (strokes/icons vs text fills) dynamically against **any arbitrary user-authored theme background/surface** (not assuming near-black or near-white canvas, and preserving chromatic distinction rather than washing hues out to gray when solving for contrast).\n   - Migrate `nesting-colors.ts`, `GraphPalette/palette.ts`, Git commit/cluster DAG colors, and `ActorAvatar` onto the single unified API and delete superseded per-feature color helpers.",
+        "title": "Unify RelationalUi algorithmic color-division and contrast-guarantee systems for arbitrary custom themes"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/954183d9-36cd-4ba4-81cd-96229d7e49f6.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/954183d9-36cd-4ba4-81cd-96229d7e49f6.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-25T05:17:11.880Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-25T05:17:12.004Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/954183d9-36cd-4ba4-81cd-96229d7e49f6.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/954183d9-36cd-4ba4-81cd-96229d7e49f6.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "backlog",
+        "purpose": "design",
+        "stage": "design",
+        "urgency": "whenever"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/954183d9-36cd-4ba4-81cd-96229d7e49f6.json"
+}

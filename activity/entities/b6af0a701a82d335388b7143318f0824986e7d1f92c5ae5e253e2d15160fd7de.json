@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e789e0a4-e12b-4986-af06-2b84242e5a2b.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e789e0a4-e12b-4986-af06-2b84242e5a2b.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460148,
+        "description": "Replace the bespoke `<div class=\"dom-meta-grid\">` attachment metadata grid in `Systems/RelationalUi/Api/Annotation/draft-workspace.ts` (`#renderAttachmentDetail`) and its `.dom-meta-grid` / `.dom-meta-key` / `.dom-meta-val` CSS in `draft-workspace-styles.ts` with `DataTableElement`:\n\n1. **Component reuse (`ui-antipatterns` — no bespoke table/grid chrome, no truncated values):**\n   - Render attachment metadata rows (`Selector`, `Range`, `Bounds`, `Page`, `Surface`, `Table`, `Row`, `Column`, `Field`, `Relation`, `Operation`, `Target`, `Viewer`, `Scenario`, `Theme`, `Element`, `URI`, `Anchor`) using a compact `DataTableElement` (`compact: true`) with **`headerVisible: false` by default** (so users can still right-click to toggle `Show column headers` or resize columns via standard `DataTableElement` operations).\n   - Configure 2 columns:\n     - `key` (`Property`): `mode: 'fit'`, `width: 68`, `minWidth: 52`, muted key styling.\n     - `value` (`Value`): `mode: 'expand'`, **`wrapText: true`** (`overflow: 'wrap'`) with monospace value styling and `overflow-wrap: anywhere` / `word-break: break-word` so full `URI`s, `Target` paths, `Page` URLs, and `Selector`s wrap cleanly across multiple lines and are completely readable in place without `text-overflow: ellipsis` truncation.\n   - Ensure the embedded metadata `DataTableElement` sizes naturally to its wrapped rows inside `.context-chip-detail` (no collapsed `0px` height or tiny nested vertical scroll trap) and remove dead `.dom-meta-grid`, `.dom-meta-key`, `.dom-meta-val` rules.\n\n2. **Verification:**\n   - Update unit tests (`annotation-draft-workspace.test.ts`) and Playwright browser tests (`annotation-workspace.browser.spec.ts`), verifying headerless default rendering, full multi-line wrapped `URI`/`Target` visibility with zero horizontal clipping or vertical overlap, and dark/light screenshots.",
+        "title": "Replace attachment metadata .dom-meta-grid with headerless DataTableElement and word-wrapped Value column"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e789e0a4-e12b-4986-af06-2b84242e5a2b.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e789e0a4-e12b-4986-af06-2b84242e5a2b.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-25T05:17:11.880Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-25T05:17:12.005Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e789e0a4-e12b-4986-af06-2b84242e5a2b.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e789e0a4-e12b-4986-af06-2b84242e5a2b.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "low",
+        "estimatedLeverage": "low",
+        "estimatedValue": "medium",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e789e0a4-e12b-4986-af06-2b84242e5a2b.json"
+}

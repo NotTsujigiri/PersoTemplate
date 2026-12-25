@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/71406830-5fa4-4b04-afc1-e99f4db14210.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/71406830-5fa4-4b04-afc1-e99f4db14210.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460148,
+        "description": "Enforce the leaf-pane view operation panel invariant across `Repositories` and `UI editor`:\n\n> **1 leaf pane = 1 view operation panel (`ViewToolbarElement`), scoped strictly to that leaf pane's bounds. Split containers never add an outer wrapper toolbar above their child panes.**\n\n1. **`RepositoriesViewElement` & `RepositoryCompositionElement` (`Systems/SystemEngineering/Api/Browser/repositories-view.ts`, `repository-composition.ts`):**\n   - When the mounted detail view is a multi-pane composition (`UI editor`, `selected === 'visual'` for single or multi-component selection), collapse/hide `RepositoriesViewElement.#right.toolbar` (`right.toolbar.hidden = true`) instead of passing `hostToolbar` (`toolbar`) into `UiEditorElement`, so no full-width wrapper toolbar spans above both `Render` (left column) and `Component composition` (right column).\n   - For all 1-pane detail views (`code`, `checks`, `entity`, `coverage`, `image`, `picker`, etc.), ensure `right.toolbar.hidden = false` so single-pane views continue using `right.toolbar` persistently (including right-click-hold wheel switching among single-pane views).\n\n2. **`UiEditorElement` (`Systems/SystemEngineering/Api/Browser/ui-editor.ts`):**\n   - Always mount `renderPanel = ViewPanelElement.create(...)` for the top-left `Render` leaf pane (`leftSplit` top child), scoped strictly to `Render`'s `58%` column bounds and flush beside `Component composition`'s `ViewPanelElement` toolbar (`rightSplit` top child).\n   - Host the detail view switcher (`views`, `selectedView`, `showPicker`, `changeView`), the `Filter compatible` toggle (`attachHostFilter(editorToolbar, 'visual')`), and `Render`'s stage tools (`inspectToggle`, `viewportBtn`, `viewportPopover`, `zoom`, `previewThemeButton`) inside `renderPanel.toolbar` (removing the `hostToolbar` / bare `.render-stage-host` branch introduced in `51b67a4df`).\n   - Expose `setViews` / `toolbar` cleanly from `UiEditorElement.create` so `RepositoryCompositionElement` (`updateTools` when checks arrive asynchronously and `attachHostFilter`) updates `renderPanel.toolbar` directly.\n\n3. **Tests & clean break (`AGENTS.md`):**\n   - Update `Systems/SystemEngineering/Impl/Browser/persistent-view-dropdown.browser.spec.ts` and `persistent-view-toolbar.test.ts` to assert the leaf-pane invariant: when `visual` (`UiEditorElement`) is active, `RepositoriesViewElement.#right.toolbar` is hidden (`height === 0` / not visible), zero full-width toolbar spans above `Component composition`, and `renderPanel.toolbar` inside the top-left `Render` pane is visible with both the view switcher dropdown and `Render` stage tools; when switching back to any 1-pane view (`code`, `entity`, `checks`, etc.), `right.toolbar` is visible and persistent across 1-pane wheel switches. Inspect dark and light Playwright screenshots.",
+        "title": "Scope UI editor view operation panel strictly to its Render leaf pane"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/71406830-5fa4-4b04-afc1-e99f4db14210.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/71406830-5fa4-4b04-afc1-e99f4db14210.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-25T05:17:11.874Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-25T05:17:12.003Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/71406830-5fa4-4b04-afc1-e99f4db14210.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/71406830-5fa4-4b04-afc1-e99f4db14210.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "low",
+        "estimatedLeverage": "medium",
+        "estimatedValue": "high",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/71406830-5fa4-4b04-afc1-e99f4db14210.json"
+}
