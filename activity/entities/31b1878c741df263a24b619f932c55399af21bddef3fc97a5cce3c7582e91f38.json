@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9f11ccf3-705f-4023-a154-ae14a8b888fc.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9f11ccf3-705f-4023-a154-ae14a8b888fc.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460133,
+        "description": "Make `DropdownElement` inside `DataTableElement` cells (including `BuildspaceGitPopover`'s `Branch` column) fill 100% of the table cell flush edge-to-edge (`Systems/SystemEngineering/Api/Browser/buildspace-git-popover.ts:1081-1120`, `Systems/RelationalUi/Impl/DataTable/styles.ts:67-72`):\n\n1. In `buildspace-git-popover.ts`, remove the redundant `<div class=\"buildspace-git-branch-cell\">` wrapper (`cell.replaceChildren(dropdown)`) and obsolete `.buildspace-git-branch-cell` CSS so `<relational-ui-dropdown>` is mounted directly inside `.dt-cell` (matching `.dt-cell:has(> relational-ui-dropdown)`).\n2. In `DataTable/styles.ts:67-72`, ensure `.dt-cell relational-ui-dropdown > button.dropdown-trigger` stretches `inline-size: 100%; block-size: 100%; border: 0; border-radius: 0` flush to the cell borders (zero outer margin/padding gap around the dropdown) while preserving its chevron SVG `background-image`, hover surface highlight, and inset `:focus-visible` outline (`outline-offset: -2px`). Update `contentWidth` / layout tests if needed.\n3. Verify visually via Playwright screenshots of `BuildspaceGitPopover` (dark & light themes) that every `Branch` dropdown fills its cell edge-to-edge.",
+        "title": "Make DropdownElement inside DataTableElement cells (BuildspaceGitPopover Branch) fill the full cell flush edge-to-edge"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9f11ccf3-705f-4023-a154-ae14a8b888fc.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9f11ccf3-705f-4023-a154-ae14a8b888fc.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-25T03:16:46.255Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-25T03:16:46.373Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9f11ccf3-705f-4023-a154-ae14a8b888fc.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9f11ccf3-705f-4023-a154-ae14a8b888fc.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "low",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "start-now"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/9f11ccf3-705f-4023-a154-ae14a8b888fc.json"
+}

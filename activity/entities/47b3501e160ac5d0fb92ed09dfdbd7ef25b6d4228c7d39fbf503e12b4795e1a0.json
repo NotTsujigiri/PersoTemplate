@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/81b18a98-487f-4611-b742-25e954f7b2f5.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/81b18a98-487f-4611-b742-25e954f7b2f5.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460133,
+        "description": "Fix both root causes making right-click-hold + wheel on `ViewToolbarElement` close the dropdown context menu across view switches:\n\n1. **Async wheel-burst premature session termination (`Systems/RelationalUi/Api/Dropdown/dropdown.ts:135` & `Systems/RelationalUi/Api/Dropdown/dropdown-wheel.ts:226, 338`):**\n   - `DropdownElement` passed `this.#operationController.running` into `isSessionDisabled`, and `dropdown-wheel.ts:226` called `end(false, true)` (`-> onClutchEnd() -> close()`) whenever `isSessionDisabled()` returned `true` on a `wheel` event. Because a single mouse-wheel flick emits multiple `wheel` packets ~16ms apart, the first packet starts an async view switch (`#operationController.running = true`) and the next packet 16ms later immediately kills the clutch and closes the dropdown!\n   - Remove `this.#operationController.running` from `isSessionDisabled` so an in-flight switch never terminates an active right-hold clutch. Upgrade `createWheelChoiceStepper` / `DropdownElement` wheel stepping so wheel ticks arriving while an async `choose()` is in flight immediately advance the pending target index (and live `MenuElement` highlight/scroll) with latest-wins coalescing instead of dropping ticks or closing the menu.\n\n2. **Share one persistent `ViewToolbarElement` across `Work view` switches (`Systems/EngineeringHarness/Api/Browser/hub.ts:2123-2182`, `Systems/SystemEngineering/Api/Browser/activity-board.ts`, `repositories-view.ts`, `checks-view.ts`, `graph-editor`):**\n   - Currently `7ff4fa20` only shared `ViewToolbarElement` inside `Repositories`'s right detail pane and `Planning`'s right entity detail pane, whereas `renderBuildspaceWorkView` (`Work view`: `Activity board` / `Repositories` / `Checks` / `Graph editor` / `Preview` / `Entity` / `View picker`) still let each view instantiate and destroy its own `ViewToolbarElement`.\n   - Own **one persistent `workToolbar: ViewToolbarElement` per `WorkPanelElement`** in `hub.ts` and pass that shared `toolbar` into every work view (`ActivityBoardElement`, `RepositoriesView` left `ViewPanelElement`, `ChecksView` top `ViewPanelElement`, `GraphEditor`, `Preview`, `Entity`, `View picker`), swapping only `workToolbar.tools` and view content when switching views.\n   - Make `DropdownElement` resilient to synchronous DOM reparenting (moving the shared `workToolbar` between a single-pane work view and a split view's `ViewPanelElement`) by deferring `disconnectedCallback` teardown across `queueMicrotask(() => { if (!this.isConnected) ... })` and preserving the active window-bound wheel clutch + open `RelationalUiAnchoredSurfaceElement` (repositioning cleanly to the trigger's new slot) when reconnected in the same turn.\n\n3. **Verification:**\n   - Deterministic multi-packet async wheel-burst test (3+ rapid `wheel` events separated by 10ms during a pending async `changeView` Promise) verifying the panel stays open until right-button `pointerup` and lands on the final view.\n   - End-to-end test right-hold wheeling `Work view` across `Activity board -> Repositories -> Checks -> Graph editor -> Preview -> View picker` verifying the single `ViewToolbarElement` & open `MenuElement` persist throughout.",
+        "title": "Share one persistent ViewToolbarElement across Work views and fix async wheel-burst clutch close"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/81b18a98-487f-4611-b742-25e954f7b2f5.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/81b18a98-487f-4611-b742-25e954f7b2f5.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-25T03:16:46.253Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-25T03:16:46.372Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/81b18a98-487f-4611-b742-25e954f7b2f5.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/81b18a98-487f-4611-b742-25e954f7b2f5.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "start-now"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/81b18a98-487f-4611-b742-25e954f7b2f5.json"
+}
