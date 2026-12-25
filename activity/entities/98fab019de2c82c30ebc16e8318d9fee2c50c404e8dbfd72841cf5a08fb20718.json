@@ -1,0 +1,57 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0048c367-ff64-4d94-919f-467005b1cddf.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0048c367-ff64-4d94-919f-467005b1cddf.json#planning%3Aannotation",
+      "properties": {
+        "comment": "ui editor is missing its view operation panel",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 406.32501220703125,
+              "width": 417.875,
+              "x": 135.40000915527344,
+              "y": 36
+            },
+            "classes": [
+              "stage-canvas"
+            ],
+            "crop": {
+              "height": 450,
+              "width": 475,
+              "x": 106,
+              "y": 14
+            },
+            "id": "dcad2841-910b-4484-89a4-47d5b0bb1b6e",
+            "kind": "html",
+            "label": "div",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=repositories&branch=mock%2Fsplitter-flat-manipulation&file=Broccoli%3A%3ASystems%2FRelationalUi%2FApi%2FMultiPaneSplitter%2Fmocks%2Fsplitter-flat-manipulation.mock.ts&viewer=visual",
+            "pointerPct": {
+              "x": 56.419077019942435,
+              "y": 6.399954145607062
+            },
+            "screenshot": {
+              "hash": "2192c3e0ebefe36e5df274be6d188ea32cafb00a0a6ec4a604a72f29aacc9a99",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/2192c3e0ebefe36e5df274be6d188ea32cafb00a0a6ec4a604a72f29aacc9a99",
+              "mime": "image/png",
+              "size": 49558
+            },
+            "selector": "div.stage-canvas:nth-of-type(2)",
+            "tag": "div",
+            "targetPointPct": {
+              "x": 57.09841240675478,
+              "y": 1.6735378939195273
+            },
+            "viewport": {
+              "height": 818,
+              "width": 1146
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/0048c367-ff64-4d94-919f-467005b1cddf.json"
+}
