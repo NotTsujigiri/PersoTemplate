@@ -1,0 +1,59 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/709c37cc-d9aa-4e69-a8a3-c9d968398c34.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/709c37cc-d9aa-4e69-a8a3-c9d968398c34.json#planning%3Aannotation",
+      "properties": {
+        "comment": "comment text overlap with attachement, should not be possible.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "ariaLabel": "Reply composer",
+            "bounds": {
+              "height": 174.8000030517578,
+              "width": 766.125,
+              "x": 391.4750061035156,
+              "y": 643.6000366210938
+            },
+            "classes": [
+              "draft-composer-pane"
+            ],
+            "crop": {
+              "height": 219,
+              "width": 823,
+              "x": 335,
+              "y": 599
+            },
+            "id": "e145f7a6-0342-45cc-b617-47ecd3f3574b",
+            "kind": "html",
+            "label": "Reply composer",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&branch=mock%2Frepositories-git-popover&file=Broccoli%3A%3ASystems%2FSystemEngineering%2FApi%2FBrowser%2Fmocks%2Frepositories-git-popover.mock.ts&viewer=preview",
+            "pointerPct": {
+              "x": 38.516858310629935,
+              "y": 97.898142447961
+            },
+            "screenshot": {
+              "hash": "637ca033b9fcee392d35b2c4d5e1ca13aaaad80c6c6aabac8541ce34745637da",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/637ca033b9fcee392d35b2c4d5e1ca13aaaad80c6c6aabac8541ce34745637da",
+              "mime": "image/png",
+              "size": 44639
+            },
+            "selector": "div.draft-composer-pane:nth-of-type(2)",
+            "tag": "div",
+            "targetPointPct": {
+              "x": 34.00554660094428,
+              "y": 96.91073250653626
+            },
+            "textExcerpt": "You\n          \n          \n          \n          \n        \n\n        \n                \n      \n      \n        with this one we are guaranteed cluster won't overlap with the background color as long as we adjust correctly brightness and saturati",
+            "viewport": {
+              "height": 818,
+              "width": 1158
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/709c37cc-d9aa-4e69-a8a3-c9d968398c34.json"
+}
