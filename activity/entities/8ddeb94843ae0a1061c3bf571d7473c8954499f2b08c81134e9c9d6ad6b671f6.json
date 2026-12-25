@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5e99280e-ed6f-4210-89bb-a83dee1758a1.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5e99280e-ed6f-4210-89bb-a83dee1758a1.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460181,
+        "description": "## Defect & UX Gap (`#12` · `draft-4c33a342-e396-4fec-987d-d3efdd371c17`)\nUser reported while annotating a `DataTableElement` (`Repository` column heading `span.dt-heading-label` inside `UI editor` preview, and also on `DataTableElement` outside `UI editor`):\n> \"i can't range select elements with the annotation system from this one to to the next columns nor select the column + some cells. The cells part is true for datatable outside of ui editor render zone. The next column seems to be specific to ui editor.\"\n\n## Confirmed Root Causes\n1. **Why selecting from one column heading (`span.dt-heading-label`) to the next column heading failed inside `UI editor`'s preview iframe (`Systems/SystemEngineering/Impl/WebComponents/browser-authoring.ts:601-612`):**\n   - `resolveInnerSiblingRange(start, end)` in `browser-authoring.ts` checks `siblingContainer(start) !== siblingContainer(end)` (immediate DOM parent only!). When `deepHitTest` hits `<span class=\"dt-heading-label\">Repository</span>` (parent: `heading 1`) and `<span class=\"dt-heading-label\">Branch</span>` (parent: `heading 2`), their immediate parents differ, so `resolveInnerSiblingRange` bails out with `[start]`.\n   - Outside `UI editor`, `resolveSiblingRange(anchor, candidate)` in `Systems/RelationalUi/Api/Annotation/web-capture.ts:1435-1481` walks up `ancestorChainWithinRoot` to the **lowest common ancestor** (`div.dt-band`) and slices `[heading 1 .. heading 2]`!\n2. **Why selecting a `DataTable` column heading + cells below it (or vertical / 2D cell slices) fails in `DataTableElement` both outside and inside `UI editor` (`web-capture.ts` & `browser-authoring.ts` & `draft-controller.ts`):**\n   - In `DataTableElement`, headings live under `.dt-headers > .dt-band > .dt-heading[aria-colindex=\"C\"]`, whereas body cells live inside full-width row wrappers `relational-ui-virtual-list > .dt-row > .dt-band > .dt-cell[aria-colindex=\"C\"]` (and sticky rows under `.dt-sticky > .dt-sticky-row > .dt-band > .dt-cell[aria-colindex=\"C\"]`).\n   - Tree-based LCA between a heading and a cell resolves to `<relational-ui-data-table>` (spanning 100% of the table), and LCA between two cells in different rows resolves to `relational-ui-virtual-list` (spanning full-width `.dt-row`s across ALL columns rather than the selected column(s)).\n\n## Required Fix (`bug-fixing` direct fix path + Playwright browser verification)\n1. **Unify LCA sibling-range resolution inside `browser-authoring.ts`:**\n   - Upgrade `resolveInnerSiblingRange` in `Systems/SystemEngineering/Impl/WebComponents/browser-authoring.ts` to walk up to the lowest common ancestor within the same root (`Document` / `ShadowRoot`) just like `resolveSiblingRange` in `web-capture.ts:1435-1481`, so dragging or range-picking from inner children (e.g. `span.dt-heading-label` -> next column's `span.dt-heading-label` or `▾` button) resolves the contiguous `.dt-heading` siblings cleanly inside `UI editor`!\n2. **2D `DataTable` grid range resolution (`[colMin..colMax] × [rowStart..rowEnd]`, supporting `header + cells` and `cell + cells`):**\n   - When `start` and `end` belong to the same `.dt-table` (`closest('.dt-table')`) and each lies inside a `.dt-heading[aria-colindex]` or `.dt-cell[aria-colindex]` (and they are not already resolved to `> 1` headings within the same `.dt-headers` `.dt-band`, or handle headings uniformly as row `-1` of the 2D grid!):\n     - Resolve `startSlot = { kind: 'heading' | 'cell', colIndex, rowEl }` and `endSlot = { kind: 'heading' | 'cell', colIndex, rowEl }`.\n     - Collect all currently mounted visual table rows in top-to-bottom order (`.dt-headers` band as row `0` when included, followed by visible `.dt-sticky-row` / `.dt-row` bands sorted by visual `getBoundingClientRect().top` or DOM order, deduplicating sticky vs virtual row if overlapped) and slice `[rowLo..rowHi] × [colLo..colHi]` matching `aria-colindex` in `[colLo, colHi]`.\n     - Return that ordered list of `.dt-heading` / `.dt-cell` elements `[firstSlotEl, ..., lastSlotEl]`!\n     - Notice: `descriptor.selector` = `firstSlotEl`, `descriptor.siblingRange = { endSelector: selector(lastSlotEl), count: elements.length }`, `bounds = unionRects(elements)` — **preserving the existing `{ selector, siblingRange: { endSelector, count } }` contract with zero schema drift!**\n   - Ensure **all four** consumers use the same 2D `DataTable`-aware range resolver:\n     1. `web-capture.ts`: `resolveSiblingRange` (hover highlight during drag/range-pick, `captureSiblingRange`, `snapshotDomSurface`),\n     2. `draft-controller.ts`: live pin/highlight overlay bounds re-measurement when `attachment.siblingRange` is present (`lines 593-605`),\n     3. `browser-authoring.ts`: `resolveInnerSiblingRange` (hover highlight during drag/range-pick, `buildTarget`, and `reportBounds` at `line 910`).\n3. **Verification:**\n   - Add unit tests + deterministic Playwright browser tests (`annotation-pin-snapshot-ui.spec.ts` and `ui-editor-ui.spec.ts` / `ui-editor-annotations.test.ts`) verifying:\n     - Dragging / range-picking from `Repository` (`span.dt-heading-label`) to `Branch` / `Remote` inside `UI editor` preview selects the `2..4` column headings with tight union bounds,\n     - Dragging / range-picking from a column heading (`Repository`) down across `2` cells in that column (both outside `UI editor` on a host `DataTable` and inside `UI editor` preview!) selects `[heading + 2 cells]` (`count: 3`, tight single-column union bounds, NOT full-row width!), and dragging across a `2×2` cell block selects `count: 4` with tight `2`-column × `2`-row bounds.\n   - Visually inspect recorded screenshots.",
+        "title": "Support LCA sibling range in UI editor preview and 2D column+cell range selection in DataTable annotations"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5e99280e-ed6f-4210-89bb-a83dee1758a1.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5e99280e-ed6f-4210-89bb-a83dee1758a1.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-25T08:51:16.243Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-25T08:51:16.372Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5e99280e-ed6f-4210-89bb-a83dee1758a1.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5e99280e-ed6f-4210-89bb-a83dee1758a1.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5e99280e-ed6f-4210-89bb-a83dee1758a1.json"
+}
