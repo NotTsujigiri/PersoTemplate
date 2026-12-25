@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6aae4f4c-74de-44a1-84a7-e404c4ccab34.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6aae4f4c-74de-44a1-84a7-e404c4ccab34.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460167,
+        "description": "## Defect (`#11` · `draft-ddd9dcb3-a4d0-4345-8812-06767ec66828`)\nUser shared a live browser screenshot (`media_1798181462562_d3960af3.png`) of `mock/repositories-git-popover` inside `:43130` `UI editor`:\n- Every non-lagging `<circle class=\"dag-node\">` (`CoreTypes`, `TelemetryKit`, `BuildUtils`, `UiPrimitives`, `CliCore`, `AstScanner`, `RepoRunner`) renders **pure black (`#000000`)**.\n- Every `<path class=\"dag-wire\">` and every lagging hollow ring `<circle class=\"dag-node is-lagging\">` (`Broccoli`, `BtrTemplate`, `PersoTemplate`, `BuildspaceCli`) is **completely invisible (`stroke: none`)**.\n\n## Exact Root Cause (Hosted HTTP CSP `style-src-attr` Inheritance on `blob:` Preview Iframe)\n1. `:43130` serves responses with `Systems/Application/Api/runtime.ts:1150`:\n   `Content-Security-Policy: ... style-src 'self'; style-src-elem 'self' 'unsafe-inline' ...` (which deliberately forbids inline `style=\"...\"` HTML/SVG attributes via `style-src-attr`).\n2. Per W3C CSP3 § 7.2, `UI editor`'s `blob:` preview `<iframe>` (`Systems/SystemEngineering/Api/WebComponents/browser-client.ts:130`) **inherits** `:43130`'s HTTP CSP header (intersecting with `<meta http-equiv=\"Content-Security-Policy\">`, which cannot relax an inherited HTTP header).\n3. In `Systems/SystemEngineering/Api/Browser/mocks/repositories-git-popover.mock.ts`:\n   `createSvgElement` (`lines 1181-1190`) calls `el.setAttribute(\"style\", \"--cluster-color:...\")` at lines `2116` (`dag-wire`), `2198` (`dag-node-halo`), and `2209` (`dag-node`).\n   Chromium's inherited `style-src 'self'` CSP blocks `el.setAttribute(\"style\", ...)`, leaving `--cluster-color` unset on every SVG element:\n   - `.dag-node` (`fill: var(--cluster-color)`) falls back to SVG's initial `fill: black` (`rgb(0, 0, 0)`).\n   - `.dag-wire` and `.dag-node.is-lagging` (`stroke: var(--cluster-color)`) fall back to SVG's initial `stroke: none` (invisible).\n   *(Meanwhile, `web-capture` serialized the raw `outerHTML` containing the dead `style=\"--cluster-color:#00c0da\"` attribute into a `data:image/svg+xml` `<foreignObject>` `<img>` where `style-src-attr` was not blocked, which is why the captured annotation screenshot `ev-0e8db155.png` rendered cyan/coral even though the live browser blocked them!)*\n\n## Mandatory Procedure (`bug-fixing` Reproduce-first on `mock/repositories-git-popover` ONLY — NEVER merge into `master`)\n1. **Gates 1 & 2 on unchanged `mock/repositories-git-popover` (`3ed81efa6`):**\n   Author a deterministic Playwright reproduction serving the mock under the real application HTTP CSP (`style-src 'self'; style-src-elem 'self' 'unsafe-inline'`) and recording CSP violation console messages + computed SVG styles (`getComputedStyle(wire).stroke`, `getComputedStyle(node).fill`, `getComputedStyle(laggingNode).stroke`). Confirm on unchanged `3ed81efa6` that exact comparison against the expected recording fails (`stroke === 'none'`, `fill === 'rgb(0, 0, 0)'`, CSP violation emitted) BEFORE editing the mock.\n2. **Fix on `mock/repositories-git-popover`:**\n   - Never set `style` via `setAttribute` in `createSvgElement` (forbid `\"style\"` in `attrs` or apply CSS custom properties strictly through CSSOM `el.style.setProperty(\"--cluster-color\", color)`, matching `Systems/RelationalUi/Api/DataTable/index.ts:2451`).\n   - Also cross `ShadowRoot` boundaries (`cursor.parentElement ?? (cursor.getRootNode() instanceof ShadowRoot ? (cursor.getRootNode() as ShadowRoot).host : null)`) in `#readThemeHint` and `#observeThemeChanges` (`lines 1743-1792`).\n3. **Gate 7:** Re-run the identical Playwright input under the strict HTTP CSP header (`0` CSP console violations, every `.dag-wire` and `.dag-node` resolves its vibrant non-black RGB `stroke`/`fill` with `>= 3.5:1` contrast in both dark and light themes) and visually inspect dark & light screenshots.",
+        "title": "Fix CSP-blocked inline style attributes hiding DAG wires and cluster colors in mock/repositories-git-popover"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6aae4f4c-74de-44a1-84a7-e404c4ccab34.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6aae4f4c-74de-44a1-84a7-e404c4ccab34.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-25T06:55:46.325Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-25T07:08:07.670Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6aae4f4c-74de-44a1-84a7-e404c4ccab34.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6aae4f4c-74de-44a1-84a7-e404c4ccab34.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "low",
+        "estimatedLeverage": "medium",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "development",
+        "stage": "mocking",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6aae4f4c-74de-44a1-84a7-e404c4ccab34.json"
+}

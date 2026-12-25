@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1c10f6f4-7c63-4f9f-95f2-c54c83adccd6.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1c10f6f4-7c63-4f9f-95f2-c54c83adccd6.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460167,
+        "description": "## Systemic Discrepancy Exposed During `#11` (`mock/repositories-git-popover`)\nTwo infrastructure gaps hid a CSP `style-src-attr` violation (`el.setAttribute(\"style\", \"--cluster-color:...\")`) until the user shared an external OS screenshot (`media_1798181462562_d3960af3.png`):\n\n1. **Annotation `web-capture` screenshot fidelity (`Systems/RelationalUi/Impl/Annotation/web-capture.ts`):**\n   When serializing DOM into a `data:image/svg+xml` `<foreignObject>` `<img>` snapshot, `web-capture` preserved raw `style=\"...\"` attributes that Chromium had **rejected under the live document's `style-src 'self'` CSP**. Inside `<img>` SVG rasterization, `style-src-attr` was not enforced, so the captured annotation evidence (`ev-0e8db155.png`) rendered bright cyan/coral wires that were actually black/invisible (`fill: black`, `stroke: none`) on the user's real screen. Cloned snapshot nodes must reflect live `getComputedStyle(...)` rather than resurrecting CSP-blocked raw `style` attributes.\n2. **Standalone `component-preview.ts` CSP parity & static `style-src-attr` check (`Systems/SystemEngineering/Impl/component-preview.ts:231` + `Systems/Css` / `Systems/WebComponents`):**\n   - `component-preview.ts:231` sets `<meta http-equiv=\"Content-Security-Policy\" content=\"... style-src 'unsafe-inline'; ...\">`, which permits `style=\"...\"` attributes in standalone preview tests while real hosted `blob:` preview iframes inherit `Systems/Application/Api/runtime.ts:1150`'s HTTP CSP (`style-src 'self'; style-src-elem 'self' 'unsafe-inline'`, forbidding `style-src-attr`). Align `component-preview.ts:231` to `style-src 'none'; style-src-elem 'unsafe-inline'` so standalone previews enforce identical `style-src-attr` rules.\n   - Add a deterministic static check flagging `setAttribute(\"style\", ...)` and inline HTML/SVG `style=` attributes across browser/UI code so `style-src-attr` violations fail at check time rather than at runtime.",
+        "title": "Align preview sandbox meta CSP and annotation web-capture snapshots with strict style-src-attr enforcement + static check"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1c10f6f4-7c63-4f9f-95f2-c54c83adccd6.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1c10f6f4-7c63-4f9f-95f2-c54c83adccd6.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-25T06:55:46.326Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-25T06:55:46.398Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1c10f6f4-7c63-4f9f-95f2-c54c83adccd6.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1c10f6f4-7c63-4f9f-95f2-c54c83adccd6.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "backlog",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "the-sooner-the-better"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1c10f6f4-7c63-4f9f-95f2-c54c83adccd6.json"
+}
