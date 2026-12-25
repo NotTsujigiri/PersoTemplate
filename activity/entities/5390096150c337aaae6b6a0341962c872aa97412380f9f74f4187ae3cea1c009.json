@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5b9e344d-7f19-4f62-b702-960b7382440d.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5b9e344d-7f19-4f62-b702-960b7382440d.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460137,
+        "description": "Per user selection of **Option A (zero throwaway glue)**, `3c1c8e239` (`81b18a98`) landed 29s before the Option A decision arrived. Keep the permanent, layout-independent `DropdownElement` / `dropdown-wheel.ts` async wheel-burst fix and tests, and remove the temporary `Work view` toolbar-threading & DOM-reparenting glue (leaving top-level `Work view` pane/toolbar unification to freeform layouting `97f85c3a` / `#9` `Mock C`):\n\n1. **KEEP (permanent `DropdownElement` / `dropdown-wheel.ts` fix):**\n   - Keep `Dropdown/dropdown-wheel.ts` & `Dropdown/dropdown.ts` async wheel-burst fixes (removing `#operationController.running` from `isSessionDisabled`, latest-wins `createWheelChoiceStepper` pending-index coalescing, live `MenuElement` highlight/scroll updates during async `choose()`) and `Systems/RelationalUi/Impl/Dropdown/right-click-wheel-clutch.test.ts` async wheel-burst tests.\n2. **REMOVE (temporary `Work view` toolbar-reparenting glue from `3c1c8e239`):**\n   - Revert the cross-view `workToolbar` threading and synchronous DOM reparenting plumbing added in `3c1c8e239` across `Systems/EngineeringHarness/Api/Browser/hub.ts`, `app.ts`, `Systems/SystemEngineering/Api/Browser/planning.ts`, `activity-board.ts`, `repositories-view.ts`, `Systems/RelationalUi/Api/GraphEditor/index.ts`, `AnchoredSurface/anchored-surface.ts`, `ViewToolbar/view-panel.ts`, and any reparent-only microtask deferral in `Dropdown/dropdown.ts` / `view-toolbar.browser.spec.ts` (retaining shared-leaf-pane `ViewToolbarElement` tests such as `repository-composition.ts` / `planning.ts` entity detail toolbar).",
+        "title": "Remove temporary Work view toolbar-reparenting glue from 3c1c8e239 while keeping DropdownElement async wheel-burst fix"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5b9e344d-7f19-4f62-b702-960b7382440d.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5b9e344d-7f19-4f62-b702-960b7382440d.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-25T03:38:02.555Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-25T03:38:02.684Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5b9e344d-7f19-4f62-b702-960b7382440d.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5b9e344d-7f19-4f62-b702-960b7382440d.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "low",
+        "estimatedLeverage": "high",
+        "estimatedValue": "medium",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5b9e344d-7f19-4f62-b702-960b7382440d.json"
+}
