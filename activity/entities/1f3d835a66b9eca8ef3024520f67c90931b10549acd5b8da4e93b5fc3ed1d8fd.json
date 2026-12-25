@@ -1,0 +1,59 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/fe19da81-8e9b-4891-94aa-a6aa7d48469f.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/fe19da81-8e9b-4891-94aa-a6aa7d48469f.json#planning%3Aannotation",
+      "properties": {
+        "comment": "when i select this configuration i get yellow warning message at the top. First its a violation of having all error message going in the designated area top right next to feed. Second the configuration is valid so there is no reason to prevent that.\n\nAlso selecting auto fetch / auto pull can still leave the dropdown on on demand which make it contradict the setting you select and is as such incoherent i think you need to give a shot at improving that part aswell.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "ariaLabel": "Sync policy",
+            "bounds": {
+              "height": 379.5500183105469,
+              "width": 340,
+              "x": 181,
+              "y": 117
+            },
+            "classes": [
+              "buildspace-git-policy-panel"
+            ],
+            "crop": {
+              "height": 424,
+              "width": 396,
+              "x": 153,
+              "y": 95
+            },
+            "id": "8c3fd034-0d81-4d97-8206-51ddbc671aa7",
+            "kind": "html",
+            "label": "Sync policy",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F174077ce-b5cc-451c-be78-0c151288e4bb.json&entityView=entity",
+            "pointerPct": {
+              "x": 15.000006165167298,
+              "y": 6.36791476217369
+            },
+            "screenshot": {
+              "hash": "d4523eb7e4bd70b02f2aa291b5fc617f40adfca7ee72c3e3379a4d2fa468ea2a",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/d4523eb7e4bd70b02f2aa291b5fc617f40adfca7ee72c3e3379a4d2fa468ea2a",
+              "mime": "image/png",
+              "size": 29329
+            },
+            "selector": "div.buildspace-git-policy-panel",
+            "tag": "div",
+            "targetPointPct": {
+              "x": 9.235301298253676,
+              "y": 1.3173494292678474
+            },
+            "textExcerpt": "Mixed policies across selected repositories. Changing a setting updates all in scope.OutboundLocal → RemoteAuto-commitAutomatically commits local state changes.Push on commitPushes automatically whenever a commit lands (manual or auto-commi",
+            "viewport": {
+              "height": 818,
+              "width": 1194
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/fe19da81-8e9b-4891-94aa-a6aa7d48469f.json"
+}

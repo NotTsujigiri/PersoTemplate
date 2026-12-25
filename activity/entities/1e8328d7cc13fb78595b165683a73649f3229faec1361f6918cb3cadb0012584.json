@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/80381a58-06d6-4479-a0e4-5b6af55fb5f0.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/80381a58-06d6-4479-a0e4-5b6af55fb5f0.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460110,
+        "description": "Disable focus-triggered hover tooltips by default (`Show tooltips on focus: false`) and expose as a persisted user setting in `Settings -> Application`:\n\n1. **`RelationalUi/Api/Tooltip` (`tooltip-controller.ts:668-703` & `tooltip.ts`):**\n   - Change `TooltipController`'s focus trigger (`handleRootFocusIn`) so `focusin` does **not** open a hover tooltip unless `showTooltipsOnFocus` is explicitly enabled (`false` by default). Keep the existing guard at `tooltip-controller.ts:678-684` that preserves an already-open pointer-hovered interactive tooltip when focus moves inside the tooltip itself.\n   - Export clean configuration getter/setter (`configureTooltipBehavior({ showOnFocus: boolean })` / `getShowTooltipsOnFocus()`), immediately dismissing any focus-opened tooltip if toggled off.\n2. **Persisted setting in `Settings -> Application` (`Systems/EngineeringHarness/Api/Browser/`):**\n   - Add a persisted boolean setting `Show tooltips on focus` (default `false`) in Application settings, apply it at startup and live on toggle, and cover both default `false` (no tooltip on `.focus()`) and `true` (tooltip opens on keyboard focus) with deterministic tests.",
+        "title": "Disable focus-triggered tooltips by default and add persisted 'Show tooltips on focus' setting"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/80381a58-06d6-4479-a0e4-5b6af55fb5f0.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/80381a58-06d6-4479-a0e4-5b6af55fb5f0.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-25T00:07:21.263Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-25T00:07:21.397Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/80381a58-06d6-4479-a0e4-5b6af55fb5f0.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/80381a58-06d6-4479-a0e4-5b6af55fb5f0.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "low",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/80381a58-06d6-4479-a0e4-5b6af55fb5f0.json"
+}

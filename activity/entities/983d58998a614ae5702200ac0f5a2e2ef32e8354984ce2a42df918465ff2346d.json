@@ -6,7 +6,7 @@
       "properties": {
         "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
         "createdRevision": 1796880460059,
-        "description": "**Observed during `ee6db067` (`mock/wheel-scroll-arbitration`) verification:**\nIn `Systems/RelationalUi/Impl/DataTable/styles.ts:7-9`, broad descendant selectors `.dt-row button` and `.dt-row button:hover` set the CSS `background` shorthand (`background: transparent` and `background: var(--relational-ui-surface-active)`), matching inner Light DOM component `<button>` elements inside table cells (such as `<relational-ui-dropdown>`'s `button.dropdown-trigger`) and clearing `background-image` (hiding the dropdown chevron on hover unless locally worked around).\n\n**Fix:** Scope `DataTable`'s button reset/hover styles to `DataTable`-owned buttons (or exclude nested `RelationalUi` control triggers / use `background-color` without clobbering child component styles), remove any local `.dt-row` chevron workarounds, and add a browser regression test verifying `DropdownElement` chevron visibility on hover inside `DataTableElement` rows.",
+        "description": "Fix `DataTableElement` Light DOM `.dt-row button` style leakage (`Systems/RelationalUi/Impl/DataTable/styles.ts:8-9, 70`) that strips border, surface, and hover chevron `background-image` from nested `<relational-ui-dropdown>` triggers inside table cells (causing `Branch for <Repo>` in `BuildspaceGitPopover` to look like an unstyled raw control instead of a `RelationalUi` dropdown), and bring `BuildspaceGitPopover`'s branch dropdowns to full `RelationalUi` parity:\n\n1. Scope `.dt-row button` / `.dt-row button:hover` in `DataTable/styles.ts` so they do NOT clobber `relational-ui-dropdown > button.dropdown-trigger` (preserving `DropdownElement`'s border, surface, hover state, and chevron SVG `background-image` in both rest and hover states).\n2. In `Systems/SystemEngineering/Api/Browser/buildspace-git-popover.ts`, wire `wheel()` on both `topBranchDropdown` and per-row `Branch for <Repo>` `DropdownElement`s (so right-click + wheel cycles branches) and compose branch choices cleanly with `RelationalUi` menu item styling/components alongside the inline branch creation footer.\n3. Add deterministic visual/DOM assertions verifying `DropdownElement` inside `DataTableElement` cells retains its border, background, and chevron at rest and `:hover`.",
         "title": "Prevent DataTable .dt-row button shorthand background rules from clearing nested DropdownElement hover chevrons"
       },
       "typeId": "planning:identity"
@@ -17,7 +17,7 @@
       "properties": {
         "createdAt": "2026-12-24T04:44:43.849Z",
         "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
-        "updatedAt": "2026-12-24T04:44:43.907Z",
+        "updatedAt": "2026-12-25T00:30:10.438Z",
         "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
       },
       "typeId": "provenance"
@@ -27,12 +27,12 @@
       "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e7c377fb-9d46-493f-ba26-adb1d03c6ecf.json#planning%3Atask",
       "properties": {
         "estimatedComplexity": "low",
-        "estimatedLeverage": "medium",
-        "estimatedValue": "medium",
-        "placement": "backlog",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "running",
         "purpose": "development",
         "stage": "implementation",
-        "urgency": "the-sooner-the-better"
+        "urgency": "asap"
       },
       "typeId": "planning:task"
     }

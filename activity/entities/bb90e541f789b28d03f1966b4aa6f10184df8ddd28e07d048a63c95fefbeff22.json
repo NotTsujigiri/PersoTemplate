@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/aa52fcb0-d679-4767-a37e-6df4b2f34aca.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/aa52fcb0-d679-4767-a37e-6df4b2f34aca.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460108,
+        "description": "Fix the two runtime regressions breaking `Open mock in UI editor` across `c3e0d3ad` (`mock/annotation-comment-bush`), `b58b3bb2` (`mock/repositories-git-popover`), and `Mock A..D` (`82f40719`, `536650b4`, `df3dd6ca`, `006ffb0e`):\n\n1. **Duplicate `customElements.define('relational-ui-anchored-surface', ...)` crash in preview iframe (`Systems/SystemEngineering/Api/WebComponents/browser-runtime.ts` & `Systems/SystemEngineering/Impl/component-preview.ts`):**\n   - Commit `65c13f39` imported `@broccoli/relational-ui-contributor/elements/tooltip` inside `browser-runtime.ts` (bundled into `bootstrapSource()`). That entrypoint transitively executes `@customElement('relational-ui-anchored-surface')` and `@customElement('relational-ui-tooltip')` in the iframe's `window.customElements` before the previewed component bundle evaluates.\n   - When the previewed component bundle evaluates its own bundled copy of `RelationalUiAnchoredSurfaceElement`, `window.customElements.define` throws `NotSupportedError: Failed to execute 'define' on 'CustomElementRegistry': the name \"relational-ui-anchored-surface\" has already been used with this registry`.\n   - **Fix:** Extract pure headless tooltip-attention store configuration (`configureOperationTooltipAttention`, `createMemoryOperationTooltipAttentionStore`, `replaceOperationTooltipAttentionSnapshot`) into a DOM-free subpath/module with zero `@customElement` / Lit element side effects so `bootstrapSource()` registers zero custom elements in `window.customElements`. Add a deterministic regression test asserting `bootstrapSource()` defines zero custom elements and executing a real browser preview of components using `RelationalUiAnchoredSurfaceElement`, `DropdownElement`, `DataTableElement`, and `Tooltip`.\n\n2. **Worktree scope & Git root races during `mock/*` branch navigation (`Workspace scope not found.` & `Unknown repository root.`):**\n   - Navigating between `mock/*` branches in `Repositories` (`current-repositories.ts`, `workspace-scopes.ts:38`, `Systems/Git/Impl/index.ts:111`) fires 15x `[error] (Repositories) Workspace scope not found.` notices when an owned temporary worktree scope unloads while stale reads are still in flight, plus `Unknown repository root.` when Git operations receive a `mock/*` worktree root not registered/allowed or already unloaded.\n   - **Fix:** Cancel/suppress stale reads for unloaded/superseded `mock/*` workspace scopes cleanly without emitting `Workspace scope not found.` error notices, and ensure loaded `mock/*` worktree repository roots are valid for Git reads while mounted.",
+        "title": "Fix UI Editor preview duplicate customElements.define crash and mock/* worktree scope races"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/aa52fcb0-d679-4767-a37e-6df4b2f34aca.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/aa52fcb0-d679-4767-a37e-6df4b2f34aca.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-25T00:05:48.709Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-25T00:33:02.833Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/aa52fcb0-d679-4767-a37e-6df4b2f34aca.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/aa52fcb0-d679-4767-a37e-6df4b2f34aca.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "low",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "now"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/aa52fcb0-d679-4767-a37e-6df4b2f34aca.json"
+}

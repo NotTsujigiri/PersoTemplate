@@ -1,0 +1,59 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f661840a-96da-4e04-8c1d-5c07b3919578.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f661840a-96da-4e04-8c1d-5c07b3919578.json#planning%3Aannotation",
+      "properties": {
+        "comment": "we still have scroll bar flickering in some specific size configuration. A task was already done to try to solve that.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "ariaLabel": "Selected element properties",
+            "bounds": {
+              "height": 322.6499938964844,
+              "width": 329.32501220703125,
+              "x": 456.7749938964844,
+              "y": 495.75
+            },
+            "classes": [
+              "dt-table"
+            ],
+            "crop": {
+              "height": 367,
+              "width": 386,
+              "x": 429,
+              "y": 451
+            },
+            "id": "71b17ea9-ef1f-46f3-904b-8aa4f6225835",
+            "kind": "html",
+            "label": "Selected element properties",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=repositories&branch=mock%2Fannotation-comment-bush&file=Broccoli%3A%3ASystems%2FRelationalUi%2FApi%2FAnnotation%2Fmocks%2Fannotation-comment-bush.mock.ts&viewer=preview",
+            "pointerPct": {
+              "x": 89.99848104837255,
+              "y": 97.38344452109749
+            },
+            "screenshot": {
+              "hash": "0aa80d28579e5bda809ba14058379f4fb72643dc8fda5ed719cc3b9de6e15ccb",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/0aa80d28579e5bda809ba14058379f4fb72643dc8fda5ed719cc3b9de6e15ccb",
+              "mime": "image/png",
+              "size": 4559
+            },
+            "selector": "relational-ui-view-panel.view-panel:nth-of-type(2) > div.view-content > relational-ui-data-table.dt-table",
+            "tag": "relational-ui-data-table",
+            "targetPointPct": {
+              "x": 97.05458700982142,
+              "y": 96.90067575651958
+            },
+            "textExcerpt": "Name↑▾Type▾Value▾Defined by▾",
+            "viewport": {
+              "height": 818,
+              "width": 1194
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f661840a-96da-4e04-8c1d-5c07b3919578.json"
+}

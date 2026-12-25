@@ -1,0 +1,60 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/81d6e6ae-d78c-43bd-9478-91d292ef4171.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/81d6e6ae-d78c-43bd-9478-91d292ef4171.json#planning%3Aannotation",
+      "properties": {
+        "comment": "input handling is correct but the dropdown context panel close when switching view which goes against the idea of being able to see its item oand scroll them easilly.\n\nAlso tooltip show on focused item which i would argue is a behavior distinct from hover and i do not desire. I almos never use focus to navigate ui but i don't want to assume other won't. I would make it a persisted settings disabled by default (tooltip on focus: false basicaly)",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "bounds": {
+              "height": 51.60000228881836,
+              "width": 779.1000366210938,
+              "x": 4,
+              "y": 107.80000305175781
+            },
+            "classes": [
+              "activity-card"
+            ],
+            "crop": {
+              "height": 97,
+              "width": 835,
+              "x": 0,
+              "y": 86
+            },
+            "id": "a4a09568-f682-456b-af66-bcd31c60be7d",
+            "kind": "html",
+            "label": "Hold Right-Click + Mouse Wheel stepping on Dropdown and Spinbox (show Dropdown i",
+            "linkLabel": "Hold Right-Click + Mouse Wheel stepping on Dropdown and Spinbox (show Dropdown items on right-hold, hide on release, plain Wheel always scrolls)",
+            "linkRef": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/4364001b-5818-482b-b10e-d02b34d3739f.json",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline",
+            "pointerPct": {
+              "x": 52.263054470182645,
+              "y": 24.948175647598234
+            },
+            "screenshot": {
+              "hash": "8fa59b0783b6bccb68658110a6ae7e20ae0150b3e976795c4e09c832bc782ec9",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/8fa59b0783b6bccb68658110a6ae7e20ae0150b3e976795c4e09c832bc782ec9",
+              "mime": "image/png",
+              "size": 11763
+            },
+            "selector": "div.activity-card-branch:nth-of-type(1) > article.activity-card",
+            "tag": "article",
+            "targetPointPct": {
+              "x": 55.49993243124144,
+              "y": 4.263559788095055
+            },
+            "textExcerpt": "Hold Right-Click + Mouse Wheel stepping on Dropdown and Spinbox (show Dropdown items on right-hold, hide on release, plain Wheel always scrolls)Need-analysisMockingPlanningDesignImplementationVerificationReviewBacklogQueuedIn progressWaitin",
+            "viewport": {
+              "height": 818,
+              "width": 1194
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/81d6e6ae-d78c-43bd-9478-91d292ef4171.json"
+}

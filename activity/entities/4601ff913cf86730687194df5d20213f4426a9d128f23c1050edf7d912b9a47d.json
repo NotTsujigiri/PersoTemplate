@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7ff4fa20-20c6-495b-81b9-63a7820e7b64.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7ff4fa20-20c6-495b-81b9-63a7820e7b64.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460109,
+        "description": "Keep `DropdownElement`'s expanded context panel and active right-click-hold wheel clutch open when wheel-switching views (`Systems/RelationalUi/Api/Dropdown/dropdown.ts`, `Systems/RelationalUi/Api/Dropdown/dropdown-wheel.ts`, `Systems/RelationalUi/Api/ViewToolbar/index.ts`, `Systems/SystemEngineering/Api/Browser/repository-composition.ts:427,593`, `Systems/SystemEngineering/Api/Browser/ui-editor.ts`).\n\n**Root causes to fix:**\n1. In `repository-composition.ts:427`, switching detail views (`workspace.changeViewer(id)`) currently tears down `host` and instantiates a brand-new `ViewToolbarElement` (and `UiEditorElement` mounts its own separate `ViewToolbarElement` when entering `'visual'`), disconnecting the active `DropdownElement` (`disconnectedCallback() -> close()`) mid-gesture. Reuse a single persistent `ViewToolbarElement` across detail view switches (including `'visual'` / `UiEditorElement`) instead of destroying/recreating it on every view switch.\n2. In `ViewToolbarElement.#syncDropdown()` (`ViewToolbar/index.ts:178,250`) and `DropdownElement` (`dropdown.ts`), refreshing `dropdown.options` while the panel is open during right-click-hold wheel cycling must update the live open `MenuElement` checked state and scroll the newly active item into view **without** closing the `RelationalUiAnchoredSurfaceElement` or dropping the right-button-hold clutch until right-button `pointerup` / outside-dismiss / Escape.",
+        "title": "Keep DropdownElement right-hold context panel open across live view switches"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7ff4fa20-20c6-495b-81b9-63a7820e7b64.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7ff4fa20-20c6-495b-81b9-63a7820e7b64.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-25T00:06:28.335Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-25T00:07:21.396Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7ff4fa20-20c6-495b-81b9-63a7820e7b64.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7ff4fa20-20c6-495b-81b9-63a7820e7b64.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7ff4fa20-20c6-495b-81b9-63a7820e7b64.json"
+}

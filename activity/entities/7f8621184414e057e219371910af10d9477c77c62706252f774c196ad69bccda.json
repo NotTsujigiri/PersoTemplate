@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b2928e93-9844-4c0c-88f0-f3ea815fe6d6.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b2928e93-9844-4c0c-88f0-f3ea815fe6d6.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460109,
+        "description": "Split `Fit column to header minimum` into its own distinct `Operation` separate from drag `Resize column` on `DataTableElement` (`Systems/RelationalUi/Api/OperationDefinitions/ui-control-operations.ts`, `Systems/RelationalUi/Api/DataTable/index.ts:1751-1776`):\n\n1. Keep `UI_TABLE_COLUMN_RESIZE_OP` (`relational-ui.table-column-resize`) focused exclusively on drag-resizing column width (`Drag to resize column width; Escape cancels`).\n2. Introduce a distinct `UI_TABLE_COLUMN_FIT_HEADER_OP` (`relational-ui.table-column-fit-header`, label `Fit column to header`, concise dedicated tooltip for double-click / Enter on `.dt-heading > .dt-resize`, plus `UI_TABLE_COLUMN_FIT_CONTENT_OP` if body guide-rail double-click fits visible cell content separately) while sharing the underlying sizing calculation helper.\n3. Bind both operations cleanly on the header resize handle (`Record<string, BoundOperationConfig>` gesture map / context menu + multi-operation tooltip sections) so each operation displays its own dedicated tooltip and supports independent per-operation tooltip acknowledgement.",
+        "title": "Split DataTableElement 'Fit column to header' into a distinct Operation with dedicated tooltip"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b2928e93-9844-4c0c-88f0-f3ea815fe6d6.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b2928e93-9844-4c0c-88f0-f3ea815fe6d6.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-25T00:06:28.355Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-25T00:07:21.397Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b2928e93-9844-4c0c-88f0-f3ea815fe6d6.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b2928e93-9844-4c0c-88f0-f3ea815fe6d6.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "low",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "queued",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b2928e93-9844-4c0c-88f0-f3ea815fe6d6.json"
+}

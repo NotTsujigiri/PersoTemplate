@@ -1,0 +1,78 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e543f024-d05b-4695-ae55-c36af407dac1.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e543f024-d05b-4695-ae55-c36af407dac1.json#planning%3Aannotation",
+      "properties": {
+        "comment": "i would consider fit to min on table header a distinct operation (even if underneath it use part of the same code). That way we can have a dedicated tooltip for each behavior.",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "ariaLabel": "Resize Uncommitted",
+            "bounds": {
+              "height": 26.600000381469727,
+              "width": 11,
+              "x": 345,
+              "y": 121.30000305175781
+            },
+            "classes": [
+              "dt-resize"
+            ],
+            "crop": {
+              "height": 73,
+              "width": 181,
+              "x": 261,
+              "y": 99
+            },
+            "id": "f43a766d-fde7-444f-ac60-262433873e30",
+            "kind": "html",
+            "label": "Resize Uncommitted",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F174077ce-b5cc-451c-be78-0c151288e4bb.json&entityView=entity",
+            "pointerPct": {
+              "x": 49.71686094505352,
+              "y": 49.58897645748114
+            },
+            "screenshot": {
+              "hash": "afc3ac1ca53b275107eb3e64a4d9e88df9338b69b557299967a1d47753c3e752",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/afc3ac1ca53b275107eb3e64a4d9e88df9338b69b557299967a1d47753c3e752",
+              "mime": "image/png",
+              "size": 2223
+            },
+            "selector": "relational-ui-data-table.buildspace-git-table.dt-table > div.dt-headers:nth-of-type(1) > div.dt-band > relational-ui-column-heading.dt-heading:nth-of-type(3) > button.dt-resize:nth-of-type(3)",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 52.72743918678977,
+              "y": 50.751878971417085
+            },
+            "viewport": {
+              "height": 818,
+              "width": 1194
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "395b6d87-1142-40f3-ab0c-369041b91fb0",
+            "kind": "ui",
+            "label": "Resize Uncommitted",
+            "operationId": "relational-ui.table-column-resize",
+            "pageUrl": "",
+            "selector": "",
+            "surface": "operation",
+            "tag": "operation",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e543f024-d05b-4695-ae55-c36af407dac1.json"
+}

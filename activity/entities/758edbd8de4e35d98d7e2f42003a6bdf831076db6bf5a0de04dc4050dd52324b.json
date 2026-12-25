@@ -1,0 +1,255 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bd0a3034-f476-4331-99d7-5245fbae83f1.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bd0a3034-f476-4331-99d7-5245fbae83f1.json#planning%3Aannotation",
+      "properties": {
+        "comment": "get an error when opening those task's mock (i can't find another one but there is one more with the same issue). Not the first time we have error on mocked things (not specificaly this one but mock not opening correctly), i think it deserve a bit of an investigation what we lack broccoli side to support agent in not having it happen ?",
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "targets": [
+          {
+            "ariaLabel": "Open mock in UI editor",
+            "bounds": {
+              "height": 22,
+              "width": 22,
+              "x": 757.2999877929688,
+              "y": 111.5999984741211
+            },
+            "crop": {
+              "height": 73,
+              "width": 181,
+              "x": 678,
+              "y": 87
+            },
+            "id": "9b9811ee-6c26-4505-a861-511b18a6902f",
+            "kind": "html",
+            "label": "Open mock in UI editor",
+            "linkLabel": "Rebuild mock/annotation-comment-bush strictly mounting and minimally extending real AnnotationDraftsWorkspaceElement",
+            "linkRef": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c3e0d3ad-0380-4644-b3e2-f5b9164c5356.json",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline",
+            "pointerPct": {
+              "x": 50.93923326355318,
+              "y": 43.01370072038206
+            },
+            "screenshot": {
+              "hash": "1b847682a57cbed069b9884601699ade6f098d5747e51d2949daa5d20b1c4036",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/1b847682a57cbed069b9884601699ade6f098d5747e51d2949daa5d20b1c4036",
+              "mime": "image/png",
+              "size": 5143
+            },
+            "selector": "article.activity-card.selected > div.activity-card-title:nth-of-type(1) > relational-ui-icon-button.activity-card-mock-btn >>> button",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 57.72732821377841,
+              "y": 29.0909160267223
+            },
+            "viewport": {
+              "height": 818,
+              "width": 1194
+            }
+          },
+          {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "id": "b4cc4b7c-23eb-4714-ac73-b791bee2440f",
+            "kind": "ui",
+            "label": "Open mock in UI editor",
+            "operationId": "planning.open-mock-editor",
+            "pageUrl": "",
+            "selector": "",
+            "surface": "operation",
+            "tag": "operation",
+            "viewport": {
+              "height": 0,
+              "width": 0
+            }
+          },
+          {
+            "bounds": {
+              "height": 53.60000228881836,
+              "width": 386,
+              "x": 4,
+              "y": 107.80000305175781
+            },
+            "classes": [
+              "activity-card",
+              "selected"
+            ],
+            "crop": {
+              "height": 99,
+              "width": 442,
+              "x": 0,
+              "y": 85
+            },
+            "id": "850eacee-c013-4b7d-99af-c90ff1eef7df",
+            "kind": "html",
+            "label": "Mock D · Unified click gestures, intra-pane level drill-down, and context-preser",
+            "linkLabel": "Mock D · Unified click gestures, intra-pane level drill-down, and context-preserving navigation (mock/unified-view-navigation)",
+            "linkRef": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/006ffb0e-c18d-4abb-a2ba-c420782c4fdc.json",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline",
+            "pointerPct": {
+              "x": 72.66968601969033,
+              "y": 24.646301231976423
+            },
+            "screenshot": {
+              "hash": "2acac69c4a3b1d27bf4631fcc8eb258e2bc5ef8bd6a2b6e4fe15158d5aa2e34f",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/2acac69c4a3b1d27bf4631fcc8eb258e2bc5ef8bd6a2b6e4fe15158d5aa2e34f",
+              "mime": "image/png",
+              "size": 9679
+            },
+            "selector": "article.activity-card.selected",
+            "tag": "article",
+            "targetPointPct": {
+              "x": 82.17616896555214,
+              "y": 2.611943033761706
+            },
+            "textExcerpt": "Mock D · Unified click gestures, intra-pane level drill-down, and context-preserving navigation (mock/unified-view-navigation)Need-analysisMockingPlanningDesignImplementationVerificationReviewBacklogQueuedIn progressWaitingCompletedAbandone",
+            "viewport": {
+              "height": 818,
+              "width": 1194
+            }
+          },
+          {
+            "bounds": {
+              "height": 53.60000228881836,
+              "width": 386,
+              "x": 4,
+              "y": 107.80000305175781
+            },
+            "classes": [
+              "activity-card"
+            ],
+            "crop": {
+              "height": 99,
+              "width": 442,
+              "x": 0,
+              "y": 85
+            },
+            "id": "1e147e77-3e0a-47bf-88a1-17720559676e",
+            "kind": "html",
+            "label": "Mock C · Freeform view layouting, provenance-established selection linking, and",
+            "linkLabel": "Mock C · Freeform view layouting, provenance-established selection linking, and selection-graph experiment (mock/freeform-view-layout)",
+            "linkRef": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/df3dd6ca-da1c-48b3-9533-f17905158266.json",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline",
+            "pointerPct": {
+              "x": 54.38914579503676,
+              "y": 24.646301231976423
+            },
+            "screenshot": {
+              "hash": "1585d2df49d93e90a2b807867409eef8f1fefb0f4a0a29c1eb1f504e8e45afba",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/1585d2df49d93e90a2b807867409eef8f1fefb0f4a0a29c1eb1f504e8e45afba",
+              "mime": "image/png",
+              "size": 9283
+            },
+            "selector": "div.activity-card-branch:nth-of-type(1) > article.activity-card",
+            "tag": "article",
+            "targetPointPct": {
+              "x": 61.243529640948836,
+              "y": 2.611943033761706
+            },
+            "textExcerpt": "Mock C · Freeform view layouting, provenance-established selection linking, and selection-graph experiment (mock/freeform-view-layout)Need-analysisMockingPlanningDesignImplementationVerificationReviewBacklogQueuedIn progressWaitingCompleted",
+            "viewport": {
+              "height": 818,
+              "width": 1194
+            }
+          },
+          {
+            "bounds": {
+              "height": 53.60000228881836,
+              "width": 386,
+              "x": 4,
+              "y": 107.80000305175781
+            },
+            "classes": [
+              "activity-card",
+              "selected"
+            ],
+            "crop": {
+              "height": 99,
+              "width": 442,
+              "x": 0,
+              "y": 86
+            },
+            "id": "a0d4d372-5079-40f4-8f9c-bd509270c274",
+            "kind": "html",
+            "label": "Mock B · Space-efficient tabs, pins, and multi-item switching alternatives acros",
+            "linkLabel": "Mock B · Space-efficient tabs, pins, and multi-item switching alternatives across TextEditor and EntityEditor (mock/space-efficient-tabs)",
+            "linkRef": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/536650b4-f7c1-4c0b-a240-6650ec3a4522.json",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline",
+            "pointerPct": {
+              "x": 62.533942175127265,
+              "y": 24.444182146277114
+            },
+            "screenshot": {
+              "hash": "13b954d9f33d017e126b41a4e6d3875da21c7f9c2c908a4481dfb02eecd0e131",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/13b954d9f33d017e126b41a4e6d3875da21c7f9c2c908a4481dfb02eecd0e131",
+              "mime": "image/png",
+              "size": 9357
+            },
+            "selector": "article.activity-card.selected",
+            "tag": "article",
+            "targetPointPct": {
+              "x": 70.56995451141516,
+              "y": 4.104471743093815
+            },
+            "textExcerpt": "Mock B · Space-efficient tabs, pins, and multi-item switching alternatives across TextEditor and EntityEditor (mock/space-efficient-tabs)Need-analysisMockingPlanningDesignImplementationVerificationReviewBacklogQueuedIn progressWaitingComple",
+            "viewport": {
+              "height": 818,
+              "width": 1194
+            }
+          },
+          {
+            "bounds": {
+              "height": 53.60000228881836,
+              "width": 445.3000183105469,
+              "x": 4,
+              "y": 107.80000305175781
+            },
+            "classes": [
+              "activity-card"
+            ],
+            "crop": {
+              "height": 99,
+              "width": 501,
+              "x": 0,
+              "y": 85
+            },
+            "id": "da45d93f-44de-4f1e-8e8b-fcd0c19f7de1",
+            "kind": "html",
+            "label": "Mock A · Splitter hierarchy flattening and low-motion pane manipulation alternat",
+            "linkLabel": "Mock A · Splitter hierarchy flattening and low-motion pane manipulation alternatives (mock/splitter-flat-manipulation)",
+            "linkRef": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/82f40719-9b12-4e6a-a95b-0ce75c0de6a7.json",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline",
+            "pointerPct": {
+              "x": 63.9516548883321,
+              "y": 24.646301231976423
+            },
+            "screenshot": {
+              "hash": "65c6870f19599a18e7f9a7bac939b3b47fdd7be12f18ee4d7a30a7ad4a36ceb8",
+              "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/evidence/65c6870f19599a18e7f9a7bac939b3b47fdd7be12f18ee4d7a30a7ad4a36ceb8",
+              "mime": "image/png",
+              "size": 8827
+            },
+            "selector": "div.activity-card-branch:nth-of-type(1) > article.activity-card",
+            "tag": "article",
+            "targetPointPct": {
+              "x": 71.0532251075294,
+              "y": 2.611943033761706
+            },
+            "textExcerpt": "Mock A · Splitter hierarchy flattening and low-motion pane manipulation alternatives (mock/splitter-flat-manipulation)Need-analysisMockingPlanningDesignImplementationVerificationReviewBacklogQueuedIn progressWaitingCompletedAbandoned2.50 / ",
+            "viewport": {
+              "height": 818,
+              "width": 1194
+            }
+          }
+        ]
+      },
+      "typeId": "planning:annotation"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bd0a3034-f476-4331-99d7-5245fbae83f1.json"
+}

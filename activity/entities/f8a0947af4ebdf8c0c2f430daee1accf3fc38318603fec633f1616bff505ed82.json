@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c29a951b-e2e5-43b2-9d37-6c57de28c592.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c29a951b-e2e5-43b2-9d37-6c57de28c592.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460109,
+        "description": "Fix two UX/rule defects in `BuildspaceGitPopover`'s `Sync policy` panel (`Systems/SystemEngineering/Api/Browser/buildspace-git-popover.ts`, `Systems/SystemEngineering/Api/Contracts/buildspace-git-state.ts`, `Systems/SystemEngineering/Impl/state-branch.ts`):\n\n1. **Remove inline `.buildspace-git-policy-mixed` yellow warning banner & enforce NoticeBar-only warnings/errors:**\n   - Remove `policyMixedNote` / `.buildspace-git-policy-mixed` (`buildspace-git-popover.ts:402-409, 820-823, 1010, 1275`) completely: all real errors/warnings belong exclusively in the top-right `NoticeBar` next to Feed, never as inline yellow warning banners inside popovers. Multi-repository mixed state is already communicated cleanly by native `.indeterminate = true` checkboxes and `\"Mixed\"` dropdown text, and valid configurations like `{ autoCommit: false, autoPush: true, inboundSync: 'auto-fetch' }` must never show warning styling.\n\n2. **Eliminate the `Auto-fetch` / `Auto-pull` + `Off (on-demand)` contradiction:**\n   - `\"Manual\"` already owns on-demand inbound sync; having `Fetch / pull frequency` stay on `\"Off (on-demand)\"` (`0`) when `Auto-fetch` or `Auto-pull` is selected is self-contradictory (and causes `InboundSyncScheduler` to never run!).\n   - Remove `0` (`\"Off (on-demand)\"`) from the `Fetch / pull frequency` dropdown menu choices (offering only real periodic intervals: `Every 1m`, `Every 5m`, `Every 15m`, `Every 30m`, `Every 1h`, rendered with `MenuElement` + `wheel()` clutch support).\n   - Whenever `inboundSync` transitions to `'auto-fetch'` or `'auto-pull'` while `inboundIntervalSeconds === 0` (both in UI and enforced in `StateBranchSyncPolicyStore.set` / `setBuildspaceStateSyncPolicy`), automatically default `inboundIntervalSeconds` to `300` (`Every 5m`). When `inboundSync === 'manual'`, show `On demand` / `—` disabled on the frequency row (or hide/disable cleanly without contradicting active automated modes). Update unit tests accordingly.",
+        "title": "Fix BuildspaceGitPopover Sync policy inline warning banner and Auto-fetch/pull frequency coherence"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c29a951b-e2e5-43b2-9d37-6c57de28c592.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c29a951b-e2e5-43b2-9d37-6c57de28c592.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-25T00:06:28.345Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-25T00:30:10.438Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c29a951b-e2e5-43b2-9d37-6c57de28c592.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c29a951b-e2e5-43b2-9d37-6c57de28c592.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "low",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "running",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c29a951b-e2e5-43b2-9d37-6c57de28c592.json"
+}
