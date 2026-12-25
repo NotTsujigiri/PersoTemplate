@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/39cdb84f-4cbe-4504-b605-b22415861f65.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/39cdb84f-4cbe-4504-b605-b22415861f65.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460194,
+        "description": "Once all active `master` tasks (`6c6136b4` / `50a268949`, `8b929d1f`, and `0dd04ba8`) have landed on `master`, refresh `mock/task-commit-liveness` (`repo://Broccoli/Systems/SystemEngineering/Api/Browser/mocks/task-commit-liveness.mock.ts`, previously branched off stale `de109b9f2`) onto latest `master`:\n\n1. Merge latest `master` into `mock/task-commit-liveness` so `ActivityBoardElement` and all shared `RelationalUi` / `SystemEngineering` components pick up current `master` implementations (including the new `50a268949` `BuildspaceGitPopover` light `<branch>` / `Mixed` trigger button + `Depth | Graph` DAG, `DataTable` header resize splitters, `EntityEditor` layout fixes, and pure `Entity editor` / RAM guard updates).\n2. Audit `Systems/SystemEngineering/Api/Browser/mocks/task-commit-liveness.mock.ts` against current `master` components & conventions (replacing any stale pre-`master` component wiring or bespoke raw controls where real `RelationalUi` components/operations apply, ensuring zero CSP-blocked `setAttribute('style', ...)` calls, while preserving all 4 scenarios: `board-ancestry-and-repair`, `template-breadcrumb-popover`, `reverted-in-running-head`, `git-commits-reverse-provenance`).\n3. Sync `PersoTemplate`'s on-disk `worktree/mock--task-commit-liveness` checkout and rebuilt `dist/` artifacts, verify all 4 scenarios render cleanly in `UI editor` preview (dark & light themes), push `origin mock/task-commit-liveness`, and link the commit via `implements`.",
+        "title": "Refresh mock/task-commit-liveness onto latest master after active tasks finish & modernize outdated components"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/39cdb84f-4cbe-4504-b605-b22415861f65.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/39cdb84f-4cbe-4504-b605-b22415861f65.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-25T11:00:17.402Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-25T11:00:17.466Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/39cdb84f-4cbe-4504-b605-b22415861f65.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/39cdb84f-4cbe-4504-b605-b22415861f65.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "low",
+        "estimatedLeverage": "medium",
+        "estimatedValue": "high",
+        "placement": "queued",
+        "purpose": "design",
+        "stage": "mocking",
+        "urgency": "the-sooner-the-better"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/39cdb84f-4cbe-4504-b605-b22415861f65.json"
+}
