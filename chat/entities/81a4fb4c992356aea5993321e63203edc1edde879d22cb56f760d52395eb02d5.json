@@ -1,0 +1,45 @@
+{
+  "id": "msg-4ea71062-6cc0-45d6-bbe3-0f2a0abd20a5",
+  "components": [
+    {
+      "id": "msg-4ea71062-6cc0-45d6-bbe3-0f2a0abd20a5#message",
+      "entityId": "msg-4ea71062-6cc0-45d6-bbe3-0f2a0abd20a5",
+      "typeId": "chats:message",
+      "properties": {
+        "author": "human:user",
+        "text": "look ok to me.",
+        "attachments": [
+          {
+            "id": "62509354-a0cc-44bb-abb7-9a9a36f0dbca",
+            "kind": "html",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline",
+            "selector": "article.draft-message:nth-of-type(4) > relational-ui-markdown.draft-message-body >>> ol > li:nth-of-type(3)",
+            "quote": "Initial split of queued mock tasks: Does splitting Wave 1 into 4 separate UI Editor mock tasks match the granularity you want?\n\nMock A — Splitter hierarchy flattening & low-motion pane manipulation: Eliminating no-value intermediate Alt wrapper levels + 2–3 fast ways to split/collapse/swap/resize with minimal mouse travel.\nMock B — Space-efficient tabs, pins & multi-item switching: 3–4 alternatives (inline ViewToolbar strip, compact rail/breadcrumb pins, MRU pill + hold-wheel / quick-switcher, plus a more exotic spatial/stack concept) shown on TextEditor & EntityEditor.\nMock C — Freeform view layouting & pane data-flow (97f85c3a): Decoupling views from fixed compositions + saving/resetting named workspace layouts.\nMock D — Unified click / drill-down / open-alongside navigation (f8f9836e + ebb3b2d5): Left / double / middle click & intra-view level back/forward without polluting the top app breadcrumb.",
+            "label": "Initial split of queued mock tasks: Does splitting Wave 1 into 4 separate UI Edi",
+            "tag": "li",
+            "ranges": [
+              {
+                "text": "Initial split of queued mock tasks: Does splitting Wave 1 into 4 separate UI Editor mock tasks match the granularity you want?\n\nMock A — Splitter hierarchy flattening & low-motion pane manipulation: Eliminating no-value intermediate Alt wrapper levels + 2–3 fast ways to split/collapse/swap/resize with minimal mouse travel.\nMock B — Space-efficient tabs, pins & multi-item switching: 3–4 alternatives (inline ViewToolbar strip, compact rail/breadcrumb pins, MRU pill + hold-wheel / quick-switcher, plus a more exotic spatial/stack concept) shown on TextEditor & EntityEditor.\nMock C — Freeform view layouting & pane data-flow (97f85c3a): Decoupling views from fixed compositions + saving/resetting named workspace layouts.\nMock D — Unified click / drill-down / open-alongside navigation (f8f9836e + ebb3b2d5): Left / double / middle click & intra-view level back/forward without polluting the top app breadcrumb.",
+                "start": 0,
+                "end": 913,
+                "coordinateSpace": "rendered-text"
+              }
+            ],
+            "bounds": {
+              "x": 505.20001220703125,
+              "y": 448.8999938964844,
+              "width": 605.2000122070312,
+              "height": 220.17501831054688
+            },
+            "viewport": {
+              "width": 1150,
+              "height": 818
+            }
+          }
+        ],
+        "createdAt": "2026-12-24T06:38:26.004Z",
+        "updatedAt": "2026-12-24T06:38:26.004Z"
+      }
+    }
+  ]
+}

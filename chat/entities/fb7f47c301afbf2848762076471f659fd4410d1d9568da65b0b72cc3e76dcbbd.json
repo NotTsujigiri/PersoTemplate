@@ -1,0 +1,44 @@
+{
+  "id": "msg-c570398f-ce41-4025-a42b-b283b3f3312b",
+  "components": [
+    {
+      "id": "msg-c570398f-ce41-4025-a42b-b283b3f3312b#message",
+      "entityId": "msg-c570398f-ce41-4025-a42b-b283b3f3312b",
+      "typeId": "chats:message",
+      "properties": {
+        "author": "urn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0",
+        "text": "Two things blocked reaching the updated mock (`7a93bb7e5` — note it's the **same** `repositories-git-popover.mock.ts` file on `mock/repositories-git-popover`, updated in-place):\n\n1. **`Open mock in UI editor` button on task `99967853` (`Activity board` → `Closed`):** `7a93bb7e5` wasn't linked via `implements` to `99967853`, so clicking `Open mock` failed with *\"No active mock/* branch found for this task.\"* **Fixed live right now** — `Open mock in UI editor` on `99967853` now resolves directly.\n2. **Stale in-memory cache if `UI editor` was already open on `mock/repositories-git-popover`:** Because `7a93bb7e5` landed via `git merge --ff-only` on disk, an already-open `UI editor` tab kept the previous `064ec245e` source cached in memory (`ui-editor.ts:3905` `applyRevealTarget` didn't re-read clean files from disk). **Hit `Ctrl+R` / `F5` once**, then click either preview pin below (or pick scenarios `0`–`4` in `UI editor`'s `Inspect` composition table). *(Recorded a Backlog task to auto-refresh clean `UI editor` drafts when on-disk worktree files change.)*",
+        "attachments": [
+          {
+            "id": "7e26ed6f-0e26-4a5d-b979-9d3186b09282",
+            "kind": "uri",
+            "uri": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/99967853-e021-4539-a3a7-382b9994dc04.json",
+            "label": "Mocking task · 99967853 (now linked to 7a93bb7e5 — Open mock in UI editor works)"
+          },
+          {
+            "id": "1654b219-2c87-4e32-a316-1b34503c230d",
+            "kind": "ui",
+            "surface": "ui-editor",
+            "targetUri": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/mocks/repositories-git-popover.mock.ts",
+            "viewer": "preview",
+            "scenarioId": "multi-cluster-15repo",
+            "label": "Preview · Scenario 3: Multi-cluster — 15 repos (4 clusters) on createBuildspaceGitPopover",
+            "uri": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/mocks/repositories-git-popover.mock.ts?space=99a62c14-535f-4d9a-9ab2-642ed280b795&branch=mock/repositories-git-popover&viewer=preview&scenario=multi-cluster-15repo"
+          },
+          {
+            "id": "45e86700-e43e-4cb6-8cde-9e5d47f56c97",
+            "kind": "ui",
+            "surface": "ui-editor",
+            "targetUri": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/mocks/repositories-git-popover.mock.ts",
+            "viewer": "preview",
+            "scenarioId": "unlinked-repos",
+            "label": "Preview · Scenario 0: Unlinked repos (no DAG) in createBuildspaceGitPopover",
+            "uri": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/mocks/repositories-git-popover.mock.ts?space=99a62c14-535f-4d9a-9ab2-642ed280b795&branch=mock/repositories-git-popover&viewer=preview&scenario=unlinked-repos"
+          }
+        ],
+        "createdAt": "2026-12-25T08:04:44.449Z",
+        "updatedAt": "2026-12-25T08:04:44.449Z"
+      }
+    }
+  ]
+}

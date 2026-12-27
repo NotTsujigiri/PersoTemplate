@@ -1,0 +1,45 @@
+{
+  "id": "msg-88ebff76-9367-42f0-8c44-41b0062fd592",
+  "components": [
+    {
+      "id": "msg-88ebff76-9367-42f0-8c44-41b0062fd592#message",
+      "entityId": "msg-88ebff76-9367-42f0-8c44-41b0062fd592",
+      "typeId": "chats:message",
+      "properties": {
+        "author": "human:user",
+        "text": "seems solid enough. Is it directly queued in the activity board based on where it come from ?",
+        "attachments": [
+          {
+            "id": "5cfe2f07-67c9-4031-a280-fb643f039328",
+            "kind": "html",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Ff21497db-9b39-481e-8077-88f1da28913c.json",
+            "selector": "article.draft-message:nth-of-type(2) > relational-ui-markdown.draft-message-body >>> ol > li:nth-of-type(2)",
+            "quote": "Deduplicate & fingerprint O(occurrences) into O(unique signatures) + bind to deployed buildHash:\n\nGroup persistent warning / error notices inside the Notices/Diagnostics contributor by deterministic signature (severity, source, operationId, normalizedMessage) + deployed commit / buildHash (connecting directly to #2).\n50 hits of the same failure = 1 aggregated Incident row (×50) carrying firstSeen..lastSeen and bounded sample breadcrumbs (URL + last N steps from operation-transitions.jsonl).\nOnce a newer deployed build stops emitting it, it auto-marks resolved; if it fires again on a newer build SHA, it reopens automatically as a regression.",
+            "label": "Deduplicate & fingerprint O(occurrences) into O(unique signatures) + bind to dep",
+            "tag": "li",
+            "ranges": [
+              {
+                "text": "Deduplicate & fingerprint O(occurrences) into O(unique signatures) + bind to deployed buildHash:\n\nGroup persistent warning / error notices inside the Notices/Diagnostics contributor by deterministic signature (severity, source, operationId, normalizedMessage) + deployed commit / buildHash (connecting directly to #2).\n50 hits of the same failure = 1 aggregated Incident row (×50) carrying firstSeen..lastSeen and bounded sample breadcrumbs (URL + last N steps from operation-transitions.jsonl).\nOnce a newer deployed build stops emitting it, it auto-marks resolved; if it fires again on a newer build SHA, it reopens automatically as a regression.",
+                "start": 0,
+                "end": 648,
+                "coordinateSpace": "rendered-text"
+              }
+            ],
+            "bounds": {
+              "x": 707.6000366210938,
+              "y": 468.45001220703125,
+              "width": 772.3999633789062,
+              "height": 129.54998779296875
+            },
+            "viewport": {
+              "width": 1520,
+              "height": 818
+            }
+          }
+        ],
+        "createdAt": "2026-12-24T02:56:12.908Z",
+        "updatedAt": "2026-12-24T02:56:12.908Z"
+      }
+    }
+  ]
+}

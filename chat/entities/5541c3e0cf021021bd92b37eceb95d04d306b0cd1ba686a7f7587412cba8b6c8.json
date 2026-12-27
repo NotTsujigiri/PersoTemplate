@@ -1,0 +1,37 @@
+{
+  "id": "draft-9335aa3a-c437-4709-ab47-3b1ebff4378d",
+  "components": [
+    {
+      "id": "draft-9335aa3a-c437-4709-ab47-3b1ebff4378d#message",
+      "entityId": "draft-9335aa3a-c437-4709-ab47-3b1ebff4378d",
+      "typeId": "chats:message",
+      "properties": {
+        "author": "urn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0",
+        "text": "**[Topic 1/3 · Workspace View Layout, Splitter, Tabs/Pins & Navigation — 4 Mocks Ready to Review]**\n\nDistills the **first half of `#3` (`msgs 1–12`)** + **`#4`**: hardcoded multi-pane layouts were bottlenecking you, so we split the design space into **4 independent, composable UI Editor mocks (`Mock A..D`)** — each attached in its own short comment below and now opening cleanly on `:43130`.\n\n**Next step for you:** Open `Mock A..D` below, annotate or pick the interaction candidates you want to keep per concern, and we'll compose the winners into one coherent layout/navigation plan.",
+        "attachments": [
+          {
+            "id": "6e23a7da-70f3-4015-83a3-ac00b27690d8",
+            "kind": "ui",
+            "surface": "data-table",
+            "contributionId": "annotation-drafts",
+            "tableId": "annotation-drafts",
+            "rowId": "draft-f4b8cfe6-e030-431f-bb43-d9d30db3c563",
+            "label": "Existing #3 · View layout & navigation discussion (msgs 1–12)"
+          },
+          {
+            "id": "f9a563cb-8228-4b88-907f-db7989d4b71c",
+            "kind": "ui",
+            "surface": "data-table",
+            "contributionId": "annotation-drafts",
+            "tableId": "annotation-drafts",
+            "rowId": "draft-b8fba1cc-6545-4ddb-9e28-e518c0b4c121",
+            "label": "Existing #4 · Mock-opening crash report (fixed live on :43130)"
+          }
+        ],
+        "createdAt": "2026-12-25T02:47:42.605Z",
+        "updatedAt": "2026-12-25T04:05:24.847Z",
+        "template": "personal"
+      }
+    }
+  ]
+}

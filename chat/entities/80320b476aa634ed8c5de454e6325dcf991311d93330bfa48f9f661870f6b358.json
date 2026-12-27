@@ -1,0 +1,74 @@
+{
+  "id": "msg-061a882e-c94d-4a92-9b59-49e75bbe124e",
+  "components": [
+    {
+      "id": "msg-061a882e-c94d-4a92-9b59-49e75bbe124e#message",
+      "entityId": "msg-061a882e-c94d-4a92-9b59-49e75bbe124e",
+      "typeId": "chats:message",
+      "properties": {
+        "author": "human:user",
+        "text": "i don't see that scale too well honestly for more complex setup but maybe i don't have the vision.\n\nPer repo icon is too similare to the show log one.\n\nPer repo might have potential and i see the idea you are going with there but right now its quite confusing to interpret when you combine uncommited double text in one column + the remote column.\n\nDotted line is easy to differentiate without reading so that a good point though.",
+        "attachments": [
+          {
+            "id": "cd2a96a0-0ca1-4164-a645-ec58accd981e",
+            "kind": "html",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&branch=mock%2Frepositories-git-popover&file=Broccoli%3A%3ASystems%2FSystemEngineering%2FApi%2FBrowser%2Fmocks%2Frepositories-git-popover.mock.ts&viewer=preview&scenario=single-cluster-synced&community=private&uiTheme=dark",
+            "selector": "div.buildspace-git-toolbar-actions:nth-of-type(2) > relational-ui-icon-button:nth-of-type(1) >>> button",
+            "label": "Advance pins",
+            "tag": "button",
+            "elementId": "element:18054",
+            "ariaLabel": "Advance pins",
+            "disabled": true,
+            "bounds": {
+              "x": 575.4048226194875,
+              "y": 128.55409309357714,
+              "width": 23.213794727325435,
+              "height": 23.213794148763018
+            },
+            "viewport": {
+              "width": 1219,
+              "height": 818
+            },
+            "pointerPct": {
+              "x": 63.13195122612847,
+              "y": 54.91319762335883
+            },
+            "targetPointPct": {
+              "x": 54.230876545329664,
+              "y": 64.78023319453983
+            },
+            "crop": {
+              "x": 620,
+              "y": 22,
+              "width": 180,
+              "height": 72
+            },
+            "evidenceId": "ev-015dffc0-f9de-440d-b3a4-b00c21ba0ea2",
+            "screenshot": {
+              "evidenceId": "ev-015dffc0-f9de-440d-b3a4-b00c21ba0ea2",
+              "mimeType": "image/png",
+              "width": 180,
+              "height": 72,
+              "byteLength": 5475
+            }
+          },
+          {
+            "id": "0d736105-9621-4ac9-ab29-7fa4fe2c58bd",
+            "parentId": "cd2a96a0-0ca1-4164-a645-ec58accd981e",
+            "kind": "ui",
+            "surface": "ui-editor",
+            "targetUri": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/mocks/repositories-git-popover.mock.ts",
+            "viewer": "preview",
+            "scenarioId": "single-cluster-synced",
+            "theme": "dark",
+            "elementId": "element:18054",
+            "selector": "div.buildspace-git-toolbar-actions:nth-of-type(2) > relational-ui-icon-button:nth-of-type(1) >>> button",
+            "label": "Advance pins"
+          }
+        ],
+        "createdAt": "2026-12-25T08:41:31.543Z",
+        "updatedAt": "2026-12-25T08:46:57.818Z"
+      }
+    }
+  ]
+}

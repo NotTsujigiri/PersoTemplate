@@ -1,0 +1,17 @@
+{
+  "id": "msg-842ae776-c97a-433a-96f1-90573101d384",
+  "components": [
+    {
+      "id": "msg-842ae776-c97a-433a-96f1-90573101d384#message",
+      "entityId": "msg-842ae776-c97a-433a-96f1-90573101d384",
+      "typeId": "chats:message",
+      "properties": {
+        "author": "urn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0",
+        "text": "Splitting the concerns first so we can mock multiple distinct candidates per concern in `UI editor` and compose compatible winners is the right call.\n\nThree quick ambiguity-clearing questions before I queue the mock tasks:\n\n1. **Selection / data-flow coupling when views are arranged freely:** Today composite views (`Timeline`, `Repositories`) hardcode *\"selecting an item in Pane A feeds Pane B\"*. Once you can place any view in any pane (including e.g. two `TextEditor`s or two `EntityEditor`s side-by-side), should we mock **both** wiring models — **(a) implicit workspace selection broadcast + per-pane `Pin / Lock` toggle** (unlocked panes follow matching selection; pinned panes hold their item) vs. **(b) explicit source-pane binding** in `ViewToolbar` — or do you already lean toward one?\n2. **Where multi-item tabs / pins live (`ViewPanel` container vs. individual views):** Should multi-item switching & pinning live generically on **`ViewPanelElement` / `ViewToolbarElement`** (so `TextEditor`, `EntityEditor`, `UI editor`, `Diff`, etc. all get zero-extra-row tabs/pins right inside the existing `ViewToolbar` header, rather than each view inventing its own tab bar)?\n3. **Initial split of queued mock tasks:** Does splitting Wave 1 into **4 separate UI Editor mock tasks** match the granularity you want?\n   - **Mock A — Splitter hierarchy flattening & low-motion pane manipulation:** Eliminating no-value intermediate `Alt` wrapper levels + 2–3 fast ways to split/collapse/swap/resize with minimal mouse travel.\n   - **Mock B — Space-efficient tabs, pins & multi-item switching:** 3–4 alternatives (inline `ViewToolbar` strip, compact rail/breadcrumb pins, MRU pill + hold-wheel / quick-switcher, plus a more exotic spatial/stack concept) shown on `TextEditor` & `EntityEditor`.\n   - **Mock C — Freeform view layouting & pane data-flow (`97f85c3a`):** Decoupling views from fixed compositions + saving/resetting named workspace layouts.\n   - **Mock D — Unified click / drill-down / open-alongside navigation (`f8f9836e` + `ebb3b2d5`):** Left / double / middle click & intra-view level back/forward without polluting the top app breadcrumb.",
+        "attachments": [],
+        "createdAt": "2026-12-24T04:04:25.530Z",
+        "updatedAt": "2026-12-24T04:04:25.530Z"
+      }
+    }
+  ]
+}

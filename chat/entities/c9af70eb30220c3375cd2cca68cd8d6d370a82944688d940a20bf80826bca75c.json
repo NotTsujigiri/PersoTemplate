@@ -1,0 +1,40 @@
+{
+  "id": "msg-4dc168a7-ca5b-42c6-920c-32fe87e22fc4",
+  "components": [
+    {
+      "id": "msg-4dc168a7-ca5b-42c6-920c-32fe87e22fc4#message",
+      "entityId": "msg-4dc168a7-ca5b-42c6-920c-32fe87e22fc4",
+      "typeId": "chats:message",
+      "properties": {
+        "author": "urn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0",
+        "text": "Good catch — **both** are true, and we *should* be composing `createBuildspaceGitPopover` directly:\n\n1. **Bespoke copy instead of composing `createBuildspaceGitPopover`:** `repositories-git-popover.mock.ts` re-implemented ~1,500 lines of its own popover shell (`.repo-git-panel`, fake left `[⑂ ▾]` view switcher, plain icon strip, simplified branch menus) instead of mounting `createBuildspaceGitPopover` (`buildspace-git-popover.ts:577`).\n2. **Stale branch base (`de109b9f2`):** `mock/repositories-git-popover` also predates the 3 `master` upgrades to `buildspace-git-popover.ts` — Outbound (`[Restore | Commit → Push]`) / Inbound (`[Fetch → Pull]`) groups + `Sync policy` `[⚙]` (`f0e93418c`), right-click wheel branch stepping + inline `buildspace/` branch creation + `→` link cues (`13567564d`), and flush `DataTable` `Branch` dropdown cells (`902a94d15`).\n\n**What `createBuildspaceGitPopover` lacks today to serve as the base (for component-rework approval):**\nOptional inter-repo dependency pins (`headCommit` + `pins` on `BuildspaceRepoGitStatus`, and optional `mergePins` on `BuildspaceGitController`) so `createBuildspaceGitPopover` itself renders the Bézier cluster DAG gutter in `Repository`, outdated-pin counts, and the pin-advance operation whenever pins exist.\n\nApprove rebasing `mock/repositories-git-popover` onto `master` and reworking `createBuildspaceGitPopover` on that mock branch so the mock becomes a thin scenario wrapper around the real popup?",
+        "attachments": [
+          {
+            "id": "188a6f7d-7d3e-4dda-b850-658d20e97135",
+            "kind": "uri",
+            "uri": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/buildspace-git-popover.ts?space=99a62c14-535f-4d9a-9ab2-642ed280b795&viewer=code#L577-L735",
+            "label": "buildspace-git-popover.ts:577-735 · Real createBuildspaceGitPopover (Outbound/Inbound groups, Sync policy cog, branch wheel)",
+            "anchor": {
+              "kind": "line",
+              "line": 577,
+              "endLine": 735
+            }
+          },
+          {
+            "id": "22f73811-a653-4808-9d22-9cbd9204c231",
+            "kind": "uri",
+            "uri": "repo://Broccoli/Systems/SystemEngineering/Api/Contracts/buildspace-git-state.ts?space=99a62c14-535f-4d9a-9ab2-642ed280b795&viewer=code#L139-L160",
+            "label": "buildspace-git-state.ts:139-160 · BuildspaceRepoGitStatus contract",
+            "anchor": {
+              "kind": "line",
+              "line": 139,
+              "endLine": 160
+            }
+          }
+        ],
+        "createdAt": "2026-12-25T07:27:46.771Z",
+        "updatedAt": "2026-12-25T07:27:46.771Z"
+      }
+    }
+  ]
+}

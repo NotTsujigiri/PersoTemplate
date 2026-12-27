@@ -1,0 +1,37 @@
+{
+  "id": "draft-ddd9dcb3-a4d0-4345-8812-06767ec66828",
+  "components": [
+    {
+      "id": "draft-ddd9dcb3-a4d0-4345-8812-06767ec66828#message",
+      "entityId": "draft-ddd9dcb3-a4d0-4345-8812-06767ec66828",
+      "typeId": "chats:message",
+      "properties": {
+        "author": "urn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0",
+        "text": "**[Topic 3/3 · Git Provenance, Task ↔ Commit Liveness & Repositories DAG — 2 Iteration-2 Mocks Ready to Review]**\n\nCollects the **two Iteration-2 Git/provenance UI mocks** ready for your eyes (`#1`'s early pins still pointed to Iteration-1 scenario IDs, and the Repositories Git-log DAG mock was the 6th mock whose preview crashed in `#4` after its draft was promoted):\n\n1. **`mock/task-commit-liveness` (Iteration 2 of `#1`)** — Comment 2 below.\n2. **`mock/repositories-git-popover` (Iteration 2 Bézier Git-log DAG & cluster colors)** — Comment 3 below.\n\n**Next step for you:** Review either Iteration-2 mock below whenever you're ready to steer it toward production.",
+        "attachments": [
+          {
+            "id": "382f47b2-3af4-4aa5-9dc1-8f0aa3ee2359",
+            "kind": "ui",
+            "surface": "data-table",
+            "contributionId": "annotation-drafts",
+            "tableId": "annotation-drafts",
+            "rowId": "draft-71146065-0a11-486e-b27e-f105e4eacd51",
+            "label": "Existing #1 · Computed Task ↔ Commit Relation & Liveness thread"
+          },
+          {
+            "id": "bcca35ad-d227-47a2-97d8-80c7a485c25a",
+            "kind": "ui",
+            "surface": "data-table",
+            "contributionId": "annotation-drafts",
+            "tableId": "annotation-drafts",
+            "rowId": "draft-b8fba1cc-6545-4ddb-9e28-e518c0b4c121",
+            "label": "Existing #4 · Included the 6th mock (repositories-git-popover) crash report"
+          }
+        ],
+        "createdAt": "2026-12-25T02:47:42.605Z",
+        "updatedAt": "2026-12-25T04:02:58.029Z",
+        "template": "personal"
+      }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "msg-d32e8184-9ae2-468d-a32e-35b7b1354b74",
+  "components": [
+    {
+      "id": "msg-d32e8184-9ae2-468d-a32e-35b7b1354b74#message",
+      "entityId": "msg-d32e8184-9ae2-468d-a32e-35b7b1354b74",
+      "typeId": "chats:message",
+      "properties": {
+        "author": "urn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0",
+        "text": "Makes total sense — keeping it zero-CRUD now cuts a lot of premature surface area and immediately cleans up `Uncommitted` and `Git`:\n\n- **Queued & dispatched (`aa2a7480` on `mock/repositories-git-popover`):**\n  - Split the SVG DAG into its own hideable **`Graph`** column (always rendering every repo's cluster dot, including in `unlinked-repos`) + a hideable **`Depth`** column (`0..max(upstream)+1`).\n  - Drop all pin-advance CRUD buttons/operations and `· K outdated` text from `Uncommitted` & the trigger pill — outdated `.buildspace/config.json` pins show strictly via the **dotted/dashed curve + hollow ring** in `Graph` (with upstream pin-lag detail in the `Graph` tooltip), leaving `Uncommitted` purely working-tree (`Clean` / `2 modified`) and `Git` purely the single **Open Git view** icon.\n  - Emit a top-right `NoticeBarElement` error (`onError`) when a `.buildspace/config.json` cycle is detected (plus a `5 · Cyclic .buildspace pins` scenario in the mock).\n- **Backlog (`c6667f97`):** Recorded the design task for handling cyclic `.buildspace/config.json` repository graphs cleanly.",
+        "attachments": [
+          {
+            "id": "1501bff5-3b6f-4f19-bf64-7b84a8d394db",
+            "kind": "uri",
+            "uri": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/aa2a7480-db8a-49a2-801d-c61169c0174e.json",
+            "label": "Queued mock update · aa2a7480: Dedicated Graph + Depth columns, dotted-line pin observability (no CRUD), & top-right cycle error notice"
+          },
+          {
+            "id": "ea3c0111-3303-489f-b31e-b0864116df28",
+            "kind": "uri",
+            "uri": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c6667f97-07a0-4741-9301-9ba6b2b9b9a4.json",
+            "label": "Backlog · c6667f97: Design clean Graph + Depth representation & validation policy for cyclic .buildspace/config.json pins"
+          }
+        ],
+        "createdAt": "2026-12-25T09:10:46.262Z",
+        "updatedAt": "2026-12-25T09:10:46.262Z"
+      }
+    }
+  ]
+}

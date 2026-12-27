@@ -1,0 +1,29 @@
+{
+  "id": "msg-96b21710-787b-4bec-8fee-34659544c0ba",
+  "components": [
+    {
+      "id": "msg-96b21710-787b-4bec-8fee-34659544c0ba#message",
+      "entityId": "msg-96b21710-787b-4bec-8fee-34659544c0ba",
+      "typeId": "chats:message",
+      "properties": {
+        "author": "urn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0",
+        "text": "**On `Graph` column, unlinked cluster dots & `Depth` (comment 21):**\n100% aligned on all three:\n- **Dedicated `Graph` column + always-on cluster dots:** Moving the SVG DAG into its own `Graph` column (`fillHeight: true`) lets `DataTable`'s standard column menu hide/show it instead of magic auto-hiding when `totalPinEdges === 0`, and in `unlinked-repos` every repo renders its own 1-repo cluster dot cleanly.\n- **`Depth` column over arrowheads:** Strongly agree — at `28px` row height and `11px` lane pitch, arrowheads collide with `r = 4px` node dots/rings on multi-way merges, whereas reusing `Repositories` view's `Depth` column (`0` for root foundations with no upstream pins, `max(upstream) + 1` for dependents) scales to any repo count, makes direction unambiguous (`lower depth → higher depth`), and gives a 1-click numeric sort key. *(One edge guard: if `.buildspace/config.json` ever forms an accidental cycle so finite DAG depth is undefined, we'll render an explicit `↻` cycle warning badge + tooltip on the cycle members rather than faking `0`.)*",
+        "attachments": [
+          {
+            "id": "ad7301c2-6be4-446e-86ab-919640c3478f",
+            "kind": "uri",
+            "uri": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/repositories-view.ts?space=99a62c14-535f-4d9a-9ab2-642ed280b795&viewer=code#L406-L420",
+            "label": "repositories-view.ts:406-420 · Existing Repositories Depth column definition (0..max(dep)+1)",
+            "anchor": {
+              "kind": "line",
+              "line": 406,
+              "endLine": 420
+            }
+          }
+        ],
+        "createdAt": "2026-12-25T08:51:18.596Z",
+        "updatedAt": "2026-12-25T08:51:18.596Z"
+      }
+    }
+  ]
+}

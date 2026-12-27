@@ -1,0 +1,91 @@
+{
+  "id": "msg-04532069-6df2-4933-9333-e3fe8399176c",
+  "components": [
+    {
+      "id": "msg-04532069-6df2-4933-9333-e3fe8399176c#message",
+      "entityId": "msg-04532069-6df2-4933-9333-e3fe8399176c",
+      "typeId": "chats:message",
+      "properties": {
+        "author": "urn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0",
+        "text": "Built an interactive mock (`mock/`) covering both halves of `#2` — use the 3 `↗` scenario links above:\n\n- **Scenario 1 (`Activity board` `Deployment` column + computed `Implementing commits`):** Click any task row to see the 4 runtime states (`Running · f6d0898`, `Tab stale · reload tab`, `Merged · restart needed`, `Branch · prep/first-user`) alongside the commits dynamically resolved from `Task: <uri>` commit trailers on the right.\n- **Scenario 2 (`Deployed version manifest` popover):** Clicking the `Deployed` toolbar icon opens a per-repository `DataTable` (`Repository | Deployed | Master HEAD | This tab | Freshness`) with 1-click `Sync deployed/ & hot-restart` and `Reload browser tab` (the same manifest stamped automatically onto every captured `Annotation`).\n- **Scenario 3 (`Repositories -> Git commits` reverse `Tasks` column):** Shows bidirectional navigation from Git commits back to `1..N` tasks without writing relation JSON files.",
+        "attachments": [
+          {
+            "id": "31d89464-0663-4380-9620-4dc3e958f9c6",
+            "kind": "uri",
+            "uri": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7cf350a4-0ba0-486e-8945-2e919ccdc85b.json",
+            "label": "Mocking task · Mock #2 Task-Commit Relation & Liveness"
+          },
+          {
+            "id": "3c95f175-12ef-4f92-8528-ff5689bf216c",
+            "kind": "html",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=repositories&branch=mock%2Ftask-commit-liveness&file=Broccoli%3A%3ASystems%2FSystemEngineering%2FApi%2FBrowser%2Fmocks%2Ftask-commit-liveness.mock.ts&viewer=preview&scenario=board-liveness-and-trailers&uiTheme=dark",
+            "label": "Mock · Scenario 1: Activity Board Deployment Column + Computed Task <-> Commit Relations",
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "width": 1280,
+              "height": 800
+            },
+            "viewport": {
+              "width": 1280,
+              "height": 800
+            },
+            "crop": {
+              "x": 0,
+              "y": 0,
+              "width": 1280,
+              "height": 800
+            },
+            "evidenceId": "ev-24718618-cc6f-4ff4-b6d3-43fb378293eb",
+            "screenshot": {
+              "evidenceId": "ev-24718618-cc6f-4ff4-b6d3-43fb378293eb",
+              "mimeType": "image/png",
+              "width": 1280,
+              "height": 800,
+              "byteLength": 66296
+            }
+          },
+          {
+            "id": "f9511529-21bd-4daa-844e-24a0679d7ebc",
+            "kind": "html",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=repositories&branch=mock%2Ftask-commit-liveness&file=Broccoli%3A%3ASystems%2FSystemEngineering%2FApi%2FBrowser%2Fmocks%2Ftask-commit-liveness.mock.ts&viewer=preview&scenario=deployed-manifest-popover&uiTheme=dark",
+            "label": "Mock · Scenario 2: Deployed Version Manifest Popover (:43130 vs Master vs Open Browser Tab)",
+            "captureError": "page.waitForFunction: Timeout 20000ms exceeded."
+          },
+          {
+            "id": "3fde1736-f412-4563-9233-f4f90f5c469e",
+            "kind": "html",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=repositories&branch=mock%2Ftask-commit-liveness&file=Broccoli%3A%3ASystems%2FSystemEngineering%2FApi%2FBrowser%2Fmocks%2Ftask-commit-liveness.mock.ts&viewer=preview&scenario=git-commits-reverse-links&uiTheme=dark",
+            "label": "Mock · Scenario 3: Reverse Projection in Repositories -> Git Commits (Tasks Column)",
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "width": 1280,
+              "height": 800
+            },
+            "viewport": {
+              "width": 1280,
+              "height": 800
+            },
+            "crop": {
+              "x": 0,
+              "y": 0,
+              "width": 1280,
+              "height": 800
+            },
+            "evidenceId": "ev-f825b8ea-d90d-4a47-952d-cba4ac0eb739",
+            "screenshot": {
+              "evidenceId": "ev-f825b8ea-d90d-4a47-952d-cba4ac0eb739",
+              "mimeType": "image/png",
+              "width": 1280,
+              "height": 800,
+              "byteLength": 66296
+            }
+          }
+        ],
+        "createdAt": "2026-12-21T12:36:09.674Z",
+        "updatedAt": "2026-12-22T02:06:04.465Z"
+      }
+    }
+  ]
+}

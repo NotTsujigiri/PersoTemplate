@@ -1,0 +1,58 @@
+{
+  "id": "msg-66a5553e-e19a-4711-8906-7a45807c6e61",
+  "components": [
+    {
+      "id": "msg-66a5553e-e19a-4711-8906-7a45807c6e61#message",
+      "entityId": "msg-66a5553e-e19a-4711-8906-7a45807c6e61",
+      "typeId": "chats:message",
+      "properties": {
+        "author": "urn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0",
+        "text": "**Both `37751902` (`1c006f2b0` on `master`) and `e3886eee` (`5084943bd` on `mock/task-commit-liveness`) are live on `:43130`:**\n\n- **`Component composition bush` (`1c006f2b0`):** Zero node caps — collapsed shadow subtrees expand lazily on demand, and stage `Inspect` clicks resolve/reveal any nested element (including `relational-ui-entity-editor`).\n- **`mock/task-commit-liveness` (`5084943bd`):** `header.mock-shell-bar` is gone; the mock now edits and composes the real top-bar shell (`NavigationBushElement`, `BroccoliTemplateSelector` carrying the running-template liveness & update popover, `createChannelNavigation`, `BroccoliRamGuardElement`, `RelationalUiNoticeBarElement`, `ApplicationToolsElement`) and real `WorkPanel` workspace views directly. Ready to inspect via the pins below.",
+        "attachments": [
+          {
+            "id": "02f9911d-ef6b-4adf-8e4a-45aa2ba6cf11",
+            "kind": "ui",
+            "surface": "ui-editor",
+            "targetUri": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/mocks/task-commit-liveness.mock.ts",
+            "viewer": "preview",
+            "scenarioId": "board-ancestry-and-repair",
+            "label": "Preview · Scenario 1: ActivityBoard + Two-Sided Provenance & Link Repair (real shell + views)",
+            "uri": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/mocks/task-commit-liveness.mock.ts?space=99a62c14-535f-4d9a-9ab2-642ed280b795&branch=mock/task-commit-liveness&viewer=preview&scenario=board-ancestry-and-repair"
+          },
+          {
+            "id": "3e7c74ed-714e-4f15-8c8e-f7ece40d10f5",
+            "kind": "ui",
+            "surface": "ui-editor",
+            "targetUri": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/mocks/task-commit-liveness.mock.ts",
+            "viewer": "preview",
+            "scenarioId": "template-breadcrumb-popover",
+            "label": "Preview · Scenario 2: Real BroccoliTemplateSelector Commit Liveness & Update Popover",
+            "uri": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/mocks/task-commit-liveness.mock.ts?space=99a62c14-535f-4d9a-9ab2-642ed280b795&branch=mock/task-commit-liveness&viewer=preview&scenario=template-breadcrumb-popover"
+          },
+          {
+            "id": "17a88ecd-e063-43e4-82ca-9e46883f39eb",
+            "kind": "ui",
+            "surface": "ui-editor",
+            "targetUri": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/mocks/task-commit-liveness.mock.ts",
+            "viewer": "preview",
+            "scenarioId": "reverted-in-running-head",
+            "label": "Preview · Scenario 3: Reverted Ancestor in ..RUNNING_HEAD",
+            "uri": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/mocks/task-commit-liveness.mock.ts?space=99a62c14-535f-4d9a-9ab2-642ed280b795&branch=mock/task-commit-liveness&viewer=preview&scenario=reverted-in-running-head"
+          },
+          {
+            "id": "3389f516-0dae-4dc0-a0c1-cd8c6d6cb853",
+            "kind": "ui",
+            "surface": "ui-editor",
+            "targetUri": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/mocks/task-commit-liveness.mock.ts",
+            "viewer": "preview",
+            "scenarioId": "git-commits-reverse-provenance",
+            "label": "Preview · Scenario 4: Repositories · Git Commits Reverse Provenance",
+            "uri": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/mocks/task-commit-liveness.mock.ts?space=99a62c14-535f-4d9a-9ab2-642ed280b795&branch=mock/task-commit-liveness&viewer=preview&scenario=git-commits-reverse-provenance"
+          }
+        ],
+        "createdAt": "2026-12-25T23:14:58.576Z",
+        "updatedAt": "2026-12-25T23:14:58.576Z"
+      }
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "id": "msg-d61249ff-9740-4ba8-8958-1b6f1e07dda2",
+  "components": [
+    {
+      "id": "msg-d61249ff-9740-4ba8-8958-1b6f1e07dda2#message",
+      "entityId": "msg-d61249ff-9740-4ba8-8958-1b6f1e07dda2",
+      "typeId": "chats:message",
+      "properties": {
+        "author": "human:user",
+        "text": "doesn't look like you are using the same component we use in the live app. Right side element bush is a bit suspicious as well considering i can't select in interactive mode the entity editor element.\n\nWhats up ? (answer here only no action yet).",
+        "attachments": [
+          {
+            "id": "05d36acd-7e9c-44a8-9868-8a06bce25fbd",
+            "kind": "html",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=repositories&branch=mock%2Ftask-commit-liveness&file=Broccoli%3A%3ASystems%2FSystemEngineering%2FApi%2FBrowser%2Fmocks%2Ftask-commit-liveness.mock.ts&viewer=preview&uiTheme=dark",
+            "selector": "broccoli-mock-task-commit-liveness >>> header.mock-shell-bar",
+            "label": "Broccoli shell bar",
+            "tag": "header",
+            "elementId": "element:51235",
+            "classes": [
+              "mock-shell-bar"
+            ],
+            "ariaLabel": "Broccoli shell bar",
+            "textExcerpt": "Buildspace PersoTemplate 1 behind Update template nowReload tabAuto-update: OffRunning template · commits & update: Compares each repository RUNNING_HEAD against checked-out HEAD, working-tree dirtiness, and this tab bundle. Repository↑▾1 r",
+            "bounds": {
+              "x": 9,
+              "y": 80.80000305175781,
+              "width": 704.1412353515625,
+              "height": 31.686353759765623
+            },
+            "viewport": {
+              "width": 1086,
+              "height": 818
+            },
+            "pointerPct": {
+              "x": 65.49687957763672,
+              "y": 23.28125
+            },
+            "targetPointPct": {
+              "x": 65.49687957763672,
+              "y": 51.736111111111114
+            },
+            "crop": {
+              "x": 0,
+              "y": 0,
+              "width": 800,
+              "height": 80
+            },
+            "evidenceId": "ev-e2d339d7-c717-4152-a7ff-cf421f1198a4",
+            "screenshot": {
+              "evidenceId": "ev-e2d339d7-c717-4152-a7ff-cf421f1198a4",
+              "mimeType": "image/png",
+              "width": 800,
+              "height": 80,
+              "byteLength": 9799
+            }
+          },
+          {
+            "id": "299c17b8-0120-4293-bc5e-39b62b6254a9",
+            "parentId": "05d36acd-7e9c-44a8-9868-8a06bce25fbd",
+            "kind": "ui",
+            "surface": "ui-editor",
+            "targetUri": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/mocks/task-commit-liveness.mock.ts",
+            "viewer": "preview",
+            "theme": "dark",
+            "elementId": "element:51235",
+            "selector": "broccoli-mock-task-commit-liveness >>> header.mock-shell-bar",
+            "label": "Broccoli shell bar",
+            "excerpt": "Buildspace PersoTemplate 1 behind Update template nowReload tabAuto-update: OffRunning template · commits & update: Compares each repository RUNNING_HEAD against checked-out HEAD, working-tree dirtiness, and this tab bundle. Repository↑▾1 r"
+          }
+        ],
+        "createdAt": "2026-12-25T20:35:18.764Z",
+        "updatedAt": "2026-12-25T20:39:34.502Z"
+      }
+    }
+  ]
+}

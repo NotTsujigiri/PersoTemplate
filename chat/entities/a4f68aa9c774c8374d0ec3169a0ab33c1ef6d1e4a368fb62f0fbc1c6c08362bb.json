@@ -1,0 +1,73 @@
+{
+  "id": "msg-3374f8ff-7056-473e-aa3a-5bea87266e9d",
+  "components": [
+    {
+      "id": "msg-3374f8ff-7056-473e-aa3a-5bea87266e9d#message",
+      "entityId": "msg-3374f8ff-7056-473e-aa3a-5bea87266e9d",
+      "typeId": "chats:message",
+      "properties": {
+        "author": "human:user",
+        "text": "in this scenario i would render the repo dot, each one is its own cluster. Also i would move graph in its own column that way you can hide it if you want to instead of hiding it if there are no .buildspace\n\nOther remark, considering its directed non acyclic graph i would either add the depth column we already use for repositories in the repositories view or add arrow to show dependency direction. I am more on the depth side because arrow without label don't really tell you the full picture and i also worry about readability at this size if we add arrow. Depth will also scale well with number of repositories and it tell you the direction even if indirectly.\n\nSo lets go with depth unless you disagree.",
+        "attachments": [
+          {
+            "id": "81c80111-df7a-4555-8aaf-070d3156f748",
+            "kind": "html",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&branch=mock%2Frepositories-git-popover&file=Broccoli%3A%3ASystems%2FSystemEngineering%2FApi%2FBrowser%2Fmocks%2Frepositories-git-popover.mock.ts&viewer=preview&scenario=unlinked-repos&community=private",
+            "selector": "relational-ui-dropdown.scenario-inline-dropdown > button.dropdown-trigger",
+            "label": "Scenario for broccoli-mock-repositories-git-popover",
+            "tag": "button",
+            "classes": [
+              "dropdown-trigger"
+            ],
+            "ariaLabel": "Scenario for broccoli-mock-repositories-git-popover",
+            "textExcerpt": "Unlinked repos (no DAG)",
+            "bounds": {
+              "x": 575.7000122070312,
+              "y": 98.80000305175781,
+              "width": 144,
+              "height": 24
+            },
+            "viewport": {
+              "width": 1215,
+              "height": 818
+            },
+            "pointerPct": {
+              "x": 55.31716417910447,
+              "y": 49.31506849315068
+            },
+            "targetPointPct": {
+              "x": 57.291666666666664,
+              "y": 50
+            },
+            "crop": {
+              "x": 547,
+              "y": 75,
+              "width": 201,
+              "height": 73
+            },
+            "evidenceId": "ev-96d3188f-f034-4a1b-8c94-77744a228979",
+            "screenshot": {
+              "evidenceId": "ev-96d3188f-f034-4a1b-8c94-77744a228979",
+              "mimeType": "image/png",
+              "width": 201,
+              "height": 73,
+              "byteLength": 2872
+            }
+          },
+          {
+            "id": "5eb3355b-509a-400a-a696-3ae9826dcb91",
+            "parentId": "81c80111-df7a-4555-8aaf-070d3156f748",
+            "kind": "ui",
+            "surface": "data-table",
+            "tableId": "Component composition bush",
+            "rowId": "Broccoli::Systems/SystemEngineering/Api/Browser/mocks/repositories-git-popover.mock.ts",
+            "columnKey": "scenario",
+            "label": "Unlinked repos (no DAG)"
+          }
+        ],
+        "createdAt": "2026-12-25T08:15:35.594Z",
+        "updatedAt": "2026-12-25T08:38:04.583Z"
+      }
+    }
+  ]
+}

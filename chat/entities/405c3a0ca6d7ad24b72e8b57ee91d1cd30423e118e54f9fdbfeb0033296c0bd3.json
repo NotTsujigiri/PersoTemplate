@@ -1,0 +1,45 @@
+{
+  "id": "msg-09e77f4e-3e59-4740-a258-3f8c2692d8f3",
+  "components": [
+    {
+      "id": "msg-09e77f4e-3e59-4740-a258-3f8c2692d8f3#message",
+      "entityId": "msg-09e77f4e-3e59-4740-a258-3f8c2692d8f3",
+      "typeId": "chats:message",
+      "properties": {
+        "author": "human:user",
+        "text": "we have a task to address those overlapping enums their lack of extensibility and the lack of specialized field for each of them i think somewhere.",
+        "attachments": [
+          {
+            "id": "dc9e5347-07f7-4896-9b7c-4f4c71178ae4",
+            "kind": "html",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F7a4262fe-5b17-497f-86fa-0a5da452e52e.json",
+            "selector": "article.draft-message:nth-of-type(13) > relational-ui-markdown.draft-message-body >>> p:nth-of-type(1)",
+            "quote": "Also agreed on need-analysis being the wrong stage — today purpose in the planning schema already includes \"investigation\", but stage (the Activity type pills on cards: Need-analysis | Mocking | Planning | Design | Implementation | Verification | Review) doesn't have \"investigation\" yet, which is why I fell back to need-analysis.",
+            "label": "Also agreed on need-analysis being the wrong stage — today purpose in the planni",
+            "tag": "p",
+            "ranges": [
+              {
+                "text": "Also agreed on need-analysis being the wrong stage — today purpose in the planning schema already includes \"investigation\", but stage (the Activity type pills on cards: Need-analysis | Mocking | Planning | Design | Implementation | Verification | Review) doesn't have \"investigation\" yet, which is why I fell back to need-analysis.",
+                "start": 0,
+                "end": 331,
+                "coordinateSpace": "rendered-text"
+              }
+            ],
+            "bounds": {
+              "x": 279.5249938964844,
+              "y": 526.0750122070312,
+              "width": 827.7875061035156,
+              "height": 54.6500244140625
+            },
+            "viewport": {
+              "width": 1194,
+              "height": 818
+            }
+          }
+        ],
+        "createdAt": "2026-12-24T07:41:00.124Z",
+        "updatedAt": "2026-12-24T07:41:00.124Z"
+      }
+    }
+  ]
+}

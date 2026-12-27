@@ -1,0 +1,59 @@
+{
+  "id": "msg-e5f70ea2-c4a3-4b54-a10f-094105ea6ef0",
+  "components": [
+    {
+      "id": "msg-e5f70ea2-c4a3-4b54-a10f-094105ea6ef0#message",
+      "entityId": "msg-e5f70ea2-c4a3-4b54-a10f-094105ea6ef0",
+      "typeId": "chats:message",
+      "properties": {
+        "author": "human:user",
+        "text": "Going to bed, we will continue the second part of the git upgrade later today. I see some outdated component in its mock branch (activity board gitpopover button at the very least).\n\nCan you once you finished everything else update the mock.",
+        "attachments": [
+          {
+            "id": "32dbaf8c-e3b0-41f4-8f72-0ee8dc707df6",
+            "kind": "html",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&branch=mock%2Ftask-commit-liveness&file=Broccoli%3A%3ASystems%2FSystemEngineering%2FApi%2FBrowser%2Fmocks%2Ftask-commit-liveness.mock.ts&viewer=preview&scenario=board-ancestry-and-repair",
+            "selector": "article.draft-message:nth-of-type(2) > relational-ui-markdown.draft-message-body >>> p",
+            "label": "1. mock/task-commit-liveness — Iteration 2 (#1 / f3d31530): Rebuilt on real Acti",
+            "tag": "p",
+            "textExcerpt": "1. mock/task-commit-liveness — Iteration 2 (#1 / f3d31530):\nRebuilt on real ActivityBoardElement with branching-agnostic ..RUNNING_HEAD ancestry, two-sided commit↔task provenance confidence tiers & 1-click link repair, reverted-ancestor det",
+            "bounds": {
+              "x": 747.9125366210938,
+              "y": 224.8249969482422,
+              "width": 298.4875183105469,
+              "height": 148.1999969482422
+            },
+            "viewport": {
+              "width": 1086,
+              "height": 818
+            },
+            "pointerPct": {
+              "x": 63.040792747961206,
+              "y": 50.56020920256569
+            },
+            "targetPointPct": {
+              "x": 65.55969278300154,
+              "y": 50.455472803678994
+            },
+            "crop": {
+              "x": 720,
+              "y": 206,
+              "width": 355,
+              "height": 193
+            },
+            "evidenceId": "ev-120955cc-82ea-43af-92f2-ee90be9a9ea4",
+            "screenshot": {
+              "evidenceId": "ev-120955cc-82ea-43af-92f2-ee90be9a9ea4",
+              "mimeType": "image/png",
+              "width": 355,
+              "height": 193,
+              "byteLength": 25773
+            }
+          }
+        ],
+        "createdAt": "2026-12-25T10:57:31.641Z",
+        "updatedAt": "2026-12-25T10:57:31.641Z"
+      }
+    }
+  ]
+}

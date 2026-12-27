@@ -1,0 +1,58 @@
+{
+  "id": "msg-09d285c7-d518-4cd5-aa0d-fb9f37256392",
+  "components": [
+    {
+      "id": "msg-09d285c7-d518-4cd5-aa0d-fb9f37256392#message",
+      "entityId": "msg-09d285c7-d518-4cd5-aa0d-fb9f37256392",
+      "typeId": "chats:message",
+      "properties": {
+        "author": "urn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0",
+        "text": "**Production `UI editor` is live on `:43130` (`5f44dc77b`), and `#11` Mock 1 (`mock/task-commit-liveness` · `a320393f6`) is updated & verified (`0` diagnostics):**\n\n- Merged `master` (`5f44dc77b`), replaced both `BOARD_SCENARIO_SEED` and the mock's own right-pane `EntityEditorElement` with the real `planningComponentTypes` (`Activity board entry`, `Provenance`, `Task` / `Input`) and `GIT_COMMIT` schemas, and added deterministic `Inputs` traces so all 4 scenarios inspect cleanly in the upgraded `UI editor` (`Scenario` picker + historic transport + `Inputs` table + `Composition` | `Entities`).\n- Reload your `:43130` tab once to pick up the production `UI editor`, then click **`Go to`** on any of the 4 pins below.",
+        "attachments": [
+          {
+            "id": "f0f17595-c1e7-49a0-b49c-1b40967cf3a6",
+            "kind": "ui",
+            "surface": "ui-editor",
+            "targetUri": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/mocks/task-commit-liveness.mock.ts",
+            "viewer": "preview",
+            "scenarioId": "board-ancestry-and-repair",
+            "label": "Preview · 1. ActivityBoard + Two-Sided Provenance & Link Repair",
+            "uri": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/mocks/task-commit-liveness.mock.ts?space=99a62c14-535f-4d9a-9ab2-642ed280b795&branch=mock/task-commit-liveness&viewer=preview&scenario=board-ancestry-and-repair"
+          },
+          {
+            "id": "14daa1c9-d95c-4826-9977-65dd38ea9892",
+            "kind": "ui",
+            "surface": "ui-editor",
+            "targetUri": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/mocks/task-commit-liveness.mock.ts",
+            "viewer": "preview",
+            "scenarioId": "template-breadcrumb-popover",
+            "label": "Preview · 2. Real BroccoliTemplateSelector Commit Liveness & Update Popover",
+            "uri": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/mocks/task-commit-liveness.mock.ts?space=99a62c14-535f-4d9a-9ab2-642ed280b795&branch=mock/task-commit-liveness&viewer=preview&scenario=template-breadcrumb-popover"
+          },
+          {
+            "id": "863d1e3b-4322-459a-80eb-9df759987342",
+            "kind": "ui",
+            "surface": "ui-editor",
+            "targetUri": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/mocks/task-commit-liveness.mock.ts",
+            "viewer": "preview",
+            "scenarioId": "reverted-in-running-head",
+            "label": "Preview · 3. Reverted Ancestor in ..RUNNING_HEAD",
+            "uri": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/mocks/task-commit-liveness.mock.ts?space=99a62c14-535f-4d9a-9ab2-642ed280b795&branch=mock/task-commit-liveness&viewer=preview&scenario=reverted-in-running-head"
+          },
+          {
+            "id": "6421c14b-7b41-4c34-82ef-6402e5adf4b7",
+            "kind": "ui",
+            "surface": "ui-editor",
+            "targetUri": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/mocks/task-commit-liveness.mock.ts",
+            "viewer": "preview",
+            "scenarioId": "git-commits-reverse-provenance",
+            "label": "Preview · 4. Repositories · Git Commits Reverse Provenance",
+            "uri": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/mocks/task-commit-liveness.mock.ts?space=99a62c14-535f-4d9a-9ab2-642ed280b795&branch=mock/task-commit-liveness&viewer=preview&scenario=git-commits-reverse-provenance"
+          }
+        ],
+        "createdAt": "2026-12-26T22:42:37.821Z",
+        "updatedAt": "2026-12-26T22:42:37.821Z"
+      }
+    }
+  ]
+}

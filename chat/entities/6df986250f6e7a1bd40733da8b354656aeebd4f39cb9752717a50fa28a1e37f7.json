@@ -1,0 +1,106 @@
+{
+  "id": "msg-3aac35c3-ff33-4560-853a-a5b26e451439",
+  "components": [
+    {
+      "id": "msg-3aac35c3-ff33-4560-853a-a5b26e451439#message",
+      "entityId": "msg-3aac35c3-ff33-4560-853a-a5b26e451439",
+      "typeId": "chats:message",
+      "properties": {
+        "author": "human:user",
+        "text": "we have plenty data displayed in the mock and yet we have no entity nor scenario.\n\nThis should not happen nor be possible ?\n\nExplain only for now.",
+        "attachments": [
+          {
+            "id": "ddb99afe-bff8-48c0-9c1a-38a1021f3cc1",
+            "kind": "html",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=repositories&branch=mock%2Ftask-commit-liveness&file=Broccoli%3A%3ASystems%2FSystemEngineering%2FApi%2FBrowser%2Fmocks%2Ftask-commit-liveness.mock.ts&viewer=preview",
+            "selector": "div.bottom-view-host:nth-of-type(2)",
+            "label": "#▾Input▾Target▾Value▾No scripted inputs — interact with Render to record live in",
+            "tag": "div",
+            "classes": [
+              "bottom-view-host"
+            ],
+            "textExcerpt": "#▾Input▾Target▾Value▾No scripted inputs — interact with Render to record live inputs",
+            "bounds": {
+              "x": 1,
+              "y": 490.5249938964844,
+              "width": 536.625,
+              "height": 327.875
+            },
+            "viewport": {
+              "width": 1219,
+              "height": 818
+            },
+            "pointerPct": {
+              "x": 76.18887323955259,
+              "y": 55.723921489984164
+            },
+            "targetPointPct": {
+              "x": 84.00652565768402,
+              "y": 49.61495030439859
+            },
+            "crop": {
+              "x": 0,
+              "y": 446,
+              "width": 593,
+              "height": 372
+            },
+            "evidenceId": "ev-a96b54c5-43b9-4b26-a487-43c71d38c399",
+            "screenshot": {
+              "evidenceId": "ev-a96b54c5-43b9-4b26-a487-43c71d38c399",
+              "mimeType": "image/png",
+              "width": 593,
+              "height": 372,
+              "byteLength": 6993
+            }
+          },
+          {
+            "id": "ea54f7f8-edd8-494d-b522-486cc5e69b72",
+            "kind": "html",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=repositories&branch=mock%2Ftask-commit-liveness&file=Broccoli%3A%3ASystems%2FSystemEngineering%2FApi%2FBrowser%2Fmocks%2Ftask-commit-liveness.mock.ts&viewer=preview",
+            "selector": "div.right-pane-slot:nth-of-type(2)",
+            "label": "ID▾No RelationalEngine session seeded by this scenario.",
+            "tag": "div",
+            "classes": [
+              "right-pane-slot"
+            ],
+            "textExcerpt": "ID▾No RelationalEngine session seeded by this scenario.",
+            "bounds": {
+              "x": 538.625,
+              "y": 72.80000305175781,
+              "width": 290.6625061035156,
+              "height": 383.5500183105469
+            },
+            "viewport": {
+              "width": 1219,
+              "height": 818
+            },
+            "pointerPct": {
+              "x": 30.431803549739406,
+              "y": 49.57981194460093
+            },
+            "targetPointPct": {
+              "x": 26.82665806002649,
+              "y": 49.74579427533069
+            },
+            "crop": {
+              "x": 511,
+              "y": 51,
+              "width": 347,
+              "height": 429
+            },
+            "evidenceId": "ev-132461a9-bcef-40cb-87ba-1c94dc8e410a",
+            "screenshot": {
+              "evidenceId": "ev-132461a9-bcef-40cb-87ba-1c94dc8e410a",
+              "mimeType": "image/png",
+              "width": 347,
+              "height": 429,
+              "byteLength": 6427
+            }
+          }
+        ],
+        "createdAt": "2026-12-26T22:59:00.089Z",
+        "updatedAt": "2026-12-26T22:59:00.089Z"
+      }
+    }
+  ]
+}

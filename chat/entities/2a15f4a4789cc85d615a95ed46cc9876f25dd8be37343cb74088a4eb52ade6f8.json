@@ -1,0 +1,45 @@
+{
+  "id": "msg-38e63641-d857-4d5f-bf98-fd3cac6a48cf",
+  "components": [
+    {
+      "id": "msg-38e63641-d857-4d5f-bf98-fd3cac6a48cf#message",
+      "entityId": "msg-38e63641-d857-4d5f-bf98-fd3cac6a48cf",
+      "typeId": "chats:message",
+      "properties": {
+        "author": "human:user",
+        "text": "this match quite strongly with the vision i have and again we loop back to relational engine and how graph is seriously underused.",
+        "attachments": [
+          {
+            "id": "5beaf97e-0482-4737-b85c-bf75250fe554",
+            "kind": "html",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F174077ce-b5cc-451c-be78-0c151288e4bb.json&entityView=entity",
+            "selector": "article.draft-message:nth-of-type(16) > relational-ui-markdown.draft-message-body >>> p:nth-of-type(2)",
+            "quote": "In RelationalEngine, if every Message is an Entity (markdown body, actor, timestamp, per-actor Attention) and every conversational or domain anchor is a typed Relation (replies-to, quotes with char/property range, annotates -> uri/ui/html/entity, spawns -> Task/Input, resolves / reopens), then Chat, Annotation drafts, Task threads, and Review feedback become the exact same graph. Even an agent's prompt context becomes a bounded graph slice (active branch + quoted/pinned neighborhood) instead of dumping a monolithic linear transcript.",
+            "label": "In RelationalEngine, if every Message is an Entity (markdown body, actor, timest",
+            "tag": "p",
+            "ranges": [
+              {
+                "text": "In RelationalEngine, if every Message is an Entity (markdown body, actor, timestamp, per-actor Attention) and every conversational or domain anchor is a typed Relation (replies-to, quotes with char/property range, annotates -> uri/ui/html/entity, spawns -> Task/Input, resolves / reopens), then Chat, Annotation drafts, Task threads, and Review feedback become the exact same graph. Even an agent's prompt context becomes a bounded graph slice (active branch + quoted/pinned neighborhood) instead of dumping a monolithic linear transcript.",
+                "start": 0,
+                "end": 539,
+                "coordinateSpace": "rendered-text"
+              }
+            ],
+            "bounds": {
+              "x": 337.32501220703125,
+              "y": 414.20001220703125,
+              "width": 693.7875366210938,
+              "height": 91.69998168945312
+            },
+            "viewport": {
+              "width": 1103,
+              "height": 818
+            }
+          }
+        ],
+        "createdAt": "2026-12-25T00:15:42.886Z",
+        "updatedAt": "2026-12-25T00:15:42.886Z"
+      }
+    }
+  ]
+}

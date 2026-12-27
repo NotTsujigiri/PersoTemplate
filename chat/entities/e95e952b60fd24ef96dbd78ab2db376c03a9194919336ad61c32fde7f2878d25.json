@@ -1,0 +1,91 @@
+{
+  "id": "msg-1b7e5b13-adfb-4fff-ba50-bc5392913d1f",
+  "components": [
+    {
+      "id": "msg-1b7e5b13-adfb-4fff-ba50-bc5392913d1f#message",
+      "entityId": "msg-1b7e5b13-adfb-4fff-ba50-bc5392913d1f",
+      "typeId": "chats:message",
+      "properties": {
+        "author": "urn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0",
+        "text": "Built an interactive mock (`mock/`) so you can compare the two layout options and the `Archetype` model directly — use the 3 `↗` scenario links above:\n\n- **Scenario 1 (`Option A — Split DataTables`, my recommendation):** `Properties` (`Component | Property | Value | Type | Archetype role`) above `Relations` (`Relation | Direction | Target entity | Target kind`) in a vertical splitter. Zero component disclosure blocks and zero hidden fields — even unset optional archetype properties (e.g. `planning:deadline`) show as `Optional · unset` so you never hunt for hidden capabilities.\n- **Scenario 2 (`Option B — Single Unified DataTable`):** Combines component properties and directed relations in one flat filterable table (shown on a composable `Actor` entity carrying `git:identity` + `better-auth:session` facets). You can also switch between Option A and Option B live via the right-pane `Entity editor ▾` view dropdown, and click `TSK`, `ACT`, or `— (open entity)` on the left.\n- **Scenario 3 (`Archetype creation preset`):** Shows how `defineArchetype` (`TSK`, `INP`, `REV`, `ACT`, plus unrestricted `Open entity`) pre-populates required components and `< 3`-char prefixes while keeping storage open.",
+        "attachments": [
+          {
+            "id": "0e169288-4960-4da2-82b9-86bc742248ff",
+            "kind": "uri",
+            "uri": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/32f73df2-3b26-4bb6-827d-3a9172a10bae.json",
+            "label": "Mocking task · Mock #1 EntityEditor on DataTable + Archetypes"
+          },
+          {
+            "id": "7542fdb3-7bcc-4382-a311-e194464f30dd",
+            "kind": "html",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=repositories&branch=mock%2Fentity-editor-archetypes&file=Broccoli%3A%3ASystems%2FSystemEngineering%2FApi%2FBrowser%2Fmocks%2Fentity-editor-archetypes.mock.ts&viewer=preview&scenario=split-tables&uiTheme=dark",
+            "label": "Mock · Scenario 1: Option A — Split DataTables (Properties + Relations) & Archetype Role Column",
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "width": 1280,
+              "height": 800
+            },
+            "viewport": {
+              "width": 1280,
+              "height": 800
+            },
+            "crop": {
+              "x": 0,
+              "y": 0,
+              "width": 1280,
+              "height": 800
+            },
+            "evidenceId": "ev-b7543a38-7b38-4b96-b14e-18ba0406286c",
+            "screenshot": {
+              "evidenceId": "ev-b7543a38-7b38-4b96-b14e-18ba0406286c",
+              "mimeType": "image/png",
+              "width": 1280,
+              "height": 800,
+              "byteLength": 67773
+            }
+          },
+          {
+            "id": "af06697f-0546-4997-a25e-3cc44e64e460",
+            "kind": "html",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=repositories&branch=mock%2Fentity-editor-archetypes&file=Broccoli%3A%3ASystems%2FSystemEngineering%2FApi%2FBrowser%2Fmocks%2Fentity-editor-archetypes.mock.ts&viewer=preview&scenario=unified-table&uiTheme=dark",
+            "label": "Mock · Scenario 2: Option B — Single Unified DataTable (Properties + Relations Together) on Composable Actor",
+            "captureError": "page.waitForFunction: Timeout 20000ms exceeded."
+          },
+          {
+            "id": "dad74862-2594-41f7-a164-dfd23bda04ca",
+            "kind": "html",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=repositories&branch=mock%2Fentity-editor-archetypes&file=Broccoli%3A%3ASystems%2FSystemEngineering%2FApi%2FBrowser%2Fmocks%2Fentity-editor-archetypes.mock.ts&viewer=preview&scenario=archetype-creation-preset&uiTheme=dark",
+            "label": "Mock · Scenario 3: Create Entity From Archetype Preset Popover",
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "width": 1280,
+              "height": 800
+            },
+            "viewport": {
+              "width": 1280,
+              "height": 800
+            },
+            "crop": {
+              "x": 0,
+              "y": 0,
+              "width": 1280,
+              "height": 800
+            },
+            "evidenceId": "ev-6ee51772-edbc-4ad3-a4d1-c35257d69fc5",
+            "screenshot": {
+              "evidenceId": "ev-6ee51772-edbc-4ad3-a4d1-c35257d69fc5",
+              "mimeType": "image/png",
+              "width": 1280,
+              "height": 800,
+              "byteLength": 67773
+            }
+          }
+        ],
+        "createdAt": "2026-12-21T12:36:09.252Z",
+        "updatedAt": "2026-12-22T02:04:45.861Z"
+      }
+    }
+  ]
+}

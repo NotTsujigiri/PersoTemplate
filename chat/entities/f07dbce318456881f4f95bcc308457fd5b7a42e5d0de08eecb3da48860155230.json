@@ -1,0 +1,24 @@
+{
+  "id": "msg-f353177f-20af-4b04-8f03-dfc8127b45ed",
+  "components": [
+    {
+      "id": "msg-f353177f-20af-4b04-8f03-dfc8127b45ed#message",
+      "entityId": "msg-f353177f-20af-4b04-8f03-dfc8127b45ed",
+      "typeId": "chats:message",
+      "properties": {
+        "author": "urn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0",
+        "text": "**On *\"why put a limit if it's virtualized?\"* — there is no good reason to keep one:**\n\nThe table consumer (`DataTableElement`) was virtualized, while the preview sandbox producer (`browser-authoring.ts`) was dumping the *entire* unfolded DOM tree across IPC (`postMessage`) on every UI change even for collapsed rows — and an earlier pass slapped a node cutoff onto that eager dump instead of making the producer lazy too.\n\nQueued & dispatched **`37751902`** (`asap` on `master`) to delete the `80`/`400` node limits completely and only materialize a custom element's internal shadow subtree across IPC when its bush row is expanded (or clicked on stage in `Inspect` mode), making the whole pipeline lazy end-to-end with zero silent truncation.",
+        "attachments": [
+          {
+            "id": "42890dd8-f6db-4988-8954-387f66da5b4e",
+            "kind": "uri",
+            "uri": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/37751902-a382-44c7-8d63-a6cfaad05045.json",
+            "label": "Queued fix · 37751902: Remove Component composition bush node caps via lazy shadow-subtree discovery"
+          }
+        ],
+        "createdAt": "2026-12-25T22:45:14.527Z",
+        "updatedAt": "2026-12-25T22:45:14.527Z"
+      }
+    }
+  ]
+}

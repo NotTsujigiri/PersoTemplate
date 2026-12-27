@@ -1,0 +1,45 @@
+{
+  "id": "msg-698897a4-508a-49d5-8d26-e65c4b3a44a0",
+  "components": [
+    {
+      "id": "msg-698897a4-508a-49d5-8d26-e65c4b3a44a0#message",
+      "entityId": "msg-698897a4-508a-49d5-8d26-e65c4b3a44a0",
+      "typeId": "chats:message",
+      "properties": {
+        "author": "human:user",
+        "text": "we have two comment system ?",
+        "attachments": [
+          {
+            "id": "5aab5ccb-08ba-44ef-bc53-59b587eed81c",
+            "kind": "html",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2Fc3e0d3ad-0380-4644-b3e2-f5b9164c5356.json",
+            "selector": "article.draft-message:nth-of-type(11) > relational-ui-markdown.draft-message-body >>> p:nth-of-type(2) > strong",
+            "quote": "unify rather than adding a 3rd comment system:",
+            "label": "unify rather than adding a 3rd comment system:",
+            "tag": "strong",
+            "ranges": [
+              {
+                "text": "unify rather than adding a 3rd comment system:",
+                "start": 24,
+                "end": 70,
+                "coordinateSpace": "rendered-text"
+              }
+            ],
+            "bounds": {
+              "x": 728.7875366210938,
+              "y": 514.7250366210938,
+              "width": 284.512451171875,
+              "height": 16.79998779296875
+            },
+            "viewport": {
+              "width": 1194,
+              "height": 818
+            }
+          }
+        ],
+        "createdAt": "2026-12-24T22:54:51.763Z",
+        "updatedAt": "2026-12-24T22:54:51.763Z"
+      }
+    }
+  ]
+}

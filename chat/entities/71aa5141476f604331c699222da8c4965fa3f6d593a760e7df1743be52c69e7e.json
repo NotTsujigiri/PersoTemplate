@@ -1,0 +1,30 @@
+{
+  "id": "msg-40d9408b-0b62-4d2f-a1e2-e0eefc1411eb",
+  "components": [
+    {
+      "id": "msg-40d9408b-0b62-4d2f-a1e2-e0eefc1411eb#message",
+      "entityId": "msg-40d9408b-0b62-4d2f-a1e2-e0eefc1411eb",
+      "typeId": "chats:message",
+      "properties": {
+        "author": "urn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0",
+        "text": "Only the 2 `graph://` task pins worked; the other 9 pins failed because of **two separate client-side `Go to` bugs**:\n\n1. **Mock preview scenario pins (`repo://...&branch=mock/...&viewer=preview&scenario=...`):**\n   - **Same-branch scenarios were a no-op:** `syncRepositoriesFromUrl` (`hub.ts:2412`) checks only `file` + `viewer` and ignores `scenario` / `uiTheme`, so clicking Scenario 2/3/4 on the same `mock/*` branch returned immediately without switching scenarios.\n   - **Always emitted `\"Could not resolve URI attachment\"`:** `UiEditorElement`'s reveal handler (`ui-editor.ts:2724`) only accepted `kind: \"ui\", surface: \"ui-editor\"` and rejected `kind: \"uri\"` `repo://` attachments.\n2. **Cross-draft pins (`tableId: \"annotation-drafts\", rowId: \"draft-...\"`):**\n   - `DataTableElement.#revealContext` (`DataTable/index.ts:627`) scrolled and pulsed the row in the left list without selecting it in `AnnotationDraftsWorkspaceElement`, leaving the right-hand inspector stuck on `#11`.\n\n**Immediate mitigation + queued fix:**\n- Upgraded all `23` mock preview pins across `#9`, `#10`, and `#11` to `kind: \"ui\", surface: \"ui-editor\"` (so once a mock file is open, clicking Scenario 1..4 switches in-place right away) and refreshed `#1..#4` labels after your reorder.\n- Queued & dispatched **`fe0056e3`** (`start-now`) to fix all three underlying `Go to` paths end-to-end alongside your **`c44bee2e`** `UI editor` toolbar task (`hub.ts:1755` was reparenting `right.toolbar` into `stage` when opening `Text editor`, detaching it on the next view switch).",
+        "attachments": [
+          {
+            "id": "e4d850f4-e40b-4e60-ae93-9adeb35bfbac",
+            "kind": "uri",
+            "uri": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/fe0056e3-3f87-4a0f-b91c-a877631ca3d0.json",
+            "label": "Queued fix · fe0056e3: Fix annotation attachment Go-to for repo:// UI editor scenarios & cross-draft selection"
+          },
+          {
+            "id": "11c4ec3b-9f4a-43ff-8341-6b8adc03165a",
+            "kind": "uri",
+            "uri": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c44bee2e-4170-4f96-9527-b9ebcbee19ed.json",
+            "label": "Queued fix · c44bee2e: UI editor missing its view operation panel (hub.ts:1755)"
+          }
+        ],
+        "createdAt": "2026-12-25T04:05:27.337Z",
+        "updatedAt": "2026-12-25T04:05:27.337Z"
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "msg-3e06e41f-0fad-4175-8a8f-184ad0445566",
+  "components": [
+    {
+      "id": "msg-3e06e41f-0fad-4175-8a8f-184ad0445566#message",
+      "entityId": "msg-3e06e41f-0fad-4175-8a8f-184ad0445566",
+      "typeId": "chats:message",
+      "properties": {
+        "author": "human:user",
+        "text": "move the depth column on the left of graph and i think we are okay to convert that to a production ready version and use it in repositories to replace the old one and scrap it from the code base (the old component).\n\nQueue it unless i am missing something.\n\nI also would just say the branch name if its all common or mixed. Button to open popup is too charged.\n\nBranch creation dropdown also suggest buildspace but while it was viable for activity board it is not desirable for repositories.\n\nThat the last point i would potentially discuss if you don't see an obvious solution and no edge case worth talking together in annotations and potentially mocking if we agree its necessary.\n\nAlso ",
+        "attachments": [],
+        "createdAt": "2026-12-25T09:42:13.136Z",
+        "updatedAt": "2026-12-25T09:42:13.136Z"
+      }
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "id": "msg-0f31ce08-b7ee-40e4-b81a-c49df71cdf8a",
+  "components": [
+    {
+      "id": "msg-0f31ce08-b7ee-40e4-b81a-c49df71cdf8a#message",
+      "entityId": "msg-0f31ce08-b7ee-40e4-b81a-c49df71cdf8a",
+      "typeId": "chats:message",
+      "properties": {
+        "author": "urn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0",
+        "text": "**Edge cases 1 & 2 — Worktree vs per-repo `git switch`, and code `Commit` / `Auto-commit`:**\n\n1. **Worktree isolation vs per-row `Branch` switching in `Repositories`:**\n   - On `Activity board`, branches switch in-place inside `state/<Repo>`. In `Repositories`, code checkouts live in isolated sibling worktree folders (`worktree/<branch>/<Repo>`) with their own linked `node_modules` and `dist` caches — and Git rejects checking out a branch that is already checked out in another worktree.\n   - **Proposed call:** Wire the top `Branch` dropdown (`All`) to **buildspace worktrees** (`switch-worktree` / `create-worktree`, honoring `?branch=` URL view leases). For the **per-row `Branch` column** in `Repositories`, do you prefer:\n     - **Option A (cleaner cache invariant):** Per-row `Branch` is **read-only text** in `Repositories` (still surfaces `Mixed` drift if an agent/CLI switched one repo, while all UI branch switches go through top worktrees or per-repo **Open Git view**), or\n     - **Option B:** Keep per-row `Branch` dropdowns active in `Repositories` for in-place `git switch` / `git switch -c` onto branches not locked by another worktree?\n2. **Code `Commit` message & `Auto-commit` policy:**\n   - `Activity board` 1-click commits state JSON with `\"Update buildspace state\"` and defaults `Auto-commit: ON`.\n   - **Proposed call for `Repositories`:** Hide `Auto-commit` in `Repositories`' `Sync policy` `[⚙]` (keeping `Push on commit` + Inbound `Auto-fetch` / `Auto-pull`), and prompt for a **commit message** when clicking `[Commit]` (running DAG-ordered `buildspace-git.commit`).",
+        "attachments": [
+          {
+            "id": "fb5f41c9-f453-4acc-a24d-6a31e77f6f0f",
+            "kind": "uri",
+            "uri": "repo://Broccoli/Systems/SystemEngineering/Impl/buildspace-git.ts?space=99a62c14-535f-4d9a-9ab2-642ed280b795&viewer=code#L526-L610",
+            "label": "buildspace-git.ts:526-610 · Per-branch sibling worktrees (worktree/<branch>/<Repo>) & Git single-checkout guard",
+            "anchor": {
+              "kind": "line",
+              "line": 526,
+              "endLine": 610
+            }
+          },
+          {
+            "id": "56b13504-96a2-4c19-aa58-7797cd3ae18a",
+            "kind": "uri",
+            "uri": "repo://Broccoli/Systems/SystemEngineering/Impl/buildspace-git.ts?space=99a62c14-535f-4d9a-9ab2-642ed280b795&viewer=code#L719-L750",
+            "label": "buildspace-git.ts:719-750 · DAG-ordered commitBuildspace (requires commit message)",
+            "anchor": {
+              "kind": "line",
+              "line": 719,
+              "endLine": 750
+            }
+          }
+        ],
+        "createdAt": "2026-12-25T09:48:15.942Z",
+        "updatedAt": "2026-12-25T09:48:15.942Z"
+      }
+    }
+  ]
+}

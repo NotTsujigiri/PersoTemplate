@@ -1,0 +1,17 @@
+{
+  "id": "msg-e677186b-0645-4c04-bb9c-38dd46bbc97b",
+  "components": [
+    {
+      "id": "msg-e677186b-0645-4c04-bb9c-38dd46bbc97b#message",
+      "entityId": "msg-e677186b-0645-4c04-bb9c-38dd46bbc97b",
+      "typeId": "chats:message",
+      "properties": {
+        "author": "urn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0",
+        "text": "Quick sanity check before changing the mock so we hit the exact element you mean:\n\nIn your attached screenshot (`ev-0e8db155`), the **DAG wires and dots** in the `Repository` column are rendering in bright cyan (`#14b7ca`, Cluster 1) and coral (`#e6836f`, Cluster 2) — not grey.\n\nWhich element are you seeing as grey against the `#333533` background?\n1. The **`git-branch` / `git-merge` icons** in the top toolbar (`[ ⑂ ▾ ]`) and `Actions` column (currently muted `#6b6d6b..#808280` grey, ~`2.2:1` contrast)?\n2. The **`Mixed (2) ▾` coordinated-branch dropdown** (or per-row `Branch` column dropdowns), which we kept neutral rather than tinting with the cluster color?\n3. **Dimmed non-focused clusters** when hovering a row / in Scenario 4 (`opacity: 0.58`, `1.45px` stroke), or something else?",
+        "attachments": [],
+        "createdAt": "2026-12-25T06:44:08.392Z",
+        "updatedAt": "2026-12-25T06:44:08.392Z"
+      }
+    }
+  ]
+}

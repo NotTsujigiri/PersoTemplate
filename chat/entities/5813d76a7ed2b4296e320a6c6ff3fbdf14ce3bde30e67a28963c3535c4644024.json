@@ -1,0 +1,29 @@
+{
+  "id": "msg-765a96cd-a410-47af-bf70-fa92d37cc13d",
+  "components": [
+    {
+      "id": "msg-765a96cd-a410-47af-bf70-fa92d37cc13d#message",
+      "entityId": "msg-765a96cd-a410-47af-bf70-fa92d37cc13d",
+      "typeId": "chats:message",
+      "properties": {
+        "author": "urn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0",
+        "text": "**On dropping branch creation + *\"tell me if I am wrong\"* on per-row `Branch` switching:**\n\n- **Dropping branch creation from the dropdowns:** Agreed — removing the `<input> [+]` footer turns the branch menus into pure branch-switching `MenuElement`s.\n- **Does removing creation also make per-row switching safe in `Repositories`? Almost, but one trap remains:**\n  1. If a branch already has a sibling worktree (`worktree/mock--foo/`), Git rejects switching a single row inside `worktree/master/<Repo>` (`fatal: 'mock/foo' is already used by worktree...`).\n  2. If a branch has *no* sibling worktree yet, `git switch <other>` succeeds in-place inside `worktree/master/<Repo>` — leaving the folder named `worktree/master/<Repo>` checked out on `<other>`, desyncing its `dist/` build cache and failing `mergeBuildspace`'s branch invariant (`buildspace-git.ts:910-916`).\n- **Clean resolution:** In `Repositories`, let the **top `Branch` dropdown** switch buildspace worktrees (`switch-worktree`) and keep **per-row `Branch` cells read-only text** (Option A, while `Activity board` keeps per-row `state/<Repo>` switching).",
+        "attachments": [
+          {
+            "id": "9de3d7a5-9ec5-4f5f-a377-f4c44676b244",
+            "kind": "uri",
+            "uri": "repo://Broccoli/Systems/SystemEngineering/Impl/buildspace-git.ts?space=99a62c14-535f-4d9a-9ab2-642ed280b795&viewer=code#L910-L916",
+            "label": "buildspace-git.ts:910-916 · mergeBuildspace asserts worktree/<branch>/<Repo> matches <branch>",
+            "anchor": {
+              "kind": "line",
+              "line": 910,
+              "endLine": 916
+            }
+          }
+        ],
+        "createdAt": "2026-12-25T10:11:03.202Z",
+        "updatedAt": "2026-12-25T10:11:03.202Z"
+      }
+    }
+  ]
+}

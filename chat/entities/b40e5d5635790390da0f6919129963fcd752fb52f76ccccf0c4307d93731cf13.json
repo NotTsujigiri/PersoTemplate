@@ -1,0 +1,45 @@
+{
+  "id": "msg-cfb4535a-ff00-4ee9-b97b-9dba5246cb1b",
+  "components": [
+    {
+      "id": "msg-cfb4535a-ff00-4ee9-b97b-9dba5246cb1b#message",
+      "entityId": "msg-cfb4535a-ff00-4ee9-b97b-9dba5246cb1b",
+      "typeId": "chats:message",
+      "properties": {
+        "author": "human:user",
+        "text": "i agree with 1 we are in progress of doing it and nailing it is clearly fundationnal.\n\nDoing entity editor on its own and bolting a third row onto it for discussion doesn't feel right. For me 2/.3 is just 2.\n\nI agree with 4 as last.",
+        "attachments": [
+          {
+            "id": "57103bcf-2b56-4236-9d76-f41a64249176",
+            "kind": "html",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F174077ce-b5cc-451c-be78-0c151288e4bb.json&entityView=entity",
+            "selector": "article.draft-message:nth-of-type(16) > relational-ui-markdown.draft-message-body >>> ol",
+            "quote": "Entity-attached Conversations (1b77d83b + 1b31dc7a): Attach conversations to any entity via relations (unattached conversations = today's drafts; task/input/review conversations open in a split ViewPanel beside EntityEditor or Diff using freeform view layout + provenance selection linking from Mock C), retiring Review-only FeedbackRowsElement and planning_discuss.\nFold Chat in last: Re-host live streaming agent turns as an actor participant on the same conversation graph & component, retiring bespoke ChatView.",
+            "label": "Entity-attached Conversations (1b77d83b + 1b31dc7a): Attach conversations to any",
+            "tag": "ol",
+            "ranges": [
+              {
+                "text": "Entity-attached Conversations (1b77d83b + 1b31dc7a): Attach conversations to any entity via relations (unattached conversations = today's drafts; task/input/review conversations open in a split ViewPanel beside EntityEditor or Diff using freeform view layout + provenance selection linking from Mock C), retiring Review-only FeedbackRowsElement and planning_discuss.\nFold Chat in last: Re-host live streaming agent turns as an actor participant on the same conversation graph & component, retiring bespoke ChatView.",
+                "start": 290,
+                "end": 805,
+                "coordinateSpace": "rendered-text"
+              }
+            ],
+            "bounds": {
+              "x": 377.32501220703125,
+              "y": 455.1499938964844,
+              "width": 681.3000183105469,
+              "height": 111.42501831054688
+            },
+            "viewport": {
+              "width": 1103,
+              "height": 818
+            }
+          }
+        ],
+        "createdAt": "2026-12-25T00:20:04.426Z",
+        "updatedAt": "2026-12-25T00:20:04.426Z"
+      }
+    }
+  ]
+}

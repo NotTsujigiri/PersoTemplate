@@ -1,0 +1,40 @@
+{
+  "id": "msg-db7c888d-0753-4667-8131-d719299aa46c",
+  "components": [
+    {
+      "id": "msg-db7c888d-0753-4667-8131-d719299aa46c#message",
+      "entityId": "msg-db7c888d-0753-4667-8131-d719299aa46c",
+      "typeId": "chats:message",
+      "properties": {
+        "author": "urn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0",
+        "text": "**Half-virtualized — the table UI is, the preview DOM walker isn't:**\n\n1. **Table UI (`outlineTable` in `ui-editor.ts:1496-1533`): Yes.** `Component composition bush` is a `DataTableElement` (`tree: true`) backed by `VirtualListElement` — only the ~25 rows visible in the scroll viewport exist in the DOM, and collapsed subtrees aren't even flattened into rows until expanded.\n2. **Preview DOM discovery (`browser-authoring.ts:150-273`): No.** Even when subtrees are collapsed in the bush, the preview iframe eagerly walks the entire preview DOM + every open `ShadowRoot` on `MutationObserver` ticks, attaches a `MutationObserver` to every visited `ShadowRoot`, and `postMessage`-clones the full `PreviewRuntimeNode[]` tree to the parent frame.\n\nThat eager walk + `postMessage` clone is the *only* reason arbitrary caps exist in `browser-authoring.ts` (originally a flat `400` nodes; `09e692298` just split it into `400` custom elements + `80` plain HTML tags per shadow root so right-pane custom elements like `relational-ui-entity-editor` aren't starved, though plain HTML internals past `80` in a shadow root still get silently omitted).\n\nIf we want **zero silent truncation** without eager overhead, the clean fix is **lazy child discovery on bush row expand** (plus on-demand ancestor-path resolution when clicking an element on stage in `Inspect` mode), dropping the magic `80`/`400` caps altogether.",
+        "attachments": [
+          {
+            "id": "4e9d712c-6c9e-4bcd-aa2c-7678a3b8ca90",
+            "kind": "uri",
+            "uri": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/ui-editor.ts?space=99a62c14-535f-4d9a-9ab2-642ed280b795&viewer=code#L1496-L1533",
+            "label": "ui-editor.ts:1496-1533 · outlineTable uses virtualized DataTableElement (tree: true)",
+            "anchor": {
+              "kind": "line",
+              "line": 1496,
+              "endLine": 1533
+            }
+          },
+          {
+            "id": "d17c6b33-e51d-46de-88c0-f5d036daf970",
+            "kind": "uri",
+            "uri": "repo://Broccoli/Systems/SystemEngineering/Impl/WebComponents/browser-authoring.ts?space=99a62c14-535f-4d9a-9ab2-642ed280b795&viewer=code#L150-L273",
+            "label": "browser-authoring.ts:150-273 · Eager full-ShadowDOM walk + postMessage clone with 80/400 node caps",
+            "anchor": {
+              "kind": "line",
+              "line": 150,
+              "endLine": 273
+            }
+          }
+        ],
+        "createdAt": "2026-12-25T21:55:56.185Z",
+        "updatedAt": "2026-12-25T21:55:56.185Z"
+      }
+    }
+  ]
+}

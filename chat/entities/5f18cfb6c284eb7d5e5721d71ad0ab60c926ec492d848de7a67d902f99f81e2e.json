@@ -1,0 +1,54 @@
+{
+  "id": "msg-8143c6ef-2a29-4b73-8b3d-5977e92249af",
+  "components": [
+    {
+      "id": "msg-8143c6ef-2a29-4b73-8b3d-5977e92249af#message",
+      "entityId": "msg-8143c6ef-2a29-4b73-8b3d-5977e92249af",
+      "typeId": "chats:message",
+      "properties": {
+        "author": "urn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0",
+        "text": "**Ready to review now (`Step 1/4` mock) — `mock/annotation-comment-bush`:**\nMounts and minimally extends the real `AnnotationDraftsWorkspaceElement` (`c3e0d3ad`) to test `#2`'s rule (**per-comment `Reply` icon button → auto-acknowledges target comment; quoting text selection(s) → no auto-acknowledge**) alongside visual bush nesting and deep-branch clamping.",
+        "attachments": [
+          {
+            "id": "0b5da3d5-2538-473a-b814-a1458915d794",
+            "kind": "ui",
+            "surface": "ui-editor",
+            "targetUri": "repo://Broccoli/Systems/RelationalUi/Api/Annotation/mocks/annotation-comment-bush.mock.ts",
+            "viewer": "preview",
+            "scenarioId": "comment-bush-threaded",
+            "label": "Preview · Comment bush (threaded replies)",
+            "uri": "repo://Broccoli/Systems/RelationalUi/Api/Annotation/mocks/annotation-comment-bush.mock.ts?space=99a62c14-535f-4d9a-9ab2-642ed280b795&branch=mock/annotation-comment-bush&viewer=preview&scenario=comment-bush-threaded"
+          },
+          {
+            "id": "ed7b0f68-6956-49f6-b464-d0cfd0f573c0",
+            "kind": "ui",
+            "surface": "ui-editor",
+            "targetUri": "repo://Broccoli/Systems/RelationalUi/Api/Annotation/mocks/annotation-comment-bush.mock.ts",
+            "viewer": "preview",
+            "scenarioId": "quote-selection-reply",
+            "label": "Preview · Quote selection vs Reply auto-acknowledge",
+            "uri": "repo://Broccoli/Systems/RelationalUi/Api/Annotation/mocks/annotation-comment-bush.mock.ts?space=99a62c14-535f-4d9a-9ab2-642ed280b795&branch=mock/annotation-comment-bush&viewer=preview&scenario=quote-selection-reply"
+          },
+          {
+            "id": "8a5a37a0-a31d-4ce2-a03a-686633366a5e",
+            "kind": "ui",
+            "surface": "ui-editor",
+            "targetUri": "repo://Broccoli/Systems/RelationalUi/Api/Annotation/mocks/annotation-comment-bush.mock.ts",
+            "viewer": "preview",
+            "scenarioId": "deep-branch-discussion",
+            "label": "Preview · Deep branch clamping & Collapse All",
+            "uri": "repo://Broccoli/Systems/RelationalUi/Api/Annotation/mocks/annotation-comment-bush.mock.ts?space=99a62c14-535f-4d9a-9ab2-642ed280b795&branch=mock/annotation-comment-bush&viewer=preview&scenario=deep-branch-discussion"
+          },
+          {
+            "id": "30b3e96d-fc77-4c0c-9d63-ebd24870b31b",
+            "kind": "uri",
+            "uri": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/c3e0d3ad-0380-4644-b3e2-f5b9164c5356.json",
+            "label": "Mocking task · c3e0d3ad (Rebuilt on real AnnotationDraftsWorkspaceElement)"
+          }
+        ],
+        "createdAt": "2026-12-25T02:48:27.475Z",
+        "updatedAt": "2026-12-25T04:05:24.340Z"
+      }
+    }
+  ]
+}

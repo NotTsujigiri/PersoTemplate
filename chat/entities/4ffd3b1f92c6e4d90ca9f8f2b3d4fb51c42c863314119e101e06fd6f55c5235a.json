@@ -1,0 +1,61 @@
+{
+  "id": "msg-558b50f4-c49e-41c1-9c7c-a96f2ca203da",
+  "components": [
+    {
+      "id": "msg-558b50f4-c49e-41c1-9c7c-a96f2ca203da#message",
+      "entityId": "msg-558b50f4-c49e-41c1-9c7c-a96f2ca203da",
+      "typeId": "chats:message",
+      "properties": {
+        "author": "human:user",
+        "text": "i can't annnotate the mocked ui neither in inspect and interact. I see no reason not to allow to do so but maybe i am missing the reason we did prevent it ?\n\nits also the second time i see a mock where you use the activity board icon in the view dropdown and the actual view is not an activity board but a data table. It shouldn't be architecturaly feasible. Icon is associated with the view not the dropdown. We can discuss more exactly what that imply architecturaly if you feel like we need to.\n\nSide note being able to view tasks in a datable is kind of nice it show we have some work left to decoralate view from data viewed to allow more flexibility and view reuse to see the same data in different forms.\n\nDon't think table would work well if we mix inputs and task as its presented though so if we want to show everything in one table it would be activity board entries columns unleas we find an ergonomy way to alllow data table to show non uniform rows ergonomicly which i would say deserve a mock task to experiment around that in backlog.\n\nMight be wrong but until you show activity board in your mock i feel like we can't push further on this subject.",
+        "attachments": [
+          {
+            "id": "41b0fcaf-5804-420d-8435-4d4beb16b766",
+            "kind": "html",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=repositories&branch=mock%2Ftask-commit-liveness&file=Broccoli%3A%3ASystems%2FSystemEngineering%2FApi%2FBrowser%2Fmocks%2Ftask-commit-liveness.mock.ts&viewer=preview&scenario=board-liveness-and-trailers&uiTheme=dark",
+            "selector": "div.stage-canvas:nth-of-type(2)",
+            "label": "div",
+            "tag": "div",
+            "classes": [
+              "stage-canvas"
+            ],
+            "bounds": {
+              "x": 1,
+              "y": 72.80000305175781,
+              "width": 536.25,
+              "height": 427.9250183105469
+            },
+            "viewport": {
+              "width": 1190,
+              "height": 818
+            },
+            "pointerPct": {
+              "x": 9.763516606511297,
+              "y": 5.720338983050848
+            },
+            "targetPointPct": {
+              "x": 10.592078006628789,
+              "y": 1.2151654438835657
+            },
+            "crop": {
+              "x": 0,
+              "y": 51,
+              "width": 592,
+              "height": 472
+            },
+            "evidenceId": "ev-bb9653ad-0a49-42b6-95c7-af158d94ff91",
+            "screenshot": {
+              "evidenceId": "ev-bb9653ad-0a49-42b6-95c7-af158d94ff91",
+              "mimeType": "image/png",
+              "width": 592,
+              "height": 472,
+              "byteLength": 10587
+            }
+          }
+        ],
+        "createdAt": "2026-12-23T05:57:59.863Z",
+        "updatedAt": "2026-12-23T06:08:13.703Z"
+      }
+    }
+  ]
+}

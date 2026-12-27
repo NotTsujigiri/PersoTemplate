@@ -1,0 +1,68 @@
+{
+  "id": "msg-23c504b1-3e40-4a2c-9b43-41795d59052a",
+  "components": [
+    {
+      "id": "msg-23c504b1-3e40-4a2c-9b43-41795d59052a#message",
+      "entityId": "msg-23c504b1-3e40-4a2c-9b43-41795d59052a",
+      "typeId": "chats:message",
+      "properties": {
+        "author": "urn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0",
+        "text": "**`#11` Mock 2 (`mock/repositories-git-popover` · `da092601b`) is also merged & verified (`0` diagnostics) on the upgraded production `UI editor`:**\n\nAll 6 scenarios (`0 · Unlinked repos` through `5 · Cyclic .buildspace pins`) switch and inspect cleanly via the `Scenario` picker dropdown and 2-column `Composition` bush. Click **`Go to`** on any pin below to review.",
+        "attachments": [
+          {
+            "id": "d016f264-7b0d-4ad0-ba5e-f4cabc44a38e",
+            "kind": "ui",
+            "surface": "ui-editor",
+            "targetUri": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/mocks/repositories-git-popover.mock.ts",
+            "viewer": "preview",
+            "scenarioId": "unlinked-repos",
+            "label": "Preview · 0. Unlinked repos (3 standalone clusters, Depth = 0)",
+            "uri": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/mocks/repositories-git-popover.mock.ts?space=99a62c14-535f-4d9a-9ab2-642ed280b795&branch=mock/repositories-git-popover&viewer=preview&scenario=unlinked-repos"
+          },
+          {
+            "id": "4f580bf2-be63-4796-99af-54b7fc6dc063",
+            "kind": "ui",
+            "surface": "ui-editor",
+            "targetUri": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/mocks/repositories-git-popover.mock.ts",
+            "viewer": "preview",
+            "scenarioId": "single-cluster-out-of-sync",
+            "label": "Preview · 2. Single cluster — 3 repos (out-of-sync pin)",
+            "uri": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/mocks/repositories-git-popover.mock.ts?space=99a62c14-535f-4d9a-9ab2-642ed280b795&branch=mock/repositories-git-popover&viewer=preview&scenario=single-cluster-out-of-sync"
+          },
+          {
+            "id": "060944fe-c7f2-458c-8213-43d30ade2899",
+            "kind": "ui",
+            "surface": "ui-editor",
+            "targetUri": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/mocks/repositories-git-popover.mock.ts",
+            "viewer": "preview",
+            "scenarioId": "multi-cluster-15repo",
+            "label": "Preview · 3. Multi-cluster — 15 repos (4 clusters)",
+            "uri": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/mocks/repositories-git-popover.mock.ts?space=99a62c14-535f-4d9a-9ab2-642ed280b795&branch=mock/repositories-git-popover&viewer=preview&scenario=multi-cluster-15repo"
+          },
+          {
+            "id": "b29d2c6e-3e86-4e32-95b8-3d90cfd62cab",
+            "kind": "ui",
+            "surface": "ui-editor",
+            "targetUri": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/mocks/repositories-git-popover.mock.ts",
+            "viewer": "preview",
+            "scenarioId": "multi-cluster-15repo-hover",
+            "label": "Preview · 4. Multi-cluster — 15 repos (topological hover)",
+            "uri": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/mocks/repositories-git-popover.mock.ts?space=99a62c14-535f-4d9a-9ab2-642ed280b795&branch=mock/repositories-git-popover&viewer=preview&scenario=multi-cluster-15repo-hover"
+          },
+          {
+            "id": "93937a20-72d3-478a-a4c0-8aa3ed6b0033",
+            "kind": "ui",
+            "surface": "ui-editor",
+            "targetUri": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/mocks/repositories-git-popover.mock.ts",
+            "viewer": "preview",
+            "scenarioId": "cyclic-pins-error",
+            "label": "Preview · 5. Cyclic .buildspace pins (error notice)",
+            "uri": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/mocks/repositories-git-popover.mock.ts?space=99a62c14-535f-4d9a-9ab2-642ed280b795&branch=mock/repositories-git-popover&viewer=preview&scenario=cyclic-pins-error"
+          }
+        ],
+        "createdAt": "2026-12-26T22:42:52.041Z",
+        "updatedAt": "2026-12-26T22:42:52.041Z"
+      }
+    }
+  ]
+}

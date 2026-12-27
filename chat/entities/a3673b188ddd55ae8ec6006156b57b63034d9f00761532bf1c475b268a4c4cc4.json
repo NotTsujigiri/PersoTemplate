@@ -1,0 +1,45 @@
+{
+  "id": "msg-c1a9f5fa-3a17-4d94-8051-19f8bddda17b",
+  "components": [
+    {
+      "id": "msg-c1a9f5fa-3a17-4d94-8051-19f8bddda17b#message",
+      "entityId": "msg-c1a9f5fa-3a17-4d94-8051-19f8bddda17b",
+      "typeId": "chats:message",
+      "properties": {
+        "author": "human:user",
+        "text": "can you queue to add + edit the actual component, i think there is an ambiguity of what mocking is between us. To me mocking doesn't mean you can't touch existing components. You can it just mean we don't merge the mock branch until and only if we converge on what it should look like. Once its done we queue it so its properly tested / reviewed / implemented.",
+        "attachments": [
+          {
+            "id": "826aa48a-8f2c-4d98-aeb8-2ce25c375389",
+            "kind": "html",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline",
+            "selector": "article.draft-message:nth-of-type(52) > relational-ui-markdown.draft-message-body >>> p",
+            "quote": "1. Top bar (header.mock-shell-bar) — not using the live shell component:\nYou spotted it: task-commit-liveness.mock.ts:905-941 renders a bespoke <header class=\"mock-shell-bar\"> (Buildspace > PersoTemplate [1 behind] + <relational-ui-text-radio-button>) instead of mounting the live app's real top header from @broccoli/default-template (BroccoliTemplateSelector + NavigationBushElement / createChannelNavigation + BroccoliApplicationToolsElement, where the live hierarchy starts at the Template selector e.g. Personal, then the channel/buildspace bush). (No action taken yet per your note.)",
+            "label": "1. Top bar (header.mock-shell-bar) — not using the live shell component:\nYou spo",
+            "tag": "p",
+            "ranges": [
+              {
+                "text": "1. Top bar (header.mock-shell-bar) — not using the live shell component:\nYou spotted it: task-commit-liveness.mock.ts:905-941 renders a bespoke <header class=\"mock-shell-bar\"> (Buildspace > PersoTemplate [1 behind] + <relational-ui-text-radio-button>) instead of mounting the live app's real top header from @broccoli/default-template (BroccoliTemplateSelector + NavigationBushElement / createChannelNavigation + BroccoliApplicationToolsElement, where the live hierarchy starts at the Template selector e.g. Personal, then the channel/buildspace bush). (No action taken yet per your note.)",
+                "start": 0,
+                "end": 589,
+                "coordinateSpace": "rendered-text"
+              }
+            ],
+            "bounds": {
+              "x": 514.4500122070312,
+              "y": 489.2749938964844,
+              "width": 545.0499877929688,
+              "height": 130.35000610351562
+            },
+            "viewport": {
+              "width": 1114,
+              "height": 818
+            }
+          }
+        ],
+        "createdAt": "2026-12-25T22:40:48.357Z",
+        "updatedAt": "2026-12-25T22:40:48.357Z"
+      }
+    }
+  ]
+}

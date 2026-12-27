@@ -1,0 +1,45 @@
+{
+  "id": "msg-f4d523f8-5d51-4543-9e12-42a698d74b1e",
+  "components": [
+    {
+      "id": "msg-f4d523f8-5d51-4543-9e12-42a698d74b1e#message",
+      "entityId": "msg-f4d523f8-5d51-4543-9e12-42a698d74b1e",
+      "typeId": "chats:message",
+      "properties": {
+        "author": "human:user",
+        "text": "though about this one, for me selection linking is established when you open a view from another.\n\nThat way if you want to open something in a new view the selection connect can be made without having people configure it each time. Long term we can image a section graph where we can easily connect / disconnect selection relation between view for example but i would put that part as a second step but you are free to experiment with it in the mock we are doing maybe i would like it. Hope my answer match your question ?",
+        "attachments": [
+          {
+            "id": "6de72684-63f0-451f-9ded-5dd8fb6d1291",
+            "kind": "html",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline",
+            "selector": "article.draft-message:nth-of-type(4) > relational-ui-markdown.draft-message-body >>> ol > li:nth-of-type(1)",
+            "quote": "Selection / data-flow coupling when views are arranged freely: Today composite views (Timeline, Repositories) hardcode \"selecting an item in Pane A feeds Pane B\". Once you can place any view in any pane (including e.g. two TextEditors or two EntityEditors side-by-side), should we mock both wiring models — (a) implicit workspace selection broadcast + per-pane Pin / Lock toggle (unlocked panes follow matching selection; pinned panes hold their item) vs. (b) explicit source-pane binding in ViewToolbar — or do you already lean toward one?",
+            "label": "Selection / data-flow coupling when views are arranged freely: Today composite v",
+            "tag": "li",
+            "ranges": [
+              {
+                "text": "Selection / data-flow coupling when views are arranged freely: Today composite views (Timeline, Repositories) hardcode \"selecting an item in Pane A feeds Pane B\". Once you can place any view in any pane (including e.g. two TextEditors or two EntityEditors side-by-side), should we mock both wiring models — (a) implicit workspace selection broadcast + per-pane Pin / Lock toggle (unlocked panes follow matching selection; pinned panes hold their item) vs. (b) explicit source-pane binding in ViewToolbar — or do you already lean toward one?",
+                "start": 0,
+                "end": 540,
+                "coordinateSpace": "rendered-text"
+              }
+            ],
+            "bounds": {
+              "x": 505.20001220703125,
+              "y": 461.25,
+              "width": 605.2124633789062,
+              "height": 111.42498779296875
+            },
+            "viewport": {
+              "width": 1150,
+              "height": 818
+            }
+          }
+        ],
+        "createdAt": "2026-12-24T06:36:02.534Z",
+        "updatedAt": "2026-12-24T06:36:02.534Z"
+      }
+    }
+  ]
+}

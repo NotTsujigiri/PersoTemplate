@@ -1,0 +1,74 @@
+{
+  "id": "draft-8a8c8ef4-99b8-4e9d-9aa2-df6cd8a444e5",
+  "components": [
+    {
+      "id": "draft-8a8c8ef4-99b8-4e9d-9aa2-df6cd8a444e5#message",
+      "entityId": "draft-8a8c8ef4-99b8-4e9d-9aa2-df6cd8a444e5",
+      "typeId": "chats:message",
+      "properties": {
+        "author": "human:user",
+        "text": "with the move to aggregate acknowledge we lost the feature of auto acknowledge when we answered in the same annotation thread. I think it show a gap in how we handle the thing.\n\nI think we need a reply icon button in other comment (potentially even between my own comment ?) so we can get the best of both world. Probably more that hide under the high level consideration there though like for example do we acnlowedge the full comment if we answer through a select text annotation to one part ? And probably some other edge case i don't think about. Also link back to a task i think we backloged of having annnotation inspect be a bush with some nesting ? Maybe we can tackle both at once now that annotation and ui editor matured a bit so we can do a quick mock + potentially discuss different scenario to get a feel for it ?",
+        "attachments": [
+          {
+            "id": "140b0cd3-e41a-48fa-8bd0-e155ca5c6d32",
+            "kind": "html",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&entity=graph%3A%2F%2Fplanning-26535745-4644-4770-af7c-1980c773377b%2Fentries%2F8871df0d-512f-4169-857e-1d14f663dbc3.json&entityView=entity&area=repositories&file=BtrTemplate%3A%3A.buildspace%2Fconfig.json&viewer=view-picker",
+            "selector": "div.dt-row:nth-of-type(2) > div.dt-band > div.dt-cell.draft-attention-cell:nth-of-type(4)",
+            "label": "div",
+            "tag": "div",
+            "classes": [
+              "dt-cell",
+              "draft-attention-cell"
+            ],
+            "bounds": {
+              "x": 479.3999938964844,
+              "y": 124.30000305175781,
+              "width": 72,
+              "height": 21
+            },
+            "viewport": {
+              "width": 946,
+              "height": 818
+            },
+            "pointerPct": {
+              "x": 48.555569118923614,
+              "y": 63.055568271213104
+            },
+            "targetPointPct": {
+              "x": 45.833375718858505,
+              "y": 95.71431477864584
+            },
+            "crop": {
+              "x": 425,
+              "y": 99,
+              "width": 180,
+              "height": 72
+            },
+            "evidenceId": "ev-208b31ec-86f2-4521-88fd-c1e76529b910",
+            "screenshot": {
+              "evidenceId": "ev-208b31ec-86f2-4521-88fd-c1e76529b910",
+              "mimeType": "image/png",
+              "width": 180,
+              "height": 72,
+              "byteLength": 3981
+            }
+          },
+          {
+            "id": "94bb95ca-c9dc-4d4c-83b6-45731452589e",
+            "parentId": "140b0cd3-e41a-48fa-8bd0-e155ca5c6d32",
+            "kind": "ui",
+            "surface": "data-table",
+            "contributionId": "annotation-drafts",
+            "tableId": "annotation-drafts",
+            "rowId": "draft-71146065-0a11-486e-b27e-f105e4eacd51",
+            "columnKey": "attention",
+            "label": "New"
+          }
+        ],
+        "createdAt": "2026-12-23T09:45:02.612Z",
+        "updatedAt": "2026-12-23T09:45:02.612Z",
+        "template": "personal"
+      }
+    }
+  ]
+}

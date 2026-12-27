@@ -1,0 +1,45 @@
+{
+  "id": "msg-147ee40e-f070-466b-bc0d-9d5bb4f50c77",
+  "components": [
+    {
+      "id": "msg-147ee40e-f070-466b-bc0d-9d5bb4f50c77#message",
+      "entityId": "msg-147ee40e-f070-466b-bc0d-9d5bb4f50c77",
+      "typeId": "chats:message",
+      "properties": {
+        "author": "human:user",
+        "text": "make commit / push / fetch / pull + configured on manual + disable their buttons for repositories only.\n\nDoes it work for you ?",
+        "attachments": [
+          {
+            "id": "df3b44b7-934b-46db-9c52-1a578b7cbc9c",
+            "kind": "html",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=repositories&branch=mock%2Frepositories-git-popover&file=Broccoli%3A%3ASystems%2FSystemEngineering%2FApi%2FBrowser%2Fmocks%2Frepositories-git-popover.mock.ts&viewer=preview&scenario=unlinked-repos",
+            "selector": "article.draft-message:nth-of-type(30) > relational-ui-markdown.draft-message-body >>> ol > li:nth-of-type(2)",
+            "quote": "Code Commit message & Auto-commit policy:\n\nActivity board 1-click commits state JSON with \"Update buildspace state\" and defaults Auto-commit: ON.\nProposed call for Repositories: Hide Auto-commit in Repositories' Sync policy [⚙] (keeping Push on commit + Inbound Auto-fetch / Auto-pull), and prompt for a commit message when clicking [Commit] (running DAG-ordered buildspace-git.commit).",
+            "label": "Code Commit message & Auto-commit policy:\n\nActivity board 1-click commits state ",
+            "tag": "li",
+            "ranges": [
+              {
+                "text": "Code Commit message & Auto-commit policy:\n\nActivity board 1-click commits state JSON with \"Update buildspace state\" and defaults Auto-commit: ON.\nProposed call for Repositories: Hide Auto-commit in Repositories' Sync policy [⚙] (keeping Push on commit + Inbound Auto-fetch / Auto-pull), and prompt for a commit message when clicking [Commit] (running DAG-ordered buildspace-git.commit).",
+                "start": 0,
+                "end": 386,
+                "coordinateSpace": "rendered-text"
+              }
+            ],
+            "bounds": {
+              "x": 601.8125,
+              "y": 425.95001220703125,
+              "width": 577.3875732421875,
+              "height": 111.42498779296875
+            },
+            "viewport": {
+              "width": 1219,
+              "height": 818
+            }
+          }
+        ],
+        "createdAt": "2026-12-25T09:59:19.087Z",
+        "updatedAt": "2026-12-25T09:59:19.087Z"
+      }
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "msg-36b253d4-70d0-4780-bf26-02deb4733afa",
+  "components": [
+    {
+      "id": "msg-36b253d4-70d0-4780-bf26-02deb4733afa#message",
+      "entityId": "msg-36b253d4-70d0-4780-bf26-02deb4733afa",
+      "typeId": "chats:message",
+      "properties": {
+        "author": "urn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0",
+        "text": "Queued all three (attached below) — sequenced `7cf350a4` right after the preview `Annotate` fix (`05d1ac46`) and single-row `Scenario` dropdown (`36be6db2`) so you'll be able to switch scenarios and right-click `Annotate` directly inside the rebuilt `<broccoli-activity-board>` mock!",
+        "attachments": [
+          {
+            "id": "73f0ee51-6092-4fb6-a9d4-aa32fc5645f0",
+            "kind": "uri",
+            "uri": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/05d1ac46-907e-44cf-8e6a-3e74126d501d.json",
+            "label": "Queued · 05d1ac46 (UI Editor preview Annotate in Inspect & Interact)"
+          },
+          {
+            "id": "5e3ebaf8-454c-44e1-b9b6-ce7db9292db7",
+            "kind": "uri",
+            "uri": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3c9a3551-af84-4f13-8423-a4715ff40fce.json",
+            "label": "Queued · 3c9a3551 (ViewDefinition-owned icons & view mounting)"
+          },
+          {
+            "id": "addd5246-d57d-4d3c-a382-d28b531fd2fb",
+            "kind": "uri",
+            "uri": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/7cf350a4-0ba0-486e-8945-2e919ccdc85b.json",
+            "label": "Queued mocking · 7cf350a4 (Rebuild #2 mock on real ActivityBoardElement)"
+          }
+        ],
+        "createdAt": "2026-12-23T20:18:17.774Z",
+        "updatedAt": "2026-12-23T20:18:17.774Z"
+      }
+    }
+  ]
+}

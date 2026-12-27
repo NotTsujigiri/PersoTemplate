@@ -1,0 +1,29 @@
+{
+  "id": "msg-3d797210-af1c-4c37-b713-43b5c3ea2ccc",
+  "components": [
+    {
+      "id": "msg-3d797210-af1c-4c37-b713-43b5c3ea2ccc#message",
+      "entityId": "msg-3d797210-af1c-4c37-b713-43b5c3ea2ccc",
+      "typeId": "chats:message",
+      "properties": {
+        "author": "urn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0",
+        "text": "**Agreed & straightforward for the production brief (plus a quick heads-up: your last comment ended mid-sentence with `\"Also \"` in case another thought got cut off):**\n\n1. **Column order:** `Depth | Graph | Repository | Branch | Uncommitted | Remote | Git`.\n2. **Light trigger button:** Show only `[⑂ <branch>]` when all repos share a branch or `[⑂ Mixed]` when they differ (dropping `• K dirty ↑A ↓B` and `(N)` from the button label; `.is-dirty` border + hover tooltip preserve the summary).\n3. **Branch creation naming:** Parameterize `createPrefix` on `createBuildspaceGitPopover` so `Activity board` keeps `buildspace/<name>` (for orphan `state/<Repo>` refs) while `Repositories` accepts unprefixed Git branch names (`<branch-name>`, validated via `validateBranchName`).\n\nAuditing `createWorktreeSwitcher` (`buildspace-actions.ts`) surfaced **3 real `Repositories` edge cases** worth confirming before we queue the replacement — split into the 2 short comments below so you can steer each independently.",
+        "attachments": [
+          {
+            "id": "d78eadd9-443c-459a-938e-43060b1e0c90",
+            "kind": "uri",
+            "uri": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/buildspace-git-popover.ts?space=99a62c14-535f-4d9a-9ab2-642ed280b795&viewer=code#L634-L655",
+            "label": "buildspace-git-popover.ts:634-655 · Current hardcoded buildspace/ createPrefix & trigger label",
+            "anchor": {
+              "kind": "line",
+              "line": 634,
+              "endLine": 655
+            }
+          }
+        ],
+        "createdAt": "2026-12-25T09:47:48.189Z",
+        "updatedAt": "2026-12-25T09:47:48.189Z"
+      }
+    }
+  ]
+}

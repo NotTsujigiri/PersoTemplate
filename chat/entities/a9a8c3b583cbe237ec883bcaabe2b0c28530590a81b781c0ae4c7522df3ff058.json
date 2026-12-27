@@ -1,0 +1,45 @@
+{
+  "id": "draft-81415215-0e13-48a3-86ae-85b7fbf49f3a",
+  "components": [
+    {
+      "id": "draft-81415215-0e13-48a3-86ae-85b7fbf49f3a#message",
+      "entityId": "draft-81415215-0e13-48a3-86ae-85b7fbf49f3a",
+      "typeId": "chats:message",
+      "properties": {
+        "author": "urn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0",
+        "text": "[#5 · Single-Declaration Schema Unification for Components & Operations (db30e495 + dcdfd0c5)] We hit the symptom of `db30e495` directly today when `planning-requests.ts`'s hand-written JSON schema drifted out of sync with `PlanningTransferRequest`'s TypeScript types (`estimatedComplexity`, `create-annotated`, `\"uri\"`/`\"ui\"` targets), and `dcdfd0c5` tracks the sister problem of views synthesizing divergent `ComponentDefinition`s.\n\nBecause TypeScript erases `interface` / `type` at runtime under Node's `--experimental-strip-types`, there are two clean ways to guarantee **one declaration = both static TS types and runtime serializable schema**:\n- **Approach A (Recommended — Runtime Contract Builder Inferring TS Types, `Infer<typeof Schema>`):** Author each `Component` and `Operation` once via a typed builder (reusing `RelationalEngine` `DataTypes` / `TypeBox`, which is already a dependency) that produces the exact runtime `ComponentDefinition` / `OperationDefinition` + JSON/MCP schema directly, while TypeScript derives the static input/output/property types via `Infer<...>` (banning separate hand-written request schemas or UI-synthesized component defs via check). Works natively with direct `.ts` execution — zero codegen build step required before running Node tests.\n- **Approach B (Compile-Time `ts.Program` Schema Extractor):** Write plain `interface`s and generate `.schema.json` / descriptors during `npm run build` via `TypeChecker`. Simpler prose types, but breaks single-step `node --test *.ts` unless codegen runs first and can't express runtime bounds (`minLength`, `minimum`, descriptions) without JSDoc tags.\n\nMy call is **Approach A** (staged cleanly: contract builder first, then migrate `SystemEngineering` / `RelationalEngineApplication` operations & UI views). Does Approach A align with your mental model?",
+        "attachments": [
+          {
+            "id": "c2941b7e-76aa-4ac2-8779-cc54b4c45445",
+            "kind": "uri",
+            "uri": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/db30e495-7c10-4142-9d60-d723a38c60ee.json",
+            "label": "Backlog · db30e495 (Single-declaration TS + runtime schema unification)",
+            "excerpt": "Extract or unify operation and component serializable schemas from a single TypeScript declaration without divergence"
+          },
+          {
+            "id": "0f31affb-1993-40d0-982f-5f4576d2514c",
+            "kind": "uri",
+            "uri": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/dcdfd0c5-0ed6-419b-b531-e9f0b1c1732f.json",
+            "label": "Backlog · dcdfd0c5 (Eliminate UI-synthesized / divergent component definitions)",
+            "excerpt": "Prevent divergent or UI-synthesized component definitions across views and stores"
+          },
+          {
+            "id": "4f6558b9-7a62-4484-9997-a2aed6d31a00",
+            "kind": "uri",
+            "uri": "repo://Broccoli/Systems/RelationalEngineApplication/Api/Contracts/operations.ts#L74-L90",
+            "label": "Broccoli · RelationalEngineApplication/Api/Contracts/operations.ts:74-90",
+            "excerpt": "OperationPortDescriptor currently hand-authored separately from TypeScript request/response interfaces",
+            "anchor": {
+              "kind": "line",
+              "line": 74,
+              "endLine": 90
+            }
+          }
+        ],
+        "createdAt": "2026-12-21T05:03:50.628Z",
+        "updatedAt": "2026-12-21T05:03:50.628Z",
+        "template": "personal"
+      }
+    }
+  ]
+}

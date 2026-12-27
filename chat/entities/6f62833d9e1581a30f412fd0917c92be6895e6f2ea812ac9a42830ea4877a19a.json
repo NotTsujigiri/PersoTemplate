@@ -1,0 +1,35 @@
+{
+  "id": "msg-f03fea70-ff7e-43eb-9037-85f45fbacd21",
+  "components": [
+    {
+      "id": "msg-f03fea70-ff7e-43eb-9037-85f45fbacd21#message",
+      "entityId": "msg-f03fea70-ff7e-43eb-9037-85f45fbacd21",
+      "typeId": "chats:message",
+      "properties": {
+        "author": "urn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0",
+        "text": "**What Broccoli currently lacks to prevent agents from shipping un-openable mocks:**\n\nThree systemic gaps allowed all 6 mocks to pass worker verification yet fail when you clicked `Open mock in UI editor`:\n\n1. **`ui_editor(command: \"inspect\")` defaults to static-only (`captureScreenshots: false`):** Workers check `inspect` for `0` TypeScript/esbuild/Lit/CSS diagnostics, which never boots the generated preview iframe HTML (`bootstrapSource()` + `import(blobUrl)` + `customElements.define` + scenario `mount()`). Runtime boot failures only surface when a real browser executes the preview document.\n2. **Host-runtime skew across branches (`master` vs `mock/*`):** All 6 mocks were authored in isolated `mock/*` worktrees *before* `65c13f39` modified `master`'s `browser-runtime.ts` (`bootstrapSource()`). When `:43130` restarted onto `master`, the host's preview bootstrap changed underneath already-finished `mock/*` branches without any check guarding the host-iframe `customElements` boundary.\n3. **No end-to-end deliverable verification on `stage: \"mocking\"` tasks:** Nothing exercises the actual user entry path (`buildspace-git.resolve-mock-target` for `taskId` -> live `?area=repositories&branch=mock/...&file=...&viewer=preview` boot across every declared scenario with zero `pageerror` / `NoticeBar` errors) before a `stage: \"mocking\"` task is marked `completed`.\n\n**Proposal:**\n- `aa52fcb0` (already queued `NOW`) adds the invariant test keeping `bootstrapSource()` free of `customElements.define` side effects.\n- Beyond that, we can add a lightweight **runtime preview boot check** inside `ui_editor(command: \"inspect\")` / `verify-mock(taskId)` (or enforce `resolve-mock-target` + headless preview boot with 0 runtime errors as a completion gate for `stage: \"mocking\"` tasks). Want me to queue that guardrail task?",
+        "attachments": [
+          {
+            "id": "db3bf362-275d-4bd4-ad87-4f1c4fce0f53",
+            "kind": "uri",
+            "uri": "repo://Broccoli/Systems/SystemEngineering/Impl/ui-editor-mcp.ts?space=99a62c14-535f-4d9a-9ab2-642ed280b795&viewer=code",
+            "label": "ui-editor-mcp.ts (MCP inspect/mutate tool)"
+          },
+          {
+            "id": "a3b5c2ea-f609-4590-aa17-4c9481799cbc",
+            "kind": "uri",
+            "uri": "repo://Broccoli/Systems/SystemEngineering/Impl/buildspace-git.ts?space=99a62c14-535f-4d9a-9ab2-642ed280b795&viewer=code#L2110-L2252",
+            "label": "resolveMockTarget (buildspace-git.ts:2110-2252)",
+            "anchor": {
+              "kind": "line",
+              "line": 2110,
+              "endLine": 2252
+            }
+          }
+        ],
+        "createdAt": "2026-12-25T00:07:23.901Z",
+        "updatedAt": "2026-12-25T00:07:23.901Z"
+      }
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "id": "msg-a1805aa6-2150-44e5-9602-8547fd4d444a",
+  "components": [
+    {
+      "id": "msg-a1805aa6-2150-44e5-9602-8547fd4d444a#message",
+      "entityId": "msg-a1805aa6-2150-44e5-9602-8547fd4d444a",
+      "typeId": "chats:message",
+      "properties": {
+        "author": "human:user",
+        "text": "would not call that autoInvestigate because it would be a dependency leak considering error system might be used without harness nor systemEngineering. It basicaly std::runtime_error / std::logic_error in my opinion when i look at it from the c++ angle.",
+        "attachments": [
+          {
+            "id": "1fd6bd8a-68db-4a49-b9ac-ec5ce239bd06",
+            "kind": "html",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline",
+            "selector": "article.draft-message:nth-of-type(9) > relational-ui-markdown.draft-message-body >>> strong > code:nth-of-type(2)",
+            "quote": "autoInvestigate",
+            "label": "autoInvestigate",
+            "tag": "code",
+            "ranges": [
+              {
+                "text": "autoInvestigate",
+                "start": 0,
+                "end": 15,
+                "coordinateSpace": "rendered-text"
+              }
+            ],
+            "bounds": {
+              "x": 894.1875,
+              "y": 428.75,
+              "width": 103.0625,
+              "height": 14.399993896484375
+            },
+            "viewport": {
+              "width": 1150,
+              "height": 818
+            }
+          }
+        ],
+        "createdAt": "2026-12-24T06:30:28.408Z",
+        "updatedAt": "2026-12-24T06:30:28.408Z"
+      }
+    }
+  ]
+}

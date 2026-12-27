@@ -1,0 +1,30 @@
+{
+  "id": "msg-1d7d530d-b213-405a-a25f-7f5536ff1325",
+  "components": [
+    {
+      "id": "msg-1d7d530d-b213-405a-a25f-7f5536ff1325#message",
+      "entityId": "msg-1d7d530d-b213-405a-a25f-7f5536ff1325",
+      "typeId": "chats:message",
+      "properties": {
+        "author": "urn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0",
+        "text": "Good memory — found both exact backlog tasks (attached):\n- **`1b77d83b` (*Rework activity board entries object model*)**: explicitly covers unifying the overlapping `purpose` & `stage` enums (`31c5757f`) and giving each entry kind its own dedicated specialized properties (`bedd1e2e`, `bc99553d`).\n- **`bf064b66` (*Entity Component vs. Object model: Archetypes*)**: replaces closed kind switches with contributor-extensible archetypes (just like `77198874` did when replacing the closed `IconName` enum).\n\nHow do you want to sequence this?\n1. **Queue `logic` vs `runtime` error contract + deduplicated `Harness` auto-investigation now** (adding `'investigation'` to `stage` as a tiny stopgap until `1b77d83b` replaces `purpose`+`stage` with extensible archetypes, and noting `Investigation`'s specialized fields — fingerprint, occurrence count, observed build commits, outcome/linked fix — on `1b77d83b`), or\n2. **Park this in `Backlog` gated behind `1b77d83b` + `bf064b66`** so `Investigation` lands directly as an extensible archetype with specialized fields from day one?",
+        "attachments": [
+          {
+            "id": "a35939c1-6bad-4d08-b9b0-68cd0cca363d",
+            "kind": "uri",
+            "uri": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1b77d83b-9010-4e32-aeef-8a62798ee031.json",
+            "label": "Backlog · 1b77d83b (Rework activity board entries object model — unifying purpose/stage & specialized per-kind fields)"
+          },
+          {
+            "id": "95995d7e-adf3-48de-adb3-02a562cb9f2c",
+            "kind": "uri",
+            "uri": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bf064b66-9e78-41db-afdd-27e622fd408c.json",
+            "label": "Backlog · bf064b66 (Archetypes: extensible entity-kind contracts)"
+          }
+        ],
+        "createdAt": "2026-12-24T07:58:54.544Z",
+        "updatedAt": "2026-12-24T07:58:54.544Z"
+      }
+    }
+  ]
+}

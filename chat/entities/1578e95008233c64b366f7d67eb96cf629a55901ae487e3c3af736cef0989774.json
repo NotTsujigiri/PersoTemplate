@@ -1,0 +1,64 @@
+{
+  "id": "msg-6d78cf80-7cb4-4ea5-93e6-a9ecf470c63e",
+  "components": [
+    {
+      "id": "msg-6d78cf80-7cb4-4ea5-93e6-a9ecf470c63e#message",
+      "entityId": "msg-6d78cf80-7cb4-4ea5-93e6-a9ecf470c63e",
+      "typeId": "chats:message",
+      "properties": {
+        "author": "urn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0",
+        "text": "**Mock B — Space-efficient tabs vs. zero-tab pins (`mock/space-efficient-tabs`):**\nCompares 4 multi-item switching candidates across `TextEditor` & `EntityEditor` — notably `Scenario 3` (`24px` vertical pin rail) and `Scenario 2` (Active Pill + Hold-Wheel MRU) treat **pins as a direct zero-height replacement for a tab bar** rather than \"tabs + pins\" (also directly reusable in `UI editor`, `GraphEditor`, `Checks`, `DataTable` slices, and `Git Diff`).",
+        "attachments": [
+          {
+            "id": "4e0ecce3-a1f0-447d-acc7-e199b19498fe",
+            "kind": "ui",
+            "surface": "ui-editor",
+            "targetUri": "repo://Broccoli/Systems/RelationalUi/Api/ViewToolbar/mocks/space-efficient-tabs.mock.ts",
+            "viewer": "preview",
+            "scenarioId": "vertical-pin-rail",
+            "label": "Preview · Mock B Scenario 3: 24px Vertical Pin Rail (pins replacing tabs)",
+            "uri": "repo://Broccoli/Systems/RelationalUi/Api/ViewToolbar/mocks/space-efficient-tabs.mock.ts?space=99a62c14-535f-4d9a-9ab2-642ed280b795&branch=mock/space-efficient-tabs&viewer=preview&scenario=vertical-pin-rail"
+          },
+          {
+            "id": "f4b52c36-e78e-4f00-971e-e9634f6e93af",
+            "kind": "ui",
+            "surface": "ui-editor",
+            "targetUri": "repo://Broccoli/Systems/RelationalUi/Api/ViewToolbar/mocks/space-efficient-tabs.mock.ts",
+            "viewer": "preview",
+            "scenarioId": "active-pill-mru",
+            "label": "Preview · Mock B Scenario 2: Active Pill + Hold-Wheel MRU (no tab strip)",
+            "uri": "repo://Broccoli/Systems/RelationalUi/Api/ViewToolbar/mocks/space-efficient-tabs.mock.ts?space=99a62c14-535f-4d9a-9ab2-642ed280b795&branch=mock/space-efficient-tabs&viewer=preview&scenario=active-pill-mru"
+          },
+          {
+            "id": "83819b7c-2397-4da1-835c-1898bc84d27d",
+            "kind": "ui",
+            "surface": "ui-editor",
+            "targetUri": "repo://Broccoli/Systems/RelationalUi/Api/ViewToolbar/mocks/space-efficient-tabs.mock.ts",
+            "viewer": "preview",
+            "scenarioId": "inline-toolbar-strip",
+            "label": "Preview · Mock B Scenario 1: Inline 28px ViewToolbar Strip + Pins",
+            "uri": "repo://Broccoli/Systems/RelationalUi/Api/ViewToolbar/mocks/space-efficient-tabs.mock.ts?space=99a62c14-535f-4d9a-9ab2-642ed280b795&branch=mock/space-efficient-tabs&viewer=preview&scenario=inline-toolbar-strip"
+          },
+          {
+            "id": "02cecdbc-025b-447f-8d1c-1f57204f3633",
+            "kind": "ui",
+            "surface": "ui-editor",
+            "targetUri": "repo://Broccoli/Systems/RelationalUi/Api/ViewToolbar/mocks/space-efficient-tabs.mock.ts",
+            "viewer": "preview",
+            "scenarioId": "stacked-peek-headers",
+            "label": "Preview · Mock B Scenario 4: 22px Stacked Peek Spines",
+            "uri": "repo://Broccoli/Systems/RelationalUi/Api/ViewToolbar/mocks/space-efficient-tabs.mock.ts?space=99a62c14-535f-4d9a-9ab2-642ed280b795&branch=mock/space-efficient-tabs&viewer=preview&scenario=stacked-peek-headers"
+          },
+          {
+            "id": "ce892865-1f50-4518-88f9-c42a8705d33b",
+            "kind": "uri",
+            "uri": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/536650b4-f7c1-4c0b-a240-6650ec3a4522.json",
+            "label": "Mocking task · 536650b4 (Mock B)"
+          }
+        ],
+        "createdAt": "2026-12-25T02:49:20.025Z",
+        "updatedAt": "2026-12-25T04:05:25.871Z"
+      }
+    }
+  ]
+}

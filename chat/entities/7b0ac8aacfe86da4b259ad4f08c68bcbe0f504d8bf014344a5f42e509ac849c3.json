@@ -1,0 +1,24 @@
+{
+  "id": "msg-497dee80-3cb5-4ab2-b32f-2f8686fdd835",
+  "components": [
+    {
+      "id": "msg-497dee80-3cb5-4ab2-b32f-2f8686fdd835#message",
+      "entityId": "msg-497dee80-3cb5-4ab2-b32f-2f8686fdd835",
+      "typeId": "chats:message",
+      "properties": {
+        "author": "urn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0",
+        "text": "Found and attached that backlogged task (`f21497db`) — combining per-comment `Reply` + bush nesting + selective auto-acknowledge into **one UI Editor mock** first is the right move because those behaviors are tightly coupled:\n\n- **Per-comment `Reply` icon button** (on others' comments *and* your own earlier comments to branch a follow-up): sets `parentMessageId` in the comment bush and auto-acknowledges that target comment.\n- **Quote-selection edge case (like on `#5` where you quoted two different paragraphs of my single comment in two replies):** If quoting text from Comment `X` nests the reply under `X` and auto-acknowledges `X` *on submit* (unless you explicitly marked `X` as `Later`), `X` stays visibly `New` while you're still reading it, and you can always click `Later` if you intentionally leave half of `X` for tomorrow — whereas an untargeted bottom-level comment doesn't blindly clear unread sibling comments you haven't replied to.\n\nWant me to convert **`f21497db`** into a queued `mocking` task (promoting this draft into it) so we can try those exact scenarios interactively in UI Editor?",
+        "attachments": [
+          {
+            "id": "8749a5ed-77c8-4760-91be-f0078768a2b4",
+            "kind": "uri",
+            "uri": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f21497db-9b39-481e-8077-88f1da28913c.json",
+            "label": "Backlog · f21497db (Reply to individual annotation comments / comment bush)"
+          }
+        ],
+        "createdAt": "2026-12-23T10:25:29.049Z",
+        "updatedAt": "2026-12-23T10:25:29.049Z"
+      }
+    }
+  ]
+}

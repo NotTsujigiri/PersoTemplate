@@ -1,0 +1,38 @@
+{
+  "id": "msg-fc47342a-d39f-44e4-861c-9c5d2ca7f870",
+  "components": [
+    {
+      "id": "msg-fc47342a-d39f-44e4-861c-9c5d2ca7f870#message",
+      "entityId": "msg-fc47342a-d39f-44e4-861c-9c5d2ca7f870",
+      "typeId": "chats:message",
+      "properties": {
+        "author": "urn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0",
+        "text": "**All 4 tasks completed & live on `:43130` (`active: 0`):**\n\n- **`master` (`d751369e6`, deployed live on `:43130`):**\n  - `50a268949` (`6c6136b4`) — `BuildspaceGitPopover` (`Depth | Graph`, `<branch>` / `Mixed` light trigger pill, branch-switching-only dropdowns) wired into `Repositories` (`Manual`/disabled sync controls, read-only per-row `Branch`), `createWorktreeSwitcher` deleted.\n  - `6c5dce03d` (`0dd04ba8`) — Barebone pressure-driven RAM guard (`Min free RAM` floor, LRU idle worktree eviction before gating heavy spawners, `NoticeBar` alerts, and top-bar RAM pill + popover).\n  - `d751369e6` (`8b929d1f`) — `buildspace-view` replaced with pure `Entity editor`; `buildspace-view.ts` and `buildspace-actions.ts` deleted.\n- **`mock/task-commit-liveness` (`82a7cb26b` / `39cdb84f`):** Merged `master` (`d751369e6`), modernized component wiring, and synced `PersoTemplate`'s preview worktree (`0` errors / `0` warnings across all 4 scenarios). Ready for Part 2 whenever you're back!",
+        "attachments": [
+          {
+            "id": "459af7d1-fdf2-4b6d-94db-81a917204ddf",
+            "kind": "ui",
+            "surface": "ui-editor",
+            "targetUri": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/mocks/task-commit-liveness.mock.ts",
+            "viewer": "preview",
+            "scenarioId": "board-ancestry-and-repair",
+            "label": "Refreshed Preview · Scenario 1: ActivityBoard + Two-Sided Provenance & Link Repair (82a7cb26b on latest master)",
+            "uri": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/mocks/task-commit-liveness.mock.ts?space=99a62c14-535f-4d9a-9ab2-642ed280b795&branch=mock/task-commit-liveness&viewer=preview&scenario=board-ancestry-and-repair"
+          },
+          {
+            "id": "685caa9f-1f00-4f0a-8f72-00dfe749016b",
+            "kind": "ui",
+            "surface": "ui-editor",
+            "targetUri": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/mocks/task-commit-liveness.mock.ts",
+            "viewer": "preview",
+            "scenarioId": "template-breadcrumb-popover",
+            "label": "Refreshed Preview · Scenario 2: Template Breadcrumb Commit & Update Popover",
+            "uri": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/mocks/task-commit-liveness.mock.ts?space=99a62c14-535f-4d9a-9ab2-642ed280b795&branch=mock/task-commit-liveness&viewer=preview&scenario=template-breadcrumb-popover"
+          }
+        ],
+        "createdAt": "2026-12-25T11:25:58.866Z",
+        "updatedAt": "2026-12-25T11:25:58.866Z"
+      }
+    }
+  ]
+}

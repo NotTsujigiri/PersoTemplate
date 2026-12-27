@@ -1,0 +1,49 @@
+{
+  "id": "msg-541724ae-feb7-457d-a92f-1b1e5ee76616",
+  "components": [
+    {
+      "id": "msg-541724ae-feb7-457d-a92f-1b1e5ee76616#message",
+      "entityId": "msg-541724ae-feb7-457d-a92f-1b1e5ee76616",
+      "typeId": "chats:message",
+      "properties": {
+        "author": "urn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0",
+        "text": "Four sharp catches — addressing each directly:\n\n1. **Why annotating inside the mocked UI failed in both `Inspect` and `Interact` (pure bug, zero reason to block it):**\n   - **In `Interact` mode:** `installPreviewAnnotations` ignores `contextmenu` when `!inspectEnabled && mode === 'off'`, falling back to the browser's native menu instead of surfacing `OperationContextMenu` with `Annotate`.\n   - **In `Inspect` mode:** `ui-editor.ts:2627` triggers `web-capture.ts`'s `Annotate` context menu, and **5 lines later (`ui-editor.ts:2632`) immediately overwrites it** with an authoring-only `openOperationContextMenu` call!\n   - **Fix (ready to queue ASAP):** Merge `Annotate` + authoring operations into one `OperationContextMenu` in `Inspect` mode, and surface `Annotate` on right-click in `Interact` mode (composing cleanly with any inner component `OperationContextMenu`).\n\n2. **`ViewDefinition`-owned icons & view rendering (making fake view icons architecturally impossible):**\n   - Just like buttons previously accepted raw `icon` overrides before `Operation`-owned icons (`a1788d76c`), `ViewPanelElement` / `ViewToolbarElement` (`ViewToolbar/index.ts:18-19`) still accepts ad-hoc `{ id, label, icon }` objects decoupled from what is mounted in `panel.content`.\n   - **Architectural fix:** Bind `ViewPanel` / `ViewToolbar` strictly to registered **`ViewDefinition`s** that own *both* their `icon`/`label`/`help`/`canOpen` metadata **and** their mounted view component (enforced by types + check, eliminating raw `ToolbarView` icon literals). Once `ViewDefinition` declares `canOpen(entitySlice)`, `ViewPicker` also naturally decorrelates views from data (offering both `Activity board` and `Data table` over the same planning slice). Want me to queue the `ViewDefinition`-owned icon & mount refactor (or stage it in backlog)?\n\n3. **Non-uniform / heterogeneous rows in `DataTableElement`:**\n   - Added to **Backlog** as a `mocking` task (`85571c19`, attached above).\n\n4. **Rebuilding `#2`'s mock on the real `<broccoli-activity-board>`:**\n   - Now that `ActivityBoardElement` supports standalone `UiScenarioEngineSession` mounting on `master` (`fbfa722a1`), we can rebase `mock/task-commit-liveness` onto `master` and compose the mock from the **real `ActivityBoardElement` + `EntityEditorElement`** (plus `BuildspaceGitPopover`'s pill + anchored `DataTable` pattern for the `Deployed` manifest).\n   - Per `ui-antipatterns` (component approval before mocking): do you approve reworking `ActivityBoardElement` on `mock/task-commit-liveness` to render an optional `.activity-tag` liveness badge on non-live `completed` cards so you can judge it on the real board?",
+        "attachments": [
+          {
+            "id": "cb1bb456-f781-40a6-ae6a-1a496ba9cd00",
+            "kind": "uri",
+            "uri": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/ui-editor.ts#L2618-L2640",
+            "label": "Broccoli · ui-editor.ts:2618-2640",
+            "excerpt": "Inspect mode overwrites web-capture's Annotate menu with Authoring context menu; Interact mode drops annotation-contextmenu",
+            "anchor": {
+              "kind": "line",
+              "line": 2618,
+              "endLine": 2640
+            }
+          },
+          {
+            "id": "ce1ecdba-fa93-4a71-a2f3-83304d9de3cb",
+            "kind": "uri",
+            "uri": "repo://Broccoli/Systems/RelationalUi/Api/ViewToolbar/index.ts#L18-L19",
+            "label": "Broccoli · ViewToolbar/index.ts:18-19",
+            "excerpt": "ViewToolbar / ViewPanel currently accept raw { id, label, icon } objects decoupled from registered ViewDefinitions",
+            "anchor": {
+              "kind": "line",
+              "line": 18,
+              "endLine": 19
+            }
+          },
+          {
+            "id": "bf04ea7d-c56b-4d7d-88c7-b516220fc5f5",
+            "kind": "uri",
+            "uri": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/85571c19-23ba-460a-bb9c-8cea9b5ffa62.json",
+            "label": "Backlog · 85571c19 (Mock ergonomic non-uniform rows in DataTableElement)",
+            "excerpt": "Backlog mocking task for ergonomic non-uniform / heterogeneous archetype rows in DataTableElement"
+          }
+        ],
+        "createdAt": "2026-12-23T06:27:27.948Z",
+        "updatedAt": "2026-12-23T06:27:27.948Z"
+      }
+    }
+  ]
+}

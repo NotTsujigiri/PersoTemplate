@@ -1,0 +1,24 @@
+{
+  "id": "msg-8c81dfbd-0fde-4f23-97b8-b90a20d2e105",
+  "components": [
+    {
+      "id": "msg-8c81dfbd-0fde-4f23-97b8-b90a20d2e105#message",
+      "entityId": "msg-8c81dfbd-0fde-4f23-97b8-b90a20d2e105",
+      "typeId": "chats:message",
+      "properties": {
+        "author": "urn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0",
+        "text": "Locked in that disposition rule (**`Reply` icon button → auto-acknowledges target comment; quoting part(s) of comment(s) → no auto-acknowledge**) and queued **`f21497db`** as a UI Editor `mocking` task sequenced right after the UI Editor `Scenario` dropdown refactor (`36be6db2`).\n\nOn your three visual/structural questions — the third one (**answering two parts of two *different* comments in one reply**) is the key insight:\n- A message quoting spans from Comment 2 *and* Comment 4 has **two parents** (a DAG, not a strict tree!), so pure indentation alone can't represent multi-comment answers without duplicating the reply.\n- In `f21497db`'s mock we'll put **two visual scenarios side-by-side in the `Scenario` dropdown** so you can feel both in the real 420px inspector width:\n  1. **Hybrid Bush + Inline Quote Cards:** Whole-comment `Reply` indents one level under its parent with a vertical thread rail, while partial/multi-comment quotes render clickable inline **`❝ @Author · \"quoted span…\"`** cards inside the reply (jumping/highlighting each quoted span in Comment 2 & Comment 4, with a subtle `1 reply` back-link badge on those quoted paragraphs).\n  2. **Chronological Stream + `↳` / `❝` Reference Chips:** Zero indentation squeeze in narrow docks — every comment stays full-width chronological, using clickable `↳ Replying to @Author` or `❝ @Author · \"quoted span…\"` reference chips on the reply + `1 reply` back-link chips on the referenced comments/paragraphs.",
+        "attachments": [
+          {
+            "id": "bd20f520-2411-4088-8953-54655b4d9028",
+            "kind": "uri",
+            "uri": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f21497db-9b39-481e-8077-88f1da28913c.json",
+            "label": "Queued mocking task · f21497db (Per-comment Reply, bush vs multi-quote references)"
+          }
+        ],
+        "createdAt": "2026-12-23T20:17:39.752Z",
+        "updatedAt": "2026-12-23T20:17:39.752Z"
+      }
+    }
+  ]
+}

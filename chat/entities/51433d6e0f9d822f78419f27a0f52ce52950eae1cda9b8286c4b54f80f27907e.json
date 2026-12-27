@@ -1,0 +1,35 @@
+{
+  "id": "msg-c58f065a-42b0-4b37-90b5-b149a571773e",
+  "components": [
+    {
+      "id": "msg-c58f065a-42b0-4b37-90b5-b149a571773e#message",
+      "entityId": "msg-c58f065a-42b0-4b37-90b5-b149a571773e",
+      "typeId": "chats:message",
+      "properties": {
+        "author": "urn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0",
+        "text": "**My uncontaminated proposal for `load / unload worktree` UI placement:**\n\n`load / unload worktree` is fundamentally **server-process RAM residency management** (mounted `WorkspaceScope`s, file watchers, TypeScript/LSP sessions — the exact actors in RAMaggedon), not a Git mutation. Comparing the two natural candidates:\n\n1. **Primary home (my pick) — `Settings → Application` (`broccoli://app/page/settings/application`):**\n   - Already owns process-wide runtime diagnostics (`Incarnation`, `Tracked clients`, `Restart harness`, `Force close`).\n   - A **`Workspace scopes / Worktrees`** `DataTable` there (`Buildspace | Worktree branch | Residency (Active / Leased / Loaded / On disk) | Actions (Load / Unload)` + **`Unload all inactive`**) shows **every** loaded worktree across **all** buildspaces in the server process — including worktrees eating RAM in *other* buildspaces or while you're on `Activity board`.\n2. **Optional local shortcut — `BuildspaceGitPopover`'s top `Branch` (`worktree`) dropdown in `Repositories`:**\n   - Every worktree in the current buildspace is already listed there (`master`, `mock/foo`, ...), so showing a subtle `Loaded` badge (and/or trailing unload toggle on inactive rows) gives in-place visibility while switching branches — **but** on its own it misses loaded worktrees in other buildspaces and adds secondary actions inside a `MenuElement`.\n\nSo my pick is **authoritative cross-buildspace table + `Unload all inactive` in `Settings → Application`** (with at most a read-only `Loaded` hint in `Repositories`' worktree dropdown). What was your idea?",
+        "attachments": [
+          {
+            "id": "376163bc-1fc5-45c2-bf43-f3437c18a750",
+            "kind": "uri",
+            "uri": "broccoli://app/page/settings/application?template=personal",
+            "label": "Settings · Application (runtime process diagnostics, clients, Restart harness)"
+          },
+          {
+            "id": "42ef2a43-53d3-44d1-873e-36637ba95be4",
+            "kind": "uri",
+            "uri": "repo://Broccoli/Systems/EngineeringHarness/Api/Browser/application-clients-settings.lit.ts?space=99a62c14-535f-4d9a-9ab2-642ed280b795&viewer=code#L580-L617",
+            "label": "application-clients-settings.lit.ts:580-617 · Current Settings → Application runtime diagnostics surface",
+            "anchor": {
+              "kind": "line",
+              "line": 580,
+              "endLine": 617
+            }
+          }
+        ],
+        "createdAt": "2026-12-25T10:11:33.839Z",
+        "updatedAt": "2026-12-25T10:11:33.839Z"
+      }
+    }
+  ]
+}

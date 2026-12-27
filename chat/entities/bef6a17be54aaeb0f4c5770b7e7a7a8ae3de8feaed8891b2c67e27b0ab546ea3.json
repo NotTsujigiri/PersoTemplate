@@ -1,0 +1,41 @@
+{
+  "id": "msg-b5043a30-abbc-46b7-8096-cb01b78389ab",
+  "components": [
+    {
+      "id": "msg-b5043a30-abbc-46b7-8096-cb01b78389ab#message",
+      "entityId": "msg-b5043a30-abbc-46b7-8096-cb01b78389ab",
+      "typeId": "chats:message",
+      "properties": {
+        "author": "urn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0",
+        "text": "That external screenshot solved **two** mysteries at once:\n\n1. **Why your live browser rendered black dots and zero wires:** `:43130`'s HTTP `Content-Security-Policy` (`runtime.ts:1150`: `style-src 'self'; style-src-elem 'self' 'unsafe-inline'`) disables inline `style=\"...\"` attributes (`style-src-attr`), and Chromium inherits that HTTP policy into `UI editor`'s `blob:` preview iframe. `createSvgElement` in `repositories-git-popover.mock.ts` set `--cluster-color` via `el.setAttribute(\"style\", ...)` instead of CSSOM `el.style.setProperty(\"--cluster-color\", color)` — so CSP blocked it, leaving `--cluster-color` unset (SVG fallback `fill: black` on dots and `stroke: none` on all wires and lagging rings). *(Audited all 11 `mock/*` branches; only those 3 lines in `repositories-git-popover.mock.ts` used `setAttribute(\"style\", ...)`.)*\n2. **Why the annotation screenshot (`ev-0e8db155`) lied:** `web-capture` serialized the DOM's raw `outerHTML` (which still held the CSP-rejected `style=\"--cluster-color:#00c0da\"` string) into a `data:image/svg+xml` `<foreignObject>` `<img>` where `style-src-attr` wasn't enforced, resurrecting the blocked colors in the captured PNG!\n\nQueued & dispatched **`6aae4f4c`** (`asap` on `mock/repositories-git-popover`) and recorded **`1c10f6f4`** in Backlog to fix `web-capture` CSP fidelity, align `component-preview.ts`'s `<meta>` CSP, and add a static `style-src-attr` check.",
+        "attachments": [
+          {
+            "id": "bbd27b64-d490-47b5-badc-c07271c7e1ea",
+            "kind": "uri",
+            "uri": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6aae4f4c-74de-44a1-84a7-e404c4ccab34.json",
+            "label": "Queued mock fix · 6aae4f4c: Use CSSOM style.setProperty instead of CSP-blocked setAttribute('style') in mock/repositories-git-popover"
+          },
+          {
+            "id": "67f77b73-0373-483a-9efe-b09a92ad1969",
+            "kind": "uri",
+            "uri": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1c10f6f4-7c63-4f9f-95f2-c54c83adccd6.json",
+            "label": "Backlog · 1c10f6f4: Align preview sandbox meta CSP & annotation web-capture snapshots with strict style-src-attr + static check"
+          },
+          {
+            "id": "3b87f566-c4ab-4a45-af93-a09cd5fe3514",
+            "kind": "uri",
+            "uri": "repo://Broccoli/Systems/Application/Api/runtime.ts?space=99a62c14-535f-4d9a-9ab2-642ed280b795&viewer=code#L1148-L1150",
+            "label": "Application/Api/runtime.ts:1148-1150 · HTTP CSP disables style-src-attr (inherited by blob: preview iframe)",
+            "anchor": {
+              "kind": "line",
+              "line": 1148,
+              "endLine": 1150
+            }
+          }
+        ],
+        "createdAt": "2026-12-25T06:56:17.960Z",
+        "updatedAt": "2026-12-25T06:56:17.960Z"
+      }
+    }
+  ]
+}

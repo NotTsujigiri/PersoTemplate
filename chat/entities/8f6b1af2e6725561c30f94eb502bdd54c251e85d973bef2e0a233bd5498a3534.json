@@ -1,0 +1,45 @@
+{
+  "id": "msg-3eee31c9-4172-4f43-bedd-71d40e0d39c2",
+  "components": [
+    {
+      "id": "msg-3eee31c9-4172-4f43-bedd-71d40e0d39c2#message",
+      "entityId": "msg-3eee31c9-4172-4f43-bedd-71d40e0d39c2",
+      "typeId": "chats:message",
+      "properties": {
+        "author": "human:user",
+        "text": "did not understand what you are asking there ?",
+        "attachments": [
+          {
+            "id": "718b9434-3c75-4fb3-8c57-b7a6b874b58d",
+            "kind": "html",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline",
+            "selector": "article.draft-message:nth-of-type(4) > relational-ui-markdown.draft-message-body >>> ol > li:nth-of-type(2)",
+            "quote": "Where multi-item tabs / pins live (ViewPanel container vs. individual views): Should multi-item switching & pinning live generically on ViewPanelElement / ViewToolbarElement (so TextEditor, EntityEditor, UI editor, Diff, etc. all get zero-extra-row tabs/pins right inside the existing ViewToolbar header, rather than each view inventing its own tab bar)?",
+            "label": "Where multi-item tabs / pins live (ViewPanel container vs. individual views): Sh",
+            "tag": "li",
+            "ranges": [
+              {
+                "text": "Where multi-item tabs / pins live (ViewPanel container vs. individual views): Should multi-item switching & pinning live generically on ViewPanelElement / ViewToolbarElement (so TextEditor, EntityEditor, UI editor, Diff, etc. all get zero-extra-row tabs/pins right inside the existing ViewToolbar header, rather than each view inventing its own tab bar)?",
+                "start": 0,
+                "end": 354,
+                "coordinateSpace": "rendered-text"
+              }
+            ],
+            "bounds": {
+              "x": 505.20001220703125,
+              "y": 474,
+              "width": 597.4500122070312,
+              "height": 73.57501220703125
+            },
+            "viewport": {
+              "width": 1150,
+              "height": 818
+            }
+          }
+        ],
+        "createdAt": "2026-12-24T06:37:17.471Z",
+        "updatedAt": "2026-12-24T06:37:17.471Z"
+      }
+    }
+  ]
+}

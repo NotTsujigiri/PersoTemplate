@@ -1,0 +1,29 @@
+{
+  "id": "msg-282c1910-c567-4aa3-8b16-2d640ccf058a",
+  "components": [
+    {
+      "id": "msg-282c1910-c567-4aa3-8b16-2d640ccf058a#message",
+      "entityId": "msg-282c1910-c567-4aa3-8b16-2d640ccf058a",
+      "typeId": "chats:message",
+      "properties": {
+        "author": "urn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0",
+        "text": "100% right — `autoInvestigate` on the error/notice contract would leak `Harness` / `SystemEngineering` policy downward into a domain-agnostic layer.\n\nModeling the intrinsic causal nature as **`'logic' | 'runtime'`** (straight from C++ `std::logic_error` vs `std::runtime_error`) keeps the boundary completely clean:\n- **`logic`** (*broken internal invariant / violated contract / unreachable state / uncaught programming error*) — preventable by fixing the code itself.\n- **`runtime`** (*external environment, I/O, corrupted input file, network/remote failure, concurrency rejection*) — outside program invariants.\n\nThe base error/notice system just records `{ faultKind: 'logic' | 'runtime', ... }`, and `Harness` / `SystemEngineering` independently subscribes on top and decides its own deduplication + threshold policy for `logic` errors without the error system knowing `Harness` exists.",
+        "attachments": [
+          {
+            "id": "983ff6eb-c4d9-4603-a098-545f7995034e",
+            "kind": "uri",
+            "uri": "repo://Broccoli/Systems/RelationalUi/Api/NoticeBar/contract.ts#L11-L23",
+            "label": "Broccoli · NoticeBar/contract.ts:11-23 (NoticeBarItem)",
+            "anchor": {
+              "kind": "line",
+              "line": 11,
+              "endLine": 23
+            }
+          }
+        ],
+        "createdAt": "2026-12-24T07:25:04.966Z",
+        "updatedAt": "2026-12-24T07:25:04.966Z"
+      }
+    }
+  ]
+}

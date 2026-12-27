@@ -1,0 +1,30 @@
+{
+  "id": "msg-22aa7b99-3008-4d47-9500-1f06006df5fa",
+  "components": [
+    {
+      "id": "msg-22aa7b99-3008-4d47-9500-1f06006df5fa#message",
+      "entityId": "msg-22aa7b99-3008-4d47-9500-1f06006df5fa",
+      "typeId": "chats:message",
+      "properties": {
+        "author": "urn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0",
+        "text": "Got it — keeping it strictly pragmatic (zero new checks or framework churn):\n\n1. **`2f810895` (`master`):** Share the scenario-engine registry on `globalThis` (`Symbol.for(...)`) across the preview `<iframe>`'s two esbuild bundles so `Entities` + `Entity editor` always mirror the live engine, keep `&scenario=...` deep links from getting wiped before `ready`, and default initial opens (when no `&scenario=` is in the URL and scenarios exist) to `scenarios[0]` instead of bare `Default`.\n2. **`3b19a790` (`#11` mocks):** Merge `2f810895` into `#11`'s branches and drop `Default` self-seeding from `task-commit-liveness.mock.ts` so `Default` is genuinely empty while Scenarios 1–4 populate `Render`, `Inputs`, and `Entities` together.\n\nDispatched now — will ping as soon as `:43130` is refreshed.",
+        "attachments": [
+          {
+            "id": "3ceb1ce5-5ba0-49e4-9490-1985a8153d8e",
+            "kind": "uri",
+            "uri": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2f810895-2e3d-4013-ad61-2d2eab6b382a.json",
+            "label": "Queued master fix · 2f810895 (Cross-bundle preview engine registry + scenario activation & deep-link preservation)"
+          },
+          {
+            "id": "7490d290-cc67-40a4-ba1c-780d0b7513fd",
+            "kind": "uri",
+            "uri": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3b19a790-a19a-44a4-91d1-67616bb90190.json",
+            "label": "Queued #11 mock sync · 3b19a790 (Drop Default self-seeding in task-commit-liveness & sync #11 mocks)"
+          }
+        ],
+        "createdAt": "2026-12-26T23:13:42.945Z",
+        "updatedAt": "2026-12-26T23:13:42.945Z"
+      }
+    }
+  ]
+}

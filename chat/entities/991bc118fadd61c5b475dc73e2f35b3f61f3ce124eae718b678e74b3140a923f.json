@@ -1,0 +1,41 @@
+{
+  "id": "msg-d3fa5089-61b2-4121-aa49-a1aacba0d294",
+  "components": [
+    {
+      "id": "msg-d3fa5089-61b2-4121-aa49-a1aacba0d294#message",
+      "entityId": "msg-d3fa5089-61b2-4121-aa49-a1aacba0d294",
+      "typeId": "chats:message",
+      "properties": {
+        "author": "urn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0",
+        "text": "> *\"we have two comment system ?\"*\n\nActually **three** separate conversation/comment silos today:\n\n1. **Annotation drafts (`AnnotationDraftsWorkspaceElement` + `annotation_drafts` MCP):** Multi-message threads with per-message `html`/`uri`/`ui` pins, headless markdown editor, and per-comment attention rollup — currently flattened/lost when promoted to a planning task (`1b77d83b`).\n2. **Review feedback (`FeedbackRowsElement` / `AnnotationDiscussionElement` + `planning_discuss` MCP):** A separate `Review`-only typed comment table (`fix | explain | suggestion | propose | ask-for-help`) with `resolve/reopen` and diff-line anchors stored exclusively on `Review` entities (`1b31dc7a`).\n3. **Chat (`Systems/Harness/Impl/ChatView` + `chat_read` MCP):** A standalone streaming turn feed with its own storage and selection tools.",
+        "attachments": [
+          {
+            "id": "06c9b371-f1ac-412e-8d4b-fbab32da2c71",
+            "kind": "uri",
+            "uri": "repo://Broccoli/Systems/RelationalUi/Api/Annotation/draft-workspace.ts?space=99a62c14-535f-4d9a-9ab2-642ed280b795&viewer=code",
+            "label": "AnnotationDraftsWorkspaceElement (draft-workspace.ts)"
+          },
+          {
+            "id": "0c434169-b581-4696-9e4a-e6aae27bd57e",
+            "kind": "uri",
+            "uri": "repo://Broccoli/Systems/SystemEngineering/Api/Browser/planning.ts?space=99a62c14-535f-4d9a-9ab2-642ed280b795&viewer=code#L191-L316",
+            "label": "Review FeedbackRowsElement & AnnotationDiscussionElement (planning.ts:191-316)",
+            "anchor": {
+              "kind": "line",
+              "line": 191,
+              "endLine": 316
+            }
+          },
+          {
+            "id": "d3abae41-d63e-4035-a55c-d242537eb82d",
+            "kind": "uri",
+            "uri": "repo://Broccoli/Systems/Harness/Impl/ChatView?space=99a62c14-535f-4d9a-9ab2-642ed280b795",
+            "label": "ChatView (Systems/Harness/Impl/ChatView)"
+          }
+        ],
+        "createdAt": "2026-12-25T00:05:51.828Z",
+        "updatedAt": "2026-12-25T00:05:51.828Z"
+      }
+    }
+  ]
+}
