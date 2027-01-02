@@ -1,0 +1,75 @@
+{
+  "components": [
+    {
+      "entityId": "msg-42a8ec83-43b9-4ca6-ba26-6f089e9a8209",
+      "id": "msg-42a8ec83-43b9-4ca6-ba26-6f089e9a8209#message",
+      "properties": {
+        "attachments": [
+          {
+            "bounds": {
+              "height": 489,
+              "width": 141.40000915527344,
+              "x": 30.200000762939453,
+              "y": 279.7375030517578
+            },
+            "classes": [
+              "draft-dag-inner"
+            ],
+            "crop": {
+              "height": 533,
+              "width": 197,
+              "x": 0,
+              "y": 67
+            },
+            "elementId": "element:32094",
+            "evidenceId": "14d1adbe7c5915264949d68a819108e4be993b54fa62d2cfa56fb21f9a66f46e",
+            "id": "9224555c-e8f0-4cf3-bae0-da2d0d9a5fc4",
+            "kind": "html",
+            "label": "div",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&branch=mock%2Fchats-directed-graph&file=Broccoli%3A%3ASystems%2FRelationalUi%2FApi%2FAnnotation%2Fmocks%2Fchats-directed-graph.mock.ts&viewer=preview&scenario=deep-dag-zoomed-out&uiTheme=dark",
+            "pointerPct": {
+              "x": 76.34518231232154,
+              "y": 54.74672585893528
+            },
+            "screenshot": {
+              "byteLength": 17903,
+              "evidenceId": "14d1adbe7c5915264949d68a819108e4be993b54fa62d2cfa56fb21f9a66f46e",
+              "height": 533,
+              "mimeType": "image/png",
+              "width": 197
+            },
+            "selector": "broccoli-chats-directed-graph-mock >>> div.draft-dag-inner",
+            "tag": "div",
+            "targetPointPct": {
+              "x": 91.37199436137062,
+              "y": 32.69172777671268
+            },
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "elementId": "element:32094",
+            "id": "49e60356-8ac0-4209-8360-be6d47a5affb",
+            "kind": "ui",
+            "label": "div",
+            "parentId": "9224555c-e8f0-4cf3-bae0-da2d0d9a5fc4",
+            "scenarioId": "deep-dag-zoomed-out",
+            "selector": "broccoli-chats-directed-graph-mock >>> div.draft-dag-inner",
+            "surface": "ui-editor",
+            "targetUri": "repo://Broccoli/Systems/RelationalUi/Api/Annotation/mocks/chats-directed-graph.mock.ts",
+            "theme": "dark",
+            "viewer": "preview"
+          }
+        ],
+        "author": "human:user",
+        "createdAt": "2027-01-02T09:13:20.112Z",
+        "text": "past a zoom out point, you don't have space for icon drawing. In which case you can replace with filling with green / grey / orange.",
+        "updatedAt": "2027-01-02T09:13:20.112Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-42a8ec83-43b9-4ca6-ba26-6f089e9a8209"
+}
