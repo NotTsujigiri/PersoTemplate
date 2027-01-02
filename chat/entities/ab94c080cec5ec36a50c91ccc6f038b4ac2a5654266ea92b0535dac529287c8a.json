@@ -1,0 +1,73 @@
+{
+  "components": [
+    {
+      "entityId": "msg-28884553-52a0-4d2a-a770-8df4a4ba06e7",
+      "id": "msg-28884553-52a0-4d2a-a770-8df4a4ba06e7#message",
+      "properties": {
+        "attachments": [
+          {
+            "ariaLabel": "Stream layout — interleaved topological thread",
+            "bounds": {
+              "height": 27.786913503011068,
+              "width": 36.64208397498497,
+              "x": 76.90999842920797,
+              "y": 168.3191381157345
+            },
+            "crop": {
+              "height": 72,
+              "width": 180,
+              "x": 0,
+              "y": 137
+            },
+            "elementId": "element:36717",
+            "evidenceId": "9a93ac38141ffe60e406158f8603aca63d92d42a8da817b164cac3191cbb51ce",
+            "id": "850763ab-5c94-4a08-a347-372e4ca54be1",
+            "kind": "html",
+            "label": "Stream layout — interleaved topological thread",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&branch=mock%2Fchats-directed-graph&file=Broccoli%3A%3ASystems%2FRelationalUi%2FApi%2FAnnotation%2Fmocks%2Fchats-directed-graph.mock.ts&viewer=preview&scenario=four-branch-multi-select&uiTheme=dark",
+            "pointerPct": {
+              "x": 36.3880369398329,
+              "y": 44.87989213731554
+            },
+            "screenshot": {
+              "byteLength": 3657,
+              "evidenceId": "9a93ac38141ffe60e406158f8603aca63d92d42a8da817b164cac3191cbb51ce",
+              "height": 72,
+              "mimeType": "image/png",
+              "width": 180
+            },
+            "selector": "broccoli-chats-directed-graph-mock >>> relational-ui-icon-radio-button.draft-graph-layout-radio >>> button:nth-of-type(1)",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 32.99488067626953,
+              "y": 34.8396720467033
+            },
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "elementId": "element:36717",
+            "id": "88360761-077e-49f7-a480-5da79d53f0c2",
+            "kind": "ui",
+            "label": "Stream layout — interleaved topological thread",
+            "parentId": "850763ab-5c94-4a08-a347-372e4ca54be1",
+            "scenarioId": "four-branch-multi-select",
+            "selector": "broccoli-chats-directed-graph-mock >>> relational-ui-icon-radio-button.draft-graph-layout-radio >>> button:nth-of-type(1)",
+            "surface": "ui-editor",
+            "targetUri": "repo://Broccoli/Systems/RelationalUi/Api/Annotation/mocks/chats-directed-graph.mock.ts",
+            "theme": "dark",
+            "viewer": "preview"
+          }
+        ],
+        "author": "human:user",
+        "createdAt": "2027-01-02T12:49:36.177Z",
+        "text": "i don't like this mode get ride of it and as such we don't need the icon radio button at all anymore.",
+        "updatedAt": "2027-01-02T12:49:36.177Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-28884553-52a0-4d2a-a770-8df4a4ba06e7"
+}
