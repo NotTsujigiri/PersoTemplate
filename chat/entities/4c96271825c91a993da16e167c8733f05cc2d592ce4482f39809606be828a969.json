@@ -1,0 +1,17 @@
+{
+  "components": [
+    {
+      "entityId": "msg-0c3dfce5-4439-4d8a-b7ff-0ed7463f7806",
+      "id": "msg-0c3dfce5-4439-4d8a-b7ff-0ed7463f7806#message",
+      "properties": {
+        "attachments": [],
+        "author": "urn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0",
+        "createdAt": "2027-01-02T08:16:09.672Z",
+        "text": "Traced all four items — queuing **Iteration 4** (`start-now`) on `mock/chats-directed-graph`:\n\n1. **Leftmost graph scrollbar (`msg-78bce21b`):** Moving `.draft-dag-pane`'s vertical scrollbar to the outer left edge (`direction: rtl` on the scroll container with `direction: ltr` on its inner SVG wrapper) so the scrollbar sits on the leftmost edge instead of between the graph and the messages.\n2. **Column splitter (`msg-41a87efc`):** Replacing `.draft-dag-layout` with `<relational-ui-multi-pane-splitter orientation=\"columns\">` between `.draft-dag-pane` (compact initial `min` mode) and `.draft-messages-column` (`max` mode).\n3. **Graph dot clicks not filtering right-side visibility (`msg-630f734d`):** Found the bug in `draft-workspace.ts` (`#startViewportScrub`): `<svg @pointerdown>` called `svgEl.setPointerCapture(pointerId)` even when pressing down on a `.draft-dag-node`, stealing `pointerup` onto `<svg>` so the browser never dispatched `click` to the dot whenever the thread overflowed! Guarding `.draft-dag-node` out of `#startViewportScrub` + verifying live Playwright pointer clicks in overflowing scenarios.\n4. **Non-uniform branch stripe width (`msg-fb008309`):** Not an optical illusion — two CSS rules in `draft-workspace-styles.ts` caused it: (a) hovered/targeted/composer cards grew `.draft-branch-stripe` from `3px` to `4px`, and (b) `.draft-branch-stripe` sat inside `.draft-message`'s `1px` `border-left` padding box, causing fractional `1fr` column X coordinates in `Columns` mode to snap `1px border + 3px stripe` to different physical pixel widths across columns. Locking a constant `4px` stripe flush on the outer left edge (`border-left: 0`) across every card and state.\n\nReviewer will post here once Iteration 4 is verified and pushed.",
+        "updatedAt": "2027-01-02T08:16:09.672Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-0c3dfce5-4439-4d8a-b7ff-0ed7463f7806"
+}
