@@ -1,0 +1,77 @@
+{
+  "components": [
+    {
+      "entityId": "msg-cef4b68d-22f7-42cd-b1a9-477c4c33db6f",
+      "id": "msg-cef4b68d-22f7-42cd-b1a9-477c4c33db6f#message",
+      "properties": {
+        "attachments": [
+          {
+            "bounds": {
+              "height": 18.321041870117188,
+              "width": 37.008507736721576,
+              "x": 252.85309007893582,
+              "y": 422.02325139804435
+            },
+            "classes": [
+              "context-reply-badge"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 180,
+              "x": 125,
+              "y": 355
+            },
+            "elementId": "element:36717",
+            "evidenceId": "3e8a71235cbd9d57f59a73ef76f7d759c290db9c8741aef6951e1cb85b6461e6",
+            "id": "141aba9b-0049-4b45-a8ff-dbff5a78211c",
+            "kind": "html",
+            "label": "Reply",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&branch=mock%2Fchats-directed-graph&file=Broccoli%3A%3ASystems%2FRelationalUi%2FApi%2FAnnotation%2Fmocks%2Fchats-directed-graph.mock.ts&viewer=preview&scenario=four-branch-multi-select&uiTheme=dark",
+            "pointerPct": {
+              "x": 48.08333502875434,
+              "y": 46.84028625488281
+            },
+            "screenshot": {
+              "byteLength": 4325,
+              "evidenceId": "3e8a71235cbd9d57f59a73ef76f7d759c290db9c8741aef6951e1cb85b6461e6",
+              "height": 72,
+              "mimeType": "image/png",
+              "width": 180
+            },
+            "selector": "broccoli-chats-directed-graph-mock >>> div.context-chip.context-reply-chip.lane-1 > div.context-chip-head > button.context-chip-heading > span.context-reply-badge:nth-of-type(1)",
+            "tag": "span",
+            "targetPointPct": {
+              "x": 39.27390576577621,
+              "y": 34.749959309895836
+            },
+            "textExcerpt": "Reply",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "elementId": "element:36717",
+            "excerpt": "Reply",
+            "id": "fb68156a-c6b6-4bd6-9ee9-c6495e334b72",
+            "kind": "ui",
+            "label": "Reply",
+            "parentId": "141aba9b-0049-4b45-a8ff-dbff5a78211c",
+            "scenarioId": "four-branch-multi-select",
+            "selector": "broccoli-chats-directed-graph-mock >>> div.context-chip.context-reply-chip.lane-1 > div.context-chip-head > button.context-chip-heading > span.context-reply-badge:nth-of-type(1)",
+            "surface": "ui-editor",
+            "targetUri": "repo://Broccoli/Systems/RelationalUi/Api/Annotation/mocks/chats-directed-graph.mock.ts",
+            "theme": "dark",
+            "viewer": "preview"
+          }
+        ],
+        "author": "human:user",
+        "createdAt": "2027-01-02T12:13:24.974Z",
+        "text": "not a fan of using branch color for thos badge. Those bad exist for other purpose so i would probably use a color per \"category\" on for pin one for relation between messages",
+        "updatedAt": "2027-01-02T12:13:24.974Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-cef4b68d-22f7-42cd-b1a9-477c4c33db6f"
+}
