@@ -1,0 +1,45 @@
+{
+  "components": [
+    {
+      "entityId": "msg-2cc5faee-5c3d-4423-addd-523768367105",
+      "id": "msg-2cc5faee-5c3d-4423-addd-523768367105#message",
+      "properties": {
+        "attachments": [
+          {
+            "bounds": {
+              "height": 72.7750244140625,
+              "width": 504.137451171875,
+              "x": 559.5875244140625,
+              "y": 560.8624877929688
+            },
+            "id": "e11afa62-37fd-41b1-9604-5d4accc7fb8f",
+            "kind": "html",
+            "label": "A: Click a Reply button on message #2 (adds a Replying to #2 × tag above the tex",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline",
+            "quote": "A: Click a Reply button on message #2 (adds a Replying to #2 × tag above the text box; clicking Reply on #5 too adds #5 so sending merges both branches).\nB: Whichever dot(s) are currently selected in the left graph automatically become what your next message replies to (1 selected dot = reply/branch, 2+ selected dots = merge).",
+            "ranges": [
+              {
+                "coordinateSpace": "rendered-text",
+                "end": 329,
+                "start": 1,
+                "text": "A: Click a Reply button on message #2 (adds a Replying to #2 × tag above the text box; clicking Reply on #5 too adds #5 so sending merges both branches).\nB: Whichever dot(s) are currently selected in the left graph automatically become what your next message replies to (1 selected dot = reply/branch, 2+ selected dots = merge)."
+              }
+            ],
+            "selector": "article.draft-message:nth-of-type(9) > relational-ui-markdown.draft-message-body >>> ul",
+            "tag": "ul",
+            "viewport": {
+              "height": 818,
+              "width": 1107
+            }
+          }
+        ],
+        "author": "human:user",
+        "createdAt": "2027-01-02T04:33:32.449Z",
+        "text": "i think there is a significant amount of case to cover and i could do the job of telling you how to handle each but it would be time consuming and i think you having scenario in the mock to show how you handle each case would be the better way to talk about it. TLDR part of the mock work to figure out how everything mesh together.",
+        "updatedAt": "2027-01-02T04:33:32.449Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-2cc5faee-5c3d-4423-addd-523768367105"
+}
