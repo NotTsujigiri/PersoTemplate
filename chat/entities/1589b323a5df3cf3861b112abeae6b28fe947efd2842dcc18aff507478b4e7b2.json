@@ -1,0 +1,79 @@
+{
+  "components": [
+    {
+      "entityId": "msg-12d49004-e3cc-4ff4-b6e6-f26f3beae321",
+      "id": "msg-12d49004-e3cc-4ff4-b6e6-f26f3beae321#message",
+      "properties": {
+        "attachments": [
+          {
+            "ariaLabel": "Comments",
+            "bounds": {
+              "height": 296.0625,
+              "width": 460,
+              "x": 9,
+              "y": 269.7375030517578
+            },
+            "classes": [
+              "stack-inspector-body",
+              "draft-thread-pane"
+            ],
+            "crop": {
+              "height": 340,
+              "width": 460,
+              "x": 0,
+              "y": 167
+            },
+            "elementId": "element:28707",
+            "evidenceId": "832cf0e216559f6ec5fbab5586eaf03cb4d0ac0073906af8d523fa82772cf89f",
+            "id": "2fb41a7a-374b-4354-b472-252e683430c6",
+            "kind": "html",
+            "label": "Comments",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=repositories&branch=mock%2Fchats-directed-graph&file=Broccoli%3A%3ASystems%2FRelationalUi%2FApi%2FAnnotation%2Fmocks%2Fchats-directed-graph.mock.ts&viewer=preview&scenario=deep-dag-zoomed-out&uiTheme=dark",
+            "pointerPct": {
+              "x": 98.60869697902514,
+              "y": 90.52942612591912
+            },
+            "screenshot": {
+              "byteLength": 25663,
+              "evidenceId": "832cf0e216559f6ec5fbab5586eaf03cb4d0ac0073906af8d523fa82772cf89f",
+              "height": 340,
+              "mimeType": "image/png",
+              "width": 460
+            },
+            "selector": "broccoli-chats-directed-graph-mock >>> div.stack-inspector-body.draft-thread-pane:nth-of-type(1)",
+            "tag": "div",
+            "targetPointPct": {
+              "x": 98.60869697902514,
+              "y": 96.5547979997889
+            },
+            "textExcerpt": "Vince 4h ago Ada 3h ago Codex 3h ago Lin 3h ago Vince 3h ago Codex 3h ago Vince 3h ago Codex 3h ago Ada 3h ago Lin 3h ago Pin 1 Viewport minimap rect 3 Ada 3h ago Lin 3h ago Vince 3h ago Ada 2h ago Codex 2h ago Vince 2h ago Codex 2h ago Ada",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "elementId": "element:28707",
+            "excerpt": "Vince 4h ago Ada 3h ago Codex 3h ago Lin 3h ago Vince 3h ago Codex 3h ago Vince 3h ago Codex 3h ago Ada 3h ago Lin 3h ago Pin 1 Viewport minimap rect 3 Ada 3h ago Lin 3h ago Vince 3h ago Ada 2h ago Codex 2h ago Vince 2h ago Codex 2h ago Ada",
+            "id": "bfbad96a-6bc8-4b50-9be0-52c7c57104e8",
+            "kind": "ui",
+            "label": "Comments",
+            "parentId": "2fb41a7a-374b-4354-b472-252e683430c6",
+            "scenarioId": "deep-dag-zoomed-out",
+            "selector": "broccoli-chats-directed-graph-mock >>> div.stack-inspector-body.draft-thread-pane:nth-of-type(1)",
+            "surface": "ui-editor",
+            "targetUri": "repo://Broccoli/Systems/RelationalUi/Api/Annotation/mocks/chats-directed-graph.mock.ts",
+            "theme": "dark",
+            "viewer": "preview"
+          }
+        ],
+        "author": "human:user",
+        "createdAt": "2027-01-02T06:41:16.115Z",
+        "text": "side by side at low width (which is how i mostly use annotation draft) .\n\nWe could have a horizontal scroll bar + have the visible rectangle in the graph be also usable to navigate horizontally.",
+        "updatedAt": "2027-01-02T06:41:16.115Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-12d49004-e3cc-4ff4-b6e6-f26f3beae321"
+}
