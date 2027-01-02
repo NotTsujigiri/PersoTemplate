@@ -1,0 +1,74 @@
+{
+  "components": [
+    {
+      "entityId": "msg-9e642616-e678-41dc-8948-e14e8b6e4b91",
+      "id": "msg-9e642616-e678-41dc-8948-e14e8b6e4b91#message",
+      "properties": {
+        "attachments": [
+          {
+            "bounds": {
+              "height": 296,
+              "width": 56,
+              "x": 17,
+              "y": 260.5625
+            },
+            "classes": [
+              "draft-dag-viewport-box"
+            ],
+            "crop": {
+              "height": 340,
+              "width": 180,
+              "x": 0,
+              "y": 158
+            },
+            "elementId": "element:28707",
+            "evidenceId": "212194306b3e7bc4f21ca61fa700b53941263ee38a1f830197876ddeed615044",
+            "id": "c2e78309-ac5c-41cb-8551-51c301da4a75",
+            "kind": "html",
+            "label": "rect",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=repositories&branch=mock%2Fchats-directed-graph&file=Broccoli%3A%3ASystems%2FRelationalUi%2FApi%2FAnnotation%2Fmocks%2Fchats-directed-graph.mock.ts&viewer=preview&uiTheme=dark",
+            "pointerPct": {
+              "x": 18.22222391764323,
+              "y": 76.7058967141544
+            },
+            "screenshot": {
+              "byteLength": 11688,
+              "evidenceId": "212194306b3e7bc4f21ca61fa700b53941263ee38a1f830197876ddeed615044",
+              "height": 340,
+              "mimeType": "image/png",
+              "width": 180
+            },
+            "selector": "broccoli-chats-directed-graph-mock >>> rect.draft-dag-viewport-box",
+            "tag": "rect",
+            "targetPointPct": {
+              "x": 44.28571973528181,
+              "y": 80.7559296891496
+            },
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "elementId": "element:28707",
+            "id": "f005b5fc-8dd1-4e75-a2bd-480706139cca",
+            "kind": "ui",
+            "label": "rect",
+            "parentId": "c2e78309-ac5c-41cb-8551-51c301da4a75",
+            "selector": "broccoli-chats-directed-graph-mock >>> rect.draft-dag-viewport-box",
+            "surface": "ui-editor",
+            "targetUri": "repo://Broccoli/Systems/RelationalUi/Api/Annotation/mocks/chats-directed-graph.mock.ts",
+            "theme": "dark",
+            "viewer": "preview"
+          }
+        ],
+        "author": "human:user",
+        "createdAt": "2027-01-02T06:29:41.355Z",
+        "text": "there is no reason to leave a column empty where it branch. Color change already tell us its a branching.",
+        "updatedAt": "2027-01-02T06:29:41.355Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-9e642616-e678-41dc-8948-e14e8b6e4b91"
+}
