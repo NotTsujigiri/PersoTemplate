@@ -1,0 +1,72 @@
+{
+  "components": [
+    {
+      "entityId": "msg-6a70260f-eb85-4a79-994f-db85444f37c3",
+      "id": "msg-6a70260f-eb85-4a79-994f-db85444f37c3#message",
+      "properties": {
+        "attachments": [
+          {
+            "ariaLabel": "Direction cue: Pulse — subtle animated traveling pulse parent to child (no arrowheads)",
+            "bounds": {
+              "height": 27.786913503011068,
+              "width": 36.64208221435547,
+              "x": 359.6189241886139,
+              "y": 85.68561421712239
+            },
+            "crop": {
+              "height": 72,
+              "width": 180,
+              "x": 212,
+              "y": 0
+            },
+            "elementId": "element:100959",
+            "evidenceId": "88a97a9a4c3b84c0f3453fa5eed2d4f283679ddc690d0e18b701a365140899f1",
+            "id": "a3b20038-3b26-467b-b947-6ca6cdbf9bb6",
+            "kind": "html",
+            "label": "Direction cue: Pulse — subtle animated traveling pulse parent to child (no arrow",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&branch=mock%2Fchats-directed-graph&file=Broccoli%3A%3ASystems%2FRelationalUi%2FApi%2FAnnotation%2Fmocks%2Fchats-directed-graph.mock.ts&viewer=preview&uiTheme=dark",
+            "pointerPct": {
+              "x": 49.60417005750868,
+              "y": 15.000000264909533
+            },
+            "screenshot": {
+              "byteLength": 4058,
+              "evidenceId": "88a97a9a4c3b84c0f3453fa5eed2d4f283679ddc690d0e18b701a365140899f1",
+              "height": 72,
+              "mimeType": "image/png",
+              "width": 180
+            },
+            "selector": "broccoli-chats-directed-graph-mock >>> div.tool-group:nth-of-type(2) > relational-ui-icon-radio-button >>> button:nth-of-type(3)",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 47.41668701171875,
+              "y": 29.890110728504894
+            },
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "elementId": "element:100959",
+            "id": "cef867be-5797-4dd7-8f97-6756c19b6cdc",
+            "kind": "ui",
+            "label": "Direction cue: Pulse — subtle animated traveling pulse parent to child (no arrow",
+            "parentId": "a3b20038-3b26-467b-b947-6ca6cdbf9bb6",
+            "selector": "broccoli-chats-directed-graph-mock >>> div.tool-group:nth-of-type(2) > relational-ui-icon-radio-button >>> button:nth-of-type(3)",
+            "surface": "ui-editor",
+            "targetUri": "repo://Broccoli/Systems/RelationalUi/Api/Annotation/mocks/chats-directed-graph.mock.ts",
+            "theme": "dark",
+            "viewer": "preview"
+          }
+        ],
+        "author": "human:user",
+        "createdAt": "2027-01-02T05:35:58.785Z",
+        "text": "my favorite direction animation is this one.",
+        "updatedAt": "2027-01-02T05:35:58.785Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-6a70260f-eb85-4a79-994f-db85444f37c3"
+}
