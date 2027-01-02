@@ -1,0 +1,77 @@
+{
+  "components": [
+    {
+      "entityId": "msg-563e3bb9-a069-46e8-b1e8-d6d25cba0d4a",
+      "id": "msg-563e3bb9-a069-46e8-b1e8-d6d25cba0d4a#message",
+      "properties": {
+        "attachments": [
+          {
+            "bounds": {
+              "height": 542.3028393554688,
+              "width": 158.78235626220703,
+              "x": 9,
+              "y": 113.11238156957629
+            },
+            "classes": [
+              "graph-svg"
+            ],
+            "crop": {
+              "height": 488,
+              "width": 186,
+              "x": 0,
+              "y": 10
+            },
+            "elementId": "element:79843",
+            "evidenceId": "364c5953c46b01da16d7df242c5cd76e26c566e1349fb61b86a43f69e8d04062",
+            "id": "96e64b71-0aa0-415f-a389-544e7cc09026",
+            "kind": "html",
+            "label": "Visible messages #m4–#m7 (drag to scrub) Citation: #m6 cites #m1 — \"no body dupl",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&branch=mock%2Fchats-directed-graph&file=Broccoli%3A%3ASystems%2FRelationalUi%2FApi%2FAnnotation%2Fmocks%2Fchats-directed-graph.mock.ts&viewer=preview&scenario=two-way-branch-and-merge&uiTheme=dark",
+            "pointerPct": {
+              "x": 44.36992932391423,
+              "y": 7.681636341282578
+            },
+            "screenshot": {
+              "byteLength": 24797,
+              "evidenceId": "364c5953c46b01da16d7df242c5cd76e26c566e1349fb61b86a43f69e8d04062",
+              "height": 488,
+              "mimeType": "image/png",
+              "width": 186
+            },
+            "selector": "broccoli-chats-directed-graph-mock >>> svg.graph-svg",
+            "tag": "svg",
+            "targetPointPct": {
+              "x": 63.4831296480619,
+              "y": 3.4090952830271677
+            },
+            "textExcerpt": "Visible messages #m4–#m7 (drag to scrub) Citation: #m6 cites #m1 — \"no body duplication\" Citation: #m7 cites #m2 — \"determinism invariant\" #m1 · Trunk · Vince (acknowledged) (root) #m1 #m2 · Trunk · Ada (acknowledged) ← #m1 #m2 #m3 · Object",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "elementId": "element:79843",
+            "excerpt": "Visible messages #m4–#m7 (drag to scrub) Citation: #m6 cites #m1 — \"no body duplication\" Citation: #m7 cites #m2 — \"determinism invariant\" #m1 · Trunk · Vince (acknowledged) (root) #m1 #m2 · Trunk · Ada (acknowledged) ← #m1 #m2 #m3 · Object",
+            "id": "36ff035c-5f00-4790-a32f-f4d8c6a87009",
+            "kind": "ui",
+            "label": "Visible messages #m4–#m7 (drag to scrub) Citation: #m6 cites #m1 — \"no body dupl",
+            "parentId": "96e64b71-0aa0-415f-a389-544e7cc09026",
+            "scenarioId": "two-way-branch-and-merge",
+            "selector": "broccoli-chats-directed-graph-mock >>> svg.graph-svg",
+            "surface": "ui-editor",
+            "targetUri": "repo://Broccoli/Systems/RelationalUi/Api/Annotation/mocks/chats-directed-graph.mock.ts",
+            "theme": "dark",
+            "viewer": "preview"
+          }
+        ],
+        "author": "human:user",
+        "createdAt": "2027-01-02T05:28:28.889Z",
+        "text": "graph layout is terrible. I suggest you use a layout closer to what we use for our git popup / git history with almost straight line. I would even say i would probably aim to reuse the same layout.",
+        "updatedAt": "2027-01-02T05:28:28.889Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-563e3bb9-a069-46e8-b1e8-d6d25cba0d4a"
+}
