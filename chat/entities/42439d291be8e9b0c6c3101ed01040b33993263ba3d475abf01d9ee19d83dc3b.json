@@ -1,0 +1,77 @@
+{
+  "components": [
+    {
+      "entityId": "msg-3348999c-d2c4-48de-8944-1366c5344a7f",
+      "id": "msg-3348999c-d2c4-48de-8944-1366c5344a7f#message",
+      "properties": {
+        "attachments": [
+          {
+            "bounds": {
+              "height": 280.4951622137707,
+              "width": 860.8447133966589,
+              "x": 140.91150774274553,
+              "y": 146.87172639639115
+            },
+            "classes": [
+              "draft-band-clip"
+            ],
+            "crop": {
+              "height": 274,
+              "width": 761,
+              "x": 79,
+              "y": 136
+            },
+            "elementId": "element:36717",
+            "evidenceId": "ed16a50bf5b8305c35467b856ca0610748a4008deb26f1f833df157f81f62877",
+            "id": "c4b32336-b9db-4a67-b556-0e0cd1fc8557",
+            "kind": "html",
+            "label": "Vince 7h ago Reply Vince: \"**Merge band:** Folds Tracks A & B back onto lane `0`",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&branch=mock%2Fchats-directed-graph&file=Broccoli%3A%3ASystems%2FRelationalUi%2FApi%2FAnnotation%2Fmocks%2Fchats-directed-graph.mock.ts&viewer=preview&scenario=columns-proportional-glide&uiTheme=dark",
+            "pointerPct": {
+              "x": 95.3104467805519,
+              "y": 62.59580737482893
+            },
+            "screenshot": {
+              "byteLength": 25529,
+              "evidenceId": "ed16a50bf5b8305c35467b856ca0610748a4008deb26f1f833df157f81f62877",
+              "height": 274,
+              "mimeType": "image/png",
+              "width": 761
+            },
+            "selector": "broccoli-chats-directed-graph-mock >>> div.draft-band-clip:nth-of-type(4)",
+            "tag": "div",
+            "targetPointPct": {
+              "x": 98.79575937287588,
+              "y": 65.00109000838053
+            },
+            "textExcerpt": "Vince 7h ago Reply Vince: \"**Merge band:** Folds Tracks A & B back onto lane `0` — full-width and s\" Ada 7h ago Reply Vince: \"**Col 1 — Cache:** Reuse compiled validators per schema hash.\" Ada 7h ago Reply Vince: \"**Merge band:** Folds Trac",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "elementId": "element:36717",
+            "excerpt": "Vince 7h ago Reply Vince: \"**Merge band:** Folds Tracks A & B back onto lane `0` — full-width and s\" Ada 7h ago Reply Vince: \"**Col 1 — Cache:** Reuse compiled validators per schema hash.\" Ada 7h ago Reply Vince: \"**Merge band:** Folds Trac",
+            "id": "e160ba00-e04e-4457-9882-f5dc0cd0555f",
+            "kind": "ui",
+            "label": "Vince 7h ago Reply Vince: \"**Merge band:** Folds Tracks A & B back onto lane `0`",
+            "parentId": "c4b32336-b9db-4a67-b556-0e0cd1fc8557",
+            "scenarioId": "columns-proportional-glide",
+            "selector": "broccoli-chats-directed-graph-mock >>> div.draft-band-clip:nth-of-type(4)",
+            "surface": "ui-editor",
+            "targetUri": "repo://Broccoli/Systems/RelationalUi/Api/Annotation/mocks/chats-directed-graph.mock.ts",
+            "theme": "dark",
+            "viewer": "preview"
+          }
+        ],
+        "author": "human:user",
+        "createdAt": "2027-01-02T12:05:36.753Z",
+        "text": "a second vertical scrollbar is visible when it shouldn't be.",
+        "updatedAt": "2027-01-02T12:05:36.753Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-3348999c-d2c4-48de-8944-1366c5344a7f"
+}
