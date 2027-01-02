@@ -1,0 +1,45 @@
+{
+  "components": [
+    {
+      "entityId": "msg-cc82f72b-7038-4076-ae60-528f2dc04d72",
+      "id": "msg-cc82f72b-7038-4076-ae60-528f2dc04d72#message",
+      "properties": {
+        "attachments": [
+          {
+            "bounds": {
+              "height": 203.64999389648438,
+              "width": 927.800048828125,
+              "x": 65.80000305175781,
+              "y": 294.38751220703125
+            },
+            "id": "fb57b87e-1724-4008-ac45-6fe540315bba",
+            "kind": "html",
+            "label": "Question 2 ([68] inline intermediate 0..* & linear suppression):\n\nCard structure",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&branch=mock%2Fchats-directed-graph&file=Broccoli%3A%3ASystems%2FRelationalUi%2FApi%2FAnnotation%2Fmocks%2Fchats-directed-graph.mock.ts&viewer=preview&scenario=four-branch-multi-select",
+            "quote": "Question 2 ([68] inline intermediate 0..* & linear suppression):\n\nCard structure:\n\nBackward (0..*, before prose): Replies to chips + non-inline Pin/URI chips (fixed category badge colors per [67], with --lane-color accent in the middle section of message-relation chips).\nIntermediate (0..*, interleaved between prose blocks): We can store a lightweight inline attachment marker line in the message markdown (e.g. ::attachment[<id>]) and add an \"Insert at cursor\" action on staged composer chips (plus \"Quote at cursor\" when selecting card text while composing) that moves the chip out of the top Backward strip into that exact point in the message body. Does that authoring flow work for you?\nForward (0..*, after prose): Replied by chips (both same-chat and cross-chat replies from Answer in new chat, with ↘ jump-and-pulse). To avoid noisy duplication on simple linear A → B → C chains, should Replied by follow the symmetric rule to Replies to — omitted when a message's sole reply is the immediately adjacent visible card right below it on the same branch, and shown whenever a message forks (2+ replies), has a hidden-branch reply, is answered non-adjacently / merged later, is quoted, or is answered in a new chat?",
+            "ranges": [
+              {
+                "coordinateSpace": "rendered-text",
+                "end": 1221,
+                "start": 0,
+                "text": "Question 2 ([68] inline intermediate 0..* & linear suppression):\n\nCard structure:\n\nBackward (0..*, before prose): Replies to chips + non-inline Pin/URI chips (fixed category badge colors per [67], with --lane-color accent in the middle section of message-relation chips).\nIntermediate (0..*, interleaved between prose blocks): We can store a lightweight inline attachment marker line in the message markdown (e.g. ::attachment[<id>]) and add an \"Insert at cursor\" action on staged composer chips (plus \"Quote at cursor\" when selecting card text while composing) that moves the chip out of the top Backward strip into that exact point in the message body. Does that authoring flow work for you?\nForward (0..*, after prose): Replied by chips (both same-chat and cross-chat replies from Answer in new chat, with ↘ jump-and-pulse). To avoid noisy duplication on simple linear A → B → C chains, should Replied by follow the symmetric rule to Replies to — omitted when a message's sole reply is the immediately adjacent visible card right below it on the same branch, and shown whenever a message forks (2+ replies), has a hidden-branch reply, is answered non-adjacently / merged later, is quoted, or is answered in a new chat?"
+              }
+            ],
+            "selector": "article.draft-message:nth-of-type(80) > relational-ui-markdown.draft-message-body >>> ul:nth-of-type(2) > li:nth-of-type(1)",
+            "tag": "li",
+            "viewport": {
+              "height": 818,
+              "width": 1034
+            }
+          }
+        ],
+        "author": "human:user",
+        "createdAt": "2027-01-02T14:17:23.975Z",
+        "text": "i don't want attachement on the same line than message text which mean you can see that as an heteregonous list of attachement or message. Other info i can give you is i probably want to be able to drag and drop message and attachement so its easy to reorder. Only forward reference (aka attachement that are just a mirror of a true attachement can't be edited / dragged.\n\nso in reality structure is something like :\n\n0..* attachement / 0..* message (only constraint being you can't have two consecutive message)\n0..* forward reference.\n\nDoes this answer the core of your question or any doubt ?",
+        "updatedAt": "2027-01-02T14:17:23.975Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-cc82f72b-7038-4076-ae60-528f2dc04d72"
+}
