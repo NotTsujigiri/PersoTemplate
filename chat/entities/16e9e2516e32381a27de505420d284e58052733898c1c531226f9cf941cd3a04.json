@@ -1,0 +1,73 @@
+{
+  "components": [
+    {
+      "entityId": "msg-840f9370-970f-49f5-9fd0-457cb7ee17e1",
+      "id": "msg-840f9370-970f-49f5-9fd0-457cb7ee17e1#message",
+      "properties": {
+        "attachments": [
+          {
+            "ariaLabel": "Reply to message by Vince",
+            "bounds": {
+              "height": 20,
+              "width": 20,
+              "x": 793.4000244140625,
+              "y": 430.93751525878906
+            },
+            "crop": {
+              "height": 72,
+              "width": 180,
+              "x": 704,
+              "y": 324
+            },
+            "elementId": "element:32094",
+            "evidenceId": "07e4453a047e01a2de85735b5ba5c438e54e8187bbf3fa8fd2b17d66819bc95c",
+            "id": "34873f99-1498-4525-b9b5-645245770632",
+            "kind": "html",
+            "label": "Reply to message by Vince",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&branch=mock%2Fchats-directed-graph&file=Broccoli%3A%3ASystems%2FRelationalUi%2FApi%2FAnnotation%2Fmocks%2Fchats-directed-graph.mock.ts&viewer=preview&scenario=causal-branch-filter&uiTheme=dark",
+            "pointerPct": {
+              "x": 48.888888888888886,
+              "y": 44.999991522894966
+            },
+            "screenshot": {
+              "byteLength": 1218,
+              "evidenceId": "07e4453a047e01a2de85735b5ba5c438e54e8187bbf3fa8fd2b17d66819bc95c",
+              "height": 72,
+              "mimeType": "image/png",
+              "width": 180
+            },
+            "selector": "broccoli-chats-directed-graph-mock >>> div.draft-band-full:nth-of-type(5) > article.draft-message > div.draft-message-head:nth-of-type(2) > div.draft-message-actions > relational-ui-icon-button.mini:nth-of-type(1) >>> button",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 37.9998779296875,
+              "y": 31.31240844726563
+            },
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "elementId": "element:32094",
+            "id": "36272839-a566-4bf6-8ced-423f941c49ab",
+            "kind": "ui",
+            "label": "Reply to message by Vince",
+            "parentId": "34873f99-1498-4525-b9b5-645245770632",
+            "scenarioId": "causal-branch-filter",
+            "selector": "broccoli-chats-directed-graph-mock >>> div.draft-band-full:nth-of-type(5) > article.draft-message > div.draft-message-head:nth-of-type(2) > div.draft-message-actions > relational-ui-icon-button.mini:nth-of-type(1) >>> button",
+            "surface": "ui-editor",
+            "targetUri": "repo://Broccoli/Systems/RelationalUi/Api/Annotation/mocks/chats-directed-graph.mock.ts",
+            "theme": "dark",
+            "viewer": "preview"
+          }
+        ],
+        "author": "human:user",
+        "createdAt": "2027-01-02T09:27:20.275Z",
+        "text": "current reply button only allow me to answer to one message, feel like i would make each of those button toggle so i can easily answer multiple and maybe have a shift and ctrl selection logic leveraging the graph so we can have interesting selection pattern.",
+        "updatedAt": "2027-01-02T09:27:20.275Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-840f9370-970f-49f5-9fd0-457cb7ee17e1"
+}
