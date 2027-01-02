@@ -1,0 +1,73 @@
+{
+  "components": [
+    {
+      "entityId": "msg-df3ae835-7869-4876-a73e-d7bcf60db3d7",
+      "id": "msg-df3ae835-7869-4876-a73e-d7bcf60db3d7#message",
+      "properties": {
+        "attachments": [
+          {
+            "ariaLabel": "Layout C: Stacked branch sections — trunk first, then collapsible lane-colored branch sections",
+            "bounds": {
+              "height": 27.786913503011068,
+              "width": 36.64208221435547,
+              "x": 193.98144131804585,
+              "y": 78.48560963948567
+            },
+            "crop": {
+              "height": 72,
+              "width": 180,
+              "x": 76,
+              "y": 0
+            },
+            "elementId": "element:100959",
+            "evidenceId": "e89fad5c25e55e9888bdba4ce9d80a31abe6bada2ad981122ec5ab3125818d05",
+            "id": "d14652b1-79d6-4fde-a80e-dab0058e95d0",
+            "kind": "html",
+            "label": "Layout C: Stacked branch sections — trunk first, then collapsible lane-colored b",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&branch=mock%2Fchats-directed-graph&file=Broccoli%3A%3ASystems%2FRelationalUi%2FApi%2FAnnotation%2Fmocks%2Fchats-directed-graph.mock.ts&viewer=preview&scenario=two-way-branch-and-merge&uiTheme=dark",
+            "pointerPct": {
+              "x": 53.84218851725261,
+              "y": 19.55856349733141
+            },
+            "screenshot": {
+              "byteLength": 3623,
+              "evidenceId": "e89fad5c25e55e9888bdba4ce9d80a31abe6bada2ad981122ec5ab3125818d05",
+              "height": 72,
+              "mimeType": "image/png",
+              "width": 180
+            },
+            "selector": "broccoli-chats-directed-graph-mock >>> div.tool-group:nth-of-type(1) > relational-ui-icon-radio-button >>> button:nth-of-type(3)",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 71.55314127604167,
+              "y": 44.3172119475983
+            },
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "elementId": "element:100959",
+            "id": "dcb88679-a653-4b89-8386-03c0b24d47c0",
+            "kind": "ui",
+            "label": "Layout C: Stacked branch sections — trunk first, then collapsible lane-colored b",
+            "parentId": "d14652b1-79d6-4fde-a80e-dab0058e95d0",
+            "scenarioId": "two-way-branch-and-merge",
+            "selector": "broccoli-chats-directed-graph-mock >>> div.tool-group:nth-of-type(1) > relational-ui-icon-radio-button >>> button:nth-of-type(3)",
+            "surface": "ui-editor",
+            "targetUri": "repo://Broccoli/Systems/RelationalUi/Api/Annotation/mocks/chats-directed-graph.mock.ts",
+            "theme": "dark",
+            "viewer": "preview"
+          }
+        ],
+        "author": "human:user",
+        "createdAt": "2027-01-02T05:26:17.172Z",
+        "text": "i don't like it you can get ride of the third option.",
+        "updatedAt": "2027-01-02T05:26:17.172Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-df3ae835-7869-4876-a73e-d7bcf60db3d7"
+}
