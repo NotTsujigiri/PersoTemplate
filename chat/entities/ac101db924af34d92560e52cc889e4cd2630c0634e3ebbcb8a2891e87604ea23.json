@@ -1,0 +1,76 @@
+{
+  "components": [
+    {
+      "entityId": "msg-a2802faa-246e-4a3f-a82e-0e1bee29a5bb",
+      "id": "msg-a2802faa-246e-4a3f-a82e-0e1bee29a5bb#message",
+      "properties": {
+        "attachments": [
+          {
+            "ariaLabel": "Message graph",
+            "bounds": {
+              "height": 296.0625,
+              "width": 69,
+              "x": 9,
+              "y": 269.7375030517578
+            },
+            "classes": [
+              "draft-dag-pane"
+            ],
+            "crop": {
+              "height": 340,
+              "width": 180,
+              "x": 0,
+              "y": 167
+            },
+            "elementId": "element:32094",
+            "evidenceId": "cfcc6b1bd872fa2df380c0b356482cfd8068d0d04081e593a173a95eadc3968b",
+            "id": "d65c6acd-a76d-4b7b-a397-a03b6a7ab855",
+            "kind": "html",
+            "label": "Message graph",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&branch=mock%2Fchats-directed-graph&file=Broccoli%3A%3ASystems%2FRelationalUi%2FApi%2FAnnotation%2Fmocks%2Fchats-directed-graph.mock.ts&viewer=preview&scenario=causal-branch-filter&uiTheme=dark",
+            "pointerPct": {
+              "x": 20.888890160454643,
+              "y": 7.000000897575827
+            },
+            "screenshot": {
+              "byteLength": 11986,
+              "evidenceId": "cfcc6b1bd872fa2df380c0b356482cfd8068d0d04081e593a173a95eadc3968b",
+              "height": 340,
+              "mimeType": "image/png",
+              "width": 180
+            },
+            "selector": "broccoli-chats-directed-graph-mock >>> div.draft-dag-pane:nth-of-type(1)",
+            "tag": "div",
+            "targetPointPct": {
+              "x": 54.49275694031647,
+              "y": 0.6290911722213426
+            },
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "elementId": "element:32094",
+            "id": "e79cf96e-6826-422a-8a3e-512245cdc300",
+            "kind": "ui",
+            "label": "Message graph",
+            "parentId": "d65c6acd-a76d-4b7b-a397-a03b6a7ab855",
+            "scenarioId": "causal-branch-filter",
+            "selector": "broccoli-chats-directed-graph-mock >>> div.draft-dag-pane:nth-of-type(1)",
+            "surface": "ui-editor",
+            "targetUri": "repo://Broccoli/Systems/RelationalUi/Api/Annotation/mocks/chats-directed-graph.mock.ts",
+            "theme": "dark",
+            "viewer": "preview"
+          }
+        ],
+        "author": "human:user",
+        "createdAt": "2027-01-02T09:22:09.009Z",
+        "text": "graph on first show / scenario switch is too zoomed in, i don't think alway showing the full graph is the way to go but we need to find a good first zoom strategy because current one doesn't work for me.",
+        "updatedAt": "2027-01-02T09:22:09.009Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-a2802faa-246e-4a3f-a82e-0e1bee29a5bb"
+}
