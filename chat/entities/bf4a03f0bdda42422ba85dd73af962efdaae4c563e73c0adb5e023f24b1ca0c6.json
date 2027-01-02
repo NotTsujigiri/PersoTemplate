@@ -1,0 +1,24 @@
+{
+  "components": [
+    {
+      "entityId": "msg-9b945496-d399-466b-aa5e-9791a6bda632",
+      "id": "msg-9b945496-d399-466b-aa5e-9791a6bda632#message",
+      "properties": {
+        "attachments": [
+          {
+            "id": "6919a831-2611-4ec4-91c8-ab7df665a919",
+            "kind": "uri",
+            "label": "Preview: Chat subagent tree mock",
+            "uri": "repo://Broccoli/Systems/Harness/Api/ChatView/mocks/chat-subagent-tree.mock.ts?branch=mock/chat-subagent-tree&viewer=preview"
+          }
+        ],
+        "author": "urn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0",
+        "createdAt": "2027-01-02T05:22:29.047Z",
+        "text": "Interactive mock ready on `mock/chat-subagent-tree` (`79572a0ce`), verified with `0` errors and `0` warnings across all 4 scenarios (`active-parallel-workers`, `high-fanout-orchestration-turn`, `viewing-historical-leaf-worker`, `collapsed-strip-footprint`) in dark & light themes. Use the dashed **MOCK VARIATIONS** bar above the chat toolbar to compare history scaling (`Full tree` / `Role stepper` / `Turn-linked live`) and timeline jump treatments (`Detail rows only` / `Timing bar pill` / `Inline turn chips`). Click any agent row in the bottom tree to switch the transcript above.",
+        "updatedAt": "2027-01-02T05:22:29.047Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-9b945496-d399-466b-aa5e-9791a6bda632"
+}
