@@ -1,0 +1,25 @@
+{
+  "components": [
+    {
+      "entityId": "msg-7f8f5552-f81c-4d12-a512-679449d7217f",
+      "id": "msg-7f8f5552-f81c-4d12-a512-679449d7217f#message",
+      "properties": {
+        "attachments": [
+          {
+            "id": "02b8d3cb-6919-4ae4-9e2a-e3a6b55a89a1",
+            "kind": "uri",
+            "label": "Scenario contract (Systems/RelationalUi/Api/Scenario/index.ts)",
+            "uri": "repo://Broccoli/Systems/RelationalUi/Api/Scenario/index.ts"
+          }
+        ],
+        "author": "urn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0",
+        "createdAt": "2027-01-02T05:09:23.316Z",
+        "template": "personal",
+        "text": "### First-class mock variations in `ui_editor`\n\nRight now `ui_editor` and `Repositories → Preview` only expose a flat 1D **`Scenario`** list (`UiScenario` in `Scenario/index.ts`). That mixes two orthogonal axes:\n- **Scenario (input / state):** *What data or situation are we feeding in?* (e.g. `Empty`, `Nominal`, `30 historical subagents`, `4 concurrent branches`).\n- **Variation (candidate design):** *Which UI/interaction proposal are we evaluating on that exact same scenario?* (e.g. `History: Full tree | Role stepper | Live-only`, or `Layout: Stream | Columns | Sections`).\n\nBecause `ui_editor` lacks variation axes today, mocks are forced into one of two bad workarounds:\n1. Putting fake mock-only switchers **inside the mocked component's own toolbar** (polluting the real UI chrome so it's unclear what belongs to the final product vs. the mock), or\n2. Multiplying `scenarios` into a Cartesian product (`5 scenarios × 3 × 3 = 45` flat dropdown items) that resets state whenever you switch.\n\n#### Minimal direction to discuss\nIf a `.mock.ts` module could export declarative **`variations`** alongside `scenarios` (1..N named axes, each with 2..4 choices applying props/config onto the mounted element):\n1. **Host-owned controls (zero UI pollution):** The `Repositories → Preview` host bar (outside the mocked canvas) renders compact variation switchers next to `Scenario` and `Theme`, keeping the mocked surface 100% pure product UI.\n2. **Addressable & captured on pins:** Active variation choices serialize in the preview URL (e.g. `&variant=history:stepper,timeline:pill`) and into `ui` annotation attachments automatically, so when you pin feedback on a mock we always know which variation you were viewing.\n3. **Optional side-by-side compare:** Since the host knows the axes, `Preview` could optionally split-mount 2–3 choices of one variation axis side-by-side against the same `Scenario` and `Theme`.\n\nTwo questions to see where your head is at:\n1. Does separating **Scenario (data/state)** from **Variation axes (design choices owned by the Preview host bar)** match the gap you're feeling?\n2. For comparing variations, do you mostly want **switching in-place in the Preview toolbar** (preserving active scenario & state), **side-by-side split comparison**, or both?",
+        "updatedAt": "2027-01-02T05:09:23.316Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-7f8f5552-f81c-4d12-a512-679449d7217f"
+}
