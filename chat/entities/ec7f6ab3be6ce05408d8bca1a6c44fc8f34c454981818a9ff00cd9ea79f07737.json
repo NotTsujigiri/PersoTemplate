@@ -1,0 +1,81 @@
+{
+  "components": [
+    {
+      "entityId": "msg-71b2f096-b4d8-4832-9473-0ec777360284",
+      "id": "msg-71b2f096-b4d8-4832-9473-0ec777360284#message",
+      "properties": {
+        "attachments": [
+          {
+            "bounds": {
+              "height": 362.451278330485,
+              "width": 918.2506473217426,
+              "x": 73.90557379381997,
+              "y": 304.36926288604735
+            },
+            "classes": [
+              "draft-dag-column"
+            ],
+            "crop": {
+              "height": 341,
+              "width": 808,
+              "x": 32,
+              "y": 183
+            },
+            "elementId": "element:36717",
+            "evidenceId": "322a7d932d90435b25162b425ad61c3991390d7c0bdc1c007b06bd047ba523b5",
+            "id": "44cb0952-f66e-4061-9ad9-bb022aa1e911",
+            "kind": "html",
+            "label": "Ada 7h ago Reply Ada: \"Agreed. Let's compare the two persistence shapes before l",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&branch=mock%2Fchats-directed-graph&file=Broccoli%3A%3ASystems%2FRelationalUi%2FApi%2FAnnotation%2Fmocks%2Fchats-directed-graph.mock.ts&viewer=preview&scenario=two-way-branch-and-merge&uiTheme=dark",
+            "pointerPct": {
+              "x": 87.9641089108911,
+              "y": 8.852639296187684
+            },
+            "screenshot": {
+              "byteLength": 26134,
+              "evidenceId": "322a7d932d90435b25162b425ad61c3991390d7c0bdc1c007b06bd047ba523b5",
+              "height": 341,
+              "mimeType": "image/png",
+              "width": 808
+            },
+            "selector": "broccoli-chats-directed-graph-mock >>> div.draft-dag-column:nth-of-type(1)",
+            "siblingRange": {
+              "count": 2,
+              "endSelector": "broccoli-chats-directed-graph-mock >>> div.draft-dag-column:nth-of-type(2)"
+            },
+            "tag": "div",
+            "targetPointPct": {
+              "x": 90.68236380282315,
+              "y": 2.653748946925021
+            },
+            "textExcerpt": "Ada 7h ago Reply Ada: \"Agreed. Let's compare the two persistence shapes before locking the cont\" Vince 7h ago (edited) Reply Ada: \"Option A projects plain immutable objects keyed by `id`, with `parentIds\" · Codex 7h ago Reply Ada: \"Agreed. ",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "elementId": "element:36717",
+            "excerpt": "Ada 7h ago Reply Ada: \"Agreed. Let's compare the two persistence shapes before locking the cont\" Vince 7h ago (edited) Reply Ada: \"Option A projects plain immutable objects keyed by `id`, with `parentIds\" · Codex 7h ago Reply Ada: \"Agreed. ",
+            "id": "9641c538-3eae-4ecb-a2da-2fa4150cb7e2",
+            "kind": "ui",
+            "label": "Ada 7h ago Reply Ada: \"Agreed. Let's compare the two persistence shapes before l",
+            "parentId": "44cb0952-f66e-4061-9ad9-bb022aa1e911",
+            "scenarioId": "two-way-branch-and-merge",
+            "selector": "broccoli-chats-directed-graph-mock >>> div.draft-dag-column:nth-of-type(1)",
+            "surface": "ui-editor",
+            "targetUri": "repo://Broccoli/Systems/RelationalUi/Api/Annotation/mocks/chats-directed-graph.mock.ts",
+            "theme": "dark",
+            "viewer": "preview"
+          }
+        ],
+        "author": "human:user",
+        "createdAt": "2027-01-02T12:44:22.918Z",
+        "text": "vertical scrolling doesn't match what i had in mind.\n\nBasicaly what i immagined that based on your cursor position column wise.\n\nThe scroll speed is adjusted for that column to scroll normally.\n\nOther scroll column get a scroll factor higher if the column is bigger vertically and slower if the column is smaller.\n\nif you have you cursor on no column aka on the scrollbar it scroll speed is for the biggest visible column.",
+        "updatedAt": "2027-01-02T12:44:22.918Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-71b2f096-b4d8-4832-9473-0ec777360284"
+}
