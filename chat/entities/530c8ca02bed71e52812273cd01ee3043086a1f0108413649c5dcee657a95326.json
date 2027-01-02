@@ -1,0 +1,76 @@
+{
+  "components": [
+    {
+      "entityId": "msg-39ec4a3d-1971-45dd-9759-16d75e44f42c",
+      "id": "msg-39ec4a3d-1971-45dd-9759-16d75e44f42c#message",
+      "properties": {
+        "attachments": [
+          {
+            "ariaLabel": "Scroll parallel branch columns horizontally",
+            "bounds": {
+              "height": 28.33654569097096,
+              "width": 458.51458798142284,
+              "x": 76.17715170217114,
+              "y": 578.5589443717959
+            },
+            "classes": [
+              "draft-shared-hscroll"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 430,
+              "x": 0,
+              "y": 405
+            },
+            "elementId": "element:36717",
+            "evidenceId": "0b7a819aff5fb6df0d579b8b376b184526303e3d5c2e32a8d3ba1d8310354d28",
+            "id": "0d39e09d-496d-47c2-8189-3954f9d42eea",
+            "kind": "html",
+            "label": "Scroll parallel branch columns horizontally",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&branch=mock%2Fchats-directed-graph&file=Broccoli%3A%3ASystems%2FRelationalUi%2FApi%2FAnnotation%2Fmocks%2Fchats-directed-graph.mock.ts&viewer=preview&scenario=two-way-branch-and-merge&uiTheme=dark",
+            "pointerPct": {
+              "x": 60.16569625499637,
+              "y": 61.0937754313151
+            },
+            "screenshot": {
+              "byteLength": 2605,
+              "evidenceId": "0b7a819aff5fb6df0d579b8b376b184526303e3d5c2e32a8d3ba1d8310354d28",
+              "height": 72,
+              "mimeType": "image/png",
+              "width": 430
+            },
+            "selector": "broccoli-chats-directed-graph-mock >>> div.draft-shared-hscroll:nth-of-type(2)",
+            "tag": "div",
+            "targetPointPct": {
+              "x": 54.26544944288347,
+              "y": 82.70473865953845
+            },
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "elementId": "element:36717",
+            "id": "8b97a47f-9f36-4ce9-bbce-cb72b554c899",
+            "kind": "ui",
+            "label": "Scroll parallel branch columns horizontally",
+            "parentId": "0d39e09d-496d-47c2-8189-3954f9d42eea",
+            "scenarioId": "two-way-branch-and-merge",
+            "selector": "broccoli-chats-directed-graph-mock >>> div.draft-shared-hscroll:nth-of-type(2)",
+            "surface": "ui-editor",
+            "targetUri": "repo://Broccoli/Systems/RelationalUi/Api/Annotation/mocks/chats-directed-graph.mock.ts",
+            "theme": "dark",
+            "viewer": "preview"
+          }
+        ],
+        "author": "human:user",
+        "createdAt": "2027-01-02T12:45:44.362Z",
+        "text": "i don't like the horizontal scrollbar. I suggest you add icon button left and right that are disabled when end is reached for the rows where there are more than 1 message column. No horizontal scrollbar.",
+        "updatedAt": "2027-01-02T12:45:44.362Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-39ec4a3d-1971-45dd-9759-16d75e44f42c"
+}
