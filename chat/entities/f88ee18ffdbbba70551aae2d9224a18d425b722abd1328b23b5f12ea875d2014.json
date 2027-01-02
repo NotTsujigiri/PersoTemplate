@@ -1,0 +1,77 @@
+{
+  "components": [
+    {
+      "entityId": "msg-d379e72a-63b4-4780-bac1-fd45979a30c0",
+      "id": "msg-d379e72a-63b4-4780-bac1-fd45979a30c0#message",
+      "properties": {
+        "attachments": [
+          {
+            "ariaLabel": "Reply parent targets",
+            "bounds": {
+              "height": 22,
+              "width": 896,
+              "x": 21,
+              "y": 442.2750186920166
+            },
+            "classes": [
+              "target-bar"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 920,
+              "x": 0,
+              "y": 436
+            },
+            "elementId": "element:97329",
+            "evidenceId": "f5ceb44e6dc43b95435936593189952c5d2859e73ba5b86ba5f0406175725185",
+            "id": "1e7212bf-cca6-4da0-ac65-a90c1886ac57",
+            "kind": "html",
+            "label": "Reply parent targets",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&branch=mock%2Fchats-directed-graph&file=Broccoli%3A%3ASystems%2FRelationalUi%2FApi%2FAnnotation%2Fmocks%2Fchats-directed-graph.mock.ts&viewer=preview&uiTheme=dark",
+            "pointerPct": {
+              "x": 28.782610685929004,
+              "y": 42.77780320909288
+            },
+            "screenshot": {
+              "byteLength": 4048,
+              "evidenceId": "f5ceb44e6dc43b95435936593189952c5d2859e73ba5b86ba5f0406175725185",
+              "height": 72,
+              "mimeType": "image/png",
+              "width": 920
+            },
+            "selector": "broccoli-chats-directed-graph-mock >>> div.target-bar:nth-of-type(1)",
+            "tag": "div",
+            "targetPointPct": {
+              "x": 28.214287757873535,
+              "y": 27.84090909090909
+            },
+            "textExcerpt": "Replying to #m7 · Trunk × Clear",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "elementId": "element:97329",
+            "excerpt": "Replying to #m7 · Trunk × Clear",
+            "id": "f895e6b8-f76a-4607-bae3-78b0a39dc6ea",
+            "kind": "ui",
+            "label": "Reply parent targets",
+            "parentId": "1e7212bf-cca6-4da0-ac65-a90c1886ac57",
+            "selector": "broccoli-chats-directed-graph-mock >>> div.target-bar:nth-of-type(1)",
+            "surface": "ui-editor",
+            "targetUri": "repo://Broccoli/Systems/RelationalUi/Api/Annotation/mocks/chats-directed-graph.mock.ts",
+            "theme": "dark",
+            "viewer": "preview"
+          }
+        ],
+        "author": "human:user",
+        "createdAt": "2027-01-02T05:49:54.268Z",
+        "text": "i don't like that, remove it. Instead use the color we use on the left for messages to show at what you answer. If you answer to multiple in one divide the left highlight equaly in all  what you answer.",
+        "updatedAt": "2027-01-02T05:49:54.268Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-d379e72a-63b4-4780-bac1-fd45979a30c0"
+}
