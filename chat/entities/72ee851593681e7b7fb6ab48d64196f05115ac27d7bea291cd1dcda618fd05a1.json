@@ -1,0 +1,76 @@
+{
+  "components": [
+    {
+      "entityId": "msg-fb008309-7c2d-4d16-97d9-5e6c4bef0235",
+      "id": "msg-fb008309-7c2d-4d16-97d9-5e6c4bef0235#message",
+      "properties": {
+        "attachments": [
+          {
+            "bounds": {
+              "height": 150.88904547159405,
+              "width": 4.885610961914063,
+              "x": 427.69688180058733,
+              "y": 236.83843194753862
+            },
+            "classes": [
+              "branch-stripe-segment",
+              "lane-2"
+            ],
+            "crop": {
+              "height": 168,
+              "width": 180,
+              "x": 255,
+              "y": 146
+            },
+            "elementId": "element:32094",
+            "evidenceId": "e3b915d88e935198d2082ba87172c65e1113b723440b429fadb56d32cf63212a",
+            "id": "7dea72b1-edbe-4784-a7ce-3ef9e3fd2aac",
+            "kind": "html",
+            "label": "span",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=repositories&branch=mock%2Fchats-directed-graph&file=Broccoli%3A%3ASystems%2FRelationalUi%2FApi%2FAnnotation%2Fmocks%2Fchats-directed-graph.mock.ts&viewer=preview&scenario=four-branch-multi-select&uiTheme=dark",
+            "pointerPct": {
+              "x": 50.09723239474826,
+              "y": 78.59375363304501
+            },
+            "screenshot": {
+              "byteLength": 1988,
+              "evidenceId": "e3b915d88e935198d2082ba87172c65e1113b723440b429fadb56d32cf63212a",
+              "height": 168,
+              "mimeType": "image/png",
+              "width": 180
+            },
+            "selector": "broccoli-chats-directed-graph-mock >>> div.draft-dag-column:nth-of-type(2) > article.draft-message:nth-of-type(1) > div.draft-branch-stripe:nth-of-type(1) > span.branch-stripe-segment.lane-2",
+            "tag": "span",
+            "targetPointPct": {
+              "x": 59.375,
+              "y": 88.77871448460061
+            },
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "elementId": "element:32094",
+            "id": "32f306f3-adc5-4099-a66a-90da7164e085",
+            "kind": "ui",
+            "label": "span",
+            "parentId": "7dea72b1-edbe-4784-a7ce-3ef9e3fd2aac",
+            "scenarioId": "four-branch-multi-select",
+            "selector": "broccoli-chats-directed-graph-mock >>> div.draft-dag-column:nth-of-type(2) > article.draft-message:nth-of-type(1) > div.draft-branch-stripe:nth-of-type(1) > span.branch-stripe-segment.lane-2",
+            "surface": "ui-editor",
+            "targetUri": "repo://Broccoli/Systems/RelationalUi/Api/Annotation/mocks/chats-directed-graph.mock.ts",
+            "theme": "dark",
+            "viewer": "preview"
+          }
+        ],
+        "author": "human:user",
+        "createdAt": "2027-01-02T08:09:40.103Z",
+        "text": "maybe an optical illusion but colored border width to show the branch(es) appartenance doesn't seem to be uniform across message.",
+        "updatedAt": "2027-01-02T08:09:40.103Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-fb008309-7c2d-4d16-97d9-5e6c4bef0235"
+}
