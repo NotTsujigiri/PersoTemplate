@@ -1,0 +1,75 @@
+{
+  "components": [
+    {
+      "entityId": "msg-10d23a32-99c7-452d-bcf9-556fa8e5fe8d",
+      "id": "msg-10d23a32-99c7-452d-bcf9-556fa8e5fe8d#message",
+      "properties": {
+        "attachments": [
+          {
+            "bounds": {
+              "height": 16,
+              "width": 16,
+              "x": 280.20001220703125,
+              "y": 454.33750915527344
+            },
+            "classes": [
+              "draft-dag-node-badge"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 180,
+              "x": 189,
+              "y": 346
+            },
+            "elementId": "element:32094",
+            "evidenceId": "a0e3d7ba0e314403cceef50c2074a12e14875fe0ebc4086b9dc43c0fecdea265",
+            "id": "e8c5f430-b7a2-4c18-b7ee-c2ee62bdbac7",
+            "kind": "html",
+            "label": "circle",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&branch=mock%2Fchats-directed-graph&file=Broccoli%3A%3ASystems%2FRelationalUi%2FApi%2FAnnotation%2Fmocks%2Fchats-directed-graph.mock.ts&viewer=preview&scenario=narrow-columns-proportional-scroll&uiTheme=dark",
+            "pointerPct": {
+              "x": 48.333350287543404,
+              "y": 44.44444444444444
+            },
+            "screenshot": {
+              "byteLength": 3384,
+              "evidenceId": "a0e3d7ba0e314403cceef50c2074a12e14875fe0ebc4086b9dc43c0fecdea265",
+              "height": 72,
+              "mimeType": "image/png",
+              "width": 180
+            },
+            "selector": "broccoli-chats-directed-graph-mock >>> g.draft-dag-node.lane-6:nth-of-type(18) > circle.draft-dag-node-badge:nth-of-type(4)",
+            "tag": "circle",
+            "targetPointPct": {
+              "x": 30.00011444091797,
+              "y": 27.890586853027344
+            },
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "elementId": "element:32094",
+            "id": "89b3f011-cee5-446c-9118-79057968f328",
+            "kind": "ui",
+            "label": "circle",
+            "parentId": "e8c5f430-b7a2-4c18-b7ee-c2ee62bdbac7",
+            "scenarioId": "narrow-columns-proportional-scroll",
+            "selector": "broccoli-chats-directed-graph-mock >>> g.draft-dag-node.lane-6:nth-of-type(18) > circle.draft-dag-node-badge:nth-of-type(4)",
+            "surface": "ui-editor",
+            "targetUri": "repo://Broccoli/Systems/RelationalUi/Api/Annotation/mocks/chats-directed-graph.mock.ts",
+            "theme": "dark",
+            "viewer": "preview"
+          }
+        ],
+        "author": "human:user",
+        "createdAt": "2027-01-02T09:03:13.616Z",
+        "text": "some dot have a circle icon inside. To me it make no sense because the only three icon i expect are :\ngreen check for new\norange later for later\ngrey check for acknowledged",
+        "updatedAt": "2027-01-02T09:03:13.616Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-10d23a32-99c7-452d-bcf9-556fa8e5fe8d"
+}
