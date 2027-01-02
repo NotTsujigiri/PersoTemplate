@@ -1,0 +1,45 @@
+{
+  "components": [
+    {
+      "entityId": "msg-0ac11b4d-ab9a-4ab5-bcc5-3c6d03a1b107",
+      "id": "msg-0ac11b4d-ab9a-4ab5-bcc5-3c6d03a1b107#message",
+      "properties": {
+        "attachments": [
+          {
+            "bounds": {
+              "height": 16.800048828125,
+              "width": 498.35003662109375,
+              "x": 484,
+              "y": 513.2374877929688
+            },
+            "id": "7ce26f6f-d489-421e-808a-924b37a94085",
+            "kind": "html",
+            "label": "(B) Shown uniformly on every message so every reply relation is always an explic",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&branch=mock%2Fchats-directed-graph&file=Broccoli%3A%3ASystems%2FRelationalUi%2FApi%2FAnnotation%2Fmocks%2Fchats-directed-graph.mock.ts&viewer=preview&scenario=four-branch-multi-select",
+            "quote": "(B) Shown uniformly on every message so every reply relation is always an explicit block",
+            "ranges": [
+              {
+                "coordinateSpace": "rendered-text",
+                "end": 88,
+                "start": 0,
+                "text": "(B) Shown uniformly on every message so every reply relation is always an explicit block"
+              }
+            ],
+            "selector": "article.draft-message:nth-of-type(84) > relational-ui-markdown.draft-message-body >>> ul:nth-of-type(3) > li:nth-of-type(2)",
+            "tag": "li",
+            "viewport": {
+              "height": 818,
+              "width": 1034
+            }
+          }
+        ],
+        "author": "human:user",
+        "createdAt": "2027-01-02T14:24:19.398Z",
+        "text": "this one. That way we can have the color on the left to show which branch the message is part of and the color of the branch of each reply.",
+        "updatedAt": "2027-01-02T14:24:19.398Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-0ac11b4d-ab9a-4ab5-bcc5-3c6d03a1b107"
+}
