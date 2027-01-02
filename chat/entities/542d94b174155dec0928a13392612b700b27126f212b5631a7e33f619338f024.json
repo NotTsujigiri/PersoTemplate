@@ -1,0 +1,45 @@
+{
+  "components": [
+    {
+      "entityId": "msg-65b61535-fc4b-40d0-8ee4-5386b6a04962",
+      "id": "msg-65b61535-fc4b-40d0-8ee4-5386b6a04962#message",
+      "properties": {
+        "attachments": [
+          {
+            "bounds": {
+              "height": 16.79998779296875,
+              "width": 37.97503662109375,
+              "x": 1011.9874877929688,
+              "y": 491.01251220703125
+            },
+            "id": "c368684f-709d-4df2-9665-cc09de491602",
+            "kind": "html",
+            "label": "branch ",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline",
+            "quote": "branch ",
+            "ranges": [
+              {
+                "coordinateSpace": "rendered-text",
+                "end": 96,
+                "start": 89,
+                "text": "branch "
+              }
+            ],
+            "selector": "article.draft-message:nth-of-type(60) > relational-ui-markdown.draft-message-body >>> ul > li:nth-of-type(2) > ul > li:nth-of-type(1)",
+            "tag": "li",
+            "viewport": {
+              "height": 818,
+              "width": 1103
+            }
+          }
+        ],
+        "author": "human:user",
+        "createdAt": "2027-01-02T10:44:51.446Z",
+        "text": "branches",
+        "updatedAt": "2027-01-02T10:44:51.446Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-65b61535-fc4b-40d0-8ee4-5386b6a04962"
+}
