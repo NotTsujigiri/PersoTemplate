@@ -69,8 +69,8 @@
         ],
         "author": "human:user",
         "createdAt": "2027-01-02T06:41:16.115Z",
-        "text": "side by side at low width (which is how i mostly use annotation draft) .\n\nWe could have a horizontal scroll bar + have the visible rectangle in the graph be also usable to navigate horizontally.",
-        "updatedAt": "2027-01-02T06:41:16.115Z"
+        "text": "side by side at low width (which is how i mostly use annotation draft) .\n\nWe could have a horizontal scroll bar + have the visible rectangle in the graph be also usable to navigate horizontally.\n\nI would have one horizontal scroll bar for the full right column contrary to what we have now but each paralel column + row show react differently to the scrolling so we can have best scrolling for each column.\n\nit also mean that visible area is probably not a rectangle. Feel free to ask because i feel like i did a poor job explaining what i want for this one before queue the next mock iteration.",
+        "updatedAt": "2027-01-02T06:51:56.548Z"
       },
       "typeId": "chats:message"
     }
