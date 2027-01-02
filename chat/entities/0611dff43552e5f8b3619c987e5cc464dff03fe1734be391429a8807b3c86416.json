@@ -13,19 +13,27 @@
               "y": 72.80000305175781
             },
             "crop": {
-              "height": 667,
+              "height": 668,
               "width": 518,
               "x": 0,
               "y": 51
             },
             "elementId": "messages",
+            "evidenceId": "66a7941acc815e45b6b22ca43fdb384f8af1ff0cba7934cd1e436c192c7da11d",
             "id": "4480aa8b-adec-4864-b032-fd595d677048",
             "kind": "html",
             "label": "AntigravityAgent05:425m 21s2m 19s12sYou06:50",
             "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&branch=mock%2Fchats-directed-graph&file=Broccoli%3A%3ASystems%2FRelationalUi%2FApi%2FAnnotation%2Fmocks%2Fchats-directed-graph.mock.ts&viewer=preview",
             "pointerPct": {
-              "x": 87.60618114103221,
-              "y": 73.97301715353261
+              "x": 87.60380891434455,
+              "y": 73.115221282471
+            },
+            "screenshot": {
+              "byteLength": 48561,
+              "evidenceId": "66a7941acc815e45b6b22ca43fdb384f8af1ff0cba7934cd1e436c192c7da11d",
+              "height": 668,
+              "mimeType": "image/png",
+              "width": 518
             },
             "selector": "#messages",
             "tag": "div",
@@ -45,7 +53,7 @@
         "staged": true,
         "template": "personal",
         "text": "",
-        "updatedAt": "2027-01-02T05:55:14.781Z"
+        "updatedAt": "2027-01-02T05:55:20.758Z"
       },
       "typeId": "chats:message"
     }
