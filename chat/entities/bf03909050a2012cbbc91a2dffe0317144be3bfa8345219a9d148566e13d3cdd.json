@@ -1,0 +1,76 @@
+{
+  "components": [
+    {
+      "entityId": "msg-e1137683-0058-43d8-a607-bca32cce0322",
+      "id": "msg-e1137683-0058-43d8-a607-bca32cce0322#message",
+      "properties": {
+        "attachments": [
+          {
+            "bounds": {
+              "height": 38.535259464597715,
+              "width": 977.1221923828126,
+              "x": 9,
+              "y": 80.80000305175781
+            },
+            "classes": [
+              "view-toolbar"
+            ],
+            "crop": {
+              "height": 76,
+              "width": 800,
+              "x": 0,
+              "y": 0
+            },
+            "elementId": "element:100959",
+            "evidenceId": "45c2384713eed11dc0cffcd2aa569f1b52d6367ce30652bdca6c0f1169e0600f",
+            "id": "8256094c-0f0d-40ba-8a16-4e7de221971a",
+            "kind": "html",
+            "label": "LayoutEdgesTarget100%Directed message graph: Explore multi-branch message DAG la",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&branch=mock%2Fchats-directed-graph&file=Broccoli%3A%3ASystems%2FRelationalUi%2FApi%2FAnnotation%2Fmocks%2Fchats-directed-graph.mock.ts&viewer=preview&uiTheme=dark",
+            "pointerPct": {
+              "x": 72.12969207763672,
+              "y": 35.756580453169974
+            },
+            "screenshot": {
+              "byteLength": 11330,
+              "evidenceId": "45c2384713eed11dc0cffcd2aa569f1b52d6367ce30652bdca6c0f1169e0600f",
+              "height": 76,
+              "mimeType": "image/png",
+              "width": 800
+            },
+            "selector": "broccoli-chats-directed-graph-mock >>> relational-ui-view-toolbar.view-toolbar",
+            "tag": "relational-ui-view-toolbar",
+            "targetPointPct": {
+              "x": 72.12969207763672,
+              "y": 86.13312253151764
+            },
+            "textExcerpt": "LayoutEdgesTarget100%Directed message graph: Explore multi-branch message DAG layouts, arrowless edge direction cues, and reply/merge parent targeting.",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "elementId": "element:100959",
+            "excerpt": "LayoutEdgesTarget100%Directed message graph: Explore multi-branch message DAG layouts, arrowless edge direction cues, and reply/merge parent targeting.",
+            "id": "4fd95a77-a608-49b0-8a12-0240a0d96796",
+            "kind": "ui",
+            "label": "LayoutEdgesTarget100%Directed message graph: Explore multi-branch message DAG la",
+            "parentId": "8256094c-0f0d-40ba-8a16-4e7de221971a",
+            "selector": "broccoli-chats-directed-graph-mock >>> relational-ui-view-toolbar.view-toolbar",
+            "surface": "ui-editor",
+            "targetUri": "repo://Broccoli/Systems/RelationalUi/Api/Annotation/mocks/chats-directed-graph.mock.ts",
+            "theme": "dark",
+            "viewer": "preview"
+          }
+        ],
+        "author": "human:user",
+        "createdAt": "2027-01-02T05:37:07.528Z",
+        "text": "you are not reusing the chat view of annotation draft meaning i can't see how current icon button react or evolve.",
+        "updatedAt": "2027-01-02T05:37:07.528Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-e1137683-0058-43d8-a607-bca32cce0322"
+}
