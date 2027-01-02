@@ -1,0 +1,75 @@
+{
+  "components": [
+    {
+      "entityId": "msg-d1d35565-af46-40bf-9bda-f3c682ce559f",
+      "id": "msg-d1d35565-af46-40bf-9bda-f3c682ce559f#message",
+      "properties": {
+        "attachments": [
+          {
+            "bounds": {
+              "height": 13.19115037944847,
+              "width": 13.191151007238659,
+              "x": 26.832482068188256,
+              "y": 207.08688773693515
+            },
+            "classes": [
+              "draft-dag-node-badge"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 180,
+              "x": 0,
+              "y": 177
+            },
+            "elementId": "element:36717",
+            "evidenceId": "df09c65012d8fb15b096dcfc4d8d55a4e43fa717fabce6a5a7cbfc67b57edbf2",
+            "id": "c80427b3-34c5-4034-8884-2b4621d61217",
+            "kind": "html",
+            "label": "rect",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&branch=mock%2Fchats-directed-graph&file=Broccoli%3A%3ASystems%2FRelationalUi%2FApi%2FAnnotation%2Fmocks%2Fchats-directed-graph.mock.ts&viewer=preview&scenario=two-way-branch-and-merge&uiTheme=dark",
+            "pointerPct": {
+              "x": 12.729166878594292,
+              "y": 49.35764736599392
+            },
+            "screenshot": {
+              "byteLength": 4547,
+              "evidenceId": "df09c65012d8fb15b096dcfc4d8d55a4e43fa717fabce6a5a7cbfc67b57edbf2",
+              "height": 72,
+              "mimeType": "image/png",
+              "width": 180
+            },
+            "selector": "broccoli-chats-directed-graph-mock >>> g.draft-dag-node.lane-0:nth-of-type(8) > rect.draft-dag-node-badge:nth-of-type(4)",
+            "tag": "rect",
+            "targetPointPct": {
+              "x": 76.96759123329602,
+              "y": 46.296295478674296
+            },
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "elementId": "element:36717",
+            "id": "bb151848-6973-4b20-b72f-5b091640e4a1",
+            "kind": "ui",
+            "label": "rect",
+            "parentId": "c80427b3-34c5-4034-8884-2b4621d61217",
+            "scenarioId": "two-way-branch-and-merge",
+            "selector": "broccoli-chats-directed-graph-mock >>> g.draft-dag-node.lane-0:nth-of-type(8) > rect.draft-dag-node-badge:nth-of-type(4)",
+            "surface": "ui-editor",
+            "targetUri": "repo://Broccoli/Systems/RelationalUi/Api/Annotation/mocks/chats-directed-graph.mock.ts",
+            "theme": "dark",
+            "viewer": "preview"
+          }
+        ],
+        "author": "human:user",
+        "createdAt": "2027-01-02T12:37:15.424Z",
+        "text": "leave a gap as long as possible when zooming out between the center for attention tracking state and the outside border.",
+        "updatedAt": "2027-01-02T12:37:15.424Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-d1d35565-af46-40bf-9bda-f3c682ce559f"
+}
