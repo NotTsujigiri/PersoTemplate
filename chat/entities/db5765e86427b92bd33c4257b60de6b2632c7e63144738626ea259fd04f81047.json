@@ -1,0 +1,75 @@
+{
+  "components": [
+    {
+      "entityId": "msg-eebbfec2-5a4a-44b7-8cea-8f1e57281874",
+      "id": "msg-eebbfec2-5a4a-44b7-8cea-8f1e57281874#message",
+      "properties": {
+        "attachments": [
+          {
+            "bounds": {
+              "height": 19.542444661458333,
+              "width": 19.542444786658653,
+              "x": 42.22215706917609,
+              "y": 286.2455813471476
+            },
+            "classes": [
+              "draft-dag-node-badge"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 180,
+              "x": 0,
+              "y": 230
+            },
+            "elementId": "element:36717",
+            "evidenceId": "845ddc53a4cef3700f665ccd2eacb2a5cfeb3e7d91312b11055b2723854db044",
+            "id": "69833efc-9e02-40ae-a5ad-c4960b81fae8",
+            "kind": "html",
+            "label": "circle",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&branch=mock%2Fchats-directed-graph&file=Broccoli%3A%3ASystems%2FRelationalUi%2FApi%2FAnnotation%2Fmocks%2Fchats-directed-graph.mock.ts&viewer=preview&scenario=four-branch-multi-select&uiTheme=dark",
+            "pointerPct": {
+              "x": 19.285657670762806,
+              "y": 56.71687655978732
+            },
+            "screenshot": {
+              "byteLength": 5367,
+              "evidenceId": "845ddc53a4cef3700f665ccd2eacb2a5cfeb3e7d91312b11055b2723854db044",
+              "height": 72,
+              "mimeType": "image/png",
+              "width": 180
+            },
+            "selector": "broccoli-chats-directed-graph-mock >>> g.draft-dag-node.lane-1:nth-of-type(13) > circle.draft-dag-node-badge:nth-of-type(4)",
+            "tag": "circle",
+            "targetPointPct": {
+              "x": 46.96364402770996,
+              "y": 80.61656951904297
+            },
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "elementId": "element:36717",
+            "id": "f48c6664-1302-49de-80c2-46bf16efc93d",
+            "kind": "ui",
+            "label": "circle",
+            "parentId": "69833efc-9e02-40ae-a5ad-c4960b81fae8",
+            "scenarioId": "four-branch-multi-select",
+            "selector": "broccoli-chats-directed-graph-mock >>> g.draft-dag-node.lane-1:nth-of-type(13) > circle.draft-dag-node-badge:nth-of-type(4)",
+            "surface": "ui-editor",
+            "targetUri": "repo://Broccoli/Systems/RelationalUi/Api/Annotation/mocks/chats-directed-graph.mock.ts",
+            "theme": "dark",
+            "viewer": "preview"
+          }
+        ],
+        "author": "human:user",
+        "createdAt": "2027-01-02T12:51:51.985Z",
+        "text": "are dot / square location timestamp based or spatialy based ?",
+        "updatedAt": "2027-01-02T12:51:51.985Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-eebbfec2-5a4a-44b7-8cea-8f1e57281874"
+}
