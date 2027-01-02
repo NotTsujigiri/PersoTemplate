@@ -63,8 +63,8 @@
         ],
         "author": "human:user",
         "createdAt": "2027-01-02T12:17:28.198Z",
-        "text": "i like that you can scroll to the message you reply to but i would love being able to do the opposite.\n\nI would also split attachement into two group.\n\nbackward reference / relation. Aka things you need to know before reading the message. Knowing what you reply to is one, pin are other. They come before the message.\n\nForward reference, relation establishe after the message was posted. Replied by. Listed after the message.\n\nFeel free to do better than me for the reply label.",
-        "updatedAt": "2027-01-02T12:29:38.756Z"
+        "text": "i like that you can scroll to the message you reply to but i would love being able to do the opposite.\n\nI would also split attachement into two group.\n\nbackward reference / relation. Aka things you need to know before reading the message. Knowing what you reply to is one, pin are other. They come before the message.\n\nForward reference, relation establishe after the message was posted. Replied by. Listed after the message.\n\nFeel free to do better than me for the reply label.\n\nI am also thinking sometime its usefull to not have everything as a forward / backward reference but in the middle like :\nbackward 0..*\nmessage\nintermediate 0..*\nmessage\nintermeditate 0..*\nmessage\nforward 0..*\n\ni am curious to see how it could work out.\n",
+        "updatedAt": "2027-01-02T12:40:28.465Z"
       },
       "typeId": "chats:message"
     }
