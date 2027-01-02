@@ -1,0 +1,77 @@
+{
+  "components": [
+    {
+      "entityId": "msg-6aa7cea5-ffd5-457b-9077-add289f3c730",
+      "id": "msg-6aa7cea5-ffd5-457b-9077-add289f3c730#message",
+      "properties": {
+        "attachments": [
+          {
+            "bounds": {
+              "height": 170.29408791016476,
+              "width": 799.9578111699916,
+              "x": 201.79844724366973,
+              "y": 375.73209306106594
+            },
+            "classes": [
+              "draft-message"
+            ],
+            "crop": {
+              "height": 183,
+              "width": 711,
+              "x": 129,
+              "y": 324
+            },
+            "elementId": "element:36717",
+            "evidenceId": "ebb712b6a6def464efb8273616f0b61b93dd7692ef71ee646b93f235a88391da",
+            "id": "b4825526-d646-4985-b6a5-466a43c949ac",
+            "kind": "html",
+            "label": "Vince 7h ago Reply Lin: \"ok for both\" Reply Vince: \"Need to measure memory overh",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&branch=mock%2Fchats-directed-graph&file=Broccoli%3A%3ASystems%2FRelationalUi%2FApi%2FAnnotation%2Fmocks%2Fchats-directed-graph.mock.ts&viewer=preview&scenario=four-branch-multi-select&uiTheme=dark",
+            "pointerPct": {
+              "x": 6.912800162485716,
+              "y": 16.045091972976437
+            },
+            "screenshot": {
+              "byteLength": 16171,
+              "evidenceId": "ebb712b6a6def464efb8273616f0b61b93dd7692ef71ee646b93f235a88391da",
+              "height": 183,
+              "mimeType": "image/png",
+              "width": 711
+            },
+            "selector": "broccoli-chats-directed-graph-mock >>> div.draft-band-full:nth-of-type(4) > article.draft-message",
+            "tag": "article",
+            "targetPointPct": {
+              "x": 3.0994736504166878,
+              "y": 5.558543898416139
+            },
+            "textExcerpt": "Vince 7h ago Reply Lin: \"ok for both\" Reply Vince: \"Need to measure memory overhead with 10k entities before committing.\"",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "elementId": "element:36717",
+            "excerpt": "Vince 7h ago Reply Lin: \"ok for both\" Reply Vince: \"Need to measure memory overhead with 10k entities before committing.\"",
+            "id": "e0045794-044e-467f-b320-d15a6dc85070",
+            "kind": "ui",
+            "label": "Vince 7h ago Reply Lin: \"ok for both\" Reply Vince: \"Need to measure memory overh",
+            "parentId": "b4825526-d646-4985-b6a5-466a43c949ac",
+            "scenarioId": "four-branch-multi-select",
+            "selector": "broccoli-chats-directed-graph-mock >>> div.draft-band-full:nth-of-type(4) > article.draft-message",
+            "surface": "ui-editor",
+            "targetUri": "repo://Broccoli/Systems/RelationalUi/Api/Annotation/mocks/chats-directed-graph.mock.ts",
+            "theme": "dark",
+            "viewer": "preview"
+          }
+        ],
+        "author": "human:user",
+        "createdAt": "2027-01-02T12:22:14.450Z",
+        "text": "color on the left for this one is confusing, rectangle is blue but left show green and yellow. I am thinking it would make more sense to have the same color than the graph dot. So blue for this one. Merge visual feedback is done through attachement.",
+        "updatedAt": "2027-01-02T12:22:14.450Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-6aa7cea5-ffd5-457b-9077-add289f3c730"
+}
