@@ -1,0 +1,75 @@
+{
+  "components": [
+    {
+      "entityId": "msg-62bfc15f-b3e4-461d-8143-30214787e718",
+      "id": "msg-62bfc15f-b3e4-461d-8143-30214787e718#message",
+      "properties": {
+        "attachments": [
+          {
+            "bounds": {
+              "height": 17.588200894204782,
+              "width": 17.588201731258387,
+              "x": 24.63395670617839,
+              "y": 310.295423605262
+            },
+            "classes": [
+              "draft-dag-node-badge"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 180,
+              "x": 0,
+              "y": 263
+            },
+            "elementId": "element:36717",
+            "evidenceId": "402a627b493e6b81dbfbe78500de1a0af676d0d1556a70b2e841d19faa135c20",
+            "id": "61fd2ed8-83f3-4817-86b6-ac4fb6e2d739",
+            "kind": "html",
+            "label": "rect",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&branch=mock%2Fchats-directed-graph&file=Broccoli%3A%3ASystems%2FRelationalUi%2FApi%2FAnnotation%2Fmocks%2Fchats-directed-graph.mock.ts&viewer=preview&scenario=two-way-branch-and-merge&uiTheme=dark",
+            "pointerPct": {
+              "x": 10.54861174689399,
+              "y": 49.07985263400608
+            },
+            "screenshot": {
+              "byteLength": 4446,
+              "evidenceId": "402a627b493e6b81dbfbe78500de1a0af676d0d1556a70b2e841d19faa135c20",
+              "height": 72,
+              "mimeType": "image/png",
+              "width": 180
+            },
+            "selector": "broccoli-chats-directed-graph-mock >>> g.draft-dag-node.lane-1:nth-of-type(12) > rect.draft-dag-node-badge:nth-of-type(4)",
+            "tag": "rect",
+            "targetPointPct": {
+              "x": 42.9687549153134,
+              "y": 43.74991349048428
+            },
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "elementId": "element:36717",
+            "id": "19127065-47a0-476a-a85e-0376ed17c0fb",
+            "kind": "ui",
+            "label": "rect",
+            "parentId": "61fd2ed8-83f3-4817-86b6-ac4fb6e2d739",
+            "scenarioId": "two-way-branch-and-merge",
+            "selector": "broccoli-chats-directed-graph-mock >>> g.draft-dag-node.lane-1:nth-of-type(12) > rect.draft-dag-node-badge:nth-of-type(4)",
+            "surface": "ui-editor",
+            "targetUri": "repo://Broccoli/Systems/RelationalUi/Api/Annotation/mocks/chats-directed-graph.mock.ts",
+            "theme": "dark",
+            "viewer": "preview"
+          }
+        ],
+        "author": "human:user",
+        "createdAt": "2027-01-02T12:36:25.422Z",
+        "text": "you are using the same icon color without background for acknowedge / later / new than the ui component but the background is not the same and in the ui component its the background color that convey the meaning not the icon color. So for those icon / color when dezzom use the background color.",
+        "updatedAt": "2027-01-02T12:36:25.422Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-62bfc15f-b3e4-461d-8143-30214787e718"
+}
