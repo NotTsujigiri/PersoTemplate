@@ -1,0 +1,77 @@
+{
+  "components": [
+    {
+      "entityId": "msg-3e25c093-451f-4f0b-aeba-2c067da7e9aa",
+      "id": "msg-3e25c093-451f-4f0b-aeba-2c067da7e9aa#message",
+      "properties": {
+        "attachments": [
+          {
+            "bounds": {
+              "height": 19.542444661458333,
+              "width": 126.35411909364048,
+              "x": 335.38935477922206,
+              "y": 286.79194472007765
+            },
+            "classes": [
+              "branch-badge",
+              "lane-1"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 180,
+              "x": 229,
+              "y": 223
+            },
+            "elementId": "element:88565",
+            "evidenceId": "750d2e87cb8df28a4b789fb7a238912dd15ca92361ea5bd475f47a1e5de40d4e",
+            "id": "90c80cb4-1734-4760-ac89-66299835a7a8",
+            "kind": "html",
+            "label": "Object projection",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&branch=mock%2Fchats-directed-graph&file=Broccoli%3A%3ASystems%2FRelationalUi%2FApi%2FAnnotation%2Fmocks%2Fchats-directed-graph.mock.ts&viewer=preview&uiTheme=dark",
+            "pointerPct": {
+              "x": 42.70833333333333,
+              "y": 47.326405843098954
+            },
+            "screenshot": {
+              "byteLength": 3393,
+              "evidenceId": "750d2e87cb8df28a4b789fb7a238912dd15ca92361ea5bd475f47a1e5de40d4e",
+              "height": 72,
+              "mimeType": "image/png",
+              "width": 180
+            },
+            "selector": "broccoli-chats-directed-graph-mock >>> article.message-card.lane-1:nth-of-type(3) > div.message-head > span.branch-badge.lane-1:nth-of-type(4)",
+            "tag": "span",
+            "targetPointPct": {
+              "x": 37.36103642941696,
+              "y": 40.93751907348633
+            },
+            "textExcerpt": "Object projection",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "elementId": "element:88565",
+            "excerpt": "Object projection",
+            "id": "38aace1f-3a43-45fe-bbcd-8a9dae52886a",
+            "kind": "ui",
+            "label": "Object projection",
+            "parentId": "90c80cb4-1734-4760-ac89-66299835a7a8",
+            "selector": "broccoli-chats-directed-graph-mock >>> article.message-card.lane-1:nth-of-type(3) > div.message-head > span.branch-badge.lane-1:nth-of-type(4)",
+            "surface": "ui-editor",
+            "targetUri": "repo://Broccoli/Systems/RelationalUi/Api/Annotation/mocks/chats-directed-graph.mock.ts",
+            "theme": "dark",
+            "viewer": "preview"
+          }
+        ],
+        "author": "human:user",
+        "createdAt": "2027-01-02T05:34:23.277Z",
+        "text": "i don't understand what this is but i don't like it.",
+        "updatedAt": "2027-01-02T05:34:23.277Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-3e25c093-451f-4f0b-aeba-2c067da7e9aa"
+}
