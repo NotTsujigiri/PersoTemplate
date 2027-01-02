@@ -1,0 +1,45 @@
+{
+  "components": [
+    {
+      "entityId": "msg-cf7e194c-588d-426e-923b-c64b2db305bf",
+      "id": "msg-cf7e194c-588d-426e-923b-c64b2db305bf#message",
+      "properties": {
+        "attachments": [
+          {
+            "bounds": {
+              "height": 73.57498168945312,
+              "width": 914.4999847412109,
+              "x": 65.80000305175781,
+              "y": 499.3625183105469
+            },
+            "id": "2199ddf8-a5cf-4f52-82b7-b7eb59f87e13",
+            "kind": "html",
+            "label": "Question 3 ([76] Left / Right column icon buttons):\n\nReplacing .draft-shared-hsc",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&branch=mock%2Fchats-directed-graph&file=Broccoli%3A%3ASystems%2FRelationalUi%2FApi%2FAnnotation%2Fmocks%2Fchats-directed-graph.mock.ts&viewer=preview&scenario=four-branch-multi-select",
+            "quote": "Question 3 ([76] Left / Right column icon buttons):\n\nReplacing .draft-shared-hscroll with sticky Left (‹) and Right (›) icon buttons on multi-column rows (> 1 column), disabled when the start/end is reached: when a multi-column row (e.g. 2 columns) already fits 100% within the pane width (maxScroll === 0, so both buttons would be disabled), should ‹ / › be hidden until the row overflows horizontally, or always shown (both disabled) on every multi-column row?",
+            "ranges": [
+              {
+                "coordinateSpace": "rendered-text",
+                "end": 462,
+                "start": 0,
+                "text": "Question 3 ([76] Left / Right column icon buttons):\n\nReplacing .draft-shared-hscroll with sticky Left (‹) and Right (›) icon buttons on multi-column rows (> 1 column), disabled when the start/end is reached: when a multi-column row (e.g. 2 columns) already fits 100% within the pane width (maxScroll === 0, so both buttons would be disabled), should ‹ / › be hidden until the row overflows horizontally, or always shown (both disabled) on every multi-column row?"
+              }
+            ],
+            "selector": "article.draft-message:nth-of-type(80) > relational-ui-markdown.draft-message-body >>> ul:nth-of-type(2) > li:nth-of-type(2)",
+            "tag": "li",
+            "viewport": {
+              "height": 818,
+              "width": 1034
+            }
+          }
+        ],
+        "author": "human:user",
+        "createdAt": "2027-01-02T14:08:59.790Z",
+        "text": "show them only if you can't **fully** show them without. Carefull on the switch threashold because there is a risk of flickering like it happened in the past with scroll area if done incorerctly.",
+        "updatedAt": "2027-01-02T14:08:59.790Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-cf7e194c-588d-426e-923b-c64b2db305bf"
+}
