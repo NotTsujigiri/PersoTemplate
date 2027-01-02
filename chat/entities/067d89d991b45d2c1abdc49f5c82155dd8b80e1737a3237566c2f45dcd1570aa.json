@@ -1,0 +1,75 @@
+{
+  "components": [
+    {
+      "entityId": "msg-58e0af52-964a-4582-bf7e-d7c55daefb44",
+      "id": "msg-58e0af52-964a-4582-bf7e-d7c55daefb44#message",
+      "properties": {
+        "attachments": [
+          {
+            "bounds": {
+              "height": 291.0602889040206,
+              "width": 171.97352493278282,
+              "x": 16.328417096819194,
+              "y": 196.5828162765503
+            },
+            "classes": [
+              "draft-dag-svg"
+            ],
+            "crop": {
+              "height": 282,
+              "width": 197,
+              "x": 0,
+              "y": 177
+            },
+            "elementId": "element:36717",
+            "evidenceId": "c1a068af1dbf63d8038c15280428f57dae56700ad94852c5f3928d4e22cf7372",
+            "id": "6d97c031-e740-4f9a-97ae-4e138a23d023",
+            "kind": "html",
+            "label": "svg",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&branch=mock%2Fchats-directed-graph&file=Broccoli%3A%3ASystems%2FRelationalUi%2FApi%2FAnnotation%2Fmocks%2Fchats-directed-graph.mock.ts&viewer=preview&scenario=four-branch-multi-select&uiTheme=dark",
+            "pointerPct": {
+              "x": 49.53680280501467,
+              "y": 64.8625908168495
+            },
+            "screenshot": {
+              "byteLength": 12770,
+              "evidenceId": "c1a068af1dbf63d8038c15280428f57dae56700ad94852c5f3928d4e22cf7372",
+              "height": 282,
+              "mimeType": "image/png",
+              "width": 197
+            },
+            "selector": "broccoli-chats-directed-graph-mock >>> svg.draft-dag-svg",
+            "tag": "svg",
+            "targetPointPct": {
+              "x": 65.04794001475378,
+              "y": 67.55140748720532
+            },
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "elementId": "element:36717",
+            "id": "ac16e3db-2bba-463e-bc1b-125abace2b80",
+            "kind": "ui",
+            "label": "svg",
+            "parentId": "6d97c031-e740-4f9a-97ae-4e138a23d023",
+            "scenarioId": "four-branch-multi-select",
+            "selector": "broccoli-chats-directed-graph-mock >>> svg.draft-dag-svg",
+            "surface": "ui-editor",
+            "targetUri": "repo://Broccoli/Systems/RelationalUi/Api/Annotation/mocks/chats-directed-graph.mock.ts",
+            "theme": "dark",
+            "viewer": "preview"
+          }
+        ],
+        "author": "human:user",
+        "createdAt": "2027-01-02T12:20:13.650Z",
+        "text": "direction animation for visible branch is not super visible. I am thinking only relying on color contrast might be though and maybe giving each moving rectangle a bit more width or something in that idea would do wonder.",
+        "updatedAt": "2027-01-02T12:20:13.650Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-58e0af52-964a-4582-bf7e-d7c55daefb44"
+}
