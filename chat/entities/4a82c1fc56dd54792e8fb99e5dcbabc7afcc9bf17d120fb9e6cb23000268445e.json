@@ -1,0 +1,17 @@
+{
+  "components": [
+    {
+      "entityId": "msg-cfb5d672-43c4-4ea8-9115-47c4ea342c83",
+      "id": "msg-cfb5d672-43c4-4ea8-9115-47c4ea342c83#message",
+      "properties": {
+        "attachments": [],
+        "author": "urn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0",
+        "createdAt": "2027-01-02T07:21:07.026Z",
+        "text": "Crystal clear — queued **Iteration 3** (`start-now`) on `mock/chats-directed-graph` with all five changes:\n\n1. **Zero empty lane gap on fork:** First branch continues straight down the parent's freed lane (`lane L`) with its new branch color; sibling branches pack into adjacent lanes with no blank gap.\n2. **Independent left graph scrollbar + `Sync scroll` toolbar toggle:** Separate vertical scrollbars for the left graph pane and right messages pane, with a `Sync scroll` toggle button in the `Chat` `ViewToolbarElement`.\n3. **Causal single-branch visibility on plain click (`only Branch A`):** Plain-clicking a dot on `Branch A` shows only pre-fork `Trunk` + `Branch A` + its downstream merge continuation (hiding sibling `Branch B` unless `Ctrl+click`ed or the merge dot itself is clicked).\n4. **Shared proportional horizontal scrollbar (`u ∈ [0, 1]`) + stepped 2D-draggable visible polygon:** One horizontal scrollbar for the full right messages column driving per-band proportional `scrollLeft = u × max(0, bandWidth − paneWidth)` (keeping 1-column trunk/merge rows stationary while 2-column and 4-column bands each traverse `0 → 100%`), paired with a contoured/stepped visible-area `<path>` in the graph draggable both vertically and horizontally.\n5. **Actor node shapes:** Rounded **square** for your messages, **circle** for other actors, keeping the lane border and inner attention glyph.\n\nReviewer will post here once Iteration 3 is verified and pushed on `mock/chats-directed-graph`.",
+        "updatedAt": "2027-01-02T07:21:07.026Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-cfb5d672-43c4-4ea8-9115-47c4ea342c83"
+}
