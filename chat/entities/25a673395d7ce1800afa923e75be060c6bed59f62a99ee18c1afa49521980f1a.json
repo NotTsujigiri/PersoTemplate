@@ -1,0 +1,17 @@
+{
+  "components": [
+    {
+      "entityId": "msg-1d9078b8-1095-4259-b644-84f88b4438a3",
+      "id": "msg-1d9078b8-1095-4259-b644-84f88b4438a3#message",
+      "properties": {
+        "attachments": [],
+        "author": "urn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0",
+        "createdAt": "2027-01-02T07:03:28.646Z",
+        "text": "Holding off on queuing Iteration 3 until we lock down the two points below!\n\nFirst — three of your five notes are 100% clear:\n- **No empty lane gap on fork (`msg-9e642616`):** When a node on lane `L` branches and nothing continues on lane `L`, the first branch takes lane `L` directly underneath (color shift already signals the fork) instead of leaving lane `L` blank.\n- **Independent left graph scrollbar + sync toggle (`msg-a8770b55`):** Separate vertical scrollbars for the left graph column and right messages column so zooming out never scrolls the graph off-screen, plus a **Sync scroll** toggle button in the `Chat` `ViewToolbarElement`.\n- **Node shape = Actor ownership (`msg-a2dda1a4`):** Rounded **square** for your own messages (`author === currentActorId`), **circle** for other actors, keeping the attention glyph inside and lane color on the frame.\n\n### Two quick checks before queuing Iteration 3\n\n1. **Proportional horizontal scroll & non-rectangular visible area (`msg-12d49004`):**\n   Let me check if I captured the exact mental model you want for narrow-pane **Side-by-side columns**:\n   - **Single shared horizontal scrollbar (`u ∈ [0, 1]`)** at the bottom of the right messages pane.\n   - **Per-band proportional translation:** Each vertical band shifts horizontally by `u × max(0, bandContentWidth − paneWidth)`:\n     - **1-column rows (trunk / post-merge):** `overflow = 0`, so they stay **stationary at 100% pane width** for all `u` (never scrolling off into blank space).\n     - **2-branch band:** glides smoothly across its 2 columns over `u = 0 → 1`.\n     - **4-branch band:** glides faster across all 4 of its columns over the same `u = 0 → 1`, so every band hits its right edge cleanly at `u = 1`.\n   - **Non-rectangular visible window in the left graph (draggable in 2D):** Because at e.g. `u = 1` lane `0` is still visible on 1-column trunk rows while lane `1` is visible on the 2-branch band and lanes `2..3` are visible on the 4-branch band, the minimap's visible overlay becomes a **stepped/contoured shape** wrapping the exact lanes visible in each vertical band — and dragging it vertically scrubs vertical scroll while dragging it horizontally scrubs `u ∈ [0, 1]`.\n   - Does that match what you had in mind? *(And in **Stream** mode, since cards stack 1-column full width, there's no horizontal overflow and the visible shape spans all active lanes in the vertical window — right?)*\n\n2. **Plain-click branch visibility (`msg-36967e6b`):**\n   Suppose `Trunk` forks into `Branch A` and `Branch B`, and later `Branch A` + `Branch B` merge into `Synthesis` (merge node `M`):\n   - When you **plain-click a dot inside `Branch A`**, do you want to see **`Trunk` + `Branch A` + `Synthesis` (`M` onward)** while keeping sibling **`Branch B` hidden** (unless you `Ctrl+click` `Branch B` or click merge dot `M` itself), **or** should `\"branch(es) it merge with\"` also reveal co-parent `Branch B`?",
+        "updatedAt": "2027-01-02T07:03:28.646Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-1d9078b8-1095-4259-b644-84f88b4438a3"
+}
