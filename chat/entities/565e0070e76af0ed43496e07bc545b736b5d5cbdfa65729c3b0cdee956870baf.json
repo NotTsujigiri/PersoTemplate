@@ -1,0 +1,24 @@
+{
+  "components": [
+    {
+      "entityId": "msg-21fb8c26-7138-4c38-a579-4660e6c81010",
+      "id": "msg-21fb8c26-7138-4c38-a579-4660e6c81010#message",
+      "properties": {
+        "attachments": [
+          {
+            "id": "5e553bed-a671-43ce-adaa-4b183826c5e8",
+            "kind": "uri",
+            "label": "Preview: Chats directed graph mock (Iteration 4)",
+            "uri": "repo://Broccoli/Systems/RelationalUi/Api/Annotation/mocks/chats-directed-graph.mock.ts?space=99a62c14-535f-4d9a-9ab2-642ed280b795&branch=mock/chats-directed-graph&viewer=preview"
+          }
+        ],
+        "author": "urn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0",
+        "createdAt": "2027-01-02T08:26:12.766Z",
+        "text": "Iteration 4 is live on `mock/chats-directed-graph` (`58c4055f4`):\n\n- **Leftmost graph scrollbar:** `.draft-dag-pane` uses `direction: rtl` with an inner `direction: ltr` flex wrapper around `<svg>` so its vertical scrollbar renders on the outer left edge while the graph stays anchored immediately beside it.\n- **Resizable `MultiPaneSplitter`:** replaced the static graph layout wrapper with `<relational-ui-multi-pane-splitter orientation=\"columns\">` (`min/max` initial states, dynamic graph minimum width + `180px` messages minimum, stable `ref` callbacks so user-dragged weights persist across re-renders, live horizontal/viewport resync on `@splitterchange`).\n- **Graph dot click fix (pointer-capture bug):** `#startViewportScrub` now returns immediately when pressing inside `.draft-dag-node` (and nodes stop `pointerdown` propagation), so clicking a dot in overflowing threads fires `#handleGraphNodeClick` cleanly. Plain-clicking the sole selected dot clears selection back to full DAG; `Ctrl+click` unions branches.\n- **Uniform `4px` left branch stripes:** removed `.draft-message`'s competing `1px` `border-left` and locked `.draft-branch-stripe` to a constant `4px` across normal, hover, targeted, and composer states (verified exact `4px` across parallel columns in PNG pixel sweep).\n- **Verified:** `tsc -b Systems/RelationalUi/tsconfig.json` exit `0`, `5/5` `draft-directed-graph.test.ts`, `30/30` `annotation-draft-workspace.test.ts` (including mocked-overflow `pointerdown`→`pointerup`→`click` regression test), and `ui_editor(inspect)` passed with `0` errors / `0` warnings across wide (`1280×860`) and narrow (`460×820`) dark/light screenshots. Both `mock/chats-directed-graph` and `mock/chat-subagent-tree` remain loaded; `master` is untouched at `4e8a476d5`.",
+        "updatedAt": "2027-01-02T08:26:12.766Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-21fb8c26-7138-4c38-a579-4660e6c81010"
+}
