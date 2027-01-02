@@ -1,0 +1,114 @@
+{
+  "components": [
+    {
+      "entityId": "msg-c6b191d5-cbd1-4da0-af17-4e4631cc8c34",
+      "id": "msg-c6b191d5-cbd1-4da0-af17-4e4631cc8c34#message",
+      "properties": {
+        "attachments": [
+          {
+            "bounds": {
+              "height": 121.5999984741211,
+              "width": 270.6000061035156,
+              "x": 91,
+              "y": 72
+            },
+            "classes": [
+              "viewport-popover-card"
+            ],
+            "crop": {
+              "height": 166,
+              "width": 327,
+              "x": 63,
+              "y": 50
+            },
+            "evidenceId": "17ca2aaa628502b9a9f952dd7c5b1af2898ef88a19a2a260d34a7ba31894e168",
+            "id": "5427b395-cf4e-445b-989a-8bf724394c87",
+            "kind": "html",
+            "label": "PresetCustom · 910 × 600",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&branch=mock%2Fchats-directed-graph&file=Broccoli%3A%3ASystems%2FRelationalUi%2FApi%2FAnnotation%2Fmocks%2Fchats-directed-graph.mock.ts&viewer=preview&scenario=narrow-columns-proportional-scroll",
+            "pointerPct": {
+              "x": 15.963133054621167,
+              "y": 17.83109371901477
+            },
+            "screenshot": {
+              "byteLength": 15319,
+              "evidenceId": "17ca2aaa628502b9a9f952dd7c5b1af2898ef88a19a2a260d34a7ba31894e168",
+              "height": 166,
+              "mimeType": "image/png",
+              "width": 327
+            },
+            "selector": "div.viewport-popover-card",
+            "tag": "div",
+            "targetPointPct": {
+              "x": 8.94309092084027,
+              "y": 6.250005097765736
+            },
+            "textExcerpt": "PresetCustom · 910 × 600",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "bounds": {
+              "height": 600,
+              "width": 910.4000244140625,
+              "x": 9,
+              "y": 80.80000305175781
+            },
+            "crop": {
+              "height": 600,
+              "width": 910,
+              "x": 0,
+              "y": 0
+            },
+            "evidenceId": "b080b07076fdce9669aad96b05d6aba3a81b87185d423803834a2b123fc352df",
+            "id": "7154befb-c35b-4108-8d79-d7becffcbf94",
+            "kind": "html",
+            "label": "broccoli-chats-directed-graph-mock",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&branch=mock%2Fchats-directed-graph&file=Broccoli%3A%3ASystems%2FRelationalUi%2FApi%2FAnnotation%2Fmocks%2Fchats-directed-graph.mock.ts&viewer=preview&scenario=narrow-columns-proportional-scroll&uiTheme=dark",
+            "pointerPct": {
+              "x": 97.73626641912774,
+              "y": 78.20000203450522
+            },
+            "screenshot": {
+              "byteLength": 54019,
+              "evidenceId": "b080b07076fdce9669aad96b05d6aba3a81b87185d423803834a2b123fc352df",
+              "height": 600,
+              "mimeType": "image/png",
+              "width": 910
+            },
+            "selector": "broccoli-chats-directed-graph-mock",
+            "tag": "broccoli-chats-directed-graph-mock",
+            "targetPointPct": {
+              "x": 97.69332167872956,
+              "y": 78.20000203450522
+            },
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "id": "fe0df145-b9be-448a-9999-e747d6e73693",
+            "kind": "ui",
+            "label": "broccoli-chats-directed-graph-mock",
+            "parentId": "7154befb-c35b-4108-8d79-d7becffcbf94",
+            "scenarioId": "narrow-columns-proportional-scroll",
+            "selector": "broccoli-chats-directed-graph-mock",
+            "surface": "ui-editor",
+            "targetUri": "repo://Broccoli/Systems/RelationalUi/Api/Annotation/mocks/chats-directed-graph.mock.ts",
+            "theme": "dark",
+            "viewer": "preview"
+          }
+        ],
+        "author": "human:user",
+        "createdAt": "2027-01-02T08:58:47.462Z",
+        "text": "when i adjust viewport width, mock at one point stop growing when it feel like at least the right column could still grow.",
+        "updatedAt": "2027-01-02T08:58:47.462Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-c6b191d5-cbd1-4da0-af17-4e4631cc8c34"
+}
