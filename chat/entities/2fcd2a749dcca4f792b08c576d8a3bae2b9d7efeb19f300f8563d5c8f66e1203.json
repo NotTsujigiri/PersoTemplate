@@ -1,0 +1,45 @@
+{
+  "components": [
+    {
+      "entityId": "msg-1df2c8f6-cfc2-4e7f-91d4-e123433e20e4",
+      "id": "msg-1df2c8f6-cfc2-4e7f-91d4-e123433e20e4#message",
+      "properties": {
+        "attachments": [
+          {
+            "bounds": {
+              "height": 110.62503051757812,
+              "width": 927.800048828125,
+              "x": 65.80000305175781,
+              "y": 417.0874938964844
+            },
+            "id": "91dc2a2b-cdf0-4b57-8370-7695a584970d",
+            "kind": "html",
+            "label": "Question 1 (Y layout now that Stream mode is gone per [77]): Which Y placement d",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&branch=mock%2Fchats-directed-graph&file=Broccoli%3A%3ASystems%2FRelationalUi%2FApi%2FAnnotation%2Fmocks%2Fchats-directed-graph.mock.ts&viewer=preview&scenario=four-branch-multi-select",
+            "quote": "Question 1 (Y layout now that Stream mode is gone per [77]): Which Y placement do you prefer?\n\nOption A — Causal rank / band-aligned Y (spatial): Parallel branch messages at the same step inside a multi-column band share the same Y row (1st reply of each parallel branch aligns horizontally on one row, 2nd replies on the next row, merge below the deepest parent; X lane order left-to-right still reflects branch creation order). Much more compact vertically and aligns 1:1 with the side-by-side columns and visibility box.\nOption B — Keep 1-message-per-row chronological sequence (0..N-1): Keeps global chronological ordering visible top-to-bottom across unrelated parallel branches, at the cost of diagonal vertical staggering.",
+            "ranges": [
+              {
+                "coordinateSpace": "rendered-text",
+                "end": 729,
+                "start": 0,
+                "text": "Question 1 (Y layout now that Stream mode is gone per [77]): Which Y placement do you prefer?\n\nOption A — Causal rank / band-aligned Y (spatial): Parallel branch messages at the same step inside a multi-column band share the same Y row (1st reply of each parallel branch aligns horizontally on one row, 2nd replies on the next row, merge below the deepest parent; X lane order left-to-right still reflects branch creation order). Much more compact vertically and aligns 1:1 with the side-by-side columns and visibility box.\nOption B — Keep 1-message-per-row chronological sequence (0..N-1): Keeps global chronological ordering visible top-to-bottom across unrelated parallel branches, at the cost of diagonal vertical staggering."
+              }
+            ],
+            "selector": "article.draft-message:nth-of-type(80) > relational-ui-markdown.draft-message-body >>> div.content > ul:nth-of-type(1) > li",
+            "tag": "li",
+            "viewport": {
+              "height": 818,
+              "width": 1034
+            }
+          }
+        ],
+        "author": "human:user",
+        "createdAt": "2027-01-02T14:06:39.626Z",
+        "text": "hard part for me is i don't know what possible really with the constraint we work with for the y axis on the same branch. Obviously as soon as you are forking / merging / starting a new bracnh question is easily answerable.\n\nBut inside the same branch it become harder to visualize.\n\nmy call would be to have rows with one message per branch and them being equally spaced and have them grouped at the bottom but honestly i don't know how it will hold.\n\ni don't think chronological y location is a good idea because while its informative the reality is you don't want to have to scrool the graph too much.\n\nAgain my explanation might be ambiguous so rephrase it before  queuing anything.\n\n",
+        "updatedAt": "2027-01-02T14:06:39.626Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-1df2c8f6-cfc2-4e7f-91d4-e123433e20e4"
+}
