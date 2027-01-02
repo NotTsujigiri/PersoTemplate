@@ -1,0 +1,24 @@
+{
+  "components": [
+    {
+      "entityId": "msg-e146dd6d-5cf7-4e2c-95c4-8d51ee4eb0b6",
+      "id": "msg-e146dd6d-5cf7-4e2c-95c4-8d51ee4eb0b6#message",
+      "properties": {
+        "attachments": [
+          {
+            "id": "ad400573-31fc-4509-8a23-24f490da30b9",
+            "kind": "uri",
+            "label": "Preview: Chats directed graph mock",
+            "uri": "repo://Broccoli/Systems/RelationalUi/Api/Annotation/mocks/chats-directed-graph.mock.ts?branch=mock/chats-directed-graph&viewer=preview"
+          }
+        ],
+        "author": "urn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0",
+        "createdAt": "2027-01-02T05:00:04.514Z",
+        "text": "Interactive mock ready on `mock/chats-directed-graph` (`95bcc9641`), verified in dark & light themes across all 5 scenarios (`two-way-branch-and-merge`, `four-branch-multi-select`, `deep-dag-zoomed-out`, `linear-with-backrefs`, `interactive-branch-and-merge`). Use the top toolbar radio groups to compare layouts (`Stream` / `Columns` / `Stacked`), arrowless edge cues (`Gradient` / `Dash cadence` / `Pulse`), and targeting (`Reply chips` / `Graph selection`). `Ctrl+wheel` zooms the left graph column and dragging the viewport rectangle scrubs the message pane.",
+        "updatedAt": "2027-01-02T05:00:04.514Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-e146dd6d-5cf7-4e2c-95c4-8d51ee4eb0b6"
+}
