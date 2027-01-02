@@ -1,0 +1,75 @@
+{
+  "components": [
+    {
+      "entityId": "msg-36967e6b-b10d-4dc3-910c-5d4a3d4ba91b",
+      "id": "msg-36967e6b-b10d-4dc3-910c-5d4a3d4ba91b#message",
+      "properties": {
+        "attachments": [
+          {
+            "bounds": {
+              "height": 6.200024604797363,
+              "width": 6.200000286102295,
+              "x": 41.900001525878906,
+              "y": 444.4750213623047
+            },
+            "classes": [
+              "draft-dag-glyph-new"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 180,
+              "x": 0,
+              "y": 331
+            },
+            "elementId": "element:28707",
+            "evidenceId": "9035b68b18f60255469e3fa1f6df0f8c99008850a777b9a095b1ddf462b836b6",
+            "id": "a0728be3-fd48-4398-80b4-80dab937612b",
+            "kind": "html",
+            "label": "circle",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=repositories&branch=mock%2Fchats-directed-graph&file=Broccoli%3A%3ASystems%2FRelationalUi%2FApi%2FAnnotation%2Fmocks%2Fchats-directed-graph.mock.ts&viewer=preview&scenario=four-branch-multi-select&uiTheme=dark",
+            "pointerPct": {
+              "x": 19.111111958821613,
+              "y": 53.055572509765625
+            },
+            "screenshot": {
+              "byteLength": 2843,
+              "evidenceId": "9035b68b18f60255469e3fa1f6df0f8c99008850a777b9a095b1ddf462b836b6",
+              "height": 72,
+              "mimeType": "image/png",
+              "width": 180
+            },
+            "selector": "broccoli-chats-directed-graph-mock >>> g.draft-dag-node.lane-1:nth-of-type(16) > circle.draft-dag-glyph-new:nth-of-type(5)",
+            "tag": "circle",
+            "targetPointPct": {
+              "x": 24.193547270672678,
+              "y": 89.1124511378443
+            },
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "elementId": "element:28707",
+            "id": "921f11f0-19c9-4687-8c20-aba215301222",
+            "kind": "ui",
+            "label": "circle",
+            "parentId": "a0728be3-fd48-4398-80b4-80dab937612b",
+            "scenarioId": "four-branch-multi-select",
+            "selector": "broccoli-chats-directed-graph-mock >>> g.draft-dag-node.lane-1:nth-of-type(16) > circle.draft-dag-glyph-new:nth-of-type(5)",
+            "surface": "ui-editor",
+            "targetUri": "repo://Broccoli/Systems/RelationalUi/Api/Annotation/mocks/chats-directed-graph.mock.ts",
+            "theme": "dark",
+            "viewer": "preview"
+          }
+        ],
+        "author": "human:user",
+        "createdAt": "2027-01-02T06:37:31.053Z",
+        "text": "selection and visibility in the graph is a linked thing to me.\n\nwhen i click on a dot i should only see the branch the dot is part of + branch(es) it fork from and branch(es) it merge with. \n\nIf you want to see multiple you have to ctrl select.",
+        "updatedAt": "2027-01-02T06:37:31.053Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-36967e6b-b10d-4dc3-910c-5d4a3d4ba91b"
+}
