@@ -1,0 +1,17 @@
+{
+  "components": [
+    {
+      "entityId": "msg-ef72430d-7e26-4167-aa6c-4cb080c65516",
+      "id": "msg-ef72430d-7e26-4167-aa6c-4cb080c65516#message",
+      "properties": {
+        "attachments": [],
+        "author": "urn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0",
+        "createdAt": "2027-01-02T04:01:13.907Z",
+        "text": "**Q3a — Picking which message(s) you reply to (to branch or merge):**\nNormally, typing in the bottom box replies to the latest message. To **branch** from an older message (e.g. `#2`) or **merge** two branches (replying to `#2` and `#5` together), how do you want to pick what you're replying to?\n- **A:** Click a `Reply` button on message `#2` (adds a `Replying to #2 ×` tag above the text box; clicking `Reply` on `#5` too adds `#5` so sending merges both branches).\n- **B:** Whichever dot(s) are currently selected in the left graph automatically become what your next message replies to (`1` selected dot = reply/branch, `2+` selected dots = merge).",
+        "updatedAt": "2027-01-02T04:01:13.907Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-ef72430d-7e26-4167-aa6c-4cb080c65516"
+}

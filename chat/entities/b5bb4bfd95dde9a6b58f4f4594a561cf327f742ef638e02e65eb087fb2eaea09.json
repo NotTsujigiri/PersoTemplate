@@ -1,0 +1,17 @@
+{
+  "components": [
+    {
+      "entityId": "msg-f96ac894-b505-40c4-871c-178c45586ac5",
+      "id": "msg-f96ac894-b505-40c4-871c-178c45586ac5#message",
+      "properties": {
+        "attachments": [],
+        "author": "urn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0",
+        "createdAt": "2027-01-02T04:01:13.905Z",
+        "text": "That sounds much cleaner than a separate overlay panel — it reuses the agent strip directly with our standard left disclosure chevron (shown whenever the agent has subagents or a parent), highlights the currently viewed agent row in the tree, and replaces `#messages` above when you click another row in the tree.\n\nTwo small details I'd bake into the mock so it holds up on sessions like `main` (11+ subagents):\n1. **Don't repeat global hook controls on child rows:** Keep `Enabled / Disable / Broccoli MCP only` only on the root `Antigravity` row; indent child subagent rows and show only per-subagent identity & status (`Role`, `Type`, `Running 1m 12s` / `Idle · N steps`, plus tools/code if distinct).\n2. **Cap expanded tree height** (~4–5 rows visible with scroll when 10+ subagents exist) so expanding never crushes `#messages` above.\n\nGood to queue `mock/chat-subagent-tree` with that?",
+        "updatedAt": "2027-01-02T04:01:13.905Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-f96ac894-b505-40c4-871c-178c45586ac5"
+}

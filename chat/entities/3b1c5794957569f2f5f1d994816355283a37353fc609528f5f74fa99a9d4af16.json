@@ -1,0 +1,17 @@
+{
+  "components": [
+    {
+      "entityId": "msg-e68c2cff-7465-4b72-b5ae-11fcb6bd4a8a",
+      "id": "msg-e68c2cff-7465-4b72-b5ae-11fcb6bd4a8a#message",
+      "properties": {
+        "attachments": [],
+        "author": "urn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0",
+        "createdAt": "2027-01-02T04:01:13.904Z",
+        "text": "Why it scrambled in your screenshot: unsorted (`direction: 0`), `Chats` already orders chronologically with newest pins at the bottom, *but* `ID ▾` is active in `f1626e86`, sorting lexicographically by random SHA-256 hex — and without a time column there's no header to click to sort back by creation time.\n\nMy take on the two options:\n- **Timestamp-prefixed UID (`UUIDv7`-style):** Good for filesystem/B-tree locality, *but* putting a creation timestamp in the leading hex chars means every 8-char `shortId` created in the same session/hour shares the same 5–6 prefix characters (`6b47a1..`, `6b47a2..`), making short IDs much harder to tell apart by eye than `44ca472b` vs `afd47f77`.\n- **Compact `Since` column (Recommended):** Agree this is the cleaner call — ~`44px` wide (`2m`, `1h`, `3d`, full timestamp in tooltip), sorted oldest → newest by default so new pins always land at the bottom, and we can also disable meaningless alphabetical sort on random-hash `ID`. (If horizontal space ever feels tight, `Template` can be hidden from the table's column menu while you're on a single template.)\n\nGood to queue the compact `Since` column?",
+        "updatedAt": "2027-01-02T04:01:13.904Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-e68c2cff-7465-4b72-b5ae-11fcb6bd4a8a"
+}

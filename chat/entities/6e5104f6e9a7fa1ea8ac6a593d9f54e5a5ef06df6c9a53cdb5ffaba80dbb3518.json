@@ -1,0 +1,17 @@
+{
+  "components": [
+    {
+      "entityId": "msg-e5010a2b-2a07-4521-89c0-ede6e8772112",
+      "id": "msg-e5010a2b-2a07-4521-89c0-ede6e8772112#message",
+      "properties": {
+        "attachments": [],
+        "author": "urn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0",
+        "createdAt": "2027-01-02T04:01:13.903Z",
+        "text": "Found both bugs on Pin 2 (`<agent-embed>`):\n1. **Broken live widget styling:** `GET /chat-embed` (`Systems/Application/Api/runtime.ts:1427`) passed `cssText: ''` to `buildMarkdownEmbedDocument` and `MarkdownElement` never posted theme tokens on `iframe` `load` when `iframeUrl` was used — leaving `--card`, `--card-border`, `--foreground`, `--primary`, and `--chart-1..6` undefined on initial render (black SVG boxes & missing borders/text).\n2. **Broken server-side screenshot (`2a4f70ad`):** `web-capture.ts:1767` strips `<iframe>` nodes when cloning the DOM for `captureAnnotation` without preserving the iframe's height box or compositing its snapshot via `AnnotationFrameBridge`, collapsing the widget to `0px` and shifting the Mermaid diagram up inside the `476px` highlight rectangle.\n\nQueued (`start-now`) and dispatching both fixes now (also re-auditing Pin 1 `Chat comment` inside the full live app stylesheet — if `Chat comment` itself still looks off after reloading `:43130`, tell me whether it's background, border, font, or height).",
+        "updatedAt": "2027-01-02T04:01:13.903Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-e5010a2b-2a07-4521-89c0-ede6e8772112"
+}
