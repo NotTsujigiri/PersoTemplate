@@ -1,0 +1,77 @@
+{
+  "components": [
+    {
+      "entityId": "msg-fd06788b-54d5-4649-b70d-3caf8eac33ac",
+      "id": "msg-fd06788b-54d5-4649-b70d-3caf8eac33ac#message",
+      "properties": {
+        "attachments": [
+          {
+            "bounds": {
+              "height": 77.83389567378364,
+              "width": 769.4837265014648,
+              "x": 183.4163150677574,
+              "y": 170.1456191020754
+            },
+            "classes": [
+              "message-card",
+              "lane-0"
+            ],
+            "crop": {
+              "height": 108,
+              "width": 686,
+              "x": 114,
+              "y": 51
+            },
+            "elementId": "element:87734",
+            "evidenceId": "a540fe3ff619cdbf5745158179ba7b6f96eaa5dea1da7cbd446a932f7da0f9d0",
+            "id": "ade6e2aa-a624-4b35-aea1-42b1882fc70e",
+            "kind": "html",
+            "label": "Vince #m1 10:02",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&branch=mock%2Fchats-directed-graph&file=Broccoli%3A%3ASystems%2FRelationalUi%2FApi%2FAnnotation%2Fmocks%2Fchats-directed-graph.mock.ts&viewer=preview&uiTheme=dark",
+            "pointerPct": {
+              "x": 38.28170820853453,
+              "y": 25.85648430718316
+            },
+            "screenshot": {
+              "byteLength": 7493,
+              "evidenceId": "a540fe3ff619cdbf5745158179ba7b6f96eaa5dea1da7cbd446a932f7da0f9d0",
+              "height": 108,
+              "mimeType": "image/png",
+              "width": 686
+            },
+            "selector": "broccoli-chats-directed-graph-mock >>> article.message-card.lane-0:nth-of-type(1)",
+            "tag": "article",
+            "targetPointPct": {
+              "x": 37.11309766012525,
+              "y": 9.062379471883093
+            },
+            "textExcerpt": "Vince #m1 10:02",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "elementId": "element:87734",
+            "excerpt": "Vince #m1 10:02",
+            "id": "3ddd8345-7166-4f0b-ab2e-f2c7efb4ca30",
+            "kind": "ui",
+            "label": "Vince #m1 10:02",
+            "parentId": "ade6e2aa-a624-4b35-aea1-42b1882fc70e",
+            "selector": "broccoli-chats-directed-graph-mock >>> article.message-card.lane-0:nth-of-type(1)",
+            "surface": "ui-editor",
+            "targetUri": "repo://Broccoli/Systems/RelationalUi/Api/Annotation/mocks/chats-directed-graph.mock.ts",
+            "theme": "dark",
+            "viewer": "preview"
+          }
+        ],
+        "author": "human:user",
+        "createdAt": "2027-01-02T05:33:55.810Z",
+        "text": "some message don't have on the left the matching branch color.",
+        "updatedAt": "2027-01-02T05:33:55.810Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-fd06788b-54d5-4649-b70d-3caf8eac33ac"
+}
