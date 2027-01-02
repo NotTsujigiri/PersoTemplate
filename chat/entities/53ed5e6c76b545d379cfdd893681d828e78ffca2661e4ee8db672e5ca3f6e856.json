@@ -1,0 +1,17 @@
+{
+  "components": [
+    {
+      "entityId": "msg-ee854f92-61ac-43df-ad53-ae8fbba43079",
+      "id": "msg-ee854f92-61ac-43df-ad53-ae8fbba43079#message",
+      "properties": {
+        "attachments": [],
+        "author": "human:user",
+        "createdAt": "2027-01-02T05:02:55.200Z",
+        "text": "2 sound interesting but i don't know if the special treatment on the graph row to tell a subagent was started or a message was sent will scale. I want you to include it in the mock to get a better feel for it.\n\nI don't have a better idea than 1 but i don't like your proposal. Maybe you could propose different variation (2-3) at mock time. Its something i think ui editor could be improved upon for mocking. Variation handling. Again i don't have a clear idea on how to achieve that.\n\nI suggest you start a new chat in annotation draft so we can discuss that.",
+        "updatedAt": "2027-01-02T05:02:55.200Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-ee854f92-61ac-43df-ad53-ae8fbba43079"
+}
