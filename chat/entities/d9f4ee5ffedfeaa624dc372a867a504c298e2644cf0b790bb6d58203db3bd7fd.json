@@ -1,0 +1,82 @@
+{
+  "components": [
+    {
+      "entityId": "msg-41a87efc-f8fc-4e7c-8a48-b5af7746555e",
+      "id": "msg-41a87efc-f8fc-4e7c-8a48-b5af7746555e#message",
+      "properties": {
+        "attachments": [
+          {
+            "ariaLabel": "Message graph",
+            "bounds": {
+              "height": 361.611563911438,
+              "width": 977.1221830642492,
+              "x": 9,
+              "y": 261.9687906519572
+            },
+            "classes": [
+              "draft-dag-pane"
+            ],
+            "crop": {
+              "height": 340,
+              "width": 800,
+              "x": 0,
+              "y": 167
+            },
+            "elementId": "element:32094",
+            "evidenceId": "1dd0325b1b89a8526f1814528b068702289479612905059bf8899870b1180261",
+            "id": "b00bc1fd-896e-4d67-96f3-c54f58d4511c",
+            "kind": "html",
+            "label": "Message graph … Vince 3h ago Ada 3h ago Pin 2 Draft thread gutter 3 Ada 2h ago C",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=repositories&branch=mock%2Fchats-directed-graph&file=Broccoli%3A%3ASystems%2FRelationalUi%2FApi%2FAnnotation%2Fmocks%2Fchats-directed-graph.mock.ts&viewer=preview&scenario=two-way-branch-and-merge&uiTheme=dark",
+            "pointerPct": {
+              "x": 9.332812309265137,
+              "y": 47.10661944221048
+            },
+            "screenshot": {
+              "byteLength": 28415,
+              "evidenceId": "1dd0325b1b89a8526f1814528b068702289479612905059bf8899870b1180261",
+              "height": 340,
+              "mimeType": "image/png",
+              "width": 800
+            },
+            "selector": "broccoli-chats-directed-graph-mock >>> div.draft-dag-pane:nth-of-type(1)",
+            "siblingRange": {
+              "count": 2,
+              "endSelector": "broccoli-chats-directed-graph-mock >>> div.draft-messages-column:nth-of-type(2)"
+            },
+            "tag": "div",
+            "targetPointPct": {
+              "x": 9.332812398269771,
+              "y": 46.687779135660755
+            },
+            "textExcerpt": "Vince 3h ago Ada 3h ago Pin 2 Draft thread gutter 3 Ada 2h ago Codex 2h ago Pin 3 Branch stripe rail 3 Vince 2h ago (edited) Lin 2h ago Vince 2h ago",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "elementId": "element:32094",
+            "excerpt": "Vince 3h ago Ada 3h ago Pin 2 Draft thread gutter 3 Ada 2h ago Codex 2h ago Pin 3 Branch stripe rail 3 Vince 2h ago (edited) Lin 2h ago Vince 2h ago",
+            "id": "a533bc5a-2dde-4f9b-8b23-8ab1021fe010",
+            "kind": "ui",
+            "label": "Message graph … Vince 3h ago Ada 3h ago Pin 2 Draft thread gutter 3 Ada 2h ago C",
+            "parentId": "b00bc1fd-896e-4d67-96f3-c54f58d4511c",
+            "scenarioId": "two-way-branch-and-merge",
+            "selector": "broccoli-chats-directed-graph-mock >>> div.draft-dag-pane:nth-of-type(1)",
+            "surface": "ui-editor",
+            "targetUri": "repo://Broccoli/Systems/RelationalUi/Api/Annotation/mocks/chats-directed-graph.mock.ts",
+            "theme": "dark",
+            "viewer": "preview"
+          }
+        ],
+        "author": "human:user",
+        "createdAt": "2027-01-02T08:01:37.517Z",
+        "text": "add a splitter between both column",
+        "updatedAt": "2027-01-02T08:01:37.517Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-41a87efc-f8fc-4e7c-8a48-b5af7746555e"
+}
