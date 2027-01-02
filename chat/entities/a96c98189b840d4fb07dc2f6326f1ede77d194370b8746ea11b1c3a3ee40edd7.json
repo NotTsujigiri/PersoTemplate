@@ -1,0 +1,76 @@
+{
+  "components": [
+    {
+      "entityId": "msg-912d7f98-85b2-4414-a538-6fecc74f5e0e",
+      "id": "msg-912d7f98-85b2-4414-a538-6fecc74f5e0e#message",
+      "properties": {
+        "attachments": [
+          {
+            "bounds": {
+              "height": 122.77083079020183,
+              "width": 358.66667176239235,
+              "x": 9,
+              "y": 458.02918497721356
+            },
+            "classes": [
+              "composer-pane"
+            ],
+            "crop": {
+              "height": 191,
+              "width": 430,
+              "x": 0,
+              "y": 409
+            },
+            "elementId": "element:97292",
+            "evidenceId": "fe593ea62ee55a344a1b0935a1851ccc6a6feb8ef5cf19051d8a4757340fb90a",
+            "id": "8499131a-a695-4165-9055-4e43f58d01c7",
+            "kind": "html",
+            "label": "Replying to #m7 · Trunk × Clear ​ Click Reply on a card to branch · Shift/Ctrl+c",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&branch=mock%2Fchats-directed-graph&file=Broccoli%3A%3ASystems%2FRelationalUi%2FApi%2FAnnotation%2Fmocks%2Fchats-directed-graph.mock.ts&viewer=preview&uiTheme=dark",
+            "pointerPct": {
+              "x": 65.63720703125,
+              "y": 84.670173684964
+            },
+            "screenshot": {
+              "byteLength": 9908,
+              "evidenceId": "fe593ea62ee55a344a1b0935a1851ccc6a6feb8ef5cf19051d8a4757340fb90a",
+              "height": 191,
+              "mimeType": "image/png",
+              "width": 430
+            },
+            "selector": "broccoli-chats-directed-graph-mock >>> div.composer-pane:nth-of-type(2)",
+            "tag": "div",
+            "targetPointPct": {
+              "x": 65.57620683941195,
+              "y": 80.12558348750933
+            },
+            "textExcerpt": "Replying to #m7 · Trunk × Clear ​ Click Reply on a card to branch · Shift/Ctrl+click Reply to add a merge parent Reply",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "elementId": "element:97292",
+            "excerpt": "Replying to #m7 · Trunk × Clear ​ Click Reply on a card to branch · Shift/Ctrl+click Reply to add a merge parent Reply",
+            "id": "25534f16-b179-4506-8e2d-9371e25a306f",
+            "kind": "ui",
+            "label": "Replying to #m7 · Trunk × Clear ​ Click Reply on a card to branch · Shift/Ctrl+c",
+            "parentId": "8499131a-a695-4165-9055-4e43f58d01c7",
+            "selector": "broccoli-chats-directed-graph-mock >>> div.composer-pane:nth-of-type(2)",
+            "surface": "ui-editor",
+            "targetUri": "repo://Broccoli/Systems/RelationalUi/Api/Annotation/mocks/chats-directed-graph.mock.ts",
+            "theme": "dark",
+            "viewer": "preview"
+          }
+        ],
+        "author": "human:user",
+        "createdAt": "2027-01-02T05:39:24.563Z",
+        "text": "you are not using the composer of chat of annotation draft either here.",
+        "updatedAt": "2027-01-02T05:39:24.563Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-912d7f98-85b2-4414-a538-6fecc74f5e0e"
+}
