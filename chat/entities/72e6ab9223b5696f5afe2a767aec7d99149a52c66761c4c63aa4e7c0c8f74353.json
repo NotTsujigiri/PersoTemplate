@@ -1,0 +1,76 @@
+{
+  "components": [
+    {
+      "entityId": "msg-67dae567-217b-46cd-9488-6acdcb5afbf3",
+      "id": "msg-67dae567-217b-46cd-9488-6acdcb5afbf3#message",
+      "properties": {
+        "attachments": [
+          {
+            "bounds": {
+              "height": 260.10994664434656,
+              "width": 151.45393981933594,
+              "x": 12.664208221435548,
+              "y": 127.05453011452997
+            },
+            "classes": [
+              "viewport-box"
+            ],
+            "crop": {
+              "height": 257,
+              "width": 180,
+              "x": 0,
+              "y": 16
+            },
+            "elementId": "element:81231",
+            "evidenceId": "4033f343de503dec625da7ecff00def50ca73035f20d23607536f9900a70c7e0",
+            "id": "2709b7a2-6bab-42b5-a0e5-6bf819c9b614",
+            "kind": "html",
+            "label": "Visible messages #m1–#m5 (drag to scrub)",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&branch=mock%2Fchats-directed-graph&file=Broccoli%3A%3ASystems%2FRelationalUi%2FApi%2FAnnotation%2Fmocks%2Fchats-directed-graph.mock.ts&viewer=preview&uiTheme=dark",
+            "pointerPct": {
+              "x": 62.22222222222222,
+              "y": 73.16148216158498
+            },
+            "screenshot": {
+              "byteLength": 13024,
+              "evidenceId": "4033f343de503dec625da7ecff00def50ca73035f20d23607536f9900a70c7e0",
+              "height": 257,
+              "mimeType": "image/png",
+              "width": 180
+            },
+            "selector": "broccoli-chats-directed-graph-mock >>> rect.viewport-box",
+            "tag": "rect",
+            "targetPointPct": {
+              "x": 87.90322580645162,
+              "y": 78.02169476447148
+            },
+            "textExcerpt": "Visible messages #m1–#m5 (drag to scrub)",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "elementId": "element:81231",
+            "excerpt": "Visible messages #m1–#m5 (drag to scrub)",
+            "id": "d498e16f-4e25-4d2b-958a-b83b7429a474",
+            "kind": "ui",
+            "label": "Visible messages #m1–#m5 (drag to scrub)",
+            "parentId": "2709b7a2-6bab-42b5-a0e5-6bf819c9b614",
+            "selector": "broccoli-chats-directed-graph-mock >>> rect.viewport-box",
+            "surface": "ui-editor",
+            "targetUri": "repo://Broccoli/Systems/RelationalUi/Api/Annotation/mocks/chats-directed-graph.mock.ts",
+            "theme": "dark",
+            "viewer": "preview"
+          }
+        ],
+        "author": "human:user",
+        "createdAt": "2027-01-02T05:31:49.378Z",
+        "text": "label to number messages don't bring much. having selection and hover in sinc both way is enough. you can get ride of the label in the graph and in the message.",
+        "updatedAt": "2027-01-02T05:31:49.378Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-67dae567-217b-46cd-9488-6acdcb5afbf3"
+}
