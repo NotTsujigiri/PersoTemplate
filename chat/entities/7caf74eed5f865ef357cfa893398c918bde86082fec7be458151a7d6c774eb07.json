@@ -1,0 +1,17 @@
+{
+  "components": [
+    {
+      "entityId": "msg-69982280-ae43-4e0e-9406-4fe892e30f03",
+      "id": "msg-69982280-ae43-4e0e-9406-4fe892e30f03#message",
+      "properties": {
+        "attachments": [],
+        "author": "urn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0",
+        "createdAt": "2027-01-02T05:09:21.042Z",
+        "text": "Queued (`start-now`) on isolated branch `mock/chat-subagent-tree` (`Systems/Harness/Api/ChatView/mocks/chat-subagent-tree.mock.ts`) against a realistic ~30-subagent session (`Lead` → `Reviewer` → 3 active + 24 historical `Worker`s + `Browser` agents), including:\n1. **3 bottom-tree history variations** to compare live: **(A)** full scrollable chronological tree (active bright, finished muted), **(B)** role-collapsed history stepper (finished `Worker` runs collapsed into one compact stepper/picker row so height stays `O(distinct roles + active)`), and **(C)** live-only tree synced to the selected turn + `Live / All` toggle.\n2. **Timeline / execution-detail jump scaling** (testing a turn that fans out across 10+ subagent calls so you can compare links strictly inside `Agent execution detail` rows vs. a compact subagent pill on the timing bar vs. inline turn markers).\n\nAlso opened a new chat in `Chats` to discuss first-class variation handling in `ui_editor`. Will post the `Repositories` preview link here once `mock/chat-subagent-tree` is loaded.",
+        "updatedAt": "2027-01-02T05:09:21.042Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-69982280-ae43-4e0e-9406-4fe892e30f03"
+}
