@@ -1,0 +1,75 @@
+{
+  "components": [
+    {
+      "entityId": "msg-832a5b55-80e6-434c-9945-fc19481300e8",
+      "id": "msg-832a5b55-80e6-434c-9945-fc19481300e8#message",
+      "properties": {
+        "attachments": [
+          {
+            "bounds": {
+              "height": 12.7025897288402,
+              "width": 12.702589199868818,
+              "x": 27.076760792046116,
+              "y": 197.0164805115806
+            },
+            "classes": [
+              "node-dot",
+              "lane-stroke"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 180,
+              "x": 0,
+              "y": 64
+            },
+            "elementId": "element:79843",
+            "evidenceId": "dfbba6fc6703eac3b62f741f321e9a7f6681afa8d7600f69853c441e3337d362",
+            "id": "cc92abc8-ec3b-4f16-b539-298882b9337a",
+            "kind": "html",
+            "label": "circle",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&branch=mock%2Fchats-directed-graph&file=Broccoli%3A%3ASystems%2FRelationalUi%2FApi%2FAnnotation%2Fmocks%2Fchats-directed-graph.mock.ts&viewer=preview&uiTheme=dark",
+            "pointerPct": {
+              "x": 12.006945080227322,
+              "y": 50.74652565850152
+            },
+            "screenshot": {
+              "byteLength": 3183,
+              "evidenceId": "dfbba6fc6703eac3b62f741f321e9a7f6681afa8d7600f69853c441e3337d362",
+              "height": 72,
+              "mimeType": "image/png",
+              "width": 180
+            },
+            "selector": "broccoli-chats-directed-graph-mock >>> g.node-group.lane-0:nth-of-type(4) > circle.node-dot.lane-stroke:nth-of-type(2)",
+            "tag": "circle",
+            "targetPointPct": {
+              "x": 65.5048132581997,
+              "y": 51.80285242138354
+            },
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "elementId": "element:79843",
+            "id": "cb2480be-81f4-4fb2-a39e-03bcd47ebd8a",
+            "kind": "ui",
+            "label": "circle",
+            "parentId": "cc92abc8-ec3b-4f16-b539-298882b9337a",
+            "selector": "broccoli-chats-directed-graph-mock >>> g.node-group.lane-0:nth-of-type(4) > circle.node-dot.lane-stroke:nth-of-type(2)",
+            "surface": "ui-editor",
+            "targetUri": "repo://Broccoli/Systems/RelationalUi/Api/Annotation/mocks/chats-directed-graph.mock.ts",
+            "theme": "dark",
+            "viewer": "preview"
+          }
+        ],
+        "author": "human:user",
+        "createdAt": "2027-01-02T05:35:05.490Z",
+        "text": "having the later or acknowledge icon with the correct color in the dot would do better than the simple filled color we have right now.",
+        "updatedAt": "2027-01-02T05:35:05.490Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-832a5b55-80e6-434c-9945-fc19481300e8"
+}
