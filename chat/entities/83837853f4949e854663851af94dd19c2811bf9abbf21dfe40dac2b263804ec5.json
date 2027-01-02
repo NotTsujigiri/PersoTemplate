@@ -1,0 +1,24 @@
+{
+  "components": [
+    {
+      "entityId": "msg-cff41d03-5649-4b57-8a69-30a2195fdd6a",
+      "id": "msg-cff41d03-5649-4b57-8a69-30a2195fdd6a#message",
+      "properties": {
+        "attachments": [
+          {
+            "id": "f5567dae-f7ec-4d2e-9e04-f99ea8b51445",
+            "kind": "uri",
+            "label": "Preview: Chats directed graph mock (Iteration 5)",
+            "uri": "repo://Broccoli/Systems/RelationalUi/Api/Annotation/mocks/chats-directed-graph.mock.ts?space=99a62c14-535f-4d9a-9ab2-642ed280b795&branch=mock/chats-directed-graph&viewer=preview"
+          }
+        ],
+        "author": "urn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0",
+        "createdAt": "2027-01-02T11:11:05.363Z",
+        "text": "Iteration 5 is live on `mock/chats-directed-graph` (`4da9f36ca`) — all 9 updates on the real `AnnotationDraftsWorkspaceElement`:\n\n- **Invariant compact `26px` topological `Y` pitch:** node `Y` is computed strictly from topological row (`dagRowY`), independent of right-pane card heights and branch filtering — clicking a branch dot never shifts nodes under the cursor.\n- **Smart bounded first-show zoom:** auto-clamps initial zoom to `[0.68, 1.0]` when unpinned (`deep-dag-zoomed-out` stays pinned at `0.4×`).\n- **Full-width responsive layout:** removed the `520px` host clamp so the workspace always fills `100%` of the viewport width.\n- **Exact 3 attention glyphs & zoomed-out solid fills:** green checkmark (`new`), orange clock (`later`), grey checkmark (`acknowledged`) when `nodeRadius >= 5.5`; solid semantic green/orange/grey fills inside branch-colored strokes when zoomed out past `5.5px` (e.g. `0.4×`).\n- **Dynamic horizontal lane spacing:** spreads lanes evenly across excess `.draft-dag-pane` width when widened (`min` splitter mode stays compact at `16px`).\n- **Hold-to-scrub vs. fast click:** unified pointer session on `.draft-dag-svg` — holding `>= 180ms` or dragging `>= 4px` activates 2D viewport-area scrubbing (even directly on a dot/square), while fast click runs visibility selection (`plain`, `Ctrl/Meta` union, `Shift` causal sub-DAG).\n- **Decoupled visibility & reply targets + multi-tip smart default + unparented topic branches:** graph clicks never overwrite manual reply toggles; smart default targets all visible unmerged branch tip(s); card `Reply` is a pure toggle (`Shift` chain, `Ctrl/Meta` branch); composer adds `New topic branch` (`parentIds: []` allocating its own parallel lane on `row > 0`) and `Reset to default tips`.\n- **Proportional column vertical glide + `1:1` cursor wheel speed:** shorter columns glide smoothly via `--col-glide-y` so tops align at `v = 0` and bottoms finish together at `v = 1`; wheel scrolling over a shorter column scales `scrollTop` for `1:1` reading speed.\n- **Unified reply/quote attachments & `Answer in new chat`:** reply relations and partial-message quotes render as expandable `chat://<draftId>/messages/<messageId>` chips with branch colors, `↗` jump (with pulse), and `×` untoggle; replaced `Move to new annotation` with `Answer in new chat`.\n- **Verified:** `tsc -b Systems/RelationalUi/tsconfig.json` exit `0`, `9/9` `draft-directed-graph.test.ts`, `32/32` `annotation-draft-workspace.test.ts`, and `ui_editor(inspect)` passed with `0` errors / `0` warnings across all 8 scenarios × dark & light themes (`16/16` PNG screenshots inspected). Both `mock/chats-directed-graph` and `mock/chat-subagent-tree` remain loaded; `master` is untouched at `4e8a476d5`.",
+        "updatedAt": "2027-01-02T11:11:05.363Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-cff41d03-5649-4b57-8a69-30a2195fdd6a"
+}
