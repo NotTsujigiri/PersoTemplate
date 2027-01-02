@@ -1,0 +1,73 @@
+{
+  "components": [
+    {
+      "entityId": "msg-4ff35737-76b1-4929-b600-ece19a6bd688",
+      "id": "msg-4ff35737-76b1-4929-b600-ece19a6bd688#message",
+      "properties": {
+        "attachments": [
+          {
+            "ariaLabel": "Move message by Vince to new annotation",
+            "bounds": {
+              "height": 20,
+              "width": 20,
+              "x": 335.3999938964844,
+              "y": 370.5749969482422
+            },
+            "crop": {
+              "height": 72,
+              "width": 180,
+              "x": 246,
+              "y": 264
+            },
+            "elementId": "element:32094",
+            "evidenceId": "66dbedc660afd0653ca83328a7365137d58fad63a3f4eabad65d34573d8d5b99",
+            "id": "bcc271aa-b4c8-40e4-8ac0-6c21d5485c00",
+            "kind": "html",
+            "label": "Move message by Vince to new annotation",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&branch=mock%2Fchats-directed-graph&file=Broccoli%3A%3ASystems%2FRelationalUi%2FApi%2FAnnotation%2Fmocks%2Fchats-directed-graph.mock.ts&viewer=preview&scenario=causal-branch-filter&uiTheme=dark",
+            "pointerPct": {
+              "x": 50.44445461697049,
+              "y": 51.66668362087674
+            },
+            "screenshot": {
+              "byteLength": 2365,
+              "evidenceId": "66dbedc660afd0653ca83328a7365137d58fad63a3f4eabad65d34573d8d5b99",
+              "height": 72,
+              "mimeType": "image/png",
+              "width": 180
+            },
+            "selector": "broccoli-chats-directed-graph-mock >>> article.draft-message:nth-of-type(5) > div.draft-message-head:nth-of-type(2) > div.draft-message-actions > relational-ui-icon-button.mini:nth-of-type(2) >>> button",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 52.00012207031251,
+              "y": 57.125091552734375
+            },
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "elementId": "element:32094",
+            "id": "a967e758-8763-44f0-a5c8-140b1e469fd6",
+            "kind": "ui",
+            "label": "Move message by Vince to new annotation",
+            "parentId": "bcc271aa-b4c8-40e4-8ac0-6c21d5485c00",
+            "scenarioId": "causal-branch-filter",
+            "selector": "broccoli-chats-directed-graph-mock >>> article.draft-message:nth-of-type(5) > div.draft-message-head:nth-of-type(2) > div.draft-message-actions > relational-ui-icon-button.mini:nth-of-type(2) >>> button",
+            "surface": "ui-editor",
+            "targetUri": "repo://Broccoli/Systems/RelationalUi/Api/Annotation/mocks/chats-directed-graph.mock.ts",
+            "theme": "dark",
+            "viewer": "preview"
+          }
+        ],
+        "author": "human:user",
+        "createdAt": "2027-01-02T08:54:04.737Z",
+        "text": "i feel like move is not the operation i am looking for. I am thinking more answer in a new chat.",
+        "updatedAt": "2027-01-02T08:54:04.737Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-4ff35737-76b1-4929-b600-ece19a6bd688"
+}
