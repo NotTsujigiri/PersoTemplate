@@ -1,0 +1,73 @@
+{
+  "components": [
+    {
+      "entityId": "msg-52534727-9671-4e69-bdf7-1ba43fdcc417",
+      "id": "msg-52534727-9671-4e69-bdf7-1ba43fdcc417#message",
+      "properties": {
+        "attachments": [
+          {
+            "ariaLabel": "New topic branch",
+            "bounds": {
+              "height": 24.428055826822916,
+              "width": 24.428056989397323,
+              "x": 59.07751682826451,
+              "y": 650.0744498957321
+            },
+            "crop": {
+              "height": 72,
+              "width": 180,
+              "x": 0,
+              "y": 528
+            },
+            "elementId": "element:36717",
+            "evidenceId": "01b89db4a407e13550b226d2e086ee449069acfda51a09e649da8704cab5c081",
+            "id": "f7fbde2c-5531-4e66-b852-6059a8b2addf",
+            "kind": "html",
+            "label": "New topic branch",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&branch=mock%2Fchats-directed-graph&file=Broccoli%3A%3ASystems%2FRelationalUi%2FApi%2FAnnotation%2Fmocks%2Fchats-directed-graph.mock.ts&viewer=preview&scenario=two-way-branch-and-merge&uiTheme=dark",
+            "pointerPct": {
+              "x": 26.19444529215495,
+              "y": 67.65628390842014
+            },
+            "screenshot": {
+              "byteLength": 3699,
+              "evidenceId": "01b89db4a407e13550b226d2e086ee449069acfda51a09e649da8704cab5c081",
+              "height": 72,
+              "mimeType": "image/png",
+              "width": 180
+            },
+            "selector": "broccoli-chats-directed-graph-mock >>> div.composer-footer-left:nth-of-type(1) > relational-ui-icon-toggle-button.mini >>> relational-ui-icon-button >>> button",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 30.75000762939453,
+              "y": 32.43743896484375
+            },
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "elementId": "element:36717",
+            "id": "6e49a879-520e-444c-be79-f22167f13425",
+            "kind": "ui",
+            "label": "New topic branch",
+            "parentId": "f7fbde2c-5531-4e66-b852-6059a8b2addf",
+            "scenarioId": "two-way-branch-and-merge",
+            "selector": "broccoli-chats-directed-graph-mock >>> div.composer-footer-left:nth-of-type(1) > relational-ui-icon-toggle-button.mini >>> relational-ui-icon-button >>> button",
+            "surface": "ui-editor",
+            "targetUri": "repo://Broccoli/Systems/RelationalUi/Api/Annotation/mocks/chats-directed-graph.mock.ts",
+            "theme": "dark",
+            "viewer": "preview"
+          }
+        ],
+        "author": "human:user",
+        "createdAt": "2027-01-02T12:33:58.120Z",
+        "text": "post for new branch for the topic still show blue on the side when blue is already used by the last reply.",
+        "updatedAt": "2027-01-02T12:33:58.120Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-52534727-9671-4e69-bdf7-1ba43fdcc417"
+}
