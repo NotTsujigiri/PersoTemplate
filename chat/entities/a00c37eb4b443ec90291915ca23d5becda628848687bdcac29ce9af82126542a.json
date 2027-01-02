@@ -1,0 +1,45 @@
+{
+  "components": [
+    {
+      "entityId": "msg-b5c2b3c5-356a-45a0-81eb-7ea7cb7618c3",
+      "id": "msg-b5c2b3c5-356a-45a0-81eb-7ea7cb7618c3#message",
+      "properties": {
+        "attachments": [
+          {
+            "bounds": {
+              "height": 71.9749755859375,
+              "width": 544.425048828125,
+              "x": 519.5875244140625,
+              "y": 530.1625366210938
+            },
+            "id": "6ed955b2-73b4-4edb-90cd-789a9a445966",
+            "kind": "html",
+            "label": "Q3b — Showing direction on graph lines without arrowheads:\nShould I put a second",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline",
+            "quote": "Q3b — Showing direction on graph lines without arrowheads:\nShould I put a second IconRadioButton in the mock toolbar so you can toggle live between a static line pattern (faint-to-solid gradient or repeating long-short dash from older → newer message) and a subtle moving pulse along the line?",
+            "ranges": [
+              {
+                "coordinateSpace": "rendered-text",
+                "end": 293,
+                "start": 0,
+                "text": "Q3b — Showing direction on graph lines without arrowheads:\nShould I put a second IconRadioButton in the mock toolbar so you can toggle live between a static line pattern (faint-to-solid gradient or repeating long-short dash from older → newer message) and a subtle moving pulse along the line?"
+              }
+            ],
+            "selector": "article.draft-message:nth-of-type(10) > relational-ui-markdown.draft-message-body >>> p",
+            "tag": "p",
+            "viewport": {
+              "height": 818,
+              "width": 1107
+            }
+          }
+        ],
+        "author": "human:user",
+        "createdAt": "2027-01-02T04:35:00.137Z",
+        "text": "for the mock yes, don't know if we will keep it but its an easy way for you to propose different visual and me to switch between them see if i like multiple or one is enough.",
+        "updatedAt": "2027-01-02T04:35:00.137Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-b5c2b3c5-356a-45a0-81eb-7ea7cb7618c3"
+}
