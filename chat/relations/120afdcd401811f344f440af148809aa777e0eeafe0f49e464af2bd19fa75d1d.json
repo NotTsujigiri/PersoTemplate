@@ -1,0 +1,17 @@
+{
+  "components": [
+    {
+      "entityId": "rel-attention-human%3Auser-msg-e68c2cff-7465-4b72-b5ae-11fcb6bd4a8a",
+      "id": "rel-attention-human%3Auser-msg-e68c2cff-7465-4b72-b5ae-11fcb6bd4a8a#attention",
+      "properties": {
+        "disposition": "acknowledged",
+        "observedUpdatedAt": "2027-01-02T04:01:13.904Z"
+      },
+      "typeId": "attention"
+    }
+  ],
+  "id": "rel-attention-human%3Auser-msg-e68c2cff-7465-4b72-b5ae-11fcb6bd4a8a",
+  "source": "actor:human:user",
+  "target": "msg-e68c2cff-7465-4b72-b5ae-11fcb6bd4a8a",
+  "typeId": "attention"
+}
