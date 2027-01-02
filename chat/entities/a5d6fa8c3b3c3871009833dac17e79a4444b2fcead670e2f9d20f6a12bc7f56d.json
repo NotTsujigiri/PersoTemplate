@@ -1,0 +1,17 @@
+{
+  "components": [
+    {
+      "entityId": "msg-2f26952f-f7e0-444d-8c07-3daa452792c8",
+      "id": "msg-2f26952f-f7e0-444d-8c07-3daa452792c8#message",
+      "properties": {
+        "attachments": [],
+        "author": "human:user",
+        "createdAt": "2027-01-02T04:42:09.661Z",
+        "text": "ok for both suggestion.\n\nOne thing left i want to discuss before queuing is how do we handle subagent history.\n\nWhen i look at antigravity it show the whole thing but with our design i don't know how it will scale. I however have no idea how we will make it work. A quick word for you on the subject might earn time over handling that in the mock itself but if we don't converge in text we will handle that in the mock.",
+        "updatedAt": "2027-01-02T04:42:09.661Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-2f26952f-f7e0-444d-8c07-3daa452792c8"
+}
