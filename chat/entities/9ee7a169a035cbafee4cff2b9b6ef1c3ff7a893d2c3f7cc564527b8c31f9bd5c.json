@@ -1,0 +1,76 @@
+{
+  "components": [
+    {
+      "entityId": "msg-ae9f6ff0-fd48-40a4-99d9-328886346248",
+      "id": "msg-ae9f6ff0-fd48-40a4-99d9-328886346248#message",
+      "properties": {
+        "attachments": [
+          {
+            "bounds": {
+              "height": 220,
+              "width": 49.74797439575195,
+              "x": 34,
+              "y": 137.15000534057617
+            },
+            "classes": [
+              "backref-hit"
+            ],
+            "crop": {
+              "height": 264,
+              "width": 180,
+              "x": 0,
+              "y": 34
+            },
+            "elementId": "element:79843",
+            "evidenceId": "a53de62b6f243fda753351875f56c5f804e4e3675ac4e1f7dab1c9cd75f2d956",
+            "id": "c69c711f-0329-4f79-8158-cc3d59b6501c",
+            "kind": "html",
+            "label": "Citation: #m6 cites #m1 — \"no body duplication\"",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&branch=mock%2Fchats-directed-graph&file=Broccoli%3A%3ASystems%2FRelationalUi%2FApi%2FAnnotation%2Fmocks%2Fchats-directed-graph.mock.ts&viewer=preview&uiTheme=dark",
+            "pointerPct": {
+              "x": 37.66666836208768,
+              "y": 34.84848484848485
+            },
+            "screenshot": {
+              "byteLength": 13303,
+              "evidenceId": "a53de62b6f243fda753351875f56c5f804e4e3675ac4e1f7dab1c9cd75f2d956",
+              "height": 264,
+              "mimeType": "image/png",
+              "width": 180
+            },
+            "selector": "broccoli-chats-directed-graph-mock >>> g:nth-of-type(1) > path.backref-hit:nth-of-type(2)",
+            "tag": "path",
+            "targetPointPct": {
+              "x": 86.03365980547856,
+              "y": 31.659089868718926
+            },
+            "textExcerpt": "Citation: #m6 cites #m1 — \"no body duplication\"",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "elementId": "element:79843",
+            "excerpt": "Citation: #m6 cites #m1 — \"no body duplication\"",
+            "id": "b6f0c4f2-5759-441e-83f6-62dcba72bb87",
+            "kind": "ui",
+            "label": "Citation: #m6 cites #m1 — \"no body duplication\"",
+            "parentId": "c69c711f-0329-4f79-8158-cc3d59b6501c",
+            "selector": "broccoli-chats-directed-graph-mock >>> g:nth-of-type(1) > path.backref-hit:nth-of-type(2)",
+            "surface": "ui-editor",
+            "targetUri": "repo://Broccoli/Systems/RelationalUi/Api/Annotation/mocks/chats-directed-graph.mock.ts",
+            "theme": "dark",
+            "viewer": "preview"
+          }
+        ],
+        "author": "human:user",
+        "createdAt": "2027-01-02T05:46:17.186Z",
+        "text": "I don't know what to think of backward reference, i understand that you picked a different style than regular edge but i feel its messy right now and not well though out.\n\ni would suggest either try to make it a logical feature where there is a well built logic underneath or use the same edges than for classical reply.",
+        "updatedAt": "2027-01-02T05:46:17.186Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-ae9f6ff0-fd48-40a4-99d9-328886346248"
+}
