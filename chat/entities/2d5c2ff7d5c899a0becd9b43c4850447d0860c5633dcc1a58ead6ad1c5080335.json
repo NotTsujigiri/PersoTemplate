@@ -1,0 +1,75 @@
+{
+  "components": [
+    {
+      "entityId": "msg-a443ec98-b37d-4d22-9a40-3558e005f60c",
+      "id": "msg-a443ec98-b37d-4d22-9a40-3558e005f60c#message",
+      "properties": {
+        "attachments": [
+          {
+            "bounds": {
+              "height": 291.0602889040206,
+              "width": 171.97352493278282,
+              "x": 16.328417096819194,
+              "y": 196.5828162765503
+            },
+            "classes": [
+              "draft-dag-svg"
+            ],
+            "crop": {
+              "height": 282,
+              "width": 197,
+              "x": 0,
+              "y": 177
+            },
+            "elementId": "element:36717",
+            "evidenceId": "5fa07cf3e152824ad668a3fba6dae1b425a5b3feb4dcdbb797d00e857bdecf83",
+            "id": "4d0c10bb-fb91-4407-bdd8-f06156e7eea4",
+            "kind": "html",
+            "label": "svg",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&branch=mock%2Fchats-directed-graph&file=Broccoli%3A%3ASystems%2FRelationalUi%2FApi%2FAnnotation%2Fmocks%2Fchats-directed-graph.mock.ts&viewer=preview&scenario=four-branch-multi-select&uiTheme=dark",
+            "pointerPct": {
+              "x": 24.93020265840637,
+              "y": 56.4982312790891
+            },
+            "screenshot": {
+              "byteLength": 12382,
+              "evidenceId": "5fa07cf3e152824ad668a3fba6dae1b425a5b3feb4dcdbb797d00e857bdecf83",
+              "height": 282,
+              "mimeType": "image/png",
+              "width": 197
+            },
+            "selector": "broccoli-chats-directed-graph-mock >>> svg.draft-dag-svg",
+            "tag": "svg",
+            "targetPointPct": {
+              "x": 30.61967208993062,
+              "y": 57.65317265950317
+            },
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "elementId": "element:36717",
+            "id": "324d115a-2ff2-45e4-b01c-caf4f8e83c57",
+            "kind": "ui",
+            "label": "svg",
+            "parentId": "4d0c10bb-fb91-4407-bdd8-f06156e7eea4",
+            "scenarioId": "four-branch-multi-select",
+            "selector": "broccoli-chats-directed-graph-mock >>> svg.draft-dag-svg",
+            "surface": "ui-editor",
+            "targetUri": "repo://Broccoli/Systems/RelationalUi/Api/Annotation/mocks/chats-directed-graph.mock.ts",
+            "theme": "dark",
+            "viewer": "preview"
+          }
+        ],
+        "author": "human:user",
+        "createdAt": "2027-01-02T12:10:36.128Z",
+        "text": "there is an issue with the visibility area there, how can a hidden branch be in the visibility square.",
+        "updatedAt": "2027-01-02T12:10:36.128Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-a443ec98-b37d-4d22-9a40-3558e005f60c"
+}
