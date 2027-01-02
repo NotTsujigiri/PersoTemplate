@@ -1,0 +1,73 @@
+{
+  "components": [
+    {
+      "entityId": "msg-01649f55-de4c-48af-a5cf-42ddc43e62b0",
+      "id": "msg-01649f55-de4c-48af-a5cf-42ddc43e62b0#message",
+      "properties": {
+        "attachments": [
+          {
+            "ariaLabel": "Jump to Lin: \"ok for both\"",
+            "bounds": {
+              "height": 24.428055826822916,
+              "width": 24.428056989397323,
+              "x": 955.8315038187429,
+              "y": 456.5697457548355
+            },
+            "crop": {
+              "height": 72,
+              "width": 180,
+              "x": 660,
+              "y": 355
+            },
+            "elementId": "element:36717",
+            "evidenceId": "176b7ae38a297ea07aa177e0726a24d958db9ad08ef078b251035ed2d255fa1a",
+            "id": "53886b6e-009a-46ba-b8ee-dea2a5083a5c",
+            "kind": "html",
+            "label": "Jump to Lin: \"ok for both\"",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&branch=mock%2Fchats-directed-graph&file=Broccoli%3A%3ASystems%2FRelationalUi%2FApi%2FAnnotation%2Fmocks%2Fchats-directed-graph.mock.ts&viewer=preview&scenario=four-branch-multi-select&uiTheme=dark",
+            "pointerPct": {
+              "x": 67.07638210720486,
+              "y": 46.84028625488281
+            },
+            "screenshot": {
+              "byteLength": 1904,
+              "evidenceId": "176b7ae38a297ea07aa177e0726a24d958db9ad08ef078b251035ed2d255fa1a",
+              "height": 72,
+              "mimeType": "image/png",
+              "width": 180
+            },
+            "selector": "broccoli-chats-directed-graph-mock >>> div.context-chip.context-reply-chip.lane-1 > div.context-chip-head > div.context-chip-tools > relational-ui-icon-button.mini >>> button",
+            "tag": "button",
+            "targetPointPct": {
+              "x": 27.6873779296875,
+              "y": 38.562469482421875
+            },
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "elementId": "element:36717",
+            "id": "10e29886-db3a-447e-ac30-e2c150fe130e",
+            "kind": "ui",
+            "label": "Jump to Lin: \"ok for both\"",
+            "parentId": "53886b6e-009a-46ba-b8ee-dea2a5083a5c",
+            "scenarioId": "four-branch-multi-select",
+            "selector": "broccoli-chats-directed-graph-mock >>> div.context-chip.context-reply-chip.lane-1 > div.context-chip-head > div.context-chip-tools > relational-ui-icon-button.mini >>> button",
+            "surface": "ui-editor",
+            "targetUri": "repo://Broccoli/Systems/RelationalUi/Api/Annotation/mocks/chats-directed-graph.mock.ts",
+            "theme": "dark",
+            "viewer": "preview"
+          }
+        ],
+        "author": "human:user",
+        "createdAt": "2027-01-02T12:17:28.198Z",
+        "text": "i like that you can scroll to the message you reply to but i would love being able to do the opposite.\n\nI would also split attachement into two group.\n\nbackward reference / relation. Aka things you need to know before reading the message. Knowing what you reply to is one, pin are other. They come before the message.\n\nForward reference, relation establishe after the message was posted. Replied by. Listed after the message.",
+        "updatedAt": "2027-01-02T12:17:28.198Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-01649f55-de4c-48af-a5cf-42ddc43e62b0"
+}
