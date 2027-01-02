@@ -1,0 +1,76 @@
+{
+  "components": [
+    {
+      "entityId": "msg-b20da9d7-6c55-4a68-91a9-212a6577f278",
+      "id": "msg-b20da9d7-6c55-4a68-91a9-212a6577f278#message",
+      "properties": {
+        "attachments": [
+          {
+            "ariaLabel": "Message graph",
+            "bounds": {
+              "height": 322.5266745885213,
+              "width": 65.95575387137276,
+              "x": 9,
+              "y": 184.36878836313883
+            },
+            "classes": [
+              "draft-dag-pane"
+            ],
+            "crop": {
+              "height": 308,
+              "width": 180,
+              "x": 0,
+              "y": 167
+            },
+            "elementId": "element:36717",
+            "evidenceId": "ef91305074cfb9dd859f4f4cc0761c9ffad4e4f6869aab9b98f5c2f2933c9eff",
+            "id": "eedd53e6-c3ff-4ae2-b407-178491fe25d2",
+            "kind": "html",
+            "label": "Message graph",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&branch=mock%2Fchats-directed-graph&file=Broccoli%3A%3ASystems%2FRelationalUi%2FApi%2FAnnotation%2Fmocks%2Fchats-directed-graph.mock.ts&viewer=preview&scenario=two-way-branch-and-merge&uiTheme=dark",
+            "pointerPct": {
+              "x": 24.013890160454643,
+              "y": 84.1112012987013
+            },
+            "screenshot": {
+              "byteLength": 14325,
+              "evidenceId": "ef91305074cfb9dd859f4f4cc0761c9ffad4e4f6869aab9b98f5c2f2933c9eff",
+              "height": 308,
+              "mimeType": "image/png",
+              "width": 180
+            },
+            "selector": "broccoli-chats-directed-graph-mock >>> div.draft-dag-pane:nth-of-type(1)",
+            "tag": "div",
+            "targetPointPct": {
+              "x": 80.04630053484881,
+              "y": 89.79881656804733
+            },
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "elementId": "element:36717",
+            "id": "02b18686-c96f-4b23-a591-f4331eee58d3",
+            "kind": "ui",
+            "label": "Message graph",
+            "parentId": "eedd53e6-c3ff-4ae2-b407-178491fe25d2",
+            "scenarioId": "two-way-branch-and-merge",
+            "selector": "broccoli-chats-directed-graph-mock >>> div.draft-dag-pane:nth-of-type(1)",
+            "surface": "ui-editor",
+            "targetUri": "repo://Broccoli/Systems/RelationalUi/Api/Annotation/mocks/chats-directed-graph.mock.ts",
+            "theme": "dark",
+            "viewer": "preview"
+          }
+        ],
+        "author": "human:user",
+        "createdAt": "2027-01-02T12:32:12.956Z",
+        "text": "would be interesting to have doted line branch and square for the message you are composing updated / synced as you compose it in the graph.\n\nDoted edge and squard border help show its not yet posted.",
+        "updatedAt": "2027-01-02T12:32:12.956Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-b20da9d7-6c55-4a68-91a9-212a6577f278"
+}
