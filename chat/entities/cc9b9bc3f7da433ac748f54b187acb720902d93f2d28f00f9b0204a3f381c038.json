@@ -1,0 +1,65 @@
+{
+  "components": [
+    {
+      "entityId": "msg-3bd57107-58be-4dc7-97ff-3772f32f4b40",
+      "id": "msg-3bd57107-58be-4dc7-97ff-3772f32f4b40#message",
+      "properties": {
+        "attachments": [
+          {
+            "bounds": {
+              "height": 56.79999923706055,
+              "width": 758.4000244140625,
+              "x": 271.8000183105469,
+              "y": 105.20000457763672
+            },
+            "classes": [
+              "dt-band"
+            ],
+            "crop": {
+              "height": 101,
+              "width": 814,
+              "x": 244,
+              "y": 83
+            },
+            "id": "a6ccd6d4-e1ba-44cd-b9cd-d088ffffd3aa",
+            "kind": "html",
+            "label": "ErrorAnother editor has a different unsaved version of this document.Open Feedls",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&branch=mock%2Fchats-directed-graph&file=Broccoli%3A%3ASystems%2FRelationalUi%2FApi%2FAnnotation%2Fmocks%2Fchats-directed-graph.mock.ts&viewer=preview&community=private&scenario=two-way-branch-and-merge",
+            "pointerPct": {
+              "x": 71.007371007371,
+              "y": 52.475247524752476
+            },
+            "selector": "relational-ui-notice-bar >>> div.dt-row > div.dt-band",
+            "tag": "div",
+            "targetPointPct": {
+              "x": 72.54746360465059,
+              "y": 54.22534478181308
+            },
+            "textExcerpt": "ErrorAnother editor has a different unsaved version of this document.Open Feedlsp.open · Repositories07:19:31",
+            "viewport": {
+              "height": 818,
+              "width": 1219
+            }
+          },
+          {
+            "id": "50bcacbc-2e3e-4c0f-b106-a7d650157c96",
+            "kind": "ui",
+            "label": "Error",
+            "parentId": "a6ccd6d4-e1ba-44cd-b9cd-d088ffffd3aa",
+            "rowId": "feed://execution/exec-1798870771344-4344-4bdf7bf2",
+            "surface": "data-table",
+            "tableId": "Unacknowledged notices"
+          }
+        ],
+        "author": "human:user",
+        "createdAt": "2027-01-02T06:19:51.707Z",
+        "staged": true,
+        "template": "personal",
+        "text": "",
+        "updatedAt": "2027-01-02T06:19:51.707Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-3bd57107-58be-4dc7-97ff-3772f32f4b40"
+}
