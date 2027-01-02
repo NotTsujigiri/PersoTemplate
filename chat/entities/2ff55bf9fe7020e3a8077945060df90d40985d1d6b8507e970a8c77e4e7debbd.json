@@ -1,0 +1,17 @@
+{
+  "components": [
+    {
+      "entityId": "msg-21e94a74-cc21-40da-9679-c29e0148a8f0",
+      "id": "msg-21e94a74-cc21-40da-9679-c29e0148a8f0#message",
+      "properties": {
+        "attachments": [],
+        "author": "urn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0",
+        "createdAt": "2027-01-02T10:50:44.918Z",
+        "text": "Got both notes — including **smart default = latest visible *branches'* tips** (plural, so viewing 2+ unmerged branches defaults to answering/merging their visible tips until you pin specific `Reply` toggles!) and **press-hold / drag anywhere in the graph (even on a dot/square) scrubbing the visible viewport area while fast non-hold clicks manage selection + visibility**.\n\nQueued **Iteration 5** (`start-now`) on `mock/chats-directed-graph` covering the full set:\n1. **Invariant `~26px` Git-history row pitch & bounded first-show auto-zoom** (`>= ~0.68×` icon-legibility floor, zero dot shift when toggling visibility) + **removing the `520px` host width clamp** + **dynamic horizontal lane spacing** when `.draft-dag-pane` is widened.\n2. **Exact 3 attention glyphs** (`green check` / `orange clock` / `grey check`) switching cleanly to **solid semantic `green / orange / grey` fills** past the zoomed-out icon threshold.\n3. **Hold (`>= 180ms` or drag `>= 4px`) anywhere in `.draft-dag-svg` (even on dots/squares)** to scrub the 2D visible area vs. **fast click** (`plain`, `Ctrl`, `Shift`) to control graph visibility.\n4. **Decoupled visibility vs. reply targets:** smart default targeting **all visible branches' unmerged tips**, pure-toggle `Reply` buttons on cards (`plain` toggle, `Shift` causal chain, `Ctrl` branch), 1-click **Reset to default tips**, and explicit **New topic branch (`parentIds: []`, routed onto its own lane & branch color)** in the same chat.\n5. **Proportional per-column vertical glide + hovered-column `1:1` wheel speed** in `Columns` mode.\n6. **Replies, partial-message text quotes, & `Answer in new chat`** unified as navigable `reply` relation chips inside the `context-strip` attachment bush (auto-omitted on posted cards only for trivial whole-message replies to the immediately preceding card).\n\nReviewer will post here once Iteration 5 is verified and pushed.",
+        "updatedAt": "2027-01-02T10:50:44.918Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-21e94a74-cc21-40da-9679-c29e0148a8f0"
+}
