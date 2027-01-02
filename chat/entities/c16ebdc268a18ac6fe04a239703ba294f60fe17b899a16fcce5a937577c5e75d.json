@@ -1,0 +1,77 @@
+{
+  "components": [
+    {
+      "entityId": "msg-fa0ea7a6-4701-4743-ac96-22362b7b3391",
+      "id": "msg-fa0ea7a6-4701-4743-ac96-22362b7b3391#message",
+      "properties": {
+        "attachments": [
+          {
+            "ariaLabel": "Branch selection",
+            "bounds": {
+              "height": 25.666667620340984,
+              "width": 249.6666788405782,
+              "x": 118.00000563747206,
+              "y": 107.75833829243979
+            },
+            "classes": [
+              "branch-strip"
+            ],
+            "crop": {
+              "height": 75,
+              "width": 356,
+              "x": 74,
+              "y": 10
+            },
+            "elementId": "element:101218",
+            "evidenceId": "a493a81a2b330f7d53f00be5438131ffc4987db31569d7e184073be8ee49ccf2",
+            "id": "3ff8b5fc-4ffc-4384-a378-f05faa31e097",
+            "kind": "html",
+            "label": "Branch selection",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&branch=mock%2Fchats-directed-graph&file=Broccoli%3A%3ASystems%2FRelationalUi%2FApi%2FAnnotation%2Fmocks%2Fchats-directed-graph.mock.ts&viewer=preview&uiTheme=dark",
+            "pointerPct": {
+              "x": 33.68540131643917,
+              "y": 37.2266845703125
+            },
+            "screenshot": {
+              "byteLength": 8221,
+              "evidenceId": "a493a81a2b330f7d53f00be5438131ffc4987db31569d7e184073be8ee49ccf2",
+              "height": 75,
+              "mimeType": "image/png",
+              "width": 356
+            },
+            "selector": "broccoli-chats-directed-graph-mock >>> div.branch-strip:nth-of-type(1)",
+            "tag": "div",
+            "targetPointPct": {
+              "x": 21.068098914843432,
+              "y": 18.084451077778887
+            },
+            "textExcerpt": "Snapshot model: two-way exploration & synthesis merge Object projection Entity component",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "elementId": "element:101218",
+            "excerpt": "Snapshot model: two-way exploration & synthesis merge Object projection Entity component",
+            "id": "5ac19ec2-08fc-4db8-8038-229b02a088e9",
+            "kind": "ui",
+            "label": "Branch selection",
+            "parentId": "3ff8b5fc-4ffc-4384-a378-f05faa31e097",
+            "selector": "broccoli-chats-directed-graph-mock >>> div.branch-strip:nth-of-type(1)",
+            "surface": "ui-editor",
+            "targetUri": "repo://Broccoli/Systems/RelationalUi/Api/Annotation/mocks/chats-directed-graph.mock.ts",
+            "theme": "dark",
+            "viewer": "preview"
+          }
+        ],
+        "author": "human:user",
+        "createdAt": "2027-01-02T05:39:51.726Z",
+        "text": "i don't like that get ride of it.",
+        "updatedAt": "2027-01-02T05:39:51.726Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-fa0ea7a6-4701-4743-ac96-22362b7b3391"
+}
