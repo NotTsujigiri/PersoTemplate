@@ -1,0 +1,76 @@
+{
+  "components": [
+    {
+      "entityId": "msg-38261fd5-a1a1-4f64-a762-36ef454dbaf7",
+      "id": "msg-38261fd5-a1a1-4f64-a762-36ef454dbaf7#message",
+      "properties": {
+        "attachments": [
+          {
+            "bounds": {
+              "height": 16.824824149616568,
+              "width": 788.0490630664398,
+              "x": 183.4163150677574,
+              "y": 451.1903995259603
+            },
+            "classes": [
+              "group-label"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 701,
+              "x": 99,
+              "y": 274
+            },
+            "elementId": "element:94249",
+            "evidenceId": "cdea8b574a17146066373636d77b967034236f0ebd8c3bfb44a3d12387500bc8",
+            "id": "0923f793-0e3e-4bbb-b587-d01130310a11",
+            "kind": "html",
+            "label": "Post-fork trunk & merges",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&branch=mock%2Fchats-directed-graph&file=Broccoli%3A%3ASystems%2FRelationalUi%2FApi%2FAnnotation%2Fmocks%2Fchats-directed-graph.mock.ts&viewer=preview&uiTheme=dark",
+            "pointerPct": {
+              "x": 22.596290142151837,
+              "y": 44.722239176432296
+            },
+            "screenshot": {
+              "byteLength": 5600,
+              "evidenceId": "cdea8b574a17146066373636d77b967034236f0ebd8c3bfb44a3d12387500bc8",
+              "height": 72,
+              "mimeType": "image/png",
+              "width": 701
+            },
+            "selector": "broccoli-chats-directed-graph-mock >>> div.group-label:nth-of-type(3)",
+            "tag": "div",
+            "targetPointPct": {
+              "x": 17.76193252890916,
+              "y": 21.415695713173548
+            },
+            "textExcerpt": "Post-fork trunk & merges",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "elementId": "element:94249",
+            "excerpt": "Post-fork trunk & merges",
+            "id": "0ad29c9b-c6ea-452d-8097-de232aec7774",
+            "kind": "ui",
+            "label": "Post-fork trunk & merges",
+            "parentId": "0923f793-0e3e-4bbb-b587-d01130310a11",
+            "selector": "broccoli-chats-directed-graph-mock >>> div.group-label:nth-of-type(3)",
+            "surface": "ui-editor",
+            "targetUri": "repo://Broccoli/Systems/RelationalUi/Api/Annotation/mocks/chats-directed-graph.mock.ts",
+            "theme": "dark",
+            "viewer": "preview"
+          }
+        ],
+        "author": "human:user",
+        "createdAt": "2027-01-02T05:38:19.183Z",
+        "text": "i don't like those separators get ride of it, color on the left of each message is + graph is enough.",
+        "updatedAt": "2027-01-02T05:38:19.183Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-38261fd5-a1a1-4f64-a762-36ef454dbaf7"
+}
