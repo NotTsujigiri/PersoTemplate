@@ -1,0 +1,75 @@
+{
+  "components": [
+    {
+      "entityId": "msg-a2dda1a4-d6d4-49ea-a4e0-5f50fc9279ff",
+      "id": "msg-a2dda1a4-d6d4-49ea-a4e0-5f50fc9279ff#message",
+      "properties": {
+        "attachments": [
+          {
+            "bounds": {
+              "height": 20,
+              "width": 20,
+              "x": 19,
+              "y": 327.33750915527344
+            },
+            "classes": [
+              "draft-dag-node-hit"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 180,
+              "x": 0,
+              "y": 221
+            },
+            "elementId": "element:28707",
+            "evidenceId": "d3657b428d817ae41f227e77e81cd9962b259b9545f2dd9f2941f4230be035ad",
+            "id": "d8ec03e4-7493-4135-9bb3-3c0d6ef6a5dd",
+            "kind": "html",
+            "label": "circle",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=repositories&branch=mock%2Fchats-directed-graph&file=Broccoli%3A%3ASystems%2FRelationalUi%2FApi%2FAnnotation%2Fmocks%2Fchats-directed-graph.mock.ts&viewer=preview&scenario=deep-dag-zoomed-out&uiTheme=dark",
+            "pointerPct": {
+              "x": 12.888889312744139,
+              "y": 60.277769300672745
+            },
+            "screenshot": {
+              "byteLength": 3698,
+              "evidenceId": "d3657b428d817ae41f227e77e81cd9962b259b9545f2dd9f2941f4230be035ad",
+              "height": 72,
+              "mimeType": "image/png",
+              "width": 180
+            },
+            "selector": "broccoli-chats-directed-graph-mock >>> g.draft-dag-node.lane-0:nth-of-type(38) > circle.draft-dag-node-hit:nth-of-type(1)",
+            "tag": "circle",
+            "targetPointPct": {
+              "x": 66.00000381469727,
+              "y": 89.31243896484375
+            },
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "elementId": "element:28707",
+            "id": "804ef300-a4dc-4964-8911-bb500b4770c4",
+            "kind": "ui",
+            "label": "circle",
+            "parentId": "d8ec03e4-7493-4135-9bb3-3c0d6ef6a5dd",
+            "scenarioId": "deep-dag-zoomed-out",
+            "selector": "broccoli-chats-directed-graph-mock >>> g.draft-dag-node.lane-0:nth-of-type(38) > circle.draft-dag-node-hit:nth-of-type(1)",
+            "surface": "ui-editor",
+            "targetUri": "repo://Broccoli/Systems/RelationalUi/Api/Annotation/mocks/chats-directed-graph.mock.ts",
+            "theme": "dark",
+            "viewer": "preview"
+          }
+        ],
+        "author": "human:user",
+        "createdAt": "2027-01-02T06:43:23.620Z",
+        "text": "i suggest we use shape to show which message are my actor message vs other actor messages.\n\nSquare for mine, circle for others.",
+        "updatedAt": "2027-01-02T06:43:23.620Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-a2dda1a4-d6d4-49ea-a4e0-5f50fc9279ff"
+}
