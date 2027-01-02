@@ -1,0 +1,17 @@
+{
+  "components": [
+    {
+      "entityId": "rel-attention-urn%3Auuid%3A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-msg-42a8ec83-43b9-4ca6-ba26-6f089e9a8209",
+      "id": "rel-attention-urn%3Auuid%3A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-msg-42a8ec83-43b9-4ca6-ba26-6f089e9a8209#attention",
+      "properties": {
+        "disposition": "acknowledged",
+        "observedUpdatedAt": "2027-01-02T09:13:20.112Z"
+      },
+      "typeId": "attention"
+    }
+  ],
+  "id": "rel-attention-urn%3Auuid%3A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-msg-42a8ec83-43b9-4ca6-ba26-6f089e9a8209",
+  "source": "actor:urn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0",
+  "target": "msg-42a8ec83-43b9-4ca6-ba26-6f089e9a8209",
+  "typeId": "attention"
+}
