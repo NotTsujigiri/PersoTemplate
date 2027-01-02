@@ -1,0 +1,75 @@
+{
+  "components": [
+    {
+      "entityId": "msg-0ee44637-c87a-4229-8b9c-d2b2ac348b04",
+      "id": "msg-0ee44637-c87a-4229-8b9c-d2b2ac348b04#message",
+      "properties": {
+        "attachments": [
+          {
+            "bounds": {
+              "height": 9,
+              "width": 9,
+              "x": 24.5,
+              "y": 367.5375213623047
+            },
+            "classes": [
+              "draft-dag-node-badge"
+            ],
+            "crop": {
+              "height": 72,
+              "width": 180,
+              "x": 0,
+              "y": 255
+            },
+            "elementId": "element:32094",
+            "evidenceId": "3f8a9ce9766d086c7f1deeade208a96f51bb1d0c1bf23d84b748b5e807c9ec47",
+            "id": "8651114c-733e-432a-a11c-edabbe6fe645",
+            "kind": "html",
+            "label": "circle",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&branch=mock%2Fchats-directed-graph&file=Broccoli%3A%3ASystems%2FRelationalUi%2FApi%2FAnnotation%2Fmocks%2Fchats-directed-graph.mock.ts&viewer=preview&scenario=two-way-branch-and-merge&uiTheme=dark",
+            "pointerPct": {
+              "x": 11.555557250976562,
+              "y": 47.50001695421007
+            },
+            "screenshot": {
+              "byteLength": 3027,
+              "evidenceId": "3f8a9ce9766d086c7f1deeade208a96f51bb1d0c1bf23d84b748b5e807c9ec47",
+              "height": 72,
+              "mimeType": "image/png",
+              "width": 180
+            },
+            "selector": "broccoli-chats-directed-graph-mock >>> g.draft-dag-node.lane-1:nth-of-type(10) > circle.draft-dag-node-badge:nth-of-type(4)",
+            "tag": "circle",
+            "targetPointPct": {
+              "x": 58.88892279730903,
+              "y": 27.361043294270832
+            },
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "elementId": "element:32094",
+            "id": "771a4959-0fef-4633-aaa4-79a0de7e73de",
+            "kind": "ui",
+            "label": "circle",
+            "parentId": "8651114c-733e-432a-a11c-edabbe6fe645",
+            "scenarioId": "two-way-branch-and-merge",
+            "selector": "broccoli-chats-directed-graph-mock >>> g.draft-dag-node.lane-1:nth-of-type(10) > circle.draft-dag-node-badge:nth-of-type(4)",
+            "surface": "ui-editor",
+            "targetUri": "repo://Broccoli/Systems/RelationalUi/Api/Annotation/mocks/chats-directed-graph.mock.ts",
+            "theme": "dark",
+            "viewer": "preview"
+          }
+        ],
+        "author": "human:user",
+        "createdAt": "2027-01-02T08:46:02.951Z",
+        "text": "clicking shift message dot location, it shouldn't, visibility rectangloe also doesn't look like it doesn't behave the same way between scenario ?",
+        "updatedAt": "2027-01-02T08:46:02.951Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-0ee44637-c87a-4229-8b9c-d2b2ac348b04"
+}
