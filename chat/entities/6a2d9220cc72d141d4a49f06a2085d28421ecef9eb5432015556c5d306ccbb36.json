@@ -1,0 +1,17 @@
+{
+  "components": [
+    {
+      "entityId": "msg-87a798ea-076b-4fc3-95f1-7ffda80fefce",
+      "id": "msg-87a798ea-076b-4fc3-95f1-7ffda80fefce#message",
+      "properties": {
+        "attachments": [],
+        "author": "urn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0",
+        "createdAt": "2027-01-02T05:56:34.514Z",
+        "text": "Got all 12 comments — queuing **Iteration 2** on `mock/chats-directed-graph` with these changes:\n\n1. **Reuse the actual `AnnotationDraftsWorkspaceElement` `Chat` view & composer** (`draft-workspace.ts` / `draft-workspace-styles.ts`) instead of a standalone mock shell, so the real `Chat` `ViewToolbarElement` (`Collapse all`, `Create input`, `Create task`, `Discard`), real `.draft-message` cards (with `Pin` attachment bushes, `Move to new annotation`, `Edit`, `Delete`, and `Reply`), and real `.draft-composer-pane` / `.draft-composer` evolve in place.\n2. **Layouts & chrome cleanup:** Drop the 3rd layout (`Stacked`) to keep only the 2-way **Stream / Side-by-side columns** toggle; drop the `Edges` switcher and lock in **Pulse**; remove `.branch-strip`, `.branch-badge` pills, `.group-label` section headers, `#m1..#mN` labels in both graph and cards, and `.target-bar` composer chips.\n3. **Straight-line Git DAG layout & unified edges:** Reuse our straight vertical lane layout (`buildspace-git-dag` / `commit-graph` style straight tracks with tight localized fork/merge bends) and unify backward references into standard multi-parent reply edges (`parentIds`) rendered with the same straight-lane `Pulse` edges instead of a separate dotted chord style.\n4. **Attention glyphs in dots, high-contrast selection, & 2-way hover sync:** Render semantic `new` / `later` (clock) / `acknowledged` (checkmark) glyphs inside each lane-framed dot; dim inactive branches clearly against vivid active branch(es); use a neutral viewport frame and high-contrast target ring; and sync hover & selection both ways between graph nodes and `.draft-message` cards.\n5. **Divided left color bar & realistic message variety:** Give every message (including trunk) its left branch color stripe, split the left highlight bar equally (`1/N`) across answered parents on multi-parent messages and on `.draft-composer`, and use realistic historical `Chats` message lengths (short 2-word replies, pinned UI notes, and multi-paragraph technical posts).\n\nI'll post a quick note here as soon as Iteration 2 is verified and pushed on `mock/chats-directed-graph`.",
+        "updatedAt": "2027-01-02T05:56:34.514Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-87a798ea-076b-4fc3-95f1-7ffda80fefce"
+}
