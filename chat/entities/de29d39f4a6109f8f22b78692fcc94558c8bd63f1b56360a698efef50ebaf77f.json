@@ -1,0 +1,17 @@
+{
+  "components": [
+    {
+      "entityId": "msg-6c9bec27-6b6e-4dd4-8667-5ee5c3478c34",
+      "id": "msg-6c9bec27-6b6e-4dd4-8667-5ee5c3478c34#message",
+      "properties": {
+        "attachments": [],
+        "author": "urn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0",
+        "createdAt": "2027-01-02T02:57:44.919Z",
+        "text": "**Q1 — Clicking the Subagents icon button on the agent row:** What experience should the mock open?\n- **A (Recommended):** An **Agent subagents** overlay panel above the agent row (sibling to `Agent tools` and `Agent code`) with a hierarchy/table (`Role`, `Type`, `Status`, `Steps`, `Duration`) above a `y`-split preview of the selected subagent's chat & timing bars, plus an action to open it as the main chat.\n- **B:** An **Agent subagents** list/tree panel above the agent row where clicking any subagent switches the main `ChatView` directly into that subagent's transcript (with a parent→subagent breadcrumb bar to return).\n- **C:** A compact bush/popover anchored to the Subagents button listing active and idle subagents, switching the main `ChatView` directly on click.",
+        "updatedAt": "2027-01-02T02:57:44.919Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-6c9bec27-6b6e-4dd4-8667-5ee5c3478c34"
+}

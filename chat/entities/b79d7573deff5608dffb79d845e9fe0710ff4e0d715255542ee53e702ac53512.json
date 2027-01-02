@@ -1,0 +1,48 @@
+{
+  "components": [
+    {
+      "entityId": "msg-efd9f919-e7ff-4ea6-8b7b-8cc727521148",
+      "id": "msg-efd9f919-e7ff-4ea6-8b7b-8cc727521148#message",
+      "properties": {
+        "attachments": [
+          {
+            "bounds": {
+              "height": 156.17501831054688,
+              "width": 498.93756103515625,
+              "x": 568.2625122070312,
+              "y": 361.8000183105469
+            },
+            "classes": [
+              "content"
+            ],
+            "id": "4f7a9664-f42f-4b0c-b588-47c5e7632a9e",
+            "kind": "html",
+            "label": "Q1 — Multi-branch layout on the right: When 2+ branches are selected at once, ho",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline",
+            "quote": "Q1 — Multi-branch layout on the right: When 2+ branches are selected at once, how should their messages render?\n\nA (Recommended): Single chronological stream with a branch-lane color bar on each message card (shared ancestors shown once).\nB: Side-by-side vertical columns below the fork point (one column per selected branch).\nC: Stacked branch sections (common trunk, then each selected branch in its own block).",
+            "ranges": [
+              {
+                "coordinateSpace": "rendered-text",
+                "end": 413,
+                "start": 0,
+                "text": "Q1 — Multi-branch layout on the right: When 2+ branches are selected at once, how should their messages render?\n\nA (Recommended): Single chronological stream with a branch-lane color bar on each message card (shared ancestors shown once).\nB: Side-by-side vertical columns below the fork point (one column per selected branch).\nC: Stacked branch sections (common trunk, then each selected branch in its own block)."
+              }
+            ],
+            "selector": "article.draft-message:nth-of-type(2) > relational-ui-markdown.draft-message-body >>> div.content",
+            "tag": "div",
+            "viewport": {
+              "height": 818,
+              "width": 1107
+            }
+          }
+        ],
+        "author": "human:user",
+        "createdAt": "2027-01-02T03:48:59.192Z",
+        "text": "a and b are both interesting, i think a icon radio button at the top to be able to switch between both would be interesting. A is compact B when you have the space could be interesting for 2+4 brnach.\n\nC i can't picture what you propose but put an icon radio button in the mock to show me maybe i will like it and if not i will tell you.",
+        "updatedAt": "2027-01-02T03:48:59.192Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-efd9f919-e7ff-4ea6-8b7b-8cc727521148"
+}

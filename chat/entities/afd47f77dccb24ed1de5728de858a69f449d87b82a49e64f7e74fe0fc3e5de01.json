@@ -1,0 +1,65 @@
+{
+  "components": [
+    {
+      "entityId": "msg-d058f1ba-96e5-4051-837a-78f5746ddf95",
+      "id": "msg-d058f1ba-96e5-4051-837a-78f5746ddf95#message",
+      "properties": {
+        "attachments": [
+          {
+            "ariaLabel": "Comments",
+            "bounds": {
+              "height": 299.8500061035156,
+              "width": 458,
+              "x": 649.2000122070312,
+              "y": 393.5500183105469
+            },
+            "classes": [
+              "stack-inspector-body",
+              "draft-thread-pane"
+            ],
+            "crop": {
+              "height": 345,
+              "width": 515,
+              "x": 592,
+              "y": 372
+            },
+            "evidenceId": "747e2f0bdfce9915aa73715e07555342efea9990f9ced44f35806192efb47b55",
+            "id": "a7865c60-ae33-420f-83c4-629ff01e9688",
+            "kind": "html",
+            "label": "Comments",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline",
+            "pointerPct": {
+              "x": 38.79369643128034,
+              "y": 58.4346001910862
+            },
+            "screenshot": {
+              "byteLength": 12555,
+              "evidenceId": "747e2f0bdfce9915aa73715e07555342efea9990f9ced44f35806192efb47b55",
+              "height": 345,
+              "mimeType": "image/png",
+              "width": 515
+            },
+            "selector": "div.stack-inspector-body.draft-thread-pane:nth-of-type(1)",
+            "tag": "div",
+            "targetPointPct": {
+              "x": 31.1353791749113,
+              "y": 59.91328672325081
+            },
+            "textExcerpt": "You\n          22m ago\n          (edited)\n          \n                \n              \n          \n                \n                  \n                  \n                        \n                        \n                      \n                \n",
+            "viewport": {
+              "height": 818,
+              "width": 1107
+            }
+          }
+        ],
+        "author": "human:user",
+        "createdAt": "2027-01-02T02:34:44.037Z",
+        "template": "personal",
+        "text": "we dicussed in the past of making it a graph. I have an idea how we can implement that ui wise.\n\non the left side we put a column that contain a git like graph. Each message is a dot.\n\nit branch if you reply more than once. and you and pretty much connect also backward reference of the same chat to future message.\n\nYou can merge two branch if you reply to both.\n\ndot of the graph have the later / acknowledge in them. i would however make it a dropdown without expand symbol so its a square and is more compact horizontaly.\n\nYou can zoom out the graph with ctrl mouse wheel and you have a square that show you which area of the graph you have visible.\n\nyou can switch between branch by clicking the graph. You can multi select branch to see multiple branch at once.\n\nI want to mock that to get a feel how it would feel.\n\nGraph is also directed and i don't want arrow to show the direction so i would use a line pattern or maybe an animation to show it.\n\nYou are free and encouraged to ask clarifying question before queuing the mock.",
+        "updatedAt": "2027-01-02T02:44:33.954Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-d058f1ba-96e5-4051-837a-78f5746ddf95"
+}

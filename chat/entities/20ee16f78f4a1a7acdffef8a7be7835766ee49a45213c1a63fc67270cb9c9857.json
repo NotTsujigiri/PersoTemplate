@@ -1,0 +1,17 @@
+{
+  "components": [
+    {
+      "entityId": "msg-08ef5858-bc37-4e33-9103-dda218ff8682",
+      "id": "msg-08ef5858-bc37-4e33-9103-dda218ff8682#message",
+      "properties": {
+        "attachments": [],
+        "author": "urn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0",
+        "createdAt": "2027-01-02T02:57:44.918Z",
+        "text": "**Q3 — Branching / merging in the composer + arrowless edge direction:** How should a new reply pick 1 parent (branch) or 2+ parents (merge), and which arrowless direction cue should the mock use?\n- **A (Recommended):** Composer shows removable parent chip(s) (defaults to active branch tip; `Reply` on an earlier message branches; adding a 2nd parent merges; inline quotes/links draw a lighter backward-reference curve) + mock includes a small toggle to compare **static gradient/dash cadence** vs **subtle flow animation**.\n- **B:** Selected node(s) in the graph directly set the composer's parent(s) (`1` node = reply/branch, `2+` nodes = merge) + static line pattern/gradient only (no animation).\n- **C:** Composer parent chip(s) via `Reply` + subtle animated flow along directed edges only.",
+        "updatedAt": "2027-01-02T02:57:44.918Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-08ef5858-bc37-4e33-9103-dda218ff8682"
+}

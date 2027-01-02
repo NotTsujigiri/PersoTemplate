@@ -1,0 +1,17 @@
+{
+  "components": [
+    {
+      "entityId": "msg-d50d7f1c-016d-43da-be17-2dec8be69564",
+      "id": "msg-d50d7f1c-016d-43da-be17-2dec8be69564#message",
+      "properties": {
+        "attachments": [],
+        "author": "human:user",
+        "createdAt": "2027-01-02T03:40:38.005Z",
+        "text": "i was thinking of it as a toggle that expand the agent row itself to show the respective subagent rows.\n\nI am thinking we use the folding icon button on the left of the agent if the agent has subagent / parent and that way you can navigate using the tree between the chat of each agent part of the tree.\n\nNavigating to it replace the chat viewed above.\n\nhow does that sound for a mock ?",
+        "updatedAt": "2027-01-02T03:40:38.005Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-d50d7f1c-016d-43da-be17-2dec8be69564"
+}

@@ -1,0 +1,48 @@
+{
+  "components": [
+    {
+      "entityId": "msg-910e0039-cca0-41b6-8021-c8a9c3d1347c",
+      "id": "msg-910e0039-cca0-41b6-8021-c8a9c3d1347c#message",
+      "properties": {
+        "attachments": [
+          {
+            "bounds": {
+              "height": 196.42501831054688,
+              "width": 498.93756103515625,
+              "x": 568.2625122070312,
+              "y": 380.8999938964844
+            },
+            "classes": [
+              "content"
+            ],
+            "id": "ded72bf5-13cd-4ff4-bca0-4a13348fcde7",
+            "kind": "html",
+            "label": "Q2 — Graph click split (branch selection vs. square Later/Acknowledge dropdown):",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline",
+            "quote": "Q2 — Graph click split (branch selection vs. square Later/Acknowledge dropdown): Since clicking the graph switches/multi-selects branches AND each message square is a chevron-less Later / Acknowledge dropdown, how should clicks split?\n\nA (Recommended): Clicking a branch line / lane switches (or Ctrl-multi-selects) branches; clicking a message square opens its Later / Acknowledge menu (replacing the attention pill inside the message card header).\nB: Clicking a message square selects its branch/message (Ctrl-click multi-selects); right-click (or a corner hit-zone) opens Later / Acknowledge.\nC: Put a compact branch-tip pill per lane for branch selection so clicking any message square always opens Later / Acknowledge.",
+            "ranges": [
+              {
+                "coordinateSpace": "rendered-text",
+                "end": 723,
+                "start": 0,
+                "text": "Q2 — Graph click split (branch selection vs. square Later/Acknowledge dropdown): Since clicking the graph switches/multi-selects branches AND each message square is a chevron-less Later / Acknowledge dropdown, how should clicks split?\n\nA (Recommended): Clicking a branch line / lane switches (or Ctrl-multi-selects) branches; clicking a message square opens its Later / Acknowledge menu (replacing the attention pill inside the message card header).\nB: Clicking a message square selects its branch/message (Ctrl-click multi-selects); right-click (or a corner hit-zone) opens Later / Acknowledge.\nC: Put a compact branch-tip pill per lane for branch selection so clicking any message square always opens Later / Acknowledge."
+              }
+            ],
+            "selector": "article.draft-message:nth-of-type(3) > relational-ui-markdown.draft-message-body >>> div.content",
+            "tag": "div",
+            "viewport": {
+              "height": 818,
+              "width": 1107
+            }
+          }
+        ],
+        "author": "human:user",
+        "createdAt": "2027-01-02T03:50:55.495Z",
+        "text": "i am thinking we make it a read only display. I don't think i will use it to acknowledge things anyway. Click can then be used to navigate between messages and branch.",
+        "updatedAt": "2027-01-02T03:50:55.495Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-910e0039-cca0-41b6-8021-c8a9c3d1347c"
+}

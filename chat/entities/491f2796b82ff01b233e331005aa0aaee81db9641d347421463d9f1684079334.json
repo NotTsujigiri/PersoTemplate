@@ -1,0 +1,17 @@
+{
+  "components": [
+    {
+      "entityId": "msg-7282fad2-600b-4420-b21b-60c8956e9099",
+      "id": "msg-7282fad2-600b-4420-b21b-60c8956e9099#message",
+      "properties": {
+        "attachments": [],
+        "author": "urn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0",
+        "createdAt": "2027-01-02T02:55:28.658Z",
+        "text": "Root cause: `.text-editor[data-headless=true]` (`(0,2,0)` specificity in `TextEditor/styles.ts`) overrode `.comment-textarea`'s `canvas` background with `background: transparent`, `data-painted=\"true\"` set `color: transparent` on `textarea.file-editor` even when empty (hiding the placeholder when `documentProvider` is attached), and global `textarea:focus` leaked an inner outline. Queued (`start-now`) and dispatching now.",
+        "updatedAt": "2027-01-02T02:55:28.658Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-7282fad2-600b-4420-b21b-60c8956e9099"
+}

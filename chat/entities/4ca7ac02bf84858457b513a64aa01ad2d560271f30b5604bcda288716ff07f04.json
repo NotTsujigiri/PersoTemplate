@@ -1,0 +1,48 @@
+{
+  "components": [
+    {
+      "entityId": "msg-eaa534d1-a45d-480d-a033-0112a3551bae",
+      "id": "msg-eaa534d1-a45d-480d-a033-0112a3551bae#message",
+      "properties": {
+        "attachments": [
+          {
+            "bounds": {
+              "height": 213.74996948242188,
+              "width": 498.93756103515625,
+              "x": 568.2625122070312,
+              "y": 341.0500183105469
+            },
+            "classes": [
+              "content"
+            ],
+            "id": "41dc827f-0ca9-47b4-95b8-371ed731589d",
+            "kind": "html",
+            "label": "Q3 — Branching / merging in the composer + arrowless edge direction: How should ",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline",
+            "quote": "Q3 — Branching / merging in the composer + arrowless edge direction: How should a new reply pick 1 parent (branch) or 2+ parents (merge), and which arrowless direction cue should the mock use?\n\nA (Recommended): Composer shows removable parent chip(s) (defaults to active branch tip; Reply on an earlier message branches; adding a 2nd parent merges; inline quotes/links draw a lighter backward-reference curve) + mock includes a small toggle to compare static gradient/dash cadence vs subtle flow animation.\nB: Selected node(s) in the graph directly set the composer's parent(s) (1 node = reply/branch, 2+ nodes = merge) + static line pattern/gradient only (no animation).\nC: Composer parent chip(s) via Reply + subtle animated flow along directed edges only.",
+            "ranges": [
+              {
+                "coordinateSpace": "rendered-text",
+                "end": 758,
+                "start": 0,
+                "text": "Q3 — Branching / merging in the composer + arrowless edge direction: How should a new reply pick 1 parent (branch) or 2+ parents (merge), and which arrowless direction cue should the mock use?\n\nA (Recommended): Composer shows removable parent chip(s) (defaults to active branch tip; Reply on an earlier message branches; adding a 2nd parent merges; inline quotes/links draw a lighter backward-reference curve) + mock includes a small toggle to compare static gradient/dash cadence vs subtle flow animation.\nB: Selected node(s) in the graph directly set the composer's parent(s) (1 node = reply/branch, 2+ nodes = merge) + static line pattern/gradient only (no animation).\nC: Composer parent chip(s) via Reply + subtle animated flow along directed edges only."
+              }
+            ],
+            "selector": "article.draft-message:nth-of-type(4) > relational-ui-markdown.draft-message-body >>> div.content",
+            "tag": "div",
+            "viewport": {
+              "height": 818,
+              "width": 1107
+            }
+          }
+        ],
+        "author": "human:user",
+        "createdAt": "2027-01-02T03:52:09.597Z",
+        "text": "rephrase i have a hard time understanding you there.",
+        "updatedAt": "2027-01-02T03:52:09.597Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-eaa534d1-a45d-480d-a033-0112a3551bae"
+}

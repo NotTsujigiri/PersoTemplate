@@ -1,0 +1,64 @@
+{
+  "components": [
+    {
+      "entityId": "msg-ad9c44a0-33a5-406e-b3a5-d7e04e11d884",
+      "id": "msg-ad9c44a0-33a5-406e-b3a5-d7e04e11d884#message",
+      "properties": {
+        "attachments": [
+          {
+            "bounds": {
+              "height": 476.4125061035156,
+              "width": 477.8374938964844,
+              "x": 8,
+              "y": 121.20000457763672
+            },
+            "classes": [
+              "content"
+            ],
+            "crop": {
+              "height": 521,
+              "width": 534,
+              "x": 0,
+              "y": 70
+            },
+            "evidenceId": "2a4f70ad835a147d35a6ca6cd847de421084abd2c419fedbf76c878d201a5569",
+            "id": "d08f2ed3-376f-4035-8c64-a07f5183975e",
+            "kind": "html",
+            "label": "Here are both ways Antigravity inlines diagrams in chat so you can compare how B",
+            "linkLabel": "AntigravityAgent17:5445s",
+            "linkRef": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline&chat=chat%3A99a62c14-535f-4d9a-9ab2-642ed280b795%3Aantigravity%3A3801ba85-6c55-45a2-af43-8007e65fe7ae&message=step-23157-assistant-0",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline",
+            "pointerPct": {
+              "x": 53.44467892668677,
+              "y": 25.60432855792308
+            },
+            "screenshot": {
+              "byteLength": 21079,
+              "evidenceId": "2a4f70ad835a147d35a6ca6cd847de421084abd2c419fedbf76c878d201a5569",
+              "height": 521,
+              "mimeType": "image/png",
+              "width": 534
+            },
+            "selector": "harness-chat-message-card:nth-of-type(3) > article.message.assistant > relational-ui-markdown.chat-message-body >>> div.content",
+            "tag": "div",
+            "targetPointPct": {
+              "x": 58.053214316027834,
+              "y": 23.173195521003183
+            },
+            "textExcerpt": "Here are both ways Antigravity inlines diagrams in chat so you can compare how Broccoli's ChatView currently renders each:\n1. Generative UI inline widget (<agent-embed>)\n2. Fenced Mermaid diagram (```mermaid)\n#broccoli-mermaid-1.bms-0, #bro",
+            "viewport": {
+              "height": 818,
+              "width": 1107
+            }
+          }
+        ],
+        "author": "human:user",
+        "createdAt": "2027-01-02T03:33:31.490Z",
+        "text": "styling is stil messed up, in addition server side rendering for the screenshot is incorrect and doesn't match what i see in the actual chat.",
+        "updatedAt": "2027-01-02T03:33:31.490Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-ad9c44a0-33a5-406e-b3a5-d7e04e11d884"
+}

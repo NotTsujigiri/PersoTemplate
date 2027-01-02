@@ -1,0 +1,17 @@
+{
+  "components": [
+    {
+      "entityId": "msg-d6849fab-c17d-44b4-816f-17f5f66af335",
+      "id": "msg-d6849fab-c17d-44b4-816f-17f5f66af335#message",
+      "properties": {
+        "attachments": [],
+        "author": "urn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0",
+        "createdAt": "2027-01-02T02:57:44.916Z",
+        "text": "**Q1 — Multi-branch layout on the right:** When 2+ branches are selected at once, how should their messages render?\n- **A (Recommended):** Single chronological stream with a branch-lane color bar on each message card (shared ancestors shown once).\n- **B:** Side-by-side vertical columns below the fork point (one column per selected branch).\n- **C:** Stacked branch sections (common trunk, then each selected branch in its own block).",
+        "updatedAt": "2027-01-02T02:57:44.916Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-d6849fab-c17d-44b4-816f-17f5f66af335"
+}

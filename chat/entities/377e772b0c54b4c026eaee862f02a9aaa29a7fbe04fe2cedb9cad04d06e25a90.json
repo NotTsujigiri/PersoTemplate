@@ -1,0 +1,17 @@
+{
+  "components": [
+    {
+      "entityId": "msg-b56969d1-5087-483a-89f3-b3cb1179ec59",
+      "id": "msg-b56969d1-5087-483a-89f3-b3cb1179ec59#message",
+      "properties": {
+        "attachments": [],
+        "author": "urn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0",
+        "createdAt": "2027-01-02T02:57:44.917Z",
+        "text": "**Q2 — Graph click split (branch selection vs. square Later/Acknowledge dropdown):** Since clicking the graph switches/multi-selects branches AND each message square is a chevron-less `Later` / `Acknowledge` dropdown, how should clicks split?\n- **A (Recommended):** Clicking a **branch line / lane** switches (or `Ctrl`-multi-selects) branches; clicking a **message square** opens its `Later` / `Acknowledge` menu (replacing the attention pill inside the message card header).\n- **B:** Clicking a **message square** selects its branch/message (`Ctrl`-click multi-selects); right-click (or a corner hit-zone) opens `Later` / `Acknowledge`.\n- **C:** Put a compact **branch-tip pill** per lane for branch selection so clicking any message square always opens `Later` / `Acknowledge`.",
+        "updatedAt": "2027-01-02T02:57:44.917Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-b56969d1-5087-483a-89f3-b3cb1179ec59"
+}

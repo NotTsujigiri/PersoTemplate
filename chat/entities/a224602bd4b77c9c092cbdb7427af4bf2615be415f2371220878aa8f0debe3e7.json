@@ -1,0 +1,68 @@
+{
+  "components": [
+    {
+      "entityId": "msg-afbeaba8-9406-42de-a323-3d9a39371f77",
+      "id": "msg-afbeaba8-9406-42de-a323-3d9a39371f77#message",
+      "properties": {
+        "attachments": [
+          {
+            "bounds": {
+              "height": 80.36250305175781,
+              "width": 428.6499938964844,
+              "x": 8,
+              "y": 476.82501220703125
+            },
+            "classes": [
+              "mermaid",
+              "mermaid-flowchart",
+              "bms-0"
+            ],
+            "crop": {
+              "height": 125,
+              "width": 485,
+              "x": 0,
+              "y": 191
+            },
+            "elementId": "broccoli-mermaid-1",
+            "evidenceId": "3b31067b84ce28913117317103b871e5848a8643176ba7643e768d3eb5295d31",
+            "id": "7f2cb3e1-9cb6-4f3f-9e68-226fad834508",
+            "kind": "html",
+            "label": "#broccoli-mermaid-1.bms-0, #broccoli-mermaid-1 .bms-0 { max-width:944px;--_ff:va",
+            "linkLabel": "AntigravityAgent17:5445s",
+            "linkRef": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline&chat=chat%3A99a62c14-535f-4d9a-9ab2-642ed280b795%3Aantigravity%3A3801ba85-6c55-45a2-af43-8007e65fe7ae&message=step-23157-assistant-0",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=timeline",
+            "pointerPct": {
+              "x": 31.504499574348223,
+              "y": 44.263957184632254
+            },
+            "screenshot": {
+              "byteLength": 6971,
+              "evidenceId": "3b31067b84ce28913117317103b871e5848a8643176ba7643e768d3eb5295d31",
+              "height": 125,
+              "mimeType": "image/png",
+              "width": 485
+            },
+            "selector": "harness-chat-message-card:nth-of-type(3) > article.message.assistant > relational-ui-markdown.chat-message-body >>> #broccoli-mermaid-1",
+            "tag": "svg",
+            "targetPointPct": {
+              "x": 33.78047121305613,
+              "y": 41.28167557399532
+            },
+            "textExcerpt": "#broccoli-mermaid-1.bms-0, #broccoli-mermaid-1 .bms-0 { max-width:944px;--_ff:var(--mermaid-fontFamily,system-ui, sans-serif);--_fs:var(--mermaid-fontSize,13px);--_mb:var(--mermaid-mainBkg,#292929);--_nb:var(--mermaid-nodeBorder,#a2b6a6);--",
+            "viewport": {
+              "height": 818,
+              "width": 1084
+            }
+          }
+        ],
+        "author": "human:user",
+        "createdAt": "2027-01-02T02:11:24.090Z",
+        "template": "personal",
+        "text": "would be nice on click to be able to open a modal with our existing image editor where you can zoom in / out among other things",
+        "updatedAt": "2027-01-02T02:14:05.490Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-afbeaba8-9406-42de-a323-3d9a39371f77"
+}
