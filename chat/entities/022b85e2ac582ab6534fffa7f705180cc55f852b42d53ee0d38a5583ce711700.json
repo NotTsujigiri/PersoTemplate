@@ -1,0 +1,76 @@
+{
+  "components": [
+    {
+      "entityId": "msg-e9679db8-7937-41c7-b4fc-6518ec0652ed",
+      "id": "msg-e9679db8-7937-41c7-b4fc-6518ec0652ed#message",
+      "properties": {
+        "attachments": [
+          {
+            "bounds": {
+              "height": 66.4625015258789,
+              "width": 4,
+              "x": 85,
+              "y": 488.40000915527344
+            },
+            "classes": [
+              "branch-stripe-segment",
+              "lane-2"
+            ],
+            "crop": {
+              "height": 110,
+              "width": 180,
+              "x": 0,
+              "y": 386
+            },
+            "elementId": "element:32094",
+            "evidenceId": "64e7bea8863b52b8e18a7ec943205f44b754270e81b0459c2a7a896ed6979764",
+            "id": "5f2f86c8-0f18-46f5-9233-c617d7f93255",
+            "kind": "html",
+            "label": "span",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&branch=mock%2Fchats-directed-graph&file=Broccoli%3A%3ASystems%2FRelationalUi%2FApi%2FAnnotation%2Fmocks%2Fchats-directed-graph.mock.ts&viewer=preview&scenario=causal-branch-filter&uiTheme=dark",
+            "pointerPct": {
+              "x": 44.00000254313151,
+              "y": 38.54544899680398
+            },
+            "screenshot": {
+              "byteLength": 3492,
+              "evidenceId": "64e7bea8863b52b8e18a7ec943205f44b754270e81b0459c2a7a896ed6979764",
+              "height": 110,
+              "mimeType": "image/png",
+              "width": 180
+            },
+            "selector": "broccoli-chats-directed-graph-mock >>> span.branch-stripe-segment.lane-2:nth-of-type(2)",
+            "tag": "span",
+            "targetPointPct": {
+              "x": 80.00011444091797,
+              "y": 31.29582443548221
+            },
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "elementId": "element:32094",
+            "id": "4afa40c9-e806-4261-8623-c53b4786882c",
+            "kind": "ui",
+            "label": "span",
+            "parentId": "5f2f86c8-0f18-46f5-9233-c617d7f93255",
+            "scenarioId": "causal-branch-filter",
+            "selector": "broccoli-chats-directed-graph-mock >>> span.branch-stripe-segment.lane-2:nth-of-type(2)",
+            "surface": "ui-editor",
+            "targetUri": "repo://Broccoli/Systems/RelationalUi/Api/Annotation/mocks/chats-directed-graph.mock.ts",
+            "theme": "dark",
+            "viewer": "preview"
+          }
+        ],
+        "author": "human:user",
+        "createdAt": "2027-01-02T09:30:43.722Z",
+        "text": "while side color is interesting to see which branch the message is, i feel like we are missing which message(s) we answer.\n\nI also think there is a potential opportunities :\n-  for better navigation by having the detail of which message(s) is answered\n- connecting the reply logic we have with the attachement system. Attachement system in the end is relation to other things and reply can be modeled as a relation aswell.",
+        "updatedAt": "2027-01-02T09:30:43.722Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-e9679db8-7937-41c7-b4fc-6518ec0652ed"
+}
