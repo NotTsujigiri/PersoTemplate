@@ -1,0 +1,77 @@
+{
+  "components": [
+    {
+      "entityId": "msg-c2f7af09-d70c-4734-bbfa-e66a046771b3",
+      "id": "msg-c2f7af09-d70c-4734-bbfa-e66a046771b3#message",
+      "properties": {
+        "attachments": [
+          {
+            "bounds": {
+              "height": 38.535259464597715,
+              "width": 977.1221923828126,
+              "x": 9,
+              "y": 80.80000305175781
+            },
+            "classes": [
+              "view-toolbar"
+            ],
+            "crop": {
+              "height": 76,
+              "width": 800,
+              "x": 0,
+              "y": 0
+            },
+            "elementId": "element:36717",
+            "evidenceId": "b2970941d824c77d421f087c84282063d6020b5798ab62e7dca0c009c86d12c1",
+            "id": "ddc37548-0127-4b65-b7e9-c7a54a0dde23",
+            "kind": "html",
+            "label": "Chats: Modeless persistent chats backed by PersistentGraph (`buildspace_chat`). ",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&branch=mock%2Fchats-directed-graph&file=Broccoli%3A%3ASystems%2FRelationalUi%2FApi%2FAnnotation%2Fmocks%2Fchats-directed-graph.mock.ts&viewer=preview&scenario=two-way-branch-and-merge&uiTheme=dark",
+            "pointerPct": {
+              "x": 64.0234375,
+              "y": 2.138157894736842
+            },
+            "screenshot": {
+              "byteLength": 5492,
+              "evidenceId": "b2970941d824c77d421f087c84282063d6020b5798ab62e7dca0c009c86d12c1",
+              "height": 76,
+              "mimeType": "image/png",
+              "width": 800
+            },
+            "selector": "broccoli-chats-directed-graph-mock >>> relational-ui-annotation-drafts-workspace > relational-ui-view-toolbar.view-toolbar",
+            "tag": "relational-ui-view-toolbar",
+            "targetPointPct": {
+              "x": 64.0234375,
+              "y": 5.150554488293444
+            },
+            "textExcerpt": "Chats: Modeless persistent chats backed by PersistentGraph (`buildspace_chat`). Filter by template, author, or attention; click any column header to sort; use Go to annotation (↗) (click = first, hold + wheel = cycle), toggle pin visibility",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "elementId": "element:36717",
+            "excerpt": "Chats: Modeless persistent chats backed by PersistentGraph (`buildspace_chat`). Filter by template, author, or attention; click any column header to sort; use Go to annotation (↗) (click = first, hold + wheel = cycle), toggle pin visibility",
+            "id": "e6903b36-cd5e-483e-a1e7-bb3d9c3e2e66",
+            "kind": "ui",
+            "label": "Chats: Modeless persistent chats backed by PersistentGraph (`buildspace_chat`). ",
+            "parentId": "ddc37548-0127-4b65-b7e9-c7a54a0dde23",
+            "scenarioId": "two-way-branch-and-merge",
+            "selector": "broccoli-chats-directed-graph-mock >>> relational-ui-annotation-drafts-workspace > relational-ui-view-toolbar.view-toolbar",
+            "surface": "ui-editor",
+            "targetUri": "repo://Broccoli/Systems/RelationalUi/Api/Annotation/mocks/chats-directed-graph.mock.ts",
+            "theme": "dark",
+            "viewer": "preview"
+          }
+        ],
+        "author": "human:user",
+        "createdAt": "2027-01-02T12:02:46.466Z",
+        "text": "just noticed but you can't collapse annotation draft fully with the splitter, you are left with its view operation panel at minimum when you should be able to collapse it fully.",
+        "updatedAt": "2027-01-02T12:02:46.466Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-c2f7af09-d70c-4734-bbfa-e66a046771b3"
+}
