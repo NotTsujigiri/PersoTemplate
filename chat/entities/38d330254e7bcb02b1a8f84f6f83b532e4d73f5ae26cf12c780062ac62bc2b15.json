@@ -1,0 +1,24 @@
+{
+  "components": [
+    {
+      "entityId": "msg-9786dcdb-b15c-4209-bc2c-1430c9e919dc",
+      "id": "msg-9786dcdb-b15c-4209-bc2c-1430c9e919dc#message",
+      "properties": {
+        "attachments": [
+          {
+            "id": "105b0a9f-1b98-4090-81c5-5a26e499770f",
+            "kind": "uri",
+            "label": "Preview: Chats directed graph mock (Iteration 2)",
+            "uri": "repo://Broccoli/Systems/RelationalUi/Api/Annotation/mocks/chats-directed-graph.mock.ts?space=99a62c14-535f-4d9a-9ab2-642ed280b795&branch=mock/chats-directed-graph&viewer=preview"
+          }
+        ],
+        "author": "urn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0",
+        "createdAt": "2027-01-02T06:15:04.254Z",
+        "text": "Iteration 2 is live on `mock/chats-directed-graph` (`b21429405`) — mounted on the **real** `AnnotationDraftsWorkspaceElement` (not a stand-in mock shell):\n\n- **Stream / Side-by-side columns:** 2-option toolbar radio toggling straight-lane vertical stream vs branch columns (dimming inactive branches).\n- **TortoiseGit straight-lane router (`draft-directed-graph.ts`):** vertical lanes with tight junctions, freed lane reuse, `Pulse` traveling-light direction (zero arrowheads, respects `prefers-reduced-motion`), unified multi-parent back-refs (no dotted chords), and zero `#m1..#mN` ID clutter.\n- **Attention glyphs & branch stripes:** semantic attention icons inside graph dots synced with `AttentionPill`, equally divided left branch color stripes on multi-parent messages and the composer bar (`interactive-branch-and-merge` verified 50/50 split green `#m4` + amber `#m6`).\n- **Neutral zoomable minimap box:** `Ctrl+wheel` zoom (`0.25×`–`1.5×`) with frosted viewport rectangle (`--relational-ui-border-strong`).\n- **Verified:** live `ui_editor(inspect)` passed with `0` errors / `0` warnings across all 5 scenarios × dark & light themes (`10/10` PNG screenshots inspected). Both `mock/chats-directed-graph` and `mock/chat-subagent-tree` remain loaded in `PersoTemplate`; `master` is untouched at `9e1e3eaae`.",
+        "updatedAt": "2027-01-02T06:15:04.254Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-9786dcdb-b15c-4209-bc2c-1430c9e919dc"
+}
