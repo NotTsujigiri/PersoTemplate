@@ -1,0 +1,76 @@
+{
+  "components": [
+    {
+      "entityId": "msg-1dbb0bc3-d46f-4858-92da-cbb3e8bdaf66",
+      "id": "msg-1dbb0bc3-d46f-4858-92da-cbb3e8bdaf66#message",
+      "properties": {
+        "attachments": [
+          {
+            "bounds": {
+              "height": 300.96002197265625,
+              "width": 124,
+              "x": 12,
+              "y": 118.67000579833984
+            },
+            "classes": [
+              "viewport-box"
+            ],
+            "crop": {
+              "height": 345,
+              "width": 180,
+              "x": 0,
+              "y": 16
+            },
+            "elementId": "element:81231",
+            "evidenceId": "dee0b8c6a45f168551fc185b7f5d5d4e074ceaf82974edf54dabd724d22ec9a9",
+            "id": "1ae9eaf8-298c-4ca6-a7b2-6acabe0d14ad",
+            "kind": "html",
+            "label": "Visible messages #m1–#m7 (drag to scrub)",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&branch=mock%2Fchats-directed-graph&file=Broccoli%3A%3ASystems%2FRelationalUi%2FApi%2FAnnotation%2Fmocks%2Fchats-directed-graph.mock.ts&viewer=preview&uiTheme=dark",
+            "pointerPct": {
+              "x": 43.0000008477105,
+              "y": 89.39130257869112
+            },
+            "screenshot": {
+              "byteLength": 17689,
+              "evidenceId": "dee0b8c6a45f168551fc185b7f5d5d4e074ceaf82974edf54dabd724d22ec9a9",
+              "height": 345,
+              "mimeType": "image/png",
+              "width": 180
+            },
+            "selector": "broccoli-chats-directed-graph-mock >>> rect.viewport-box",
+            "tag": "rect",
+            "targetPointPct": {
+              "x": 60.000001230547504,
+              "y": 95.2053330112845
+            },
+            "textExcerpt": "Visible messages #m1–#m7 (drag to scrub)",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "elementId": "element:81231",
+            "excerpt": "Visible messages #m1–#m7 (drag to scrub)",
+            "id": "3e3b8a60-504d-4a20-9d47-2d679d57495b",
+            "kind": "ui",
+            "label": "Visible messages #m1–#m7 (drag to scrub)",
+            "parentId": "1ae9eaf8-298c-4ca6-a7b2-6acabe0d14ad",
+            "selector": "broccoli-chats-directed-graph-mock >>> rect.viewport-box",
+            "surface": "ui-editor",
+            "targetUri": "repo://Broccoli/Systems/RelationalUi/Api/Annotation/mocks/chats-directed-graph.mock.ts",
+            "theme": "dark",
+            "viewer": "preview"
+          }
+        ],
+        "author": "human:user",
+        "createdAt": "2027-01-02T05:42:52.462Z",
+        "text": "selection behavior is quite confusing and it doesn't help that the way we style it is also underwhelming in term of contrast with color of the graph branch and dot making it hard to discern what is selected.",
+        "updatedAt": "2027-01-02T05:42:52.462Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-1dbb0bc3-d46f-4858-92da-cbb3e8bdaf66"
+}
