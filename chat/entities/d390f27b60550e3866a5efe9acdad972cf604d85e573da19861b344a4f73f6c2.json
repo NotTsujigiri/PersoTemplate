@@ -1,0 +1,75 @@
+{
+  "components": [
+    {
+      "entityId": "msg-351fa53b-6578-45c0-881b-e00eb1776ca3",
+      "id": "msg-351fa53b-6578-45c0-881b-e00eb1776ca3#message",
+      "properties": {
+        "attachments": [
+          {
+            "bounds": {
+              "height": 489,
+              "width": 141.40000915527344,
+              "x": 30.200000762939453,
+              "y": 258.13751220703125
+            },
+            "classes": [
+              "draft-dag-inner"
+            ],
+            "crop": {
+              "height": 533,
+              "width": 197,
+              "x": 0,
+              "y": 67
+            },
+            "elementId": "element:32094",
+            "evidenceId": "e3f7a197e640ec95e171ffcd7bf840b9b5b8dfa7210b1b482d4856654d50d1d8",
+            "id": "f66d066f-5294-421c-bafb-33c276e73f25",
+            "kind": "html",
+            "label": "div",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&branch=mock%2Fchats-directed-graph&file=Broccoli%3A%3ASystems%2FRelationalUi%2FApi%2FAnnotation%2Fmocks%2Fchats-directed-graph.mock.ts&viewer=preview&scenario=deep-dag-zoomed-out&uiTheme=dark",
+            "pointerPct": {
+              "x": 64.9746192893401,
+              "y": 56.54784125637605
+            },
+            "screenshot": {
+              "byteLength": 18395,
+              "evidenceId": "e3f7a197e640ec95e171ffcd7bf840b9b5b8dfa7210b1b482d4856654d50d1d8",
+              "height": 533,
+              "mimeType": "image/png",
+              "width": 197
+            },
+            "selector": "broccoli-chats-directed-graph-mock >>> div.draft-dag-inner",
+            "tag": "div",
+            "targetPointPct": {
+              "x": 75.53040475392183,
+              "y": 39.07208276916379
+            },
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "elementId": "element:32094",
+            "id": "0b56ae70-522e-438e-b8c5-a3ae481706e0",
+            "kind": "ui",
+            "label": "div",
+            "parentId": "f66d066f-5294-421c-bafb-33c276e73f25",
+            "scenarioId": "deep-dag-zoomed-out",
+            "selector": "broccoli-chats-directed-graph-mock >>> div.draft-dag-inner",
+            "surface": "ui-editor",
+            "targetUri": "repo://Broccoli/Systems/RelationalUi/Api/Annotation/mocks/chats-directed-graph.mock.ts",
+            "theme": "dark",
+            "viewer": "preview"
+          }
+        ],
+        "author": "human:user",
+        "createdAt": "2027-01-02T09:14:40.513Z",
+        "text": "when there is more horizontal space than needed to display all branches with enough space between them i feel like you could increase spacing between branches instead of leaving a big empty space on the right.",
+        "updatedAt": "2027-01-02T09:14:40.513Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-351fa53b-6578-45c0-881b-e00eb1776ca3"
+}
