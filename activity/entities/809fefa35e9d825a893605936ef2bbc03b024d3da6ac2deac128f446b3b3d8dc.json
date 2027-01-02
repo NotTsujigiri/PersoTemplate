@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8bc61954-43c1-4063-b722-4d23fc675191.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8bc61954-43c1-4063-b722-4d23fc675191.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460243,
+        "description": "Promote the converged UI editor upgrade from mock/ui-editor-scenarios-view (e3ece354f / #12) into production on master, completing the real sandboxed preview <iframe> bridge, standalone *.scenario.ts discovery, real domain scenario seeds, and full predecessor cleanup (AGENTS.md clean-break rules):\n\n1. 4-Pane UI Editor Layout & Controls (Systems/SystemEngineering/Api/Browser/ui-editor.ts, component-authoring.ts, repository-composition.ts):\n   - Single active scenario only (remove multi-scenario gallery and any old per-element Scenario dropdowns / columns in Composition).\n   - Top-Left ('Render'): Single clean toolbar ([Render ▾] [Inspect] [Viewport] [Zoom] [Theme]); zero second '.scenario-trace-scrubber' bar under Render.\n   - Bottom-Left ('Scenario' | 'Code' ViewPanel):\n     - 'Scenario' toolbar: [Scenario ▾] + <Scenario name> DropdownElement ('Scenario | Defined in | Inputs' DataTableElement in its anchored popover + right-click + wheel cycling) + historic transport buttons ('stop', 'step-back', 'execute'/'pause', 'step-forward' from CORE_ICON_GLYPHS, each with clear title/aria-label contextual help; zero k/N readout, zero '+ New scenario', zero duplicate text 'Reset', zero 'Related | All').\n     - 'Scenario' viewport: '# | Input | Target | Value' DataTableElement over the active scenario's deterministic input trace (1..N scripted inputs + live interactive operations/events recorded in Render when Inspect is off; 'stop' rewinds to t = 0 pre-input baseline and clears live overrides; clicking row i seeks deterministically to 1..i applied; rows > i render muted; explicit empty state when 0 inputs exist).\n     - 'Code' toolbar: Keep [Save] accessible in Code view's toolbar; switching to Code targets the active standalone *.scenario.ts file or the selected element's defining component .ts file.\n   - Right Column ('Composition' | 'Entities' coupled mode swap in Top-Right ViewPanel dropdown):\n     - 'Composition': Top-Right 2-column 'Element | Defined in' bush + Bottom-Right 'Properties' DataTable ('Name | Type | Value | Defined by').\n     - 'Entities': Swaps BOTH right panes to Top-Right single-column 'ID' DataTableElement + Bottom-Right real EntityEditorElement ('Entity editor' view) with navigable directed relations (clicking a relation target selects & reveals that ID in Entities and inspects it in EntityEditorElement; openRelation inspects RELATION_COMPONENT; explicit honest empty state when no RelationalEngine session is active).\n\n2. Real Cross-Iframe Preview Sandbox Bridge & Standalone *.scenario.ts Support (Systems/SystemEngineering/Api/WebComponents/browser-contract.ts, browser-runtime.ts, Systems/RelationalUi/Api/Scenario/index.ts & trace.ts, Systems/SystemEngineering/Impl/ui-editor-workspace.ts & component-preview.ts):\n   - Register a lightweight active-session observer hook in Systems/RelationalUi/Api/Scenario/index.ts (createScenarioEngine) and ScenarioTracePlayer so browser-runtime.ts automatically observes ANY UiScenarioEngineSession booted inside the preview sandbox (whether via scenario.engineSeed / mountWithEngine, ScenarioTracePlayer, or an element's internal createScenarioEngine call), subscribes to session.engine.onRevision(...), and posts a serializable 'engine-snapshot' (RelationalMaterialization | null: dataTypes, componentTypes, relationTypes, graph: { entities, relations }) over postMessage (browser-contract.ts) to ui-editor.ts.\n   - Project structured input rows ({ id, input, target, value }) from ScenarioStep descriptors AND record live user interactions / invoked Operations inside browser-runtime.ts when inspectEnabled === false, posting them to ui-editor.ts and clearing live inputs on reset/stop.\n   - Support standalone *.scenario.ts files in workspace discovery and preview bundling (ui-editor-workspace.ts, component-preview.ts, repository-composition.ts) so opening a component lists both its exported scenarios and workspace *.scenario.ts files importing it (with real repository file path in 'Defined in'), and opening a *.scenario.ts file mounts its scene directly.\n   - Bring over Wave 25's clean replacement in Systems/SystemEngineering/Api/Browser/activity-board.ts: delete fake 'activity-board:scenario-entry' ('Scenario activity entry') and seed the real planningComponentTypes ('Activity board entry', 'Provenance', 'Task', 'Input', 'Actor'), planning dataTypes & relationTypes, and real GIT_COMMIT entities.\n\n3. Predecessor Cleanup & Verification (AGENTS.md):\n   - Do NOT commit mocks/ui-editor-scenarios.mock.ts or mock-only stage shims onto master; remove obsolete mock/ui-editor-scenarios-view branch & worktree once integrated and verified.\n   - Add/update real unit and Playwright browser tests covering the upgraded production UI editor (Scenario dropdown, historic transport, Inputs table, Composition | Entities coupled swap, cross-iframe RelationalMaterialization EntityEditor inspection, and real ActivityBoard scenario entities).\n   - Build all affected packages, run unit + browser tests (0 errors), push origin master, sync PersoTemplate master, and restart live :43130.",
+        "title": "Promote UI editor Scenario view, Inputs trace, and coupled ID-only Entities + EntityEditor inspector to production"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8bc61954-43c1-4063-b722-4d23fc675191.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8bc61954-43c1-4063-b722-4d23fc675191.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-26T04:48:20.907Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-26T05:41:05.478Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8bc61954-43c1-4063-b722-4d23fc675191.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8bc61954-43c1-4063-b722-4d23fc675191.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8bc61954-43c1-4063-b722-4d23fc675191.json"
+}

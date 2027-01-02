@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/68e35c29-7161-4dd2-b977-72ad3aec83d9.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/68e35c29-7161-4dd2-b977-72ad3aec83d9.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460227,
+        "description": "Direct bug fix on master (already deterministically reproduced by ui_editor inspect captureScreenshots=true returning runtime error '[dark/scenarios-related-view] Missing application runtime configuration.').\n\nRoot causes:\n1. Systems/SystemEngineering/Api/Browser/ui-editor.ts (line 796): UiEditorElement.create unconditionally awaits serviceEngine(), which requires <meta name=\"relational-application\"> in document. Inside UI editor's opaque-origin preview sandbox iframe (connect-src 'none', no <meta name=\"relational-application\">), serviceEngine() rejects immediately with 'Missing application runtime configuration.' before UiEditorElement mounts. Guard serviceEngine() with a document <meta name=\"relational-application\"> check (matching planning.ts:1555 & 2219) and omit createLspDocumentProvider on TextEditorElement when languageService is undefined.\n2. Systems/SystemEngineering/Api/WebComponents/browser-runtime.ts (lines 120-138, 210-296) & Systems/SystemEngineering/Api/Browser/ui-editor.ts (lines 2992-2999): browser-runtime.ts already extracts moduleScenarios at line 210 before mounting the element at line 254, but only sends scenarios in the post-settle 'ready' message (line 294). When initial Default mount throws/rejects during settle(), fail() posts { kind: 'error' } without scenarios, leaving outer UI editor's state.scenarios empty ([]), hiding all scenarios in Composition, and stripping &scenario=... from the URL via notifyPreviewState(). Preserve discovered module scenarios across mount errors so the user can still see and switch scenarios in UI editor even if Default mount or one scenario errors.\n\nVerification:\n- Add deterministic unit/integration coverage for UiEditorElement.create without <meta name=\"relational-application\"> and scenario list preservation when initial mount fails.\n- Build, run focused tests, merge to master, and refresh live :43130.",
+        "title": "Guard serviceEngine() in UiEditorElement.create for preview sandboxes and preserve scenario discovery on mount error"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/68e35c29-7161-4dd2-b977-72ad3aec83d9.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/68e35c29-7161-4dd2-b977-72ad3aec83d9.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-26T00:37:04.437Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-26T00:53:33.926Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/68e35c29-7161-4dd2-b977-72ad3aec83d9.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/68e35c29-7161-4dd2-b977-72ad3aec83d9.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "low",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/68e35c29-7161-4dd2-b977-72ad3aec83d9.json"
+}

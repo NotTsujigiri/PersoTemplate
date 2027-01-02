@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1aa98ab0-d822-440c-8be8-f7d473f2e0a6.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1aa98ab0-d822-440c-8be8-f7d473f2e0a6.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460263,
+        "description": "## Problem\n`DecentralizedPersistence` (`Systems/DecentralizedPersistence/Impl/records.ts:19`, `graph.ts:192-196`) and `state-branch.ts:114` currently name every persisted entity/relation `<64-char-sha256>.json`, and atomic writes in `FileAccess` (`Systems/Filesystem/Impl/Files/locks.ts:300`) stage `<64-char-sha256>.json.pending-<36-char-uuid>` (**`114` characters for the filename alone**):\n1. **Windows `MAX_PATH` (`260` chars) proximity:** Inside `C:\\Users\\<user>\\.Broccoli\\<Template>\\buildspaces\\<Buildspace>\\state\\<Repo>\\activity\\relations\\`, staging paths already reach ~`218+` characters and will exceed `260` characters (failing Win32 & Git for Windows with default `core.longpaths=false`) on longer usernames or buildspace/repository names.\n2. **Flat directory scaling:** Large unsharded `entities/` and `relations/` folders degrade NTFS directory enumeration, AV hooks, and per-write `readdir()` scans in `cleanupPendingTemporaries`.\n\n## Target Clean-Break Design\n- Replace 256-bit (`64`-hex) `entity.id -> filename` hashing with a case-insensitive-safe **128-bit** representation (e.g. `sha256(id).slice(0, 32)` lowercase hex — preserving identical 8-char UI `ID` prefixes while cutting `32` chars — or `26`-char lowercase base32; never mixed-case base64 on NTFS/APFS).\n- Shorten atomic `.pending-<36-char-uuid>` staging suffixes (e.g. `.pending-<16-hex>`, saving another `20` chars).\n- Evaluate 2-char Git-style directory sharding (`entities/8c/4f21a9….json`) vs `cleanupPendingTemporaries` `readdir()` cost.\n- Execute one clean-break migration across `state` and `buildspace_chat` branches with zero dual-format backward compatibility left in code.",
+        "title": "Shorten DecentralizedPersistence record & staging filenames (128-bit hash, compact .pending suffix, and optional 2-char directory sharding)"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1aa98ab0-d822-440c-8be8-f7d473f2e0a6.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1aa98ab0-d822-440c-8be8-f7d473f2e0a6.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-27T03:18:17.641Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-27T03:18:17.771Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1aa98ab0-d822-440c-8be8-f7d473f2e0a6.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1aa98ab0-d822-440c-8be8-f7d473f2e0a6.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "high",
+        "estimatedValue": "medium",
+        "placement": "backlog",
+        "purpose": "development",
+        "stage": "design",
+        "urgency": "whenever"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1aa98ab0-d822-440c-8be8-f7d473f2e0a6.json"
+}

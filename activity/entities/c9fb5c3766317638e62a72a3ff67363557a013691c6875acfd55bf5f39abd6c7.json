@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/58bcd0a6-dcad-4aa1-903a-de9b967d32f8.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/58bcd0a6-dcad-4aa1-903a-de9b967d32f8.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460297,
+        "description": "Decouple Antigravity conversation discovery & live transcript viewing completely from hook deployment, add `O(1)` reverse byte-chunk lazy loading for multi-thousand-step `transcript.jsonl` files, and virtualize `ChatMessageListElement` in the browser:\n\n1. **Direct read-only Antigravity session discovery (`Systems/Antigravity`, independent of hooks):**\n   - Query `<appDataDir>/conversation_summaries.db` (`~/.gemini/antigravity/conversation_summaries.db`, via Node 24 built-in `node:sqlite` `DatabaseSync` with `{ open: true, readOnly: true }` — zero new external dependencies!) on startup and on lightweight DB/WAL mtime changes (as well as on hook events when hooks are enabled).\n   - Select top-level conversations (`nesting_depth = 0 AND parent_conversation_id = ''`) and match `workspace_uris` (`JSON.parse` of `file://` URIs, falling back to `<configDir>/projects/<project_id>.json` `projectResources.resources[].gitFolder.folderUri` when `workspace_uris` is empty) against each buildspace's repository roots (`resolveWorkspaceId`).\n   - Upsert every matching conversation (`main`, `POC`, `Run Gate 0 PoC Exploration`, etc.) into `ChatGraphStore` immediately at startup — carrying its real `title`, `last_modified_time`, `busy` (`status === 'CASCADE_RUN_STATUS_RUNNING'`), and the `Antigravity` `AgentParticipant` row (`Antigravity hooks: Not deployed [Deploy]` + `Broccoli MCP only`) — so all existing Antigravity sessions for the buildspace appear in Broccoli's Chat picker immediately even when zero hooks are deployed!\n   - Also watch the active/open conversation's `transcript.jsonl` for appended bytes so live turns stream into Broccoli even when hooks are disabled.\n\n2. **Lazy reverse byte-chunk paging over `transcript.jsonl` (`O(1)` open on 22,000+ step transcripts):**\n   - Never eagerly parse an entire `transcript.jsonl` at boot or on initial chat open (`main` has `22,711+` steps!).\n   - Extend `ChatGraphStore` / `TranscriptSync` with an on-demand lazy page provider (`readPage(id, { limit, before, messageId })` & `search`):\n     - Read backward from EOF (or before a recorded byte offset cursor) in bounded `64 KB` byte chunks (`fs.open` + `handle.read`) to parse only the requested `limit` (`~60`) entries per page, caching `(entryId <-> byteOffset)` landmarks as pages are visited and tailing new bytes from the last EOF offset when new steps arrive.\n     - Preserve full support for `before` cursor backward scroll pagination, `messageId` deep-link reveal, and bounded search.\n\n3. **Variable-height viewport DOM virtualization in `ChatMessageListElement` (`Systems/Harness/Impl/ChatView/message-list.ts` & `chat-transcript.ts`):**\n   - Upgrade `ChatMessageListElement` so it mounts DOM `<harness-chat-message-card>` elements strictly for messages intersecting the scroll viewport + overscan buffer (~`600px` above/below), measuring rendered card heights via `ResizeObserver` (caching last-measured heights per message ID with a sensible default estimate for unmeasured cards) and using top/bottom spacer heights so only ~15-30 message cards exist in the live DOM at any time while scrolling across hundreds/thousands of messages remains smooth and jump-free.\n\n4. **Verification:**\n   - Unit/integration tests with temp `node:sqlite` `conversation_summaries.db` + multi-thousand-line synthetic `transcript.jsonl` verifying:\n     - Immediate chat listing on startup with zero hooks deployed (`Not deployed [Deploy]` visible right on the loaded `Antigravity` session's agent row).\n     - `O(1)` tail page load reading `< 256 KB` from a multi-MB `transcript.jsonl` + seamless backward `before` cursor paging and live EOF append tailing.\n     - Subagent exclusion (`nesting_depth > 0` or non-empty `parent_conversation_id`).\n     - Browser Playwright test verifying virtualized DOM card count (`<< loaded.length`), smooth scroll up/down lazy paging, dark & light visual inspection, and full `npm run test:all` + checks pass (`C:\\Users\\vince\\.gemini\\config` kept 100% untouched during tests).",
+        "title": "Load existing Antigravity sessions directly from conversation_summaries.db with lazy transcript byte-paging and virtualized ChatMessageListElement"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/58bcd0a6-dcad-4aa1-903a-de9b967d32f8.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/58bcd0a6-dcad-4aa1-903a-de9b967d32f8.json#provenance",
+      "properties": {
+        "createdAt": "2027-01-01T07:47:47.004Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2027-01-01T08:31:30.976Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/58bcd0a6-dcad-4aa1-903a-de9b967d32f8.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/58bcd0a6-dcad-4aa1-903a-de9b967d32f8.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "high",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "start-now"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/58bcd0a6-dcad-4aa1-903a-de9b967d32f8.json"
+}

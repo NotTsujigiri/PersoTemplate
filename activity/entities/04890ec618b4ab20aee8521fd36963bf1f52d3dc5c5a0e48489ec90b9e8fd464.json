@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/42668984-4a02-4369-b488-e1706a1fd8f8.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/42668984-4a02-4369-b488-e1706a1fd8f8.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460268,
+        "description": "## User-Gated Live Migration & `:43130` Restart Window (Prerequisite: `ac9f0283`)\nKept in `Backlog` until `ac9f0283` dev is merged on `master` **and** the user confirms a brief pause window on live `:43130`:\n\n1. Stop live `:43130` **first** (so the outgoing server's `attentionStore.flush()` cannot race or overwrite disk, and no interactive clicks are in flight).\n2. Migrate all current `annotation-message:*` / `annotation-draft:*` attention records for live chats in `C:\\Users\\vince\\.Broccoli\\PersoTemplate\\data\\feed\\attention.json` into `C:\\Users\\vince\\.Broccoli\\PersoTemplate\\chat\\PersoTemplate` (`chat/entities/` actor anchor entities + `chat/relations/` `attention` relations on `buildspace_chat`), reflecting any attention changes made interactively while `ac9f0283` was developing.\n3. Strip only the migrated `annotation-message:*` / `annotation-draft:*` keys out of `C:\\Users\\vince\\.Broccoli\\PersoTemplate\\data\\feed\\attention.json`, preserving all non-chat `Feed` / `NoticeBar` attention entries untouched.\n4. Commit the migrated `chat/` records onto `buildspace_chat` (or leave clean per active `buildspace_chat` sync policy), rebuild `C:\\Users\\vince\\.Broccoli\\PersoTemplate\\deployed\\Broccoli`, restart live `:43130` (`IsDaemon: true`), and verify exact pre/post attention parity via MCP `annotation_drafts(summary)` for both `human:user` and `Antigravity`.",
+        "title": "Migration & live cutover: Move PersoTemplate chat attention from attention.json into buildspace_chat and restart :43130"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/42668984-4a02-4369-b488-e1706a1fd8f8.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/42668984-4a02-4369-b488-e1706a1fd8f8.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-27T05:46:02.367Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-27T06:13:26.882Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/42668984-4a02-4369-b488-e1706a1fd8f8.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/42668984-4a02-4369-b488-e1706a1fd8f8.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "negligible",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "integration",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/42668984-4a02-4369-b488-e1706a1fd8f8.json"
+}

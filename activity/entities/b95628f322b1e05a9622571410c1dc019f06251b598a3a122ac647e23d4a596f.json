@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8c4fcbb5-19c0-46a0-9d46-f282a9d73908.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8c4fcbb5-19c0-46a0-9d46-f282a9d73908.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460288,
+        "description": "Generalize the Node V8 Inspector debug session engine and `TextEditor` debugger UI inside `Systems/SystemEngineering` (`package.json` dependencies unchanged — do NOT extract a separate `Systems/Debugger` package) so any debuggable Node TypeScript worker/process target (both `Checks` and `Harness` agent-as-code workers) can be debugged through the exact same debugger:\n\n1. **Target-agnostic V8 Inspector session manager (`Systems/SystemEngineering/Impl/check-debug.ts` & `Api/Contracts/check-debug.ts`):**\n   - Generalize launch/session contracts so a debug session can attach to or launch any Node TypeScript target described by a generic debug target spec (working directory, repository roots for source-map resolution, script/worker entry & args/env, or an existing V8 inspector WebSocket/port), not solely `CheckDefinition` / `CheckDebugLaunchSpec`.\n   - Keep full existing `checks.debug-*` operations and `Checks` debugging behavior 100% working with zero backward-compat bloat (adapt `Checks` cleanly onto the generalized `SystemEngineering` debug manager).\n2. **Reusable `TextEditor` debugger controller (`Systems/SystemEngineering/Api/Browser/editor-breakpoints.ts` & `Impl/Browser/check-debugger-view.ts` -> exposed cleanly via `Systems/SystemEngineering/Api/Browser/...`):**\n   - Expose a clean public browser factory/controller in `@broccoli/system-engineering-contributor` that binds any `TextEditorElement` (including read-only agent-as-code editors) to a target's breakpoint list and live debug session: line & expression-step breakpoint gutter dots, paused yellow line/token highlight, `Start / Stop Debugging`, `Continue / Step Over / Step Into / Step Out`, `Call stack` bush, and `Locals` variable inspection.\n   - Ensure `package-export-boundaries`, `css-design-tokens`, `ui-antipatterns`, and all existing `check-debug` unit & browser tests pass.",
+        "title": "[1/3] Generalize SystemEngineering V8 Inspector and TextEditor debugger for non-check Node TS targets"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8c4fcbb5-19c0-46a0-9d46-f282a9d73908.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8c4fcbb5-19c0-46a0-9d46-f282a9d73908.json#provenance",
+      "properties": {
+        "createdAt": "2027-01-01T05:10:09.515Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2027-01-01T05:36:23.390Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8c4fcbb5-19c0-46a0-9d46-f282a9d73908.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8c4fcbb5-19c0-46a0-9d46-f282a9d73908.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "start-now"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8c4fcbb5-19c0-46a0-9d46-f282a9d73908.json"
+}

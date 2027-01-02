@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ef9708f2-f40f-4cd8-8fee-19b95489f094.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ef9708f2-f40f-4cd8-8fee-19b95489f094.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460309,
+        "description": "Fix the 4 concrete defects exposed during live Antigravity hook & debugger testing:\n\n1. **Live `agent-debug` pause/resume push (`Systems/EngineeringHarness/Api/Contracts/application-changes.ts`, `Impl/application-changes-contributor.ts`, `Api/Browser/app.ts`, `Systems/Application/Api/runtime.ts`, `Systems/Antigravity/Api/antigravity-agent.ts`):**\n   - `agentDebugController.manager.listeners` was not wired into `application-changes`, so when an external `/antigravity/hook` request hit a V8 breakpoint in `AgentWorker` and transitioned `NodeDebugManager` from `running` to `paused`, no change event reached the browser UI (`agent-code-debugger.ts` stayed stuck showing `\"Running…\"`).\n   - Add `{ kind: 'agent-debug'; sessions: string[] }` (or shared debug listener hook) to `ApplicationChange` / `createApplicationChangesContributor`, subscribe `agentDebugController.manager.listeners`, and dispatch `window.dispatchEvent(new Event('broccoli-agent-debug-changed'))` in `app.ts` so external breakpoint hits immediately update the UI (`Paused` badge, yellow paused line highlight, `Call stack`, `Locals`, and enabled `Continue`/`Step` controls).\n   - In `Systems/Antigravity/Api/antigravity-agent.ts`, extract the `onMessage` callback to a named `async function onMessage({ chat })` passed to `broccoli.onMessage(onMessage)` so setting a line breakpoint on `onMessage` itself (not only inside its body) pauses on every incoming message rather than binding to the one-time `setup()` registration call.\n\n2. **Live Antigravity chat updates in `ChatView` (`Systems/Antigravity/Impl/transcript-sync.ts`, `Impl/transcript-pager.ts`, `Systems/Application/Api/runtime.ts`, `Systems/EngineeringHarness/Impl/application-changes-contributor.ts`):**\n   - `antigravityService`'s `onChanged` callback in `runtime.ts` only refreshed `CHAT_GRAPH_CONTRIBUTOR_ID` and never published `{ kind: 'task', task: externalChatOverview }` to `application-changes`, so open Antigravity chats in `ChatView` (`ChatTranscriptElement.follow`) never updated live when hooks arrived or `transcript.jsonl` grew.\n   - Pass changed conversation entity IDs (or emit external chat task overviews) into `application-changes` (`publish({ kind: 'task', task })`), ensure `LazyTranscriptPager.syncTailGrowth()` advances `entryCount()` / `lastEntryId()` whenever new bytes/lines append, and add lightweight file/DB-wal watching for discovered active sessions so `PLANNER_RESPONSE` prose updates push live even mid-turn between hooks.\n\n3. **TypeScript LSP color, folding, and symbol navigation on `Agent code` (`Systems/Application/Api/runtime.ts`):**\n   - In deployed servers (`~/.Broccoli/<Template>/deployed/Broccoli`), `agentSource('Antigravity')` resolves `file:///.../deployed/Broccoli/Systems/Antigravity/Api/antigravity-agent.ts`, which was excluded from `repositoryRoots()` in `runtime.ts`, causing TypeScript LSP to reject `lsp.acquire` with `\"The TypeScript document is outside its configured workspace.\"` and degrading `TextEditorElement` to plain uncolored/unfolded text.\n   - Include registered agent source repository roots (`findGitRepositoryRoot(fileURLToPath(entry.file))`) in `repositoryRoots()` so `Agent code` gets full TypeScript semantic token colors, folding ranges, hover, and Go-to-Definition.\n\n4. **Vertical splitter between `Agent code` editor and debugger panes (`Systems/EngineeringHarness/Api/Browser/agent-code-debugger.ts`):**\n   - Replace the static flex stack between `editorHost` and `debuggerHost` with `splitPanels({ panes: [editorHost, debuggerHost], key: 'Agent code debugger', axis: 'y' })` and sensible `setMinimumSize` constraints, releasing the splitter cleanly on dispose.",
+        "title": "Fix Antigravity live debugger pause push, live chat updates, Agent code TypeScript LSP workspace root, and vertical debugger splitter"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ef9708f2-f40f-4cd8-8fee-19b95489f094.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ef9708f2-f40f-4cd8-8fee-19b95489f094.json#provenance",
+      "properties": {
+        "createdAt": "2027-01-01T10:06:43.433Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2027-01-01T10:31:02.716Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ef9708f2-f40f-4cd8-8fee-19b95489f094.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ef9708f2-f40f-4cd8-8fee-19b95489f094.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "low",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "start-now"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ef9708f2-f40f-4cd8-8fee-19b95489f094.json"
+}

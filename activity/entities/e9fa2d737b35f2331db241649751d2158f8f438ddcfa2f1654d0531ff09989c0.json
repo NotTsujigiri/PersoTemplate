@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3b19a790-a19a-44a4-91d1-67616bb90190.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3b19a790-a19a-44a4-91d1-67616bb90190.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460250,
+        "description": "Pragmatic follow-up on #11 mock branches (do NOT merge into master) once fixPreviewRealm lands on master:\n\n1. Merge updated master into mock/task-commit-liveness and mock/repositories-git-popover, and rebuild worktree declarations & browser dists (DefaultTemplate, RelationalUi, SystemEngineering).\n2. In Systems/SystemEngineering/Api/Browser/mocks/task-commit-liveness.mock.ts:\n   - Remove self-seeding from firstUpdated() (do not call #mountBoardSession() or populate fallback COMMITS when no scenario session is mounted) so selecting 'Default' renders an honest unseeded empty workspace (zero displayed data when zero scenario/entities are active), while scenarios 1..4 populate both ActivityBoardElement and git.history / git.commit-details from the active scenario's UiScenarioEngineSession (GIT_COMMIT and planning entities).\n3. Verify on live :43130 via ui_editor(inspect, captureScreenshots=true) and Playwright browser check that opening #11's mocks (both via 'Open mock in UI editor' and via #11 'Go to' pins) activates the scenario, populates Scenario Inputs + Entities (ID) + EntityEditorElement across the preview iframe, and leaves 0 diagnostics.",
+        "title": "Remove Default self-seeding in mock/task-commit-liveness and sync #11 mocks onto cross-bundle scenario engine fix"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3b19a790-a19a-44a4-91d1-67616bb90190.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3b19a790-a19a-44a4-91d1-67616bb90190.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-26T23:13:12.417Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-26T23:42:37.310Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3b19a790-a19a-44a4-91d1-67616bb90190.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3b19a790-a19a-44a4-91d1-67616bb90190.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "low",
+        "estimatedLeverage": "medium",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "design",
+        "stage": "mocking",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3b19a790-a19a-44a4-91d1-67616bb90190.json"
+}

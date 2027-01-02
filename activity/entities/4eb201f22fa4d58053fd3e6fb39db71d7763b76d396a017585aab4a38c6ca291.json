@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6d53d5db-d756-4c63-9ef2-04ce661d6bdb.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6d53d5db-d756-4c63-9ef2-04ce661d6bdb.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460288,
+        "description": "Create `Systems/Antigravity` (`@broccoli/antigravity-contributor`) as a strict leaf system depending only on `@broccoli/harness-contributor` (`+ @broccoli/relational-engine`, `@broccoli/relational-engine-application`), bridge `SystemEngineering`'s `TextEditor` debugger onto `Harness`'s `Agent code` (`</>`) panel in `Systems/EngineeringHarness`, and wire `@broccoli/antigravity-contributor` at boot in `Systems/Application/Api/runtime.ts` so every template (`Default`, `Btr`, `Perso`) inherits it:\n\n1. **Package & boundary discipline (`Systems/Antigravity`):**\n   - Register `Systems/Antigravity` in root `package.json` `workspaces` and project references.\n   - `Systems/Antigravity/package.json` runtime dependencies: strictly `@broccoli/harness-contributor`, `@broccoli/relational-engine`, `@broccoli/relational-engine-application`. Zero library/UI/template systems may depend on `@broccoli/antigravity-contributor` (only top-level `Systems/Application` + `Systems/ApplicationTests`).\n   - Keep repositories 100% tool-neutral (`AGENTS.md`): never write `.agents/hooks.json` inside git repositories.\n2. **Global hook plugin deployment & status widget (`~/.gemini/config/plugins/broccoli/`):**\n   - Manage deployment and enablement of `~/.gemini/config/plugins/broccoli/{plugin.json, hooks.json, forward.ts}` + `~/.gemini/config/config.json` (`plugins.broccoli.enabled`).\n   - `forward.ts` forwards Antigravity lifecycle hook events (`SessionStart`, `PreInvocation`, `PreToolUse`, `PostToolUse`, `PostInvocation`, `Stop`) over localhost to the running Broccoli instance and **fails open (`{}`)** immediately if Broccoli is unreachable so stopping Broccoli never blocks Antigravity.\n   - When debugging is active on the `Antigravity` agent worker, automatically extend the deployed `hooks.json` command `timeout` (e.g. `600` seconds) so pausing on a `PreToolUse` breakpoint does not prematurely time out at 30s; restore normal timeout when debugging stops.\n   - Render a live hook status/control widget on the `Antigravity` agent row (`Not deployed` / `Disabled` / `Enabled`, plus 1-click `Deploy` / `Enable` / `Disable`).\n3. **Antigravity agent-as-code (`.ts`, inspectable & debuggable with breakpoints in `</>`):**\n   - Author the `Antigravity` agent via `defineAgent` in `Systems/Antigravity` so opening `</>` (`Agent code`) displays the actual `.ts` agent source with TypeScript LSP and full `TextEditor` debugger (`EngineeringHarness` bridging `SystemEngineering`'s generalized debugger onto the `Antigravity` agent worker).\n   - **Agent row layout:** Disabled agent dropdown showing `Antigravity`; no `Model` or `Reasoning effort` selectors; hook deployment/status widget; **`Broccoli MCP only` toggle**; `Agent tools` (`wrench`, listing Broccoli's exposed MCP tools); `Agent code` (`</>` with debugger); disabled `x` remove button.\n   - **`Broccoli MCP only` gate (`PreToolUse`):** When toggled ON, allow `call_mcp_tool` where `ServerName === \"broccoli\"` AND allow `read_file` strictly on `<appDataDir>/mcp/broccoli/*.json` (so Antigravity can read lazy-loaded Broccoli MCP schemas), denying all other tools (`{\"decision\": \"deny\", \"reason\": \"...\"}`) with an actionable message naming Broccoli MCP. When toggled OFF, allow all tools (`{\"decision\": \"allow\"}`).\n   - **Top-level conversation & `transcript.jsonl` mirroring (excluding subagents):** On hook events matching a buildspace's `workspacePaths`, deterministically skip spawned subagent trajectories (e.g. trajectories starting with `SYSTEM_MESSAGE` / recorded as `invoke_subagent` children) for Iteration 1, and create/update top-level Antigravity conversations in `Harness`'s relational chat graph by tailing incremental steps (`USER_INPUT`, `PLANNER_RESPONSE` thinking/text/tool_calls, tool results, and hook denials) from `transcriptPath`.\n4. **End-to-end verification:**\n   - Wire `EngineeringHarness` debugger attachment in `Systems/EngineeringHarness/Api/Browser/app.ts` + backend session operations.\n   - Add deterministic unit/integration tests (covering hook deploy/enable/disable in an isolated temp config dir, `PreToolUse` `Broccoli MCP only` ON/OFF including `<appDataDir>/mcp/broccoli/*.json` allowlist, top-level vs subagent `transcript.jsonl` ingestion into the relational chat graph, and hitting/stepping a V8 breakpoint inside the `Antigravity` agent-as-code `.ts` file!) plus Playwright UI verification (dark & light screenshots inspecting the `Antigravity` agent row, hook status widget, `Broccoli MCP only` toggle, `Agent tools`, and `Agent code` debugger panel).\n   - Run full `npm run test:all` and checks suite with 0 errors.",
+        "title": "[3/3] Create Systems/Antigravity leaf contributor (global hooks manager, Broccoli MCP-only gate, transcript chat sync, and Agent code debugging)"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6d53d5db-d756-4c63-9ef2-04ce661d6bdb.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6d53d5db-d756-4c63-9ef2-04ce661d6bdb.json#provenance",
+      "properties": {
+        "createdAt": "2027-01-01T05:10:09.516Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2027-01-01T06:22:37.689Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6d53d5db-d756-4c63-9ef2-04ce661d6bdb.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6d53d5db-d756-4c63-9ef2-04ce661d6bdb.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "high",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "start-now"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6d53d5db-d756-4c63-9ef2-04ce661d6bdb.json"
+}

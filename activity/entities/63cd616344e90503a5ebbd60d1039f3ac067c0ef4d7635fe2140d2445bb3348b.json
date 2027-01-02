@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ad5ead43-2f73-4533-9f9b-fd5433b28057.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ad5ead43-2f73-4533-9f9b-fd5433b28057.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460344,
+        "description": "Fix both live `<agent-embed>` styling and server-side `captureAnnotation` screenshot rendering (Draft `db3e4e10`): (1) in `Systems/Application/Api/runtime.ts` (`GET /chat-embed`), pass real dark/light `RELATIONAL_UI_THEMES` CSS variable definitions (`--background`, `--card`, `--card-border`, `--foreground`, `--muted-foreground`, `--primary`, `--chart-1..6`, etc.) instead of `cssText: ''` into `buildMarkdownEmbedDocument`, AND in `Systems/RelationalUi/Api/Markdown/index.ts` post live host computed theme tokens to `iframe.contentWindow` on `iframe` `load` even when `iframeUrl` is used; (2) in `Systems/RelationalUi/Api/Annotation/web-capture.ts` and `MarkdownElement` / `embed-document.ts`, preserve `<iframe>` vertical layout dimensions in cloned DOM snapshots (avoiding `0px` collapse that shifts subsequent Mermaid/prose upward) and register an `AnnotationFrameBridge` (`captureSnapshot`) on mounted `.markdown-embed-frame` iframes so `compositeFrameSnapshotsOntoDataUrl` renders the inline widget faithfully in server-side annotation screenshots; and (3) run a full-app Playwright visual check on live `index.html` + `style.css` verifying both `<agent-embed>` + capture screenshots and the `Chats` dock `Chat comment` `TextEditorElement` in dark and light themes.",
+        "title": "Fix <agent-embed> initial theme CSS and server-side annotation screenshot capture"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ad5ead43-2f73-4533-9f9b-fd5433b28057.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ad5ead43-2f73-4533-9f9b-fd5433b28057.json#provenance",
+      "properties": {
+        "createdAt": "2027-01-02T04:01:10.921Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2027-01-02T04:21:57.749Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ad5ead43-2f73-4533-9f9b-fd5433b28057.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ad5ead43-2f73-4533-9f9b-fd5433b28057.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "start-now"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ad5ead43-2f73-4533-9f9b-fd5433b28057.json"
+}

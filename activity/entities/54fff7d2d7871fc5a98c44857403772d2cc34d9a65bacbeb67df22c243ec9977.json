@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f8e6e76b-ce81-41cc-abf1-f81586165aac.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f8e6e76b-ce81-41cc-abf1-f81586165aac.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460287,
+        "description": "Preserve converged design from `buildspace_chat` (`a38dea2a` / `draft-55718506-d2c5-4538-838e-6fa8375a08ed`) for scaling error and notice handling without manual human triage debt or Activity Board flooding:\n\n1. **Domain-agnostic fault classification on the base Error / Notice contract (`Systems/RelationalUi/Api/NoticeBar/contract.ts`):**\n   - Classify intrinsic causal fault kind as **`'logic' | 'runtime'`** (modeled on C++ `std::logic_error` vs `std::runtime_error`; never name `autoInvestigate` or leak `Harness` / `SystemEngineering` concepts downward into the notice/error contract):\n     - **`'logic'`:** Broken internal invariant, violated contract, unreachable state, or uncaught programming defect preventable by fixing code.\n     - **`'runtime'`:** External environment, I/O, corrupted file on disk, network/remote failure, or concurrency/permission rejection outside program invariants (`'runtime'` failures are excluded from auto-queuing while manual `Create task` / `Create input` remains available in `NoticeBar` whenever a human wants to investigate a recurring operational issue).\n2. **Threshold-gated fingerprint deduplication -> 1 analyze-only `Investigation` task (`Harness` / `SystemEngineering`):**\n   - Subscribe above the base error/notice layer and group `'logic'` notices by deterministic signature `(severity, source, operationId, normalizedMessage)` bound to the running deployed build commit/hash.\n   - Gate auto-queuing behind a configurable **minimum occurrence / persistence threshold** so transient single-blip noise does not pollute `Queued`.\n   - Route to the originating buildspace's Activity Board and auto-queue **1 deduplicated `Investigation` task per unique `'logic'` fingerprint** (`urgency` scaled by criticality x frequency; repeated hits increment occurrence count and attach bounded `URL` + `operation-transitions` breadcrumbs to the existing task; reopens as a regression only if the signature recurs on a newer deployed build commit after closing).\n   - **Strict analyze-only contract:** The queued `Investigation` task diagnoses root cause only (never auto-patches code) and creates a scoped fix task in `Backlog` linked to the investigation if diagnosis confirms a real bug.\n   - Coordinate entry schema with `1b77d83b` (*Rework activity board entries object model*) and `bf064b66` so `Investigation` is a first-class entry/activity kind (distinct from `need-analysis`) carrying specialized properties (fingerprint, occurrence count, observed build commits, diagnosis outcome / linked fix).\n3. **Configurable auto-acknowledge rules across Notices and Operation feed:**\n   - Support granular per-source / per-operation auto-acknowledge rules across both the Notice stream and the Operation feed (keeping `info` notices manually acknowledged until a unified local visual-feedback strategy replaces top-level action receipts).",
+        "title": "Classify Notice / Error fault kinds ('logic' vs 'runtime') and auto-queue deduplicated analyze-only Investigation tasks"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f8e6e76b-ce81-41cc-abf1-f81586165aac.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f8e6e76b-ce81-41cc-abf1-f81586165aac.json#provenance",
+      "properties": {
+        "createdAt": "2027-01-01T03:15:12.250Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2027-01-01T03:15:12.425Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f8e6e76b-ce81-41cc-abf1-f81586165aac.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f8e6e76b-ce81-41cc-abf1-f81586165aac.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "backlog",
+        "purpose": "design",
+        "stage": "design",
+        "urgency": "the-sooner-the-better"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/f8e6e76b-ce81-41cc-abf1-f81586165aac.json"
+}

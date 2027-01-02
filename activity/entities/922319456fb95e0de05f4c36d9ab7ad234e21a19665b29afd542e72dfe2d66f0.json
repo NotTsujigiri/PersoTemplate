@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6e700880-8fd2-4783-9c69-ba3e4b2ff334.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6e700880-8fd2-4783-9c69-ba3e4b2ff334.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460341,
+        "description": "Fix headless `TextEditorElement` composer styling in `AnnotationDraftsWorkspaceElement` (`Systems/RelationalUi/Impl/TextEditor/styles.ts`, `Systems/RelationalUi/Api/TextEditor/index.ts`, `Systems/RelationalUi/Api/Annotation/draft-workspace-styles.ts`): (1) keep `.text-editor[data-headless=true]` from overriding `.comment-textarea` / `.draft-message-edit-textarea` `canvas` background with `background: transparent` (`--text-editor-headless-background`), (2) do not paint `color: transparent` over an empty `textarea.file-editor` (`projection.text.length === 0`) and preserve `::placeholder` visibility when `documentProvider` is attached, and (3) suppress global `style.css` `textarea:focus` inner outline inside `TextEditorElement` so only the outer `.comment-textarea:focus-within` border highlights.",
+        "title": "Fix headless TextEditor background, placeholder visibility, and focus ring in Chats composer"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6e700880-8fd2-4783-9c69-ba3e4b2ff334.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6e700880-8fd2-4783-9c69-ba3e4b2ff334.json#provenance",
+      "properties": {
+        "createdAt": "2027-01-02T02:55:26.179Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2027-01-02T03:28:59.943Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6e700880-8fd2-4783-9c69-ba3e4b2ff334.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6e700880-8fd2-4783-9c69-ba3e4b2ff334.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "low",
+        "estimatedLeverage": "medium",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "start-now"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6e700880-8fd2-4783-9c69-ba3e4b2ff334.json"
+}

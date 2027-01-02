@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6755e060-fb0e-4a61-a9ee-6ea461f85428.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6755e060-fb0e-4a61-a9ee-6ea461f85428.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460323,
+        "description": "Promote the accepted `mock/chat-run-timing-detail` (`4b196032e`) chat run timing bars and `DataTableElement` execution detail view to production on `master` (including the final `\"no scrollbar.\"` polish from `51c88e50`):\n\n1. **Production integration onto `master` (`Systems/Harness`, `Systems/EngineeringHarness`, `Systems/Antigravity`):**\n   - Integrate the single-card assistant turn rendering with chronologically interleaved prose blocks + inline per-tool `ChatRunTimingElement` bars (`Model` + distinct tools sorted strictly by `%` descending + `.chat-timing-failures` danger badge when spans fail/deny + rich hover value-detail tooltips).\n   - Integrate the `DataTableElement` + `y`-split `ViewPanelElement` / `TextEditorElement` `Agent execution detail` overlay (`Turn`, `Step`, `Kind`, `Item`, `Duration`, `%`-only `Share`, `Status`, `Tokens`, `Kind = 'Message'` rows with `—` duration/share, standard read-only `TextEditorElement` toolbar buttons, and single-row framed horizontally wheel-scrollable `.run-detail-chips`).\n   - Apply the final `\"no scrollbar.\"` tweak on `.run-detail-chips` in `Systems/Harness/Impl/ChatView/run-detail.ts` (and `Systems/EngineeringHarness/Api/Browser/style.css` / `chat.css` if duplicated): set `scrollbar-width: none;` and `.run-detail-chips::-webkit-scrollbar { display: none; }` (matching `ViewToolbarElement`) while keeping horizontal wheel/trackpad scrolling.\n   - Omit the mock-only file `Systems/Harness/Api/ChatView/mocks/chat-run-timing-detail.mock.ts` from `master` (zero `.mock.ts` dead weight on `master`).\n\n2. **Verification, live deployment & mock branch cleanup:**\n   - Run full build + unit/integration + Playwright browser verification (`npm run test:all` / focused & dark/light Playwright screenshots on live `:43130` opening an actual Antigravity session and its `Agent execution detail` `DataTable`, verifying `scrollbar-width: none` on `.run-detail-chips`).\n   - Push `origin/master`, rebuild `C:\\Users\\vince\\.Broccoli\\PersoTemplate\\deployed\\Broccoli`, restart `:43130`, and safely unload/remove the `mock--chat-run-timing-detail` buildspace worktrees and local + `origin/mock/chat-run-timing-detail` branches (making sure any active browser tab on `:43130` isn't left stranded on the deleted `mock/chat-run-timing-detail` branch).",
+        "title": "Ship chat inline multi-tool run timing bars and DataTable execution detail view to production"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6755e060-fb0e-4a61-a9ee-6ea461f85428.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6755e060-fb0e-4a61-a9ee-6ea461f85428.json#provenance",
+      "properties": {
+        "createdAt": "2027-01-01T13:57:33.653Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2027-01-01T14:28:10.769Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6755e060-fb0e-4a61-a9ee-6ea461f85428.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6755e060-fb0e-4a61-a9ee-6ea461f85428.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "low",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "start-now"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6755e060-fb0e-4a61-a9ee-6ea461f85428.json"
+}

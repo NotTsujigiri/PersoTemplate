@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2f810895-2e3d-4013-ad61-2d2eab6b382a.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2f810895-2e3d-4013-ad61-2d2eab6b382a.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460250,
+        "description": "Pragmatic production fix (no new static checks or over-engineering) so UI editor always mirrors preview scenario engines and activates scenarios cleanly:\n\n1. Cross-bundle realm registry for scenario engine sessions (Systems/RelationalUi/Api/Scenario/index.ts & Systems/SystemEngineering/Api/WebComponents/browser-runtime.ts):\n   - component-preview.ts compiles browser-runtime.ts (IIFE bootstrap) and the previewed component module (ESM blob) as two separate esbuild bundles in the same preview <iframe>. Store the scenarioEngineObservers listener set AND active live UiScenarioEngineSession set on globalThis via Symbol.for('broccoli.relational-ui.scenario-engine-registry') so observeScenarioEngines() in browser-runtime.ts immediately receives 'created' / 'disposed' events (and replays any already-active sessions upon subscribe) regardless of which bundle called createScenarioEngine().\n\n2. Preserve '&scenario=...' deep links and default initial open to scenarios[0] when scenarios exist (Systems/SystemEngineering/Api/Browser/ui-editor.ts, repository-composition.ts):\n   - Guard notifyPreviewState() / URL sync so an unresolved pendingScenarioId (from an incoming '&scenario=...' Go-to deep link) is never overwritten with scenarioId: null during initial mount before 'ready' resolves pendingScenarioId.\n   - When opening a component/mock in UI editor without an explicit scenario selection (initialScenarioId === undefined, e.g. 'Open mock in UI editor' or clicking a file in Repositories) and discovered state.scenarios.length > 0, activate state.scenarios[0] automatically instead of landing on unseeded 'Default' (while keeping 'Default' explicitly selectable in the Scenario dropdown as the bare unconfigured <tag> mount; preserve existing programmatic/test callers where initialScenarioId === null or authoring overrides target bare Default).\n\n3. Verification:\n   - Add focused unit + Playwright coverage for cross-bundle scenario engine mirroring, '&scenario=...' deep-link preservation, and initial scenarios[0] activation; verify all existing ui-editor authoring/preview tests pass; push origin/master, rebuild deployed & worktree master, and restart live :43130.",
+        "title": "Share preview scenario-engine registry across iframe bundles and activate scenarios cleanly on open and deep-link"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2f810895-2e3d-4013-ad61-2d2eab6b382a.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2f810895-2e3d-4013-ad61-2d2eab6b382a.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-26T23:13:12.412Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-26T23:30:47.415Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2f810895-2e3d-4013-ad61-2d2eab6b382a.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2f810895-2e3d-4013-ad61-2d2eab6b382a.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "low",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/2f810895-2e3d-4013-ad61-2d2eab6b382a.json"
+}

@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/074e46c1-4385-43d0-8bfb-1f6c6867ce55.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/074e46c1-4385-43d0-8bfb-1f6c6867ce55.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460274,
+        "description": "## User-Gated Live Cutover & `:43130` Restart\nPause and confirm with the user before running this task so live interactive work on `:43130` is never interrupted unexpectedly:\n1. Stop live `:43130`.\n2. Migrate `C:\\Users\\vince\\.Broccoli\\PersoTemplate\\chat\\PersoTemplate` on both `buildspace_chat` (`809a9c6`) and `chat/cleanup-proposal` (`842c23c`) from monolithic `chat/graph.json` `evidence`/`actorNames` maps to decentralized `chats:evidence` and `chats:actor` (`name`) `PersistentGraph` entities + static `chat/graph.json`.\n3. Update `C:\\Users\\vince\\.Broccoli\\PersoTemplate\\deployed\\Broccoli` to latest `master` and restart `:43130`.\n4. Verify `annotation_drafts` `branches` / `summary` on both `buildspace_chat` and `chat/cleanup-proposal` (`?chatBranch=chat/cleanup-proposal`) with zero data or attention loss.",
+        "title": "Multi-branch Chats (Live migration & restart): Migrate buildspace_chat + chat/cleanup-proposal to decentralized evidence/actor entities and restart :43130"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/074e46c1-4385-43d0-8bfb-1f6c6867ce55.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/074e46c1-4385-43d0-8bfb-1f6c6867ce55.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-27T06:56:21.470Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-27T08:10:39.485Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/074e46c1-4385-43d0-8bfb-1f6c6867ce55.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/074e46c1-4385-43d0-8bfb-1f6c6867ce55.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "negligible",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "integration",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/074e46c1-4385-43d0-8bfb-1f6c6867ce55.json"
+}

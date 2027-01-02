@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/eb8ac00e-ce6b-4da2-8706-f80809f92825.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/eb8ac00e-ce6b-4da2-8706-f80809f92825.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460326,
+        "description": "Allow `file:`, `repo:`, `graph:`, `planning:`, and `broccoli:` URIs in `MarkdownElement` (`Systems/RelationalUi/Api/Markdown/index.ts`) while keeping executable schemes (`javascript:`, `vbscript:`, `data:`) blocked; resolve workspace `file:///...` URIs (including Windows drive paths and `#L<line>` / `#L<start>-L<end>` anchors) to `repository-file` destinations in `Systems/Application/Impl/application-uri.ts`; and fix Shadow DOM link click interception (`event.composedPath()`) in `Systems/Harness/Impl/ChatView/chat-links.ts` / `Systems/EngineeringHarness/Api/Browser/app.ts` so clicking `file:///...` and canonical Broccoli URIs inside rendered Markdown navigates in-app instead of rendering raw text or opening a browser-blocked `file://` tab.",
+        "title": "Render and navigate file:// and canonical Broccoli Markdown links in chat"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/eb8ac00e-ce6b-4da2-8706-f80809f92825.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/eb8ac00e-ce6b-4da2-8706-f80809f92825.json#provenance",
+      "properties": {
+        "createdAt": "2027-01-01T16:11:16.302Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2027-01-01T16:36:07.946Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/eb8ac00e-ce6b-4da2-8706-f80809f92825.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/eb8ac00e-ce6b-4da2-8706-f80809f92825.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "start-now"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/eb8ac00e-ce6b-4da2-8706-f80809f92825.json"
+}

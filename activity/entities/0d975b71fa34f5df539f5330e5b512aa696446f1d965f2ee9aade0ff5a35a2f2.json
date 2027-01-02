@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5acb455d-2c2d-472d-8896-23e07472a0a5.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5acb455d-2c2d-472d-8896-23e07472a0a5.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460236,
+        "description": "Update the real UiEditorElement and Systems/SystemEngineering/Api/Browser/mocks/ui-editor-scenarios.mock.ts directly on branch mock/ui-editor-scenarios-view (do NOT merge into master; iteration on 695e5aba / #12).\n\nDesign updates agreed with user on #12:\n1. Single active scenario only (remove multi-scenario gallery selection from Scenario view).\n2. Clean up Render & Scenario toolbars:\n   - Remove the second '.scenario-trace-scrubber' bar from underneath Render's toolbar completely.\n   - Move trace transport controls directly into the 'Scenario' view toolbar (Bottom-Left ViewPanel when 'Scenario' view is selected) using RelationalUi's existing historic media icons from CORE_ICON_GLYPHS (Systems/RelationalUi/Api/IconNames/names.ts):\n     - 'stop' (filled square: Stop / Reset scenario to initial state t = 0 and clear runtime overrides)\n     - 'step-back' (bar + left triangle: Previous step via deterministic t = 0 -> k - 1 replay)\n     - 'execute' / 'pause' (play triangle / pause bars: Play / Pause trace)\n     - 'step-forward' (right triangle + bar: Next step)\n     - tabular 'k / N' step counter\n   - Remove '+ New scenario' button (R of CRUD only), remove duplicate text 'Reset' button ('stop' icon button is the single reset), and remove the 'Related | All' radio toggle (list scenarios applicable to the opened file + Default).\n   - Make scenario selection a DropdownElement in the 'Scenario' view toolbar:\n     - Collapsed trigger displays only the active scenario name (supports right-click + wheel cycling).\n     - Expanded anchored panel contains the DataTableElement ('Scenario | Defined in | Steps') for single-click scenario switching (same DropdownElement + DataTable pattern as BuildspaceGitPopover).\n   - Keep file Save button accessible in Code view's toolbar so switching Top-Right away from Composition never hides Save when editing code.\n3. Freed Bottom-Left 'Scenario' viewport = Inputs / Steps timeline DataTableElement:\n   - Dedicate the 'Scenario' view's main content area to a DataTableElement of the selected scenario's deterministic input trace ('Step | Input / Target | Expected / Status', starting with row 0 'Initial state (t = 0)' followed by authored steps 1..N, plus any live interactive actions fired on Render).\n   - Highlight the current step k; clicking a row seeks deterministically (seek(k)) to that tick, updating Render (Top-Left) and the live UiScenarioEngineSession (Right Column) in lockstep.\n   - When a scenario has 0 authored steps, show row 0 'Initial state (t = 0)' / explicit status cleanly.\n4. Right Column ('Composition' vs 'Entities' view in Top-Right ViewPanel dropdown):\n   - Add a second view 'Entities' (icon: 'entity-editor' or 'graph') alongside 'Composition' in Top-Right's ViewPanel dropdown.\n   - Selecting 'Composition' shows:\n     - Top-Right: 2-column 'Composition' bush ('Element | Defined in')\n     - Bottom-Right: 'Properties' DataTable ('Name | Type | Value | Defined by') for the selected DOM element\n   - Selecting 'Entities' swaps BOTH Top-Right and Bottom-Right to the live RelationalEngine data inspector for the active scenario's UiScenarioEngineSession at current tick t:\n     - Top-Right: 'Entities' DataTableElement ('Entity | ID | Components | Relations', using presentEntity from @broccoli/relational-ui-contributor/visual-model plus explicit entity ID column per ui-antipatterns, highlighting entities added/mutated at step k). When a leaf-widget scenario has no UiScenarioEngineSession, display an explicit empty-state message ('No RelationalEngine session seeded by this scenario').\n     - Bottom-Right: real EntityEditorElement ('Entity editor' view) inspecting the selected entity's components, schema-typed property values, and navigable directed relations (clicking a relation's target selects that entity in Top-Right 'Entities' and inspects it in Bottom-Right EntityEditorElement; openRelation inspects the relation's RELATION_COMPONENT, matching createGraphEditor in Systems/RelationalUi/Api/GraphEditor/index.ts).\n5. Expose 3 focused scenarios on mocks/ui-editor-scenarios.mock.ts exercising real production components on the inner Render stage:\n   - 'scenario-steps-and-entities': Opened on activity-board.ts with 'Board ancestry & repair' at step 2 / 4, Bottom-Left on 'Scenario' (collapsed scenario dropdown + [stop][step-back][execute][step-forward] 2 / 4 + Steps/Inputs DataTable), and Right Column on 'Entities' (Top-Right Entities DataTable + Bottom-Right EntityEditorElement inspecting a live task entity and its relations; stepping [step-back]/[step-forward] or clicking rows in Steps mutates the real engine session and updates Render + Entities + Entity editor live!).\n   - 'scenario-picker-dropdown-and-composition': Bottom-Left on 'Scenario' with the scenario DropdownElement expanded showing the 'Scenario | Defined in | Steps' DataTable popover, and Right Column on 'Composition' ('Element | Defined in') + 'Properties'.\n   - 'code-and-entities-handoff': Bottom-Left switched to 'Code · .../board-ancestry-and-repair.scenario.ts' alongside Right Column on 'Entities' + 'Entity editor'.\n\nVerification:\n- Build & run focused tests on mock/ui-editor-scenarios-view, push branch, sync & rebuild SystemEngineering dist in PersoTemplate's worktree/mock--ui-editor-scenarios-view/Broccoli, link commit via Implements to this task and 695e5aba.\n- Run live ui_editor(command='inspect', branch='mock/ui-editor-scenarios-view', uri='repo://Broccoli/Systems/SystemEngineering/Api/Browser/mocks/ui-editor-scenarios.mock.ts', captureScreenshots=true, viewport={width:1280,height:800}) across all 3 scenarios, verify diagnosticSummary.errorCount === 0 and warningCount === 0, and visually inspect every rendered dark & light screenshot against ui-antipatterns.",
+        "title": "Mock Scenario dropdown + historic transport + Steps trace in Scenario view and coupled Entities DataTable + EntityEditor view on right column"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5acb455d-2c2d-472d-8896-23e07472a0a5.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5acb455d-2c2d-472d-8896-23e07472a0a5.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-26T02:42:39.112Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-26T03:18:00.067Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5acb455d-2c2d-472d-8896-23e07472a0a5.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5acb455d-2c2d-472d-8896-23e07472a0a5.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "design",
+        "stage": "mocking",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/5acb455d-2c2d-472d-8896-23e07472a0a5.json"
+}

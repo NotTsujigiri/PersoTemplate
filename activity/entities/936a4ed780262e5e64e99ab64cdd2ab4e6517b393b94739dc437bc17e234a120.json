@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/264fc5e9-6dff-4ec1-8439-3199224d36c4.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/264fc5e9-6dff-4ec1-8439-3199224d36c4.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460227,
+        "description": "Follow-up mocking fix on branch mock/ui-editor-scenarios-view (do NOT merge mock/ui-editor-scenarios-view into master; relates to 695e5aba / #12).\n\nRoot causes making mock/ui-editor-scenarios-view inaccessible on :43130:\n1. Merge fix-master-sandbox from master into mock/ui-editor-scenarios-view (and apply the same <meta name=\"relational-application\"> guard in mock/ui-editor-scenarios-view's Systems/SystemEngineering/Api/Browser/ui-editor.ts line 919) so UiEditorElement.create mounts cleanly inside the outer preview sandbox without throwing 'Missing application runtime configuration.'.\n2. Outer preview sandbox CSP in Systems/SystemEngineering/Impl/component-preview.ts:231 sets frame-src 'none', which blocks nested <iframe srcdoc> creation inside a previewed UiEditorElement. In addition, ui-editor-scenarios.mock.ts (lines 407-560) previously rendered fake lookalike HTML (.board-lanes, .card, .git-strip) and hardcoded PreviewRuntimeNode trees instead of mounting real production components (#11 rule).\n3. Rework UiEditorElement / ui-editor-scenarios.mock.ts on mock/ui-editor-scenarios-view so the mocked UiEditorElement mounts REAL production components (ActivityBoardElement, DataTableElement, BroccoliTemplateSelector, BroccoliRamGuardElement, RelationalUiAttentionPillElement) directly inside an isolated in-DOM ShadowRoot stage container (zero nested <iframe>, zero frame-src 'none' CSP violation, zero fake .board-lanes/.card/.git-strip HTML) and derives Composition ('Element | Defined in') by walking the real mounted component DOM/shadow subtrees.\n\nVerification:\n- Link commit to this task (and 695e5aba) via Implements, push mock/ui-editor-scenarios-view, and sync PersoTemplate's worktree/mock--ui-editor-scenarios-view (including building dist in the worktree so 0 stale .d.ts diagnostics appear).\n- Run ui_editor (command='inspect', branch='mock/ui-editor-scenarios-view', uri='repo://Broccoli/Systems/SystemEngineering/Api/Browser/mocks/ui-editor-scenarios.mock.ts', captureScreenshots=true) across all 4 scenarios ('scenarios-related-view', 'scenarios-side-by-side-gallery', 'scenarios-all-workspace', 'code-handoff-scenario-vs-element'), verify diagnosticSummary.errorCount === 0 (typescript: 0, esbuild: 0, runtime: 0), and visually inspect every rendered screenshot.",
+        "title": "Fix mock/ui-editor-scenarios-view preview crash and mount real components on inner Render stage without nested iframe CSP block"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/264fc5e9-6dff-4ec1-8439-3199224d36c4.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/264fc5e9-6dff-4ec1-8439-3199224d36c4.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-26T00:37:04.440Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-26T01:04:57.799Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/264fc5e9-6dff-4ec1-8439-3199224d36c4.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/264fc5e9-6dff-4ec1-8439-3199224d36c4.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "design",
+        "stage": "mocking",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/264fc5e9-6dff-4ec1-8439-3199224d36c4.json"
+}

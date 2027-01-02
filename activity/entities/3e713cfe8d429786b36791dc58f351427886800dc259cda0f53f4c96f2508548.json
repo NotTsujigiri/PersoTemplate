@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/54e73942-b632-4a06-b925-f3f4790e9190.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/54e73942-b632-4a06-b925-f3f4790e9190.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460239,
+        "description": "Update mock/ui-editor-scenarios-view (iteration on 5acb455d / 695e5aba / #12; do NOT merge into master):\n\n1. Simplify Entities DataTableElement in Systems/SystemEngineering/Api/Browser/ui-editor.ts to a single 'ID' column:\n   - Drop 'Entity', 'Components', and 'Relations' columns from the Top-Right Entities DataTableElement, keeping only 'ID' until heterogeneous RelationalEngine entity table presentation is designed.\n\n2. Replace fake scenario-only component schemas ('activity-board:scenario-entry' / 'Scenario activity entry' and 'system-engineering:commit-provenance') with the real authoritative domain component definitions & data types:\n   - The EntityEditorElement mounted in ui-editor.ts is already the real production <relational-ui-entity-editor>, and it exposed that ActivityBoardElement's scenario seed (Systems/SystemEngineering/Api/Browser/activity-board.ts) and ui-editor-scenarios.mock.ts had invented fake duplicate component types ('activity-board:scenario-entry' with all 14 fields flattened to untyped Strings, plus 'system-engineering:commit-provenance') instead of seeding real domain entities.\n   - Replace 'SCENARIO_ACTIVITY_COMPONENT' in activity-board.ts (on mock/ui-editor-scenarios-view) and 'COMMIT_PROVENANCE_DEFINITION' in ui-editor-scenarios.mock.ts with the real planningComponentTypes ('planning:identity' / 'Activity board entry', 'provenance' / 'Provenance', 'planning:task' / 'Task', 'planning:input' / 'Input', 'planning:actor') + real planning dataTypes (enum & markdown DataTypeDescriptors) + real planning relationTypes from Systems/SystemEngineering/Impl/planning-components.ts & planning-contract.ts, and real GIT_COMMIT from @broccoli/git-contributor/contracts.\n   - Remove every remnant of 'activity-board:scenario-entry' and 'system-engineering:commit-provenance' (no backward compatibility or duplicate representations).\n\nVerification:\n- Build & run focused SystemEngineering tests on mock/ui-editor-scenarios-view, push branch, sync & rebuild SystemEngineering dist in PersoTemplate's worktree/mock--ui-editor-scenarios-view/Broccoli, link commit via Implements to this task and 5acb455d.\n- Run live ui_editor(command='inspect', branch='mock/ui-editor-scenarios-view', uri='repo://Broccoli/Systems/SystemEngineering/Api/Browser/mocks/ui-editor-scenarios.mock.ts', captureScreenshots=true, viewport={width:1280,height:800}) across all 3 scenarios (dark & light), verify 0 errors/warnings, and visually inspect every PNG confirming Top-Right Entities shows only 'ID' and Bottom-Right EntityEditorElement displays the real 'Activity board entry' / 'Provenance' / 'Task' components, typed fields, and relations matching the deployed live app.",
+        "title": "Simplify UI editor Entities table to ID-only and seed real planning & git components in scenario EntityEditor"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/54e73942-b632-4a06-b925-f3f4790e9190.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/54e73942-b632-4a06-b925-f3f4790e9190.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-26T03:43:55.420Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-26T04:03:27.948Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/54e73942-b632-4a06-b925-f3f4790e9190.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/54e73942-b632-4a06-b925-f3f4790e9190.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "low",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "design",
+        "stage": "mocking",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/54e73942-b632-4a06-b925-f3f4790e9190.json"
+}

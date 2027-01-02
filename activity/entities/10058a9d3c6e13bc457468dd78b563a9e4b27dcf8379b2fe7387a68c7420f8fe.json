@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bada1ba9-0c9a-4953-ad9c-a615658d810c.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bada1ba9-0c9a-4953-ad9c-a615658d810c.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460247,
+        "description": "Fix two pre-handoff rough edges caught during visual & diagnostic verification of #11's mock/task-commit-liveness (do NOT merge into master):\n\n1. Replace fake 'ENTRY_INSPECT_DEFINITION' ('Planning entry' with raw String fields) and any fake commit-inspect component in Systems/SystemEngineering/Api/Browser/mocks/task-commit-liveness.mock.ts's right-hand EntityEditorElement with the REAL planningComponentTypes ('Activity board entry', 'Provenance', 'Task' / 'Input') + planning DataTypeDescriptors and real GIT_COMMIT entities from BOARD_SCENARIO_SEED (preserving the commit-liveness status badges, 'Repair state link', 'Reload tab', and 'Reverts ancestor' actions on Additional relations).\n2. Rebuild Systems/DefaultTemplate declarations ('tsc -p Systems/DefaultTemplate/tsconfig.json') as well as SystemEngineering inside C:\\Users\\vince\\.Broccoli\\PersoTemplate\\buildspaces\\PersoTemplate\\worktree\\mock--task-commit-liveness\\Broccoli so '@broccoli/default-template/navigation' exports TemplateRuntimeStatus / TemplateRuntimeRepoStatus and live :43130 ui_editor(command='inspect', branch='mock/task-commit-liveness', uri='repo://Broccoli/Systems/SystemEngineering/Api/Browser/mocks/task-commit-liveness.mock.ts', captureScreenshots=true) reports diagnosticSummary.errorCount === 0 and warningCount === 0 (currently 27 TS2305/TS2339 errors due to stale DefaultTemplate/dist/Api/navigation.d.ts in that worktree).",
+        "title": "Use real planning & git components in mock/task-commit-liveness right-pane EntityEditor and rebuild worktree DefaultTemplate declarations"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bada1ba9-0c9a-4953-ad9c-a615658d810c.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bada1ba9-0c9a-4953-ad9c-a615658d810c.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-26T06:03:32.426Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-26T22:41:50.634Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bada1ba9-0c9a-4953-ad9c-a615658d810c.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bada1ba9-0c9a-4953-ad9c-a615658d810c.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "low",
+        "estimatedLeverage": "medium",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "design",
+        "stage": "mocking",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/bada1ba9-0c9a-4953-ad9c-a615658d810c.json"
+}

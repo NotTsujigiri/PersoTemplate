@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b316803e-e852-4d88-81a9-aa351ed70494.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b316803e-e852-4d88-81a9-aa351ed70494.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460337,
+        "description": "Add `mermaid` to `Systems/RelationalUi` (`@broccoli/relational-ui-contributor`) exposed via a lazy-loaded browser chunk so pages without Mermaid pay zero bundle cost, and render `` ```mermaid `` fenced code blocks inside `<relational-ui-markdown>` (`Systems/RelationalUi/Api/Markdown/index.ts`) with `securityLevel: 'strict'` and `--relational-ui-*` dark/light theme variables (re-rendering on theme changes and falling back cleanly to raw source during partial/invalid input).",
+        "title": "Render fenced Mermaid diagrams in RelationalUi MarkdownElement with lazy loading and theme sync"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b316803e-e852-4d88-81a9-aa351ed70494.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b316803e-e852-4d88-81a9-aa351ed70494.json#provenance",
+      "properties": {
+        "createdAt": "2027-01-01T17:04:33.801Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2027-01-01T17:26:23.578Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b316803e-e852-4d88-81a9-aa351ed70494.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b316803e-e852-4d88-81a9-aa351ed70494.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "start-now"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/b316803e-e852-4d88-81a9-aa351ed70494.json"
+}

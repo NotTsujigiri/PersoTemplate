@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1e1fd1ee-1ec4-44cf-99bb-b80b15671eb8.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1e1fd1ee-1ec4-44cf-99bb-b80b15671eb8.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460221,
+        "description": "Bug-fixing path: Reproduce first — this scroll-area / scrollbar threshold flickering recurred after earlier fixes and arises from multi-frame ResizeObserver <-> scrollbar-gutter layout feedback.\n\nGates (must pass before changing product code):\n1. Write deterministic multi-frame browser/Playwright reproductions for:\n   (a) UiEditorElement .stage-canvas at fractional threshold bounds (width = 469.5px, height = 349.525px with an 800x600 preview in autoFit = true), where clientHeight rounds 349.525 UP to 350 -> fit() computes scale = (350 - 16)/600 = 0.5567 -> 334px + 16px margin = 350.0px > 349.525px (+ unclipped 800x600 absolute child inside .ui-component-preview) -> vertical scrollbar turns ON -> clientWidth drops from 470 to 455 -> ResizeObserver triggers fit() -> scale drops to (455 - 16)/800 = 0.5488 -> height drops to 345.25px < 349.525px -> vertical scrollbar turns OFF -> clientWidth returns to 470 -> infinite oscillation loop across frames.\n   (b) ScrollAreaElement (Systems/RelationalUi/Api/ScrollArea/index.ts) at threshold dimensions where toggling --_vbar-size / --_hbar-size mutates .viewport dimensions observed by #resizeObserver (and double-subtracts --_hbar-size via both height: calc(100% - var(--_hbar-size)) and margin-block-end: var(--_hbar-size)), causing show/hide scrollbar oscillation when content responds to viewport size or sits on subpixel boundaries.\n2. Persist multi-frame normalized snapshots (scale, scrollbar visibility, clientWidth/clientHeight across consecutive animation frames) and prove exact comparison against steady-state expected output fails on unchanged master.\n\nOwning fixes (after reproduction gates fail as expected):\n1. ScrollAreaElement (Systems/RelationalUi/Api/ScrollArea/index.ts:36-69, 304-380):\n   - Add scrollbar-width: none and ::-webkit-scrollbar { display: none; width: 0; height: 0 } directly in .viewport static styles so native scrollbars never flash or interfere even when custom scrollbars are hidden within subpixel tolerance.\n   - Eliminate the double --_hbar-size subtraction in .viewport CSS (use clean positioning/inset: top: 0; left: 0; right: var(--_vbar-size, 0px); bottom: var(--_hbar-size, 0px) or single box deduction without doubled height + margin-block-end).\n   - Stabilize #syncLayout() with a monotonic two-pass solver driven from the outer host box + hysteresis band so deducting --_vbar-size / --_hbar-size can never oscillate back to hiding the bar that caused the deduction within the same host dimensions.\n2. UiEditorElement .stage-canvas & fit() (Systems/SystemEngineering/Api/Browser/ui-editor.ts:413-430, 1316-1318, 2618-2657):\n   - Clip .ui-component-preview { overflow: hidden } so the unscaled 800x600 transformed preview element cannot leak scrollable overflow outside stageEl.\n   - Use ScrollAreaElement for .stage-canvas (consistent themed scroll area) and in fit() measure available space from the outer host contentRect (using Math.floor on fractional subpixel dimensions and disabling scroll overflow during single-tile autoFit) so scrollbar appearance can never feed back into fit() scale calculation.\n\nAccept only when re-running the identical simulated inputs produces exact steady-state multi-frame recordings (zero frame-to-frame oscillation) and all focused + browser tests pass.",
+        "title": "Eliminate ScrollArea and UI editor stage-canvas threshold scrollbar flickering loop (reproduce first)"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1e1fd1ee-1ec4-44cf-99bb-b80b15671eb8.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1e1fd1ee-1ec4-44cf-99bb-b80b15671eb8.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-25T23:42:33.647Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-26T00:00:01.790Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1e1fd1ee-1ec4-44cf-99bb-b80b15671eb8.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1e1fd1ee-1ec4-44cf-99bb-b80b15671eb8.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "low",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/1e1fd1ee-1ec4-44cf-99bb-b80b15671eb8.json"
+}

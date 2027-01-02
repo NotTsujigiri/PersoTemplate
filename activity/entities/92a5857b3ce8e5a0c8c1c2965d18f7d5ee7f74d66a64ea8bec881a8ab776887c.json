@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8ebf5700-7d2f-4fd3-b729-a5892071070b.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8ebf5700-7d2f-4fd3-b729-a5892071070b.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460326,
+        "description": "Align `LazyTranscriptPager.readPage` (`Systems/Antigravity/Impl/transcript-pager.ts`) to complete run-segment boundaries (`user` or visible-prose `assistant`) and restrict `segmentMessagesIntoRuns`'s trailing-failure finalization to actual `user` transitions or transcript EOF (`!hasAfter`), updating `ChatTranscriptElement.#applyRead` (`Systems/Harness/Impl/ChatView/chat-transcript.ts`) so `PAGE = 60` pagination never splits a contiguous >60-step tool/thinking stretch into multiple consecutive timing bars or drops mid-stretch spans. Also prune stale `loadedWorktrees` entries on startup.",
+        "title": "Consolidate multi-page contiguous agent tool stretches into a single timing bar"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8ebf5700-7d2f-4fd3-b729-a5892071070b.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8ebf5700-7d2f-4fd3-b729-a5892071070b.json#provenance",
+      "properties": {
+        "createdAt": "2027-01-01T16:11:16.302Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2027-01-01T16:31:26.063Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8ebf5700-7d2f-4fd3-b729-a5892071070b.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8ebf5700-7d2f-4fd3-b729-a5892071070b.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "start-now"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/8ebf5700-7d2f-4fd3-b729-a5892071070b.json"
+}

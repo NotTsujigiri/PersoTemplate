@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/695e5aba-8d21-442a-af9b-39d547c41eb6.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/695e5aba-8d21-442a-af9b-39d547c41eb6.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460223,
+        "description": "Mocking task on a dedicated branch mock/ui-editor-scenarios-view (branched from latest master; do NOT merge back into master until user review converges).\n\nMocking rule (#11 & #12):\nDo NOT build a fake lookalike UI editor shell. Edit the REAL UiEditorElement (Systems/SystemEngineering/Api/Browser/ui-editor.ts) and ComponentAuthoringSession (Systems/SystemEngineering/Api/Browser/component-authoring.ts) directly on branch mock/ui-editor-scenarios-view, and expose a thin scenario harness (Systems/SystemEngineering/Api/Browser/mocks/ui-editor-scenarios.mock.ts) that mounts the real UiEditorElement.create(...) backed by a deterministic in-memory workspace api with realistic component .ts files and standalone *.scenario.ts files.\n\nUX & Architectural Design to Mock on real UiEditorElement (#12):\n1. Pure 2-column Composition bush (Top-Right):\n   - Simplify Component composition bush to strictly 'Element | Defined in' for the active stage's mounted DOM/component tree (removing the per-element 1:1 'Scenario' column and mixed scenario rows from Composition).\n2. Dedicated 'Scenarios' view in the Bottom-Left ViewPanel dropdown alongside 'Code' ([ Code ▾ ] -> 'Code' | 'Scenarios'):\n   - Standard DataTableElement ('1 row = 1 *.scenario.ts file', plus 'Default' unconfigured mount when opened from a component file):\n     - Columns: 'Scenario' (human-readable label; description in contextual hover tooltip), 'Defined in' (repository file path of that .scenario.ts file, with '· modified' when dirty), and hideable 'Steps' (step count when executable walkthrough trace steps exist).\n   - Toolbar controls when 'Scenarios' view is active:\n     - Scope filter toggle ('Related' vs 'All'): 'Related' filters mechanically via M:N TypeScript imports/usages to scenarios exercising the opened/focused component (including multi-pane scenes where that component participates); 'All' shows every *.scenario.ts across the workspace.\n     - '+ New scenario' action (creates a new <name>.scenario.ts file in the workspace, selects it, and switches the bottom-left panel to 'Code' ready to edit).\n     - 'Reset' action (re-runs the selected scenario from a fresh world state, clearing runtime property overrides).\n3. Selection, Side-by-Side Gallery & 'Code' Handoff:\n   - Single-selecting a row in 'Scenarios' mounts that scene on the Top-Left 'Render' stage and updates Top-Right 'Composition'.\n   - Multi-selecting rows (Ctrl/Shift) in 'Scenarios' mounts those scenes side-by-side in the 'Render' gallery.\n   - Clean 'Code · <path>' file handoff:\n     - Double-clicking / activating a row in 'Scenarios' (or switching the bottom-left dropdown to 'Code' when a scenario was last focused) opens that '*.scenario.ts' source in 'Code'.\n     - Selecting an element row in 'Composition' (or clicking an element on stage in Inspect mode) focuses that element's 'Properties' and targets its defining component '.ts' file in 'Code' (always showing the active file path in the 'Code · <path>' view label).\n4. Expose 4 interactive scenarios on mocks/ui-editor-scenarios.mock.ts:\n   - 'scenarios-related-view': Opened from a component file (e.g. activity-board.ts) with Bottom-Left open on 'Scenarios' ('Related' scope active, showing standalone + multi-pane *.scenario.ts rows and 'Composition' simplified to 'Element | Defined in').\n   - 'scenarios-side-by-side-gallery': Multi-selected rows in 'Scenarios' rendering side-by-side in the 'Render' stage gallery.\n   - 'scenarios-all-workspace': Toggled to 'All' workspace scenarios across packages (with interactive '+ New scenario' -> 'Code' switch).\n   - 'code-handoff-scenario-vs-element': Bottom-Left switched to 'Code · .../board-ancestry-and-repair.scenario.ts' vs clicking an element in 'Composition' updating 'Code · .../activity-board.ts'.\n\nVerification:\n- Ensure inner Render stage previews mount and render live components cleanly inside UI editor preview (0 CSP/console/notice errors).\n- Merge latest master (including 1e1fd1ee scroll-area oscillation fix once landed) into mock/ui-editor-scenarios-view, link implementing commit via implements, sync PersoTemplate preview worktree, and visually inspect Playwright screenshots of all 4 scenarios.",
+        "title": "Mock dedicated Scenarios view in UI editor bottom-left ViewPanel and 2-column Element | Defined in Composition bush"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/695e5aba-8d21-442a-af9b-39d547c41eb6.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/695e5aba-8d21-442a-af9b-39d547c41eb6.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-25T23:57:54.094Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-26T00:17:58.122Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/695e5aba-8d21-442a-af9b-39d547c41eb6.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/695e5aba-8d21-442a-af9b-39d547c41eb6.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "design",
+        "stage": "mocking",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/695e5aba-8d21-442a-af9b-39d547c41eb6.json"
+}

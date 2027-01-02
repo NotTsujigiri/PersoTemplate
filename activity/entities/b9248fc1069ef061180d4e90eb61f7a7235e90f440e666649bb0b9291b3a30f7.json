@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cc5bc0f8-0655-4748-9db8-c4b03c3d6d4f.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cc5bc0f8-0655-4748-9db8-c4b03c3d6d4f.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460294,
+        "description": "Fix 4 real-world Antigravity protocol & first-boot UX defects caught during post-merge audit of `9cd1c2e11` before user live testing:\n\n1. **First-time bootstrap UX when switching `Sprout` -> `Antigravity` before any hook is deployed (`Systems/Harness/Impl/chat.ts`, `agent-files.ts`, `Systems/Antigravity/Api/agent.ts`, `Impl/service.ts`):**\n   - When `Antigravity` hooks are not yet deployed, zero mirrored `ChatGraphStore` chats exist yet, so the user's entry point is switching an empty/new chat's agent dropdown from `Sprout` -> `Antigravity` (or adding `Antigravity`).\n   - Currently `chat.ts` (`q.action === 'switch' | 'add'` and `summary(t)`) only sets `a.name = 'Antigravity'` without attaching live `controls` & `tools` from the registered `AgentDefinitionEntry`, leaving `a.controls === undefined` (which causes `chat-participants.ts` to render `Sprout`'s Model & Effort pickers instead of `Antigravity hooks [Deploy]` and `Broccoli MCP only`!).\n   - Fix: Support dynamic `resolveControls?: () => readonly AgentControlDescriptor[]` and `resolveTools?: () => readonly AgentToolDefinition[]` on `AgentDefinitionEntry` (wired by `antigravityService.registerAgent`), and project live `controls` + `tools` onto `AgentParticipant` in `agentListings()` and `ChatOperationsRuntime.summary()` whenever `a.controls` is not static, so switching `Sprout` -> `Antigravity` immediately renders `Antigravity hooks: Not deployed [Deploy]` + `Broccoli MCP only` (no Model/Effort pickers!) and clicking `Deploy` -> `Enable` -> `Disable` updates in-place immediately!\n2. **Exact Antigravity `hooks.json` & `plugin.json` protojson schema (`Systems/Antigravity/Impl/hook-plugin.ts`, verified against live `~/.gemini/config/plugins/subagent-routing/{plugin.json,hooks.json}` and `agy-customizations/docs/hooks.md`):**\n   - `hooks.json` top-level keys MUST be named hook specs (e.g. `{ \"broccoli\": { ... } }`), NOT `{ \"hooks\": { ... } }`!\n   - In `hooks.json`, **`PreToolUse` and `PostToolUse` MUST use the grouped `{ \"matcher\": \"\", \"hooks\": [{ \"type\": \"command\", \"command\": ..., \"timeout\": timeoutSeconds }] }` wrapper**, whereas **`SessionStart`, `PreInvocation`, `PostInvocation`, and `Stop` MUST use the flat `[{ \"type\": \"command\", \"command\": ..., \"timeout\": timeoutSeconds }]` array**!\n   - `plugin.json` MUST be `{ \"name\": \"broccoli\", \"displayName\": \"Broccoli Harness Bridge\", \"version\": \"0.1.0\", \"description\": \"...\" }` (remove the invalid `\"hooks\": \"./hooks.json\"` key).\n3. **Exact Antigravity `PreToolUse` / `PostToolUse` `toolCall` nested payload & `<appDataDir>` resolution (`Systems/Antigravity/Api/antigravity-agent.ts`, `Api/Contracts/antigravity.ts`, `Impl/service.ts`):**\n   - Antigravity passes `{ toolCall: { id, name, args }, stepIdx, conversationId, workspacePaths, transcriptPath, artifactDirectoryPath, modelName, lastUserInput, hookEventName, cwd }` on stdin (`docs/hooks.md`).\n   - Update `AntigravityHookPayload`, `readToolName`, `readToolArgs`, and `readToolCallId` to read `payload.toolCall.name`, `payload.toolCall.args`, and `payload.toolCall.id`!\n   - Derive `<appDataDir>` in `readAppDataDir(payload)` from `payload.artifactDirectoryPath` (`<appDataDir>/brain/<conversationId>`) or `payload.transcriptPath` (`<appDataDir>/brain/<conversationId>/.system_generated/logs/transcript.jsonl`), falling back to `~/.gemini/antigravity`, so `read_file` on `<appDataDir>/mcp/broccoli/*.json` works reliably across `antigravity`, `antigravity-ide`, and `antigravity-cli`.\n4. **`forward.ts` dynamic HTTP timeout during breakpoint debugging + worktree cleanup (`Systems/Antigravity/Impl/hook-plugin.ts`):**\n   - Pass `--timeout-ms <ms>` in `hooks.json`'s `command` (e.g. `Math.max(5000, (timeoutSeconds - 2) * 1000)`) and update both `timeout` and `--timeout-ms` in `setHookTimeout(timeoutSeconds)` so `forward.ts` doesn't abort its HTTP request at 25s while the user is paused on a `600s` V8 breakpoint in `evaluatePreToolUse`!\n   - Add unit + Playwright browser test covering switching `Sprout` -> `Antigravity` on a fresh chat and clicking `Deploy` -> `Enable` -> `Broccoli MCP only`, plus unit tests verifying the exact `{ \"broccoli\": { PreToolUse: [{ matcher: \"\", hooks: [...] }], SessionStart: [...] } }` `hooks.json` structure and nested `toolCall: { id, name, args }` `PreToolUse` evaluation.\n   - Clean up the leftover `subagent-6d53d5db-antigravity` worktree and branch ref in `TheBroccoli`.",
+        "title": "Fix Antigravity hooks.json grouped/flat schema, nested toolCall parsing, debug forwarder timeout, and first-boot Sprout->Antigravity control projection"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cc5bc0f8-0655-4748-9db8-c4b03c3d6d4f.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cc5bc0f8-0655-4748-9db8-c4b03c3d6d4f.json#provenance",
+      "properties": {
+        "createdAt": "2027-01-01T06:26:37.884Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2027-01-01T06:44:18.283Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cc5bc0f8-0655-4748-9db8-c4b03c3d6d4f.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cc5bc0f8-0655-4748-9db8-c4b03c3d6d4f.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "low",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "start-now"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/cc5bc0f8-0655-4748-9db8-c4b03c3d6d4f.json"
+}

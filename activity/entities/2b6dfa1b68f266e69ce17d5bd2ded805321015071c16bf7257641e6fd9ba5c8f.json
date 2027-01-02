@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/99c8067e-b647-46f6-950b-6fbf5c6450ab.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/99c8067e-b647-46f6-950b-6fbf5c6450ab.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460341,
+        "description": "Equip `ImageEditorElement` (`Systems/RelationalUi/Api/ImageEditor/index.ts`) with `ZoomControlElement` (`%` spinbox, `Fit`, `Reset`) and `installPointerZoom` (`Ctrl+wheel` focal-point zoom) in its `ViewToolbarElement` — sizing zoomed images/SVGs via layout dimensions so vector SVGs remain razor-sharp at high zoom — and wire clicking rendered Mermaid SVG diagrams (and standalone Markdown images) inside `MarkdownElement` (`Systems/RelationalUi/Api/Markdown/index.ts`) to open `openImageModal` (`ModalElement` + `ImageEditorElement`).",
+        "title": "Open clicked Mermaid diagrams in ImageEditor modal with ZoomControl and Ctrl+wheel zoom"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/99c8067e-b647-46f6-950b-6fbf5c6450ab.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/99c8067e-b647-46f6-950b-6fbf5c6450ab.json#provenance",
+      "properties": {
+        "createdAt": "2027-01-02T02:55:26.180Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2027-01-02T03:28:59.943Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/99c8067e-b647-46f6-950b-6fbf5c6450ab.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/99c8067e-b647-46f6-950b-6fbf5c6450ab.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "start-now"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/99c8067e-b647-46f6-950b-6fbf5c6450ab.json"
+}

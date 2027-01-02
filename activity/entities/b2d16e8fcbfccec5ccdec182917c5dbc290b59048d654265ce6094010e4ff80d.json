@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/de979ead-813c-4e8f-9bdf-d0ec8c0ff3ef.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/de979ead-813c-4e8f-9bdf-d0ec8c0ff3ef.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460274,
+        "description": "## Goal\nUpgrade `Chats` (`buildspace_chat` + `chat/*`) across storage worktrees, `annotation_drafts` MCP, and browser `?chatBranch` tab viewing so human and agents can work across multiple chat branches concurrently (including with `Auto-commit` OFF), without adding branch CUD UI controls to `BuildspaceGitPopover`. Absorbs both bugs from `d082f2ee`.\n\n## Scope\n\n### 1. Conflict-Free Decentralized `PersistentGraph` (`Systems/RelationalEngineApplication`, `Systems/Application/Impl/Stores/annotation-draft-store.ts`)\n- Remove monolithic `evidence` and `actorNames` dictionaries from `chat/graph.json` so `chat/graph.json` stays static (`{ id, title }`) and never becomes a single-file Git merge conflict hotspot across branches (clean break per `AGENTS.md`: no legacy dual-format fallback in `AnnotationDraftStore`; include a clean migration helper for the separate live cutover task).\n- Persist evidence metadata as `CHAT_EVIDENCE_COMPONENT` (`chats:evidence`) entities in `PersistentGraph` (`chat/entities/<sha256>.json`), and store optional `name?: string` on `CHAT_ACTOR_COMPONENT` (`ChatActorEntityProperties`).\n- When deleting unreferenced evidence during chat/message deletion, remove both the `chats:evidence` entity and the on-disk `chat/evidence/<fileName>` blob.\n- Update `isChatRecordPath` (`Systems/SystemEngineering/Impl/state-branch.ts:126-132`) to accept safe `[A-Za-z0-9_.-]+` filenames under `chat/evidence/` so legacy `ev-<uuid>.<ext>` deletions are staged cleanly (`d082f2ee` #2).\n\n### 2. Per-Branch Isolated Git Worktrees & Store Pool (`Systems/SystemEngineering`, `Systems/Application`)\n- Keep `buildspace_chat` at `~/.Broccoli/<Template>/chat/<Repo>` (or `<store>/chat-repo` in standalone/test runtimes), and lazily mount any `chat/*` branch into its own lightweight Git worktree under `~/.Broccoli/<Template>/chat/worktree/<sanitizedBranch>/<Repo>` (or `<store>/chat-worktree/<sanitizedBranch>`), setting `git config --local core.longpaths true`, backed by an on-demand `AnnotationDraftStore` pool.\n- Pass each worktree's own branch (`buildspace_chat` or `chat/*`) to `scheduleStateBranchCommit` rather than hardcoded `CHAT_BRANCH` (`d082f2ee` #1).\n- Key chat sync policy (`StateBranchSyncPolicyStore` / `Auto-commit` / `Auto-push` / `Inbound sync`) against the canonical primary `chatRoot` so turning `Auto-commit` OFF applies consistently across `buildspace_chat` and newly created `chat/*` worktrees.\n- Update `buildspace-git.chat-*` operations (`chat-status`, `chat-commit`, `chat-restore`, `chat-fetch`, `chat-pull`, `chat-push`, `chat-switch-branch`) to accept optional `branch?: string` (default `buildspace_chat`) and target that branch's isolated worktree without flipping `buildspace_chat`'s `HEAD`.\n\n### 3. Browser UI Tab-Scoped `?chatBranch` Viewing (`Systems/EngineeringHarness/Api/Browser/annotations.ts`, `Systems/RelationalUi/Api/Annotation/`)\n- **No branch CUD UI changes to `BuildspaceGitPopover`:** Keep `BuildspaceGitPopover` strictly for status, commit/restore/sync, `Open Git view`, and switching among existing branches.\n- Bind each browser tab's viewed chat branch to URL query param `?chatBranch=<branch>` (omitted when `buildspace_chat`, synced on `popstate` and in-app navigation).\n- Pass `{ branch }` to all `annotation-drafts.*` and `buildspace-git.chat-*` calls from that tab, and open `repositoryGit` (`Open Git view`) against that branch's worktree root so commit history and working-tree diffs match the viewed branch.\n\n### 4. `annotation_drafts` MCP Multi-Branch & Lifecycle Commands (`Systems/RelationalEngineApplication`)\n- Add optional `branch?: string` (validated to `buildspace_chat` or `chat/*`, defaulting deterministically to `buildspace_chat`) across all existing `annotation_drafts` operations/commands (`list`, `summary`, `read`, `create`, `update`, `reply`, `edit-message`, `delete-message`, `extract-message`, `delete`, `attention`, `evidence-read`, `evidence-write`), echoing `branch` in every response.\n- Add MCP branch/Git commands on `annotation_drafts`:\n  - `branches`: lists `buildspace_chat` + all local `chat/*` branches with `{ branch, headCommit, ahead, behind, uncommittedCount, worktreeLoaded, viewerActorId, viewerAttentionCounts }` (supporting `attentionActorId`).\n  - `create-branch`: `{ branch: \"chat/<slug>\", fromBranch?: string }` (defaults `fromBranch` to `buildspace_chat`), creates branch ref & worktree.\n  - `commit`: `{ branch?: string, message?: string }` — flushes and commits pending `chat/` changes on `branch`.\n  - `restore`: `{ branch?: string }` — discards uncommitted `chat/` changes on `branch` and reloads its store.\n  - `merge-branch`: `{ sourceBranch: string, targetBranch?: string, message?: string, deleteSourceBranch?: boolean }` — defaults `targetBranch` to `buildspace_chat`; requires clean working trees on both branches; performs fast-forward or 3-way Git merge on `targetBranch` worktree (`git merge --abort`ing cleanly with conflict details if a true Git conflict occurs), reloads `targetBranch` store, and optionally deletes `sourceBranch` (`chat/*` only).\n  - `delete-branch`: `{ branch: string, force?: boolean }` — blocks deleting `buildspace_chat`; refuses dirty or unmerged `chat/*` branches unless `force: true`; closes store, removes/prunes worktree, and deletes local ref.\n\n### 5. Verification (Do NOT restart live `:43130` in this task)\n- Unit + MCP tests covering concurrent uncommitted edits across `buildspace_chat` and `chat/*` worktrees, shared sync policy, `Auto-commit` on `chat/*`, `ev-*` deletion staging, static `chat/graph.json` conflict-free `merge-branch` (both branches adding evidence/actors/replies), `branches` attention counts, and `delete-branch` safety guards.\n- Playwright UI tests in `Systems/ApplicationTests/chats-ui.spec.ts` covering per-tab `?chatBranch=chat/...` switching via `BuildspaceGitPopover` (isolated uncommitted working trees across tabs/branches + `Open Git view` on branch worktree) with visual inspection of dark & light screenshots.",
+        "title": "Multi-branch Chats (Dev): Per-branch Git worktrees, conflict-free PersistentGraph entities, ?chatBranch UI switching, and annotation_drafts MCP branch lifecycle"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/de979ead-813c-4e8f-9bdf-d0ec8c0ff3ef.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/de979ead-813c-4e8f-9bdf-d0ec8c0ff3ef.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-27T06:56:21.469Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-27T07:28:07.061Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/de979ead-813c-4e8f-9bdf-d0ec8c0ff3ef.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/de979ead-813c-4e8f-9bdf-d0ec8c0ff3ef.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/de979ead-813c-4e8f-9bdf-d0ec8c0ff3ef.json"
+}

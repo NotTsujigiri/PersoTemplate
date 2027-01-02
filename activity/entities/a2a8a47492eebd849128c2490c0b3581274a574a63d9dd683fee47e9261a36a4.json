@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ac9f0283-7e37-4ed1-9944-4b06901a6ba6.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ac9f0283-7e37-4ed1-9944-4b06901a6ba6.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460266,
+        "description": "## Goal (Dev & Automated Verification Only — Do NOT Restart `:43130` or Migrate Live Data Here)\nImplement and test persisting **chat-only** attention dispositions (`acknowledged` / `later` on `Chats` messages) natively inside `buildspace_chat`'s `PersistentGraph` as `actor --attention--> message` `EntityRelation`s carrying `ATTENTION_COMPONENT` (matching `Activity board` on `state`), while leaving non-chat attention (`Feed` / `NoticeBar` in `data/feed/attention.json` `AttentionStore`) untouched.\n\n**Important split:** Live `PersoTemplate` data migration (`data/feed/attention.json` -> `buildspace_chat`) and live `:43130` rebuild/restart are handled separately in the user-gated cutover task so ongoing interactive work on `:43130` is not interrupted mid-flight.\n\n## Scope & Clean-Break Requirements\n1. **`ATTENTION_COMPONENT` `EntityRelation`s in `AnnotationDraftStore` (`Systems/Application/Impl/Stores/annotation-draft-store.ts`, `Systems/RelationalEngineApplication`):**\n   - Register `ATTENTION_COMPONENT` (`@broccoli/relational-engine-application/contracts`) and an `attention` relation type alongside `CHAT_MESSAGE_COMPONENT` / `CHAT_REPLIES_TO_RELATION_TYPE` (plus minimal actor anchor entities in `PersistentGraph` so `PersistentGraph` owns `actor --attention--> message` relations inside `chat/entities/` + `chat/relations/`).\n   - Remove `attentionStore` / `AttentionStoreInterface` from `AnnotationDraftStore` and `AnnotationDraftStoreOptions` (clean break — keep `harness.attentionStore` in `data/feed/attention.json` strictly for non-chat `Feed` / `NoticeBar` attention).\n   - Cascade-delete `attention` relations targeting deleted messages in the same `PersistentGraph` transaction on `delete` / `delete-message`.\n   - Schedule `buildspace_chat` Git state notifications/commits on `attention` mutations (`onDidMutate(\"Attention (<disposition>) on chat <shortId>\")`), respecting `StateBranchSyncPolicyStore` (`autoCommit: true` vs `autoCommit: false` manual commit).\n2. **Crisp manual-commit UX in `Chats` `BuildspaceGitPopover` (`Systems/EngineeringHarness/Api/Browser/annotations.ts`, `Systems/SystemEngineering/Api/Browser/buildspace-git-popover.ts`):**\n   - Ensure every `annotation-drafts.*` mutating call (UI client calls + engine invalidations after MCP calls) triggers `notifyBuildspaceGitStateChanged(...)` (and add `annotation-drafts.summary` to read-only exclusions in `isBuildspaceGitMutatingOperation`) so `Chats` `BuildspaceGitPopover` reflects dirty state immediately when `Auto-commit` is off, and `Restore` / `Commit` refreshes `AnnotationDraftStore` and UI pills immediately.\n3. **Tests (isolated fixtures only):**\n   - Unit tests covering `PersistentGraph`-backed chat attention persistence across cold restart, cascade cleanup of `attention` relations on message/chat delete, and `Restore` / external reload rolling back uncommitted attention changes when `autoCommit` is off.\n   - Playwright browser test in `chats-ui.spec.ts` verifying manual-commit mode (`Auto-commit` toggled off -> clicking `Acknowledge` marks `buildspace_chat` dirty in `Chats` Git popover -> `Restore` / `Commit` updates both Git status and the `Chats` attention pill).",
+        "title": "Dev: Persist chat-only attention dispositions as PersistentGraph relations on buildspace_chat + manual-commit Git popover flow"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ac9f0283-7e37-4ed1-9944-4b06901a6ba6.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ac9f0283-7e37-4ed1-9944-4b06901a6ba6.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-27T05:43:18.461Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-27T06:06:42.896Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ac9f0283-7e37-4ed1-9944-4b06901a6ba6.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ac9f0283-7e37-4ed1-9944-4b06901a6ba6.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "low",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/ac9f0283-7e37-4ed1-9944-4b06901a6ba6.json"
+}

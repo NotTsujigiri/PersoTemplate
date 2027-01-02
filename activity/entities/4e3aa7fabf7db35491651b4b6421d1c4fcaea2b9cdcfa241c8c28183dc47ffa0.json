@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/55dfa5d6-5142-46d2-9510-f31ad049192d.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/55dfa5d6-5142-46d2-9510-f31ad049192d.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460227,
+        "description": "Direct fix on branch mock/task-commit-liveness (do NOT merge into master).\n\nui_editor inspect on branch='mock/task-commit-liveness' (repo://Broccoli/Systems/SystemEngineering/Api/Browser/mocks/task-commit-liveness.mock.ts) currently reports 28 TypeScript diagnostics in Code view:\n- 27 TS2305/TS2353/TS2339 diagnostics because PersoTemplate's worktree/mock--task-commit-liveness has master's seeded Systems/DefaultTemplate/dist/*.d.ts instead of building DefaultTemplate declarations for mock/task-commit-liveness's updated navigation.ts exports (TemplateRuntimeRepoStatus, TemplateRuntimeStatus, runtimeStatus, runningSha, tabSha, checkedOutSha).\n- 1 TS7006 implicit 'any' on parameter 'open' at Systems/SystemEngineering/Api/Browser/mocks/task-commit-liveness.mock.ts:1423.\n\nFix TS7006 on mock/task-commit-liveness, sync & build Systems/DefaultTemplate dist declarations in PersoTemplate's worktree/mock--task-commit-liveness, and verify ui_editor (command='inspect', branch='mock/task-commit-liveness', captureScreenshots=true) reports diagnosticSummary.errorCount === 0.",
+        "title": "Clear TS7006 and stale DefaultTemplate .d.ts diagnostics in mock/task-commit-liveness preview worktree"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/55dfa5d6-5142-46d2-9510-f31ad049192d.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/55dfa5d6-5142-46d2-9510-f31ad049192d.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-26T00:37:04.446Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-26T00:42:15.157Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/55dfa5d6-5142-46d2-9510-f31ad049192d.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/55dfa5d6-5142-46d2-9510-f31ad049192d.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "low",
+        "estimatedLeverage": "medium",
+        "estimatedValue": "medium",
+        "placement": "completed",
+        "purpose": "design",
+        "stage": "mocking",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/55dfa5d6-5142-46d2-9510-f31ad049192d.json"
+}

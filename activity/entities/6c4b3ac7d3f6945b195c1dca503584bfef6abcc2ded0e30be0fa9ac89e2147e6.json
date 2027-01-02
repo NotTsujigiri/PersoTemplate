@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e3886eee-903b-40d1-a564-34ed1aedf909.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e3886eee-903b-40d1-a564-34ed1aedf909.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460215,
+        "description": "Mocking rework on branch mock/task-commit-liveness (merge latest master first — do NOT merge mock/task-commit-liveness back into master).\n\nGoal (#11):\nEliminate fake stand-in wrapper markup in Systems/SystemEngineering/Api/Browser/mocks/task-commit-liveness.mock.ts (specifically <header class=\"mock-shell-bar\"> with 'Buildspace > PersoTemplate' and the fake top-bar radio switcher) and directly edit + compose the real production components on branch mock/task-commit-liveness:\n\n1. Real live app top shell header (<header class=\"app-header\"> from @broccoli/default-template & EngineeringHarness):\n   - Edit BroccoliTemplateSelector (Systems/DefaultTemplate/Api/template-selector.ts) and/or owning @broccoli/default-template shell navigation components directly on mock/task-commit-liveness to support the running-template commit liveness & update indicator/popover (comparing RUNNING_HEAD vs checked-out HEAD, working-tree dirtiness, and browser tab bundle freshness, with Update template now, Reload tab, Auto-update toggle, and per-repo DataTable).\n   - Mount the real live top-bar component spine in the mock: NavigationBushElement (<broccoli-navigation-bush>), BroccoliTemplateSelector (<broccoli-template-selector>, e.g. 'Personal'), createChannelNavigation(...).bar (destination breadcrumb 'Private > PersoTemplate'), BroccoliRamGuardElement, RelationalUiNoticeBarElement, and ApplicationToolsElement (<broccoli-application-tools>).\n2. Real workspace & view components:\n   - Edit the actual production components on mock/task-commit-liveness where needed (ActivityBoardElement for computed ..RUNNING_HEAD task liveness / reverted-ancestor cues, EntityEditorElement / planning provenance presentation for two-sided commit <-> task confidence tiers & 1-click link repair, and the real Repositories / Git commits view component for reverse task provenance) rather than duplicating fake stand-in UI in task-commit-liveness.mock.ts.\n   - Keep task-commit-liveness.mock.ts as a thin scenario harness driving the real production components across all 4 scenarios (board-ancestry-and-repair, template-breadcrumb-popover, reverted-in-running-head, git-commits-reverse-provenance) with declaratively/cleanly composed panes selectable in Inspect mode (including relational-ui-entity-editor).\n3. Sync PersoTemplate's preview worktree for mock/task-commit-liveness and visually verify all 4 scenarios via Playwright screenshots (0 console/notice errors, real shell header & real views rendered).",
+        "title": "Rework mock/task-commit-liveness by editing and composing the real shell header and workspace components directly"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e3886eee-903b-40d1-a564-34ed1aedf909.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e3886eee-903b-40d1-a564-34ed1aedf909.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-25T22:44:35.509Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-25T23:12:56.451Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e3886eee-903b-40d1-a564-34ed1aedf909.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e3886eee-903b-40d1-a564-34ed1aedf909.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "design",
+        "stage": "mocking",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/e3886eee-903b-40d1-a564-34ed1aedf909.json"
+}

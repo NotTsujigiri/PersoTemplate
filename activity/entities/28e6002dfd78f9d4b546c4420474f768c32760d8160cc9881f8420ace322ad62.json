@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/37751902-a382-44c7-8d63-a6cfaad05045.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/37751902-a382-44c7-8d63-a6cfaad05045.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460215,
+        "description": "Direct architectural fix in Systems/SystemEngineering/Impl/WebComponents/browser-authoring.ts, Systems/SystemEngineering/Api/Browser/component-authoring.ts, Systems/SystemEngineering/Api/Browser/ui-editor.ts, and preview authoring protocol contracts.\n\nProblem (#11):\nComponent composition bush (outlineTable in ui-editor.ts) is already virtualized via DataTableElement / VirtualListElement and foldable, yet browser-authoring.ts still enforces arbitrary node caps (MAX_INTERNAL_NODES_PER_SCOPE = 80, MAX_CUSTOM_ELEMENTS_TOTAL = 400, MAX_COMPOSITION_DEPTH = 16) that silently omit elements (violating ui-antipatterns 'Presenting incomplete data') only because discover() eagerly walks and postMessage-clones the entire unfolded Shadow DOM tree on every MutationObserver tick even for collapsed rows.\n\nRequired behavior:\n1. Remove arbitrary node-count truncation caps (MAX_INTERNAL_NODES_PER_SCOPE / MAX_CUSTOM_ELEMENTS_TOTAL) so Component composition bush never silently omits elements at any level.\n2. Make runtime preview discovery lazy along expanded bush paths:\n   - By default, for unexpanded custom elements, send the custom element node itself (tag, id, scenario metadata, and a hasChildren / expandable indicator so the disclosure chevron renders accurately) without eagerly walking and postMessage-cloning its entire internal Shadow DOM subtree while collapsed.\n   - Sync the set of expanded runtime node IDs from UiEditorElement to the preview frame so expanding a row in Component composition bush immediately discovers, watches, and streams that subtree's children seamlessly.\n   - In Inspect mode on stage, hit-test directly against the live DOM/composedPath() inside the preview frame (which always sees 100% of elements regardless of which bush rows are expanded!), automatically Materializing/expanding the ancestor chain in Component composition bush so clicking any element on stage (such as relational-ui-entity-editor or any nested control inside it) always selects and reveals it in the bush.\n3. Verify with deterministic unit tests and Playwright tests confirming zero node truncation and lazy expansion + stage Inspect selection of deep nested elements.",
+        "title": "Remove Component composition bush node caps by discovering collapsed shadow subtrees lazily"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/37751902-a382-44c7-8d63-a6cfaad05045.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/37751902-a382-44c7-8d63-a6cfaad05045.json#provenance",
+      "properties": {
+        "createdAt": "2026-12-25T22:44:35.508Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2026-12-25T23:07:52.259Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/37751902-a382-44c7-8d63-a6cfaad05045.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/37751902-a382-44c7-8d63-a6cfaad05045.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "low",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "asap"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/37751902-a382-44c7-8d63-a6cfaad05045.json"
+}

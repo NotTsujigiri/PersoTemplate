@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/989ddd22-eeb0-48de-ad14-19acd7a06283.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/989ddd22-eeb0-48de-ad14-19acd7a06283.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460288,
+        "description": "Upgrade `Systems/Harness` (`package.json` dependencies unchanged — zero dependency on `SystemEngineering`) to make `defineAgent` executable in an isolated worker, render declarative agent-row controls, support external debugger attachment on `Agent code` (`</>`), and back chat creation/listing with an origin-agnostic `RelationalEngine` contract:\n\n1. **Contributor-extensible `AgentDefinition` registry & isolated worker runtime (`Systems/Harness/Api/Contracts/agent-definition.ts`, `Impl/agent-definitions.ts`, `Impl/agent-files.ts`):**\n   - Allow contributors (such as `Systems/Antigravity`) to register `AgentDefinition`s alongside `Sprout` (with their defining `.ts` file URL so `sessions.agent-source` resolves the real repository `.ts` file for TypeScript LSP and breakpoints).\n   - Execute `defineAgent` instances in an isolated Node child process / worker (with optional `--inspect` / V8 Inspector debug port support) so pausing inside agent code at a breakpoint never freezes the main `:43130` server event loop.\n2. **Declarative agent-row controls & locked external-agent presentation (`Systems/Harness/Impl/ChatView/agent-row.ts`, `agent-panels.ts`, `agent-code-panel.ts`, `composer.ts`):**\n   - Extend `AgentControls` (`setup(broccoli)`) and `ChatAgentRowElement` so an agent's row renders strictly the controls declared by that agent:\n     - `Sprout` declares `modelPicker`, `effortPicker`, and `toolPicker`.\n     - External/custom agents (like `Antigravity`) that do not declare `modelPicker` or `effortPicker` render **no** `Model` picker/allowance and **no** `Reasoning effort` selector — rendering instead their declared custom controls (`toggle`, `statusWidget` / action pill), plus:\n       - Optional locked participant policy (`lockedAgent: true` / `removable: false`): disables the agent-definition dropdown (displaying e.g. `Antigravity`) and disables the `x` remove button with a clear `disabledReason`.\n       - Kept `Agent tools` (`wrench`) and `Agent code` (`</>`, read-only `TextEditorElement`) buttons.\n   - Add a clean optional `enhanceAgentCodePanel` / `codePanelEnhancer` hook on `ChatViewOptions` / `ChatAgentCodePanelElement` (`</>`) receiving `{ agent, source, editor, view, panel }` so `EngineeringHarness` can mount `SystemEngineering`'s `TextEditor` debugger onto `</>` without `Harness` importing `SystemEngineering`.\n   - Support read-only / externally-driven chat composer state (`composerDisabledReason`) so chats driven from an external harness (Iteration 1 mirroring) disable local prompt submission cleanly instead of routing into `Pi`/`Sprout`.\n3. **Origin-agnostic `RelationalEngine` chat contribution contract (`Systems/Harness`):**\n   - Expose a `RelationalEngine`-backed chat graph/store contract in `Harness` through which any agent contributor (`Systems/Antigravity`, `Sprout`, etc.) can upsert conversations (scoped to buildspace), stream/append user messages, thinking parts, tool calls, tool results/denials, and assistant replies, and project the buildspace's chat list + transcript to `ChatView` without `ChatView` caring where a chat originated.",
+        "title": "[2/3] Harness executable agent-as-code worker, declarative agent-row controls, code-panel enhancer slot, and graph-fed chats"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/989ddd22-eeb0-48de-ad14-19acd7a06283.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/989ddd22-eeb0-48de-ad14-19acd7a06283.json#provenance",
+      "properties": {
+        "createdAt": "2027-01-01T05:10:09.516Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2027-01-01T05:58:25.712Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/989ddd22-eeb0-48de-ad14-19acd7a06283.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/989ddd22-eeb0-48de-ad14-19acd7a06283.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "high",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "start-now"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/989ddd22-eeb0-48de-ad14-19acd7a06283.json"
+}

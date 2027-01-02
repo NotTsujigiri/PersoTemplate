@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3f2f4494-5385-4b04-881f-fda359016d0d.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3f2f4494-5385-4b04-881f-fda359016d0d.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460337,
+        "description": "Support `<agent-embed src=\"...\"></agent-embed>` inline HTML embeds across `Systems/RelationalUi`, `Systems/Harness`, and `Systems/Antigravity` without enabling `html: true` on `markdown-it`: parse `<agent-embed src=\"...\">` in `MarkdownElement` and mount a sandboxed `<iframe sandbox=\"allow-scripts\">` with `--relational-ui-*` theme variables mapped to `--card`/`--foreground`/`--chart-1..6`, live dark/light `themechange` sync, and content-driven auto-height (capped at 450px narrow / 800px wide) backed by an injected embed loader; wire chat-scoped embed resolution in `Systems/Harness` (`ChatView`); and serve read-only `.html` artifacts strictly inside `~/.gemini/antigravity/brain/<conversation-id>/` from `Systems/Antigravity`.",
+        "title": "Render inline <agent-embed> HTML widgets in ChatView via sandboxed themed iframes"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3f2f4494-5385-4b04-881f-fda359016d0d.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3f2f4494-5385-4b04-881f-fda359016d0d.json#provenance",
+      "properties": {
+        "createdAt": "2027-01-01T17:04:33.802Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2027-01-01T17:26:23.578Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3f2f4494-5385-4b04-881f-fda359016d0d.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3f2f4494-5385-4b04-881f-fda359016d0d.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "development",
+        "stage": "implementation",
+        "urgency": "start-now"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/3f2f4494-5385-4b04-881f-fda359016d0d.json"
+}

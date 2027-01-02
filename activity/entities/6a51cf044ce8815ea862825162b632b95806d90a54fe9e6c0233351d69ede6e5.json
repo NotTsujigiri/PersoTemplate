@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/49e0ccff-67d2-45e0-820d-a642a6b3967d.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/49e0ccff-67d2-45e0-820d-a642a6b3967d.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460287,
+        "description": "Preserve the architectural Component <-> Scenario boundary identified during `#11` (`59ce54e7` / `draft-ddd9dcb3-a4d0-4345-8812-06767ec66828`, comments 57 & 63-66, beyond the `2f810895` `globalThis` registry bridge):\n\n1. **Preview runtime owns & injects the `RelationalEngine` session:**\n   - Have `browser-runtime.ts` create/own the preview `RelationalEngine` world and pass it into mounted scenarios/components rather than relying on components or scenarios calling `createScenarioEngine(...)` inside the preview ESM bundle and bridging across esbuild bundles via an observer registry.\n   - Guarantees `UI editor` (`Entities` table, `EntityEditorElement`, and scripted `Inputs`) always holds the exact `RelationalEngine` instance backing `Render`.\n2. **Components never self-seed private fixture data (`Default` = unseeded mount):**\n   - With no active scenario (`Default`), components mount with zero synthetic domain data (never self-seeding private module arrays or `firstUpdated()` datasets outside `RelationalEngine`).\n   - Mocking on `mock/*` branches edits and composes the **real production components** directly on the isolated branch (kept unmerged until UX converges), driving 100% of synthetic state through `.scenario.ts` scenes over the preview-owned `RelationalEngine` world rather than bespoke self-seeding `<broccoli-mock-*>` wrapper lookalikes.",
+        "title": "Preview-owned RelationalEngine scenario world and non-self-seeding real components in UI editor"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/49e0ccff-67d2-45e0-820d-a642a6b3967d.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/49e0ccff-67d2-45e0-820d-a642a6b3967d.json#provenance",
+      "properties": {
+        "createdAt": "2027-01-01T03:15:12.260Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2027-01-01T03:15:12.425Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/49e0ccff-67d2-45e0-820d-a642a6b3967d.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/49e0ccff-67d2-45e0-820d-a642a6b3967d.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "high",
+        "estimatedValue": "medium",
+        "placement": "backlog",
+        "purpose": "design",
+        "stage": "design",
+        "urgency": "whenever"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/49e0ccff-67d2-45e0-820d-a642a6b3967d.json"
+}

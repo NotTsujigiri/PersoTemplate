@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6f9fbab3-6781-40d4-9e30-ed91d1f5bca9.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6f9fbab3-6781-40d4-9e30-ed91d1f5bca9.json#planning%3Aidentity",
+      "properties": {
+        "context": "99a62c14-535f-4d9a-9ab2-642ed280b795",
+        "createdRevision": 1796880460309,
+        "description": "Iteration 3 (final mock polish) on dedicated branch `mock/chat-run-timing-detail` addressing annotations `51c88e50` and `38b0627f` — do NOT merge into `master`:\n\n1. **Framed, percent-sorted, single-row horizontally scrollable summary strip (`51c88e50` part 1):**\n   - Keep `.run-detail-header` strictly single-row (`flex-wrap: nowrap`): `[Status] [Total duration]` on the left, a **framed horizontally-scrollable breakdown strip** (`.run-detail-chips-frame`: `flex: 1; min-width: 0; overflow-x: auto; overflow-y: hidden; flex-wrap: nowrap; border: 1px solid var(--relational-ui-border); border-radius: 4px; background: var(--relational-ui-canvas); padding: 2px 6px;`) in the middle, and `[Find] [×]` pinned on the right so the top bar never wraps onto two rows regardless of how many distinct tools ran.\n   - Sort breakdown segments strictly by percentage / duration descending (`b.durationMs - a.durationMs`) so both the bar segments and the framed header strip always read from largest share to smallest share left-to-right.\n\n2. **Include emitted `Message` rows in the `DataTable` (`51c88e50` part 2):**\n   - Stop suppressing assistant prose outputs via `coveredOutputs` in `buildExecutionRows` (`run-detail.ts`). Emit explicit `Kind = 'Message'` rows at their exact chronological `Turn` and `Step` position (`Duration: —`, `Share: —` so generation wall-clock time is not double-counted alongside the `Model` span that generated them), allowing inspection of the emitted markdown message in the lower `TextEditorElement` (with Markdown preview toggle) alongside `Model` and `Tool` steps.\n\n3. **Replace chat-stream red `<details>` tool-error/denial cards with a compact failure badge inside the `.chat-timing` graph row (`38b0627f`):**\n   - Never render `role === 'toolResult'` cards (even `isError` / `denied` terminal ones) as `<details class=\"chat-tool-result\">` boxes in the chat message stream (`message-list.ts`); if an assistant turn has failed/denied tools and zero visible prose, render the `Antigravity [Agent]` card containing strictly its `.chat-timing` graph row.\n   - In `ChatRunTimingElement` (`run-timing.ts`), whenever a run segment has failed or denied spans (`failedCount + deniedCount > 0`), render a compact inline danger badge button inside the `.chat-timing` row (e.g. `2 failed` or `1 failed · 1 denied`, styled with `--relational-ui-danger-surface` / `--relational-ui-danger-border` / `--relational-ui-danger-text`), with a hover tooltip listing the failed/denied calls + reasons and clicking directly into `showRunDetail` pre-selecting/filtering the failed/denied step.",
+        "title": "Mock chat per-message run timing bars and DataTable agent execution detail view (mock/chat-run-timing-detail)"
+      },
+      "typeId": "planning:identity"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6f9fbab3-6781-40d4-9e30-ed91d1f5bca9.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6f9fbab3-6781-40d4-9e30-ed91d1f5bca9.json#provenance",
+      "properties": {
+        "createdAt": "2027-01-01T10:06:43.436Z",
+        "createdBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json",
+        "updatedAt": "2027-01-01T13:11:27.034Z",
+        "updatedBy": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/actor-urn%253Auuid%253A1e6cace1-2b39-4938-a75d-5bdfb3efcfb0-99a62c14-535f-4d9a-9ab2-642ed280b795.json"
+      },
+      "typeId": "provenance"
+    },
+    {
+      "entityId": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6f9fbab3-6781-40d4-9e30-ed91d1f5bca9.json",
+      "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6f9fbab3-6781-40d4-9e30-ed91d1f5bca9.json#planning%3Atask",
+      "properties": {
+        "estimatedComplexity": "medium",
+        "estimatedLeverage": "high",
+        "estimatedValue": "high",
+        "placement": "completed",
+        "purpose": "design",
+        "stage": "mocking",
+        "urgency": "start-now"
+      },
+      "typeId": "planning:task"
+    }
+  ],
+  "id": "graph://planning-26535745-4644-4770-af7c-1980c773377b/entries/6f9fbab3-6781-40d4-9e30-ed91d1f5bca9.json"
+}
