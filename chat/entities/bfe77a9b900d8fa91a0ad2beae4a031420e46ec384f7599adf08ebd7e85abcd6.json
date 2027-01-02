@@ -1,0 +1,17 @@
+{
+  "components": [
+    {
+      "entityId": "msg-b7a75d4b-bf13-46cf-aa0e-34a5103f222f",
+      "id": "msg-b7a75d4b-bf13-46cf-aa0e-34a5103f222f#message",
+      "properties": {
+        "attachments": [],
+        "author": "urn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0",
+        "createdAt": "2027-01-02T04:46:36.838Z",
+        "text": "The core scaling issue is that lifetime subagent count grows `O(tasks)` (e.g. `Reviewer` spawning 30+ short-lived `Worker`s over a session), while active concurrency is `O(1..5)`. Dumping all 30+ dead workers into the bottom strip buries the live tree.\n\nCleanest split I see:\n1. **Bottom tree stays `O(active)` by default + collapsed `+ N finished` row per parent:** Expanding the agent row shows only **live** subagents (`running` + retained `idle` ones like `Reviewer`, typically 1–4 rows), plus a single compact **`+ 24 finished`** disclosure row under any parent that has historical completed/killed subagents (expanding newest-first only when clicked).\n2. **Contextual jump from the parent timeline:** Every historical subagent already appears as an `invoke_subagent` / `send_message` row inside its parent's `Agent execution detail`. Making that row clickable to jump straight into that historical subagent's chat — and temporarily pinning the currently viewed finished subagent along its parent path in the bottom tree (`Antigravity ▸ Reviewer ▸ Worker #14 (finished)`) so you can always climb back up — gives full history navigation without bloating the live tree.\n\nDoes `live by default + \"+ N finished\" per parent + jump from execution detail` click for you to queue `mock/chat-subagent-tree`?",
+        "updatedAt": "2027-01-02T04:46:36.838Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-b7a75d4b-bf13-46cf-aa0e-34a5103f222f"
+}

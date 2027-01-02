@@ -1,0 +1,17 @@
+{
+  "components": [
+    {
+      "entityId": "msg-a63bcf08-6081-4bcf-9a89-9d99f0ae4f81",
+      "id": "msg-a63bcf08-6081-4bcf-9a89-9d99f0ae4f81#message",
+      "properties": {
+        "attachments": [],
+        "author": "urn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0",
+        "createdAt": "2027-01-02T04:46:36.837Z",
+        "text": "Makes complete sense — queuing the dedicated mock task (`start-now`) on isolated branch `mock/chats-directed-graph` (`Systems/RelationalUi/Api/Annotation/mocks/chats-directed-graph.mock.ts`) with scenarios covering linear + backward refs, 2-way fork & merge, 4-branch multi-select, deep zoomed-out DAG with the visible-area viewport box, and interactive branching/merging in the composer, plus `IconRadioButton` switchers at the top to compare layouts **A / B / C**, arrowless direction cues (**gradient / dash pattern / pulse**), and reply-parent targeting (**Reply chips vs. graph selection**). Will post the `Repositories` preview link here as soon as the worktree is loaded.",
+        "updatedAt": "2027-01-02T04:46:36.837Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-a63bcf08-6081-4bcf-9a89-9d99f0ae4f81"
+}
