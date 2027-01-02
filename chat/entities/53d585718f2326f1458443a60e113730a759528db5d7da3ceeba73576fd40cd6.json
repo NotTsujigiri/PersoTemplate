@@ -1,0 +1,75 @@
+{
+  "components": [
+    {
+      "entityId": "msg-a8770b55-add3-4916-8c67-fcd69d2de94e",
+      "id": "msg-a8770b55-add3-4916-8c67-fcd69d2de94e#message",
+      "properties": {
+        "attachments": [
+          {
+            "bounds": {
+              "height": 788,
+              "width": 92,
+              "x": 15,
+              "y": -231.9250030517578
+            },
+            "classes": [
+              "draft-dag-svg"
+            ],
+            "crop": {
+              "height": 600,
+              "width": 180,
+              "x": 0,
+              "y": 0
+            },
+            "elementId": "element:28707",
+            "evidenceId": "3cff429f99faa47e41730ba58c809773f0df15f5ad0093bc8752c58b835124d1",
+            "id": "74ea76cf-b6c2-44b6-a402-707aa77b062a",
+            "kind": "html",
+            "label": "svg",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&community=private&area=repositories&branch=mock%2Fchats-directed-graph&file=Broccoli%3A%3ASystems%2FRelationalUi%2FApi%2FAnnotation%2Fmocks%2Fchats-directed-graph.mock.ts&viewer=preview&scenario=four-branch-multi-select&uiTheme=dark",
+            "pointerPct": {
+              "x": 28.888888888888886,
+              "y": 62.20000203450521
+            },
+            "screenshot": {
+              "byteLength": 23069,
+              "evidenceId": "3cff429f99faa47e41730ba58c809773f0df15f5ad0093bc8752c58b835124d1",
+              "height": 600,
+              "mimeType": "image/png",
+              "width": 180
+            },
+            "selector": "broccoli-chats-directed-graph-mock >>> svg.draft-dag-svg",
+            "tag": "svg",
+            "targetPointPct": {
+              "x": 50,
+              "y": 87.04632212062778
+            },
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "elementId": "element:28707",
+            "id": "5621557a-a4d6-427a-bb96-03c5f5b36f34",
+            "kind": "ui",
+            "label": "svg",
+            "parentId": "74ea76cf-b6c2-44b6-a402-707aa77b062a",
+            "scenarioId": "four-branch-multi-select",
+            "selector": "broccoli-chats-directed-graph-mock >>> svg.draft-dag-svg",
+            "surface": "ui-editor",
+            "targetUri": "repo://Broccoli/Systems/RelationalUi/Api/Annotation/mocks/chats-directed-graph.mock.ts",
+            "theme": "dark",
+            "viewer": "preview"
+          }
+        ],
+        "author": "human:user",
+        "createdAt": "2027-01-02T06:34:11.159Z",
+        "text": "when you zoom out the graph you can end up with having message without graph nor the window on the left. It is an underseriable situation. I my opinion it happen because we share one scrollbar for both the graph and the messages. I suggest a second scrollbar on the left most column for the graph that way you can scroll independently each.",
+        "updatedAt": "2027-01-02T06:34:11.159Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-a8770b55-add3-4916-8c67-fcd69d2de94e"
+}
