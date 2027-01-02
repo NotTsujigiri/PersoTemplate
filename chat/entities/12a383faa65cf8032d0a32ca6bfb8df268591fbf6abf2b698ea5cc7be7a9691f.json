@@ -1,0 +1,77 @@
+{
+  "components": [
+    {
+      "entityId": "msg-0ec3b813-f11b-4dbc-bee6-50b1cdf8443b",
+      "id": "msg-0ec3b813-f11b-4dbc-bee6-50b1cdf8443b#message",
+      "properties": {
+        "attachments": [
+          {
+            "bounds": {
+              "height": 474.54551205096766,
+              "width": 804.6601105175447,
+              "x": 181.46206322814106,
+              "y": 150.7315866110272
+            },
+            "classes": [
+              "messages-scroll"
+            ],
+            "crop": {
+              "height": 433,
+              "width": 715,
+              "x": 85,
+              "y": 41
+            },
+            "elementId": "element:102477",
+            "evidenceId": "f28a491037c3bc1c1bb4c643a8bd8043cfefb25e29036c0578bd409b7d9b65b7",
+            "id": "9933500e-82f9-4f62-a896-4034859979bb",
+            "kind": "html",
+            "label": "Vince #m1 10:02 Ada #m2 10:06 Ada #m3 10:11 Object projection Vince #m4 10:14 Ob",
+            "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&branch=mock%2Fchats-directed-graph&file=Broccoli%3A%3ASystems%2FRelationalUi%2FApi%2FAnnotation%2Fmocks%2Fchats-directed-graph.mock.ts&viewer=preview&scenario=two-way-branch-and-merge&uiTheme=dark",
+            "pointerPct": {
+              "x": 98.68061625874127,
+              "y": 86.2073444604323
+            },
+            "screenshot": {
+              "byteLength": 44842,
+              "evidenceId": "f28a491037c3bc1c1bb4c643a8bd8043cfefb25e29036c0578bd409b7d9b65b7",
+              "height": 433,
+              "mimeType": "image/png",
+              "width": 715
+            },
+            "selector": "broccoli-chats-directed-graph-mock >>> div.messages-scroll:nth-of-type(2)",
+            "tag": "div",
+            "targetPointPct": {
+              "x": 98.56806638342327,
+              "y": 90.37457190755269
+            },
+            "textExcerpt": "Vince #m1 10:02 Ada #m2 10:06 Ada #m3 10:11 Object projection Vince #m4 10:14 Object projection Codex #m5 10:12 Entity component Lin #m6 10:17 Entity component ↩ #m1 · no body duplication Vince #m7 10:24 Merge #m4 + #m6 ↩ #m2 · determinism ",
+            "viewport": {
+              "height": 818,
+              "width": 1520
+            }
+          },
+          {
+            "elementId": "element:102477",
+            "excerpt": "Vince #m1 10:02 Ada #m2 10:06 Ada #m3 10:11 Object projection Vince #m4 10:14 Object projection Codex #m5 10:12 Entity component Lin #m6 10:17 Entity component ↩ #m1 · no body duplication Vince #m7 10:24 Merge #m4 + #m6 ↩ #m2 · determinism ",
+            "id": "7dd58ecb-e312-438e-a00a-f983dd72f410",
+            "kind": "ui",
+            "label": "Vince #m1 10:02 Ada #m2 10:06 Ada #m3 10:11 Object projection Vince #m4 10:14 Ob",
+            "parentId": "9933500e-82f9-4f62-a896-4034859979bb",
+            "scenarioId": "two-way-branch-and-merge",
+            "selector": "broccoli-chats-directed-graph-mock >>> div.messages-scroll:nth-of-type(2)",
+            "surface": "ui-editor",
+            "targetUri": "repo://Broccoli/Systems/RelationalUi/Api/Annotation/mocks/chats-directed-graph.mock.ts",
+            "theme": "dark",
+            "viewer": "preview"
+          }
+        ],
+        "author": "human:user",
+        "createdAt": "2027-01-02T05:27:24.309Z",
+        "text": "all the messages are short and pretty much the same length which differ quite a lot from what we have historicly in annotation draft.",
+        "updatedAt": "2027-01-02T05:27:24.309Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-0ec3b813-f11b-4dbc-bee6-50b1cdf8443b"
+}
