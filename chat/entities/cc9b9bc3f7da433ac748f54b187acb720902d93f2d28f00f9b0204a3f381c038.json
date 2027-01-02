@@ -16,18 +16,26 @@
               "dt-band"
             ],
             "crop": {
-              "height": 101,
-              "width": 814,
+              "height": 102,
+              "width": 815,
               "x": 244,
               "y": 83
             },
+            "evidenceId": "2f29ac6b91fae01d91520b6d8fb0e65868b21a556802391b33c1539686816749",
             "id": "a6ccd6d4-e1ba-44cd-b9cd-d088ffffd3aa",
             "kind": "html",
             "label": "ErrorAnother editor has a different unsaved version of this document.Open Feedls",
             "pageUrl": "http://localhost:43130/?template=personal&channel=99a62c14-535f-4d9a-9ab2-642ed280b795&space=99a62c14-535f-4d9a-9ab2-642ed280b795&area=repositories&branch=mock%2Fchats-directed-graph&file=Broccoli%3A%3ASystems%2FRelationalUi%2FApi%2FAnnotation%2Fmocks%2Fchats-directed-graph.mock.ts&viewer=preview&community=private&scenario=two-way-branch-and-merge",
             "pointerPct": {
-              "x": 71.007371007371,
-              "y": 52.475247524752476
+              "x": 70.94394633778614,
+              "y": 52.851418162385734
+            },
+            "screenshot": {
+              "byteLength": 32211,
+              "evidenceId": "2f29ac6b91fae01d91520b6d8fb0e65868b21a556802391b33c1539686816749",
+              "height": 102,
+              "mimeType": "image/png",
+              "width": 815
             },
             "selector": "relational-ui-notice-bar >>> div.dt-row > div.dt-band",
             "tag": "div",
@@ -56,7 +64,7 @@
         "staged": true,
         "template": "personal",
         "text": "",
-        "updatedAt": "2027-01-02T06:19:51.707Z"
+        "updatedAt": "2027-01-02T06:19:53.706Z"
       },
       "typeId": "chats:message"
     }
