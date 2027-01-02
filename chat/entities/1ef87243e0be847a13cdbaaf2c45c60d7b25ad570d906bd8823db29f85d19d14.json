@@ -1,0 +1,24 @@
+{
+  "components": [
+    {
+      "entityId": "msg-98ee16d4-f905-43bd-b996-4413d7f81ea1",
+      "id": "msg-98ee16d4-f905-43bd-b996-4413d7f81ea1#message",
+      "properties": {
+        "attachments": [
+          {
+            "id": "2dcfb1db-2f60-49d5-bdde-fba25b57ae4e",
+            "kind": "uri",
+            "label": "Preview: Chats directed graph mock (Iteration 3)",
+            "uri": "repo://Broccoli/Systems/RelationalUi/Api/Annotation/mocks/chats-directed-graph.mock.ts?space=99a62c14-535f-4d9a-9ab2-642ed280b795&branch=mock/chats-directed-graph&viewer=preview"
+          }
+        ],
+        "author": "urn:uuid:1e6cace1-2b39-4938-a75d-5bdfb3efcfb0",
+        "createdAt": "2027-01-02T07:39:13.675Z",
+        "text": "Iteration 3 is live on `mock/chats-directed-graph` (`f7c667649`) — all 5 updates on the real `AnnotationDraftsWorkspaceElement`:\n\n- **Zero empty lane-0 gap on fork:** first child branch inherits the parent's freed lane directly with its own branch color shift; subsequent siblings pack into adjacent lowest free lanes (`0, 1, ...`).\n- **Two independent vertical scrollbars + `Sync scroll` toggle:** `.draft-dag-pane` (left) and `.draft-messages-vscroll` (right) scroll independently via native scrollbars; the toolbar `Sync scroll` toggle (ON by default) keeps them coupled without ping-ponging.\n- **Linked causal-lineage selection:** plain-clicking a node shows its branch + upstream `ancestors*` + downstream merge continuations while **hiding** co-parent sibling branches (`causal-branch-filter` shows `Trunk` + `Branch A` + `Merge` with `Branch B` hidden & dimmed); `Ctrl+click` takes the union and splits the composer stripe equally.\n- **Shared proportional horizontal scrollbar + stepped 2D-draggable viewport contour:** in `Columns` mode, 1-column trunk/merge bands stay stationary while multi-branch bands pan proportionally via one shared bottom scrollbar (`u ∈ [0, 1]`, plus `Shift+wheel` / horizontal wheel); the left SVG shows a neutral stepped `<path>` hugging each visible band's exposed lanes (`narrow-columns-proportional-scroll` pre-scrolled to `u = 0.65` across `Trunk → 2-col → Merge → 4-col`).\n- **Actor-ownership node shapes:** rounded squares for your own messages, circles for other actors, with matching selection halos and semantic inner attention glyphs.\n- **Caught & fixed during visual inspection:** preserved pending `initialGraphScrollU` until column overflow measures and guarded async `scroll` echo in `#handleSharedHScroll()`, plus gave `.draft-shared-hscroll` a `12px` track height.\n- **Verified:** `tsc -b Systems/RelationalUi/tsconfig.json` exit `0`, `5/5` `draft-directed-graph.test.ts`, `29/29` `annotation-draft-workspace.test.ts`, and `ui_editor(inspect)` passed with `0` errors / `0` warnings across all 7 scenarios × dark & light themes (including `460×820` narrow dock screenshots). Both `mock/chats-directed-graph` and `mock/chat-subagent-tree` remain loaded; `master` is at `4e8a476d5`.",
+        "updatedAt": "2027-01-02T07:39:13.675Z"
+      },
+      "typeId": "chats:message"
+    }
+  ],
+  "id": "msg-98ee16d4-f905-43bd-b996-4413d7f81ea1"
+}
